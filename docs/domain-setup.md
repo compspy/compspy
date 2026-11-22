@@ -20,7 +20,7 @@ Menu names are as of November 2026 and may differ a little. In Hostinger, every 
 ## Step 1. Create the Vercel project (10 minutes)
 
 1. In Vercel, **Add New**, **Project**. Your existing account is fine: Hobby allows many projects.
-2. **Import** the GitHub repository `compspy/compspy`. If it isn't listed, click **Adjust GitHub App Permissions** and give Vercel access to the `compspy` organization (or just that repository).
+2. **Import** the GitHub repository `compspy/compspy` (not a repository of the same name under your personal account). If it isn't listed, click **Adjust GitHub App Permissions** and give Vercel access to the `compspy` organization (or just that repository).
 3. **Root Directory**: click Edit and choose `site`. **Framework Preset**: Other. Leave build and output settings as they are (`site/vercel.json` sets them).
 4. **Deploy**. You get a free address like `compspy.vercel.app`. The form there says "not switched on yet" until Step 6.
 
@@ -31,11 +31,11 @@ Menu names are as of November 2026 and may differ a little. In Hostinger, every 
 
    | Type | Name (in Hostinger) | Points to |
    | --- | --- | --- |
-   | A | `@` | `76.76.21.21` |
-   | CNAME | `www` | `cname.vercel-dns.com` |
+   | A | `@` | the IP Vercel shows, e.g. `216.198.79.1` |
+   | CNAME | `www` | the address Vercel shows, e.g. `0726fe6e6cab8d19.vercel-dns-017.com` |
 
-   **Use the exact values Vercel shows you**, because it sometimes gives a project-specific address instead.
-3. In Hostinger's DNS records, **delete** the existing `A` record for `@` and the `CNAME` for `www` (they point at Hostinger's parked page), then add the two records above. TTL: leave the default.
+   **Copy the exact values from Vercel's Domains page** (click "View DNS configuration" under each domain). They are specific to the project. In Hostinger you can simply **edit** the existing `A @` and `CNAME www` records and press Save.
+3. In Hostinger's DNS records, change the existing `A` record for `@` and the `CNAME` for `www` (they point at Hostinger's parked page) to the values above, or delete them and add new ones. TTL: leave the default.
 4. Back in Vercel, the domains turn green within minutes to a few hours, and Vercel adds a free certificate itself.
 
 ## Step 3. Storage for the form (3 minutes)
