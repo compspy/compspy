@@ -7,11 +7,11 @@ Competitor snapshots for Bulgarian online shops and agencies. Give it your site 
 Needs Node 20 or newer.
 
 ```sh
-npm install
+npm ci   # installs exactly the locked versions and leaves package-lock.json alone
 npm run snapshot -- yourshop.bg --rivals rival1.bg,rival2.bg
 ```
 
-The report lands in `reports/`. Snapshots are saved in `data/snapshots/<site>/`, and the next run compares against the last one, so run it again in a few days to see changes.
+The report lands in `reports/`. Add `--pdf` for an A4 PDF too (it uses Edge or Chrome already on the computer). Snapshots are saved in `data/snapshots/<site>/`, and the next run compares against the last one, so run it again in a few days to see changes.
 
 Agency (white-label) version: pass a branding file.
 

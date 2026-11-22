@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { exchangeToken } from "./collect/meta-ads.js";
 import { runSnapshot } from "./engine.js";
+import { htmlToPdf } from "./report/pdf.js";
 import { FileStore } from "./store.js";
 import type { Branding } from "./types.js";
 
@@ -18,6 +19,7 @@ Options:
   --out, -o        Folder for the HTML report (default: reports)
   --data           Folder for saved data (default: data)
   --max-pages      Most product pages to open per site without a product feed (default: 40)
+  --pdf            Also save the report as an A4 PDF (uses Edge or Chrome already on the computer)
   --fb             Facebook page IDs when the brand search finds the wrong page: shoes.bg=123,other.bg=456
 
 Ads need META_ACCESS_TOKEN and reviews need GOOGLE_PLACES_API_KEY in .env (see README).
@@ -72,11 +74,12 @@ async function main() {
       "max-pages": { type: "string", default: "40" },
       fb: { type: "string" },
       city: { type: "string" },
+      pdf: { type: "boolean" },
       help: { type: "boolean", short: "h" },
     },
   });
   if (positionals[0] === "meta-token") return metaToken(positionals[1]);
-  if (positionals[0] === "run-all") return runAll(positionals[1] ?? "watch.json", values.out!, values.data!, Number(values["max-pages"]));
+  if (positionals[0] === "run-all") return runAll(positionals[1] ?? "watch.json", values.out!, values.data!, Number(values["max-pages"]), !!values.pdf);
   // Accept both "compspy snapshot site" and "compspy site".
   const args = positionals[0] === "snapshot" ? positionals.slice(1) : positionals;
   const site = args[0];
@@ -108,6 +111,15 @@ async function main() {
   await mkdir(values.out!, { recursive: true });
   const file = join(values.out!, `${snapshot.self.host.replace(/[^a-z0-9.-]/gi, "_")}-${snapshot.createdAt.slice(0, 16).replace(/[T:]/g, "-")}.html`);
   await writeFile(file, html);
+  if (values.pdf) {
+    const pdfFile = file.replace(/\.html$/, ".pdf");
+    try {
+      await htmlToPdf(html, pdfFile);
+      console.log(`PDF: ${pdfFile}`);
+    } catch (e) {
+      console.warn((e as Error).message);
+    }
+  }
 
   for (const c of [snapshot.self, ...snapshot.rivals]) {
     const w = c.website;
@@ -124,7 +136,7 @@ interface WatchFile {
 }
 
 /** Run every report in a watch file. One shared store means a rival tracked by several customers is crawled once. */
-async function runAll(file: string, out: string, data: string, maxPages: number) {
+async function runAll(file: string, out: string, data: string, maxPages: number, pdf: boolean) {
   const watch = JSON.parse(await readFile(file, "utf8")) as WatchFile;
   const store = new FileStore(data);
   await mkdir(out, { recursive: true });
@@ -145,6 +157,7 @@ async function runAll(file: string, out: string, data: string, maxPages: number)
       });
       const path = join(out, `${r.snapshot.self.host.replace(/[^a-z0-9.-]/gi, "_")}-${r.snapshot.createdAt.slice(0, 10)}.html`);
       await writeFile(path, r.html);
+      if (pdf) await htmlToPdf(r.html, path.replace(/\.html$/, ".pdf"));
       console.log(`${job.site}: ${r.firstRun ? "first report" : `${r.changes.length} changes`} -> ${path}`);
     } catch (e) {
       failed++;
