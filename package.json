@@ -7,7 +7,8 @@
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
-    "meta-token": "tsx src/cli.ts meta-token"
+    "meta-token": "tsx src/cli.ts meta-token",
+    "run-all": "tsx src/cli.ts run-all"
   },
   "repository": {
     "type": "git",

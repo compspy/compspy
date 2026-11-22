@@ -1,0 +1,39 @@
+name: Daily snapshots
+# Runs every report in watch.json once a day. Snapshots persist between runs in the Actions cache;
+# reports are attached to each run as a downloadable artifact.
+on:
+  schedule:
+    - cron: "0 5 * * *" # 07:00 in Sofia (winter time)
+  workflow_dispatch:
+
+concurrency: snapshots
+
+jobs:
+  snapshots:
+    if: ${{ hashFiles('watch.json') != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Restore snapshots
+        uses: actions/cache@v4
+        with:
+          path: data
+          key: snapshots-${{ github.run_id }}
+          restore-keys: snapshots-
+      - name: Run reports
+        run: npx tsx src/cli.ts run-all watch.json
+        env:
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          GOOGLE_PLACES_API_KEY: ${{ secrets.GOOGLE_PLACES_API_KEY }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reports-${{ github.run_id }}
+          path: reports/
+          retention-days: 30

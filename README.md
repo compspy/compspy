@@ -19,6 +19,14 @@ Agency (white-label) version: pass a branding file.
 npm run snapshot -- clientshop.bg --rivals rival1.bg,rival2.bg --brand examples/agency-brand.json
 ```
 
+## Many reports at once, and daily runs
+
+Put every report in `watch.json` (see `watch.example.json`) and run `npm run run-all`. Sites are stored once and shared: a rival tracked by several customers is crawled once a day (reused for 20 hours), Google reviews are refreshed weekly, and each customer's report shows the changes since their own last report.
+
+Storage keeps only what's needed: the latest crawl of each site and a log of changes (`data/sites/<site>/`), plus each customer's last report time (`data/customers/`).
+
+`.github/workflows/snapshots.yml` runs `watch.json` every morning at 07:00 Sofia time on GitHub Actions (about 2-5 minutes a day, inside the free allowance). Add `META_ACCESS_TOKEN` and `GOOGLE_PLACES_API_KEY` as repository secrets to include ads and reviews. Reports are attached to each run for download.
+
 ## Facebook and Instagram ads (Meta Ad Library)
 
 Optional, free. Without it the report simply leaves ads out.

@@ -8,6 +8,7 @@ import { FileStore } from "./store.js";
 import type { Branding } from "./types.js";
 
 const HELP = `Usage: compspy snapshot <your-site> --rivals <site>,<site> [options]
+       compspy run-all <watch.json>             (every report in the file; shared rivals are crawled once)
        compspy meta-token <short-lived token>   (saves a 60-day Meta token to .env)
 
 Options:
@@ -15,7 +16,7 @@ Options:
   --city           City to help find shops on Google Maps, e.g. Бургас
   --brand, -b      JSON file with agency branding (name, logoUrl, ink, accent, paper, footer, preparedFor)
   --out, -o        Folder for the HTML report (default: reports)
-  --data           Folder for saved snapshots (default: data/snapshots)
+  --data           Folder for saved data (default: data)
   --max-pages      Most product pages to open per site without a product feed (default: 40)
   --fb             Facebook page IDs when the brand search finds the wrong page: shoes.bg=123,other.bg=456
 
@@ -67,7 +68,7 @@ async function main() {
       rivals: { type: "string", short: "r" },
       brand: { type: "string", short: "b" },
       out: { type: "string", short: "o", default: "reports" },
-      data: { type: "string", default: "data/snapshots" },
+      data: { type: "string", default: "data" },
       "max-pages": { type: "string", default: "40" },
       fb: { type: "string" },
       city: { type: "string" },
@@ -75,6 +76,7 @@ async function main() {
     },
   });
   if (positionals[0] === "meta-token") return metaToken(positionals[1]);
+  if (positionals[0] === "run-all") return runAll(positionals[1] ?? "watch.json", values.out!, values.data!, Number(values["max-pages"]));
   // Accept both "compspy snapshot site" and "compspy site".
   const args = positionals[0] === "snapshot" ? positionals.slice(1) : positionals;
   const site = args[0];
@@ -115,6 +117,41 @@ async function main() {
     console.log(`${c.host.padEnd(32)} ${w.ok ? `${w.products.length} products (${w.productSource}), ${w.promos.length} promos` : `failed: ${w.error}`}, ${ads}, ${reviews}`);
   }
   console.log(`${firstRun ? "First snapshot, nothing to compare yet." : `${changes.length} changes since last run.`} Report: ${file} (${((Date.now() - started) / 1000).toFixed(1)}s)`);
+}
+
+interface WatchFile {
+  jobs: { site: string; rivals?: string[]; brand?: string; city?: string; fb?: string }[];
+}
+
+/** Run every report in a watch file. One shared store means a rival tracked by several customers is crawled once. */
+async function runAll(file: string, out: string, data: string, maxPages: number) {
+  const watch = JSON.parse(await readFile(file, "utf8")) as WatchFile;
+  const store = new FileStore(data);
+  await mkdir(out, { recursive: true });
+  let failed = 0;
+  for (const job of watch.jobs) {
+    try {
+      const branding = job.brand ? (JSON.parse(await readFile(job.brand, "utf8")) as Partial<Branding>) : undefined;
+      const r = await runSnapshot({
+        site: job.site,
+        rivals: job.rivals ?? [],
+        branding,
+        store,
+        city: job.city,
+        maxProductPages: maxPages,
+        metaToken: process.env.META_ACCESS_TOKEN,
+        googleKey: process.env.GOOGLE_PLACES_API_KEY || undefined,
+        facebookPages: parseFb(job.fb),
+      });
+      const path = join(out, `${r.snapshot.self.host.replace(/[^a-z0-9.-]/gi, "_")}-${r.snapshot.createdAt.slice(0, 10)}.html`);
+      await writeFile(path, r.html);
+      console.log(`${job.site}: ${r.firstRun ? "first report" : `${r.changes.length} changes`} -> ${path}`);
+    } catch (e) {
+      failed++;
+      console.error(`${job.site}: failed: ${(e as Error).message}`);
+    }
+  }
+  if (failed) process.exitCode = 1;
 }
 
 function parseFb(v?: string): Record<string, string[]> | undefined {

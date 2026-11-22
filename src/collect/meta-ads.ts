@@ -71,7 +71,11 @@ export async function collectMetaAds(opts: MetaAdsOptions): Promise<AdsSnapshot>
     for (let page = 0; url && page < 5 && raw.length < (opts.maxAds ?? 300); page++) {
       const r = await get(url, { accept: "application/json", timeoutMs: 30_000 });
       const body = JSON.parse(r.body) as ApiPage;
-      if (body.error) return { ...base, status: "error", error: redact(body.error.message, opts.token) };
+      if (body.error) {
+        // 190 = expired or revoked token: say how to fix it instead of a raw API message.
+        const msg = body.error.code === 190 ? "Meta token expired or invalid. Renew it: npm run meta-token -- <new token>" : body.error.message;
+        return { ...base, status: "error", error: redact(msg, opts.token) };
+      }
       raw.push(...(body.data ?? []));
       url = body.paging?.next;
     }
