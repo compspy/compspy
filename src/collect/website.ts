@@ -27,6 +27,10 @@ const STRONG_PROMO_RE = /безплатна доставка|черен петъ
  */
 export function isNoise(t: string): boolean {
   if (BADGE_RE.test(t) || HAS_PRICE_RE.test(t)) return true;
+  // Product-card buttons, FAQ questions, terms and numbered legal clauses.
+  if (/количк|купи|добави|любими|бърз преглед|условия|правила/i.test(t)) return true;
+  if (t.endsWith("?")) return true;
+  if (/^([IVX]+|\d+)\.\s/.test(t)) return true;
   // "-8% Най-продаван": a badge followed by a short label.
   const badge = t.match(/^[-–]\s?\d{1,2}\s?%\s*(.*)$/);
   // A campaign says what it covers ("-20% на всички ботуши", "-15% до неделя"); a badge doesn't.
@@ -135,7 +139,10 @@ export function parseHomepage(
   $("body *").each((_, el) => {
     const node = $(el);
     if (node.children().length > 3) return; // only leaf-ish elements
-    const t = clean(spacedText($, el));
+    // Menus list categories ("ПРОМОЦИИ"), not offers.
+    if (node.closest("nav, [class*='menu'], [id*='menu']").length) return;
+    // Rejoin prices that the spacing split ("19. 00 €" -> "19.00 €").
+    const t = clean(spacedText($, el)).replace(/(\d)([.,]) (\d{2})(?!\d)/g, "$1$2$3");
     if (t.length >= 4 && t.length <= 120 && PROMO_RE.test(t) && !isNoise(t)) promos.push(t);
   });
   // Prefer the shortest distinct phrases; drop ones that contain another kept phrase.

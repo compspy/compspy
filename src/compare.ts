@@ -65,6 +65,18 @@ export function samePack(a: string, b: string): boolean {
 }
 
 /**
+ * Bulgarian shops write product names in Cyrillic with the brand in Latin letters
+ * ("Кафе TEZZORO Espresso Classic"). The first Latin word is almost always the brand, so it must match.
+ * Names without Latin words (books, local goods) skip this check.
+ */
+export function sameBrand(a: string, b: string): boolean {
+  const first = (s: string) => s.match(/[A-Za-z][A-Za-z'&-]+/)?.[0].toLowerCase();
+  const x = first(a);
+  const y = first(b);
+  return !x || !y || x === y;
+}
+
+/**
  * Pair our products with the closest-named rival product. Token overlap is crude but cheap,
  * and good enough for shops that sell the same branded goods (same model names, sizes).
  */
@@ -80,7 +92,7 @@ export function matchPrices(self: CompanySnapshot, rivals: CompanySnapshot[], th
       let bestScore = threshold;
       for (const q of theirs) {
         const s = similarity(p.name, q.name);
-        if (s >= bestScore && samePack(p.name, q.name)) {
+        if (s >= bestScore && samePack(p.name, q.name) && sameBrand(p.name, q.name)) {
           best = q;
           bestScore = s;
         }

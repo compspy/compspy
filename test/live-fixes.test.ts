@@ -99,3 +99,24 @@ describe("second live run", () => {
     expect(productLinks(`<a href="http://www.bookpoint.bg/?cid=3&pid=7">x</a>`, "https://bookpoint.bg/")).toEqual(["https://www.bookpoint.bg/?cid=3&pid=7"]);
   });
 });
+
+import { sameBrand } from "../src/compare.js";
+
+describe("third live run", () => {
+  it("requires the same brand", () => {
+    expect(sameBrand("Кафе TEZZORO Espresso Classic – 1 кг.", "EDUSCHO ESPRESSO CLASSIC 1 КГ")).toBe(false);
+    expect(sameBrand("Кафе дози Elia Suprema 50 бр.", "ELIA PODS SUPREMA 50 КАФЕ ДОЗИ E.S.E.")).toBe(true);
+    expect(sameBrand("Летопис на смутното време", "Летопис на смутното време - твърди корици")).toBe(true);
+  });
+  it("drops menus, card buttons, FAQ, terms and split-price cards", () => {
+    const html = `<body><nav><a>КАФЕ</a> <a>ПРОМОЦИИ</a> <a>ЧАЙ</a> <a>МАРКИ</a></nav>
+      <div><span>Промо цена</span> <a>Добавяне в количката</a> <a>Бърз преглед</a></div>
+      <h3>Кога е Черен петък 2026?</h3><p>Общи условия на промоцията</p><p>V. ПРЕКРАТЯВАНЕ НА ПРОМОЦИОНАЛНАТА КАМПАНИЯ.</p>
+      <div><span>-25%</span> Земя на мъже <span>19.</span><sup>00 €</sup> <span>14.</span><sup>25 €</sup> купи</div>
+      <div>Безплатна доставка над 50 €</div></body>`;
+    expect(parseHomepage(html).promos).toEqual(["Безплатна доставка над 50 €"]);
+  });
+  it("ignores generic site names", () => {
+    expect(companyName("Онлайн магазин за кафе", "Онлайн магазин за кафе", "mrcoffee.bg")).toBe("mrcoffee.bg");
+  });
+});

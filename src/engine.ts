@@ -38,7 +38,8 @@ async function collectCompany(input: string, role: CompanySnapshot["role"], opts
 
 /** og:site_name, else a domain-like part of the title, else the domain itself. */
 export function companyName(siteName: string | undefined, title: string | undefined, host: string): string {
-  if (siteName && siteName.length <= 40) return siteName;
+  // Skip generic site names such as "Онлайн магазин за кафе".
+  if (siteName && siteName.length <= 40 && !/магазин|онлайн|online|shop|store/i.test(siteName)) return siteName;
   const fromTitle = shortName(title);
   return fromTitle && /\.\p{L}{2,}$/u.test(fromTitle) ? fromTitle : host;
 }
