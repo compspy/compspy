@@ -7,7 +7,7 @@ Competitor snapshots for Bulgarian online shops and agencies. Give it your site 
 Needs Node 20 or newer.
 
 ```sh
-npm install
+npm ci   # installs exactly the locked versions and leaves package-lock.json alone
 npm run snapshot -- yourshop.bg --rivals rival1.bg,rival2.bg
 ```
 

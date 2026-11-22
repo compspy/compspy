@@ -114,7 +114,7 @@ export function renderReport(r: ReportInput): string {
 
   const factCards = r.rivals
     .map(
-      (f) => `<div class="card"><h3>${esc(f.name)}</h3><div class="host">${esc(f.host)}${f.firstSeen ? " · първа снимка" : ""}</div>${
+      (f) => `<div class="card"><h3>${esc(f.name)}</h3><div class="host">${f.name !== f.host ? esc(f.host) : ""}${f.firstSeen ? `${f.name !== f.host ? " · " : ""}първа снимка` : ""}</div>${
         !f.ok
           ? `<p class="muted">Сайтът не отговори (${esc(f.error)}).</p>`
           : `<dl>
