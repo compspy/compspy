@@ -3,6 +3,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { exchangeToken } from "./collect/meta-ads.js";
+import { mailConfigFromEnv, sendReportEmail } from "./email.js";
 import { runSnapshot } from "./engine.js";
 import { htmlToPdf } from "./report/pdf.js";
 import { FileStore } from "./store.js";
@@ -20,6 +21,7 @@ Options:
   --data           Folder for saved data (default: data)
   --max-pages      Most product pages to open per site without a product feed (default: 40)
   --pdf            Also save the report as an A4 PDF (uses Edge or Chrome already on the computer)
+  --email          Email the report to this address (needs RESEND_API_KEY and MAIL_FROM, see README)
   --fb             Facebook page IDs when the brand search finds the wrong page: shoes.bg=123,other.bg=456
 
 Ads need META_ACCESS_TOKEN and reviews need GOOGLE_PLACES_API_KEY in .env (see README).
@@ -75,6 +77,7 @@ async function main() {
       fb: { type: "string" },
       city: { type: "string" },
       pdf: { type: "boolean" },
+      email: { type: "string" },
       help: { type: "boolean", short: "h" },
     },
   });
@@ -111,14 +114,18 @@ async function main() {
   await mkdir(values.out!, { recursive: true });
   const file = join(values.out!, `${snapshot.self.host.replace(/[^a-z0-9.-]/gi, "_")}-${snapshot.createdAt.slice(0, 16).replace(/[T:]/g, "-")}.html`);
   await writeFile(file, html);
+  let pdfFile: string | undefined;
   if (values.pdf) {
-    const pdfFile = file.replace(/\.html$/, ".pdf");
     try {
-      await htmlToPdf(html, pdfFile);
+      await htmlToPdf(html, file.replace(/\.html$/, ".pdf"));
+      pdfFile = file.replace(/\.html$/, ".pdf");
       console.log(`PDF: ${pdfFile}`);
     } catch (e) {
       console.warn((e as Error).message);
     }
+  }
+  if (values.email) {
+    await emailReport(values.email, snapshot.self.host, snapshot.createdAt, html, pdfFile, branding?.name);
   }
 
   for (const c of [snapshot.self, ...snapshot.rivals]) {
@@ -132,7 +139,7 @@ async function main() {
 }
 
 interface WatchFile {
-  jobs: { site: string; rivals?: string[]; brand?: string; city?: string; fb?: string }[];
+  jobs: { site: string; rivals?: string[]; brand?: string; city?: string; fb?: string; email?: string }[];
 }
 
 /** Run every report in a watch file. One shared store means a rival tracked by several customers is crawled once. */
@@ -157,14 +164,28 @@ async function runAll(file: string, out: string, data: string, maxPages: number,
       });
       const path = join(out, `${r.snapshot.self.host.replace(/[^a-z0-9.-]/gi, "_")}-${r.snapshot.createdAt.slice(0, 10)}.html`);
       await writeFile(path, r.html);
-      if (pdf) await htmlToPdf(r.html, path.replace(/\.html$/, ".pdf"));
+      const pdfPath = path.replace(/\.html$/, ".pdf");
+      if (pdf) await htmlToPdf(r.html, pdfPath);
       console.log(`${job.site}: ${r.firstRun ? "first report" : `${r.changes.length} changes`} -> ${path}`);
+      if (job.email) await emailReport(job.email, r.snapshot.self.host, r.snapshot.createdAt, r.html, pdf ? pdfPath : undefined, branding?.name);
     } catch (e) {
       failed++;
       console.error(`${job.site}: failed: ${(e as Error).message}`);
     }
   }
   if (failed) process.exitCode = 1;
+}
+
+/** Email a report. Without RESEND_API_KEY and MAIL_FROM it only warns, so a missing key never stops the run. */
+async function emailReport(to: string, host: string, createdAt: string, html: string, pdfFile: string | undefined, brandName?: string) {
+  const cfg = mailConfigFromEnv();
+  if (!cfg) {
+    console.warn(`Not emailed to ${to}: set RESEND_API_KEY and MAIL_FROM (see README).`);
+    return;
+  }
+  const pdf = pdfFile ? await readFile(pdfFile).catch(() => undefined) : undefined;
+  const id = await sendReportEmail(cfg, { to, host, date: createdAt.slice(0, 10), html, pdf, brandName });
+  console.log(`Emailed to ${to} (${id})`);
 }
 
 function parseFb(v?: string): Record<string, string[]> | undefined {

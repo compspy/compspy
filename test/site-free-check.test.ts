@@ -3,6 +3,8 @@ import { describe, expect, it, vi } from 'vitest';
 import { isValidEik, normalizeSite, normalizePhone, validateLead } from '../site/public/shared/free-check.js';
 // @ts-ignore plain JS Cloudflare Pages Function
 import { handleFreeCheck } from '../site/functions/api/free-check.js';
+// @ts-ignore plain JS Cloudflare Pages Function
+import { handleConfirm } from '../site/functions/api/confirm.js';
 
 // Builds a valid 13-digit EIK from a valid 9-digit one, using the same rule as the module.
 function branchEik(base9: string, mid: string): string {
@@ -81,52 +83,133 @@ describe('validateLead', () => {
 
 function kv() {
   const m = new Map<string, string>();
-  return { m, get: async (k: string) => m.get(k) ?? null, put: async (k: string, v: string) => void m.set(k, v) };
+  const ttl = new Map<string, number | undefined>();
+  return {
+    m,
+    ttl,
+    get: async (k: string) => m.get(k) ?? null,
+    put: async (k: string, v: string, o?: { expirationTtl?: number }) => void (m.set(k, v), ttl.set(k, o?.expirationTtl)),
+    delete: async (k: string) => void (m.delete(k), ttl.delete(k)),
+  };
 }
-const req = (body: unknown, origin = 'https://compspy.pages.dev') =>
-  new Request('https://compspy.pages.dev/api/free-check', {
+const ORIGIN = 'https://compspy.pages.dev';
+const req = (body: unknown, origin = ORIGIN, path = '/api/free-check') =>
+  new Request(ORIGIN + path, {
     method: 'POST',
     headers: { 'content-type': 'application/json', origin },
     body: JSON.stringify(body),
   });
-const turnstile = (success: boolean) => vi.fn(async () => new Response(JSON.stringify({ success })));
+
+/** Fake network: Turnstile answers `human`, Resend answers `mailOk` and records each email. */
+function net(human = true, mailOk = true) {
+  const sent: any[] = [];
+  const fetchImpl = vi.fn(async (url: string, init: any) => {
+    if (url.includes('turnstile')) return new Response(JSON.stringify({ success: human }));
+    sent.push(JSON.parse(init.body));
+    return mailOk ? new Response(JSON.stringify({ id: 'mail-' + sent.length })) : new Response('bad', { status: 422 });
+  });
+  return { fetchImpl, sent };
+}
+const envWith = (LEADS = kv(), extra = {}) => ({ LEADS, TURNSTILE_SECRET: 's', RESEND_API_KEY: 'k', MAIL_FROM: 'CompSpy <proverka@compspy.bg>', ...extra });
+const tokenFrom = (mail: any) => /t=([a-f0-9]{64})/.exec(mail.text)![1];
 
 describe('free-check function', () => {
-  it('answers 503 until KV and Turnstile are configured', async () => {
-    const res = await handleFreeCheck(req(good), {}, turnstile(true));
-    expect(res.status).toBe(503);
+  it('answers 503 until KV, Turnstile and email are configured', async () => {
+    const { fetchImpl } = net();
+    expect((await handleFreeCheck(req(good), {}, fetchImpl)).status).toBe(503);
+    expect((await handleFreeCheck(req(good), { LEADS: kv(), TURNSTILE_SECRET: 's' }, fetchImpl)).status).toBe(503);
   });
 
-  it('stores a lead once per EIK and per website', async () => {
-    const LEADS = kv();
-    const env = { LEADS, TURNSTILE_SECRET: 's' };
-    const ok = await handleFreeCheck(req({ ...good, turnstile: 't' }), env, turnstile(true));
-    expect(ok.status).toBe(200);
-    const stored = [...LEADS.m.entries()].find(([k]) => k.startsWith('lead:'))!;
-    expect(JSON.parse(stored[1])).toMatchObject({ eik: '000695406', site: 'primer.bg', status: 'unconfirmed' });
+  it('keeps an unconfirmed request for 48 hours and emails a confirmation link', async () => {
+    const env = envWith();
+    const { fetchImpl, sent } = net();
+    const res = await handleFreeCheck(req({ ...good, turnstile: 't' }), env, fetchImpl);
+    expect(res.status).toBe(200);
+    const [leadKey, raw] = [...env.LEADS.m.entries()].find(([k]) => k.startsWith('lead:'))!;
+    expect(JSON.parse(raw)).toMatchObject({ eik: '000695406', site: 'primer.bg', status: 'unconfirmed' });
+    expect(env.LEADS.ttl.get(leadKey)).toBe(48 * 3600);
+    expect(env.LEADS.ttl.get('eik:000695406')).toBe(48 * 3600);
+    expect(sent).toHaveLength(1);
+    expect(sent[0]).toMatchObject({ to: ['ivan@primer.bg'], from: 'CompSpy <proverka@compspy.bg>' });
+    expect(sent[0].subject).toContain('Потвърдете');
+    expect(sent[0].html).toContain(`${ORIGIN}/confirm.html?t=`);
+  });
 
-    const sameEik = await handleFreeCheck(req({ ...good, site: 'other.bg', turnstile: 't' }), env, turnstile(true));
+  it('refuses a second check for the same company, branch or website', async () => {
+    const env = envWith();
+    const { fetchImpl } = net();
+    expect((await handleFreeCheck(req({ ...good, turnstile: 't' }), env, fetchImpl)).status).toBe(200);
+
+    const sameEik = await handleFreeCheck(req({ ...good, site: 'other.bg', turnstile: 't' }), env, fetchImpl);
     expect(sameEik.status).toBe(409);
     expect(await sameEik.json()).toMatchObject({ reason: 'eik' });
 
     const branch = branchEik('000695406', '001');
-    const sameCompanyBranch = await handleFreeCheck(req({ ...good, eik: branch, site: 'x.bg', turnstile: 't' }), env, turnstile(true));
-    expect(sameCompanyBranch.status).toBe(409);
+    expect((await handleFreeCheck(req({ ...good, eik: branch, site: 'x.bg', turnstile: 't' }), env, fetchImpl)).status).toBe(409);
 
     const otherEik = eik9('12345678');
     expect(isValidEik(otherEik)).toBe(true);
-    const sameSite = await handleFreeCheck(req({ ...good, eik: otherEik, turnstile: 't' }), env, turnstile(true));
+    const sameSite = await handleFreeCheck(req({ ...good, eik: otherEik, turnstile: 't' }), env, fetchImpl);
     expect(sameSite.status).toBe(409);
     expect(await sameSite.json()).toMatchObject({ reason: 'site' });
   });
 
-  it('refuses failed Turnstile, other origins, bad fields, and silently drops bots', async () => {
-    const env = { LEADS: kv(), TURNSTILE_SECRET: 's' };
-    expect((await handleFreeCheck(req({ ...good, turnstile: 't' }), env, turnstile(false))).status).toBe(403);
-    expect((await handleFreeCheck(req({ ...good, turnstile: 't' }, 'https://evil.example'), env, turnstile(true))).status).toBe(403);
-    expect((await handleFreeCheck(req({ ...good, eik: '1', turnstile: 't' }), env, turnstile(true))).status).toBe(400);
-    const bot = await handleFreeCheck(req({ ...good, hp: 'x' }), env, turnstile(true));
-    expect(bot.status).toBe(200);
+  it('keeps nothing when the confirmation email fails, so the person can retry', async () => {
+    const env = envWith();
+    const res = await handleFreeCheck(req({ ...good, turnstile: 't' }), env, net(true, false).fetchImpl);
+    expect(res.status).toBe(502);
     expect(env.LEADS.m.size).toBe(0);
+  });
+
+  it('refuses failed Turnstile, other origins, bad fields, and silently drops bots', async () => {
+    const env = envWith();
+    expect((await handleFreeCheck(req({ ...good, turnstile: 't' }), env, net(false).fetchImpl)).status).toBe(403);
+    expect((await handleFreeCheck(req({ ...good, turnstile: 't' }, 'https://evil.example'), env, net().fetchImpl)).status).toBe(403);
+    expect((await handleFreeCheck(req({ ...good, eik: '1', turnstile: 't' }), env, net().fetchImpl)).status).toBe(400);
+    const bot = net();
+    expect((await handleFreeCheck(req({ ...good, hp: 'x' }), env, bot.fetchImpl)).status).toBe(200);
+    expect(env.LEADS.m.size).toBe(0);
+    expect(bot.sent).toHaveLength(0);
+  });
+});
+
+describe('confirm function', () => {
+  it('confirms once, keeps the markers for good and tells Ross', async () => {
+    const env = envWith(kv(), { NOTIFY_EMAIL: 'ross@example.com' });
+    const n = net();
+    await handleFreeCheck(req({ ...good, optin: true, turnstile: 't' }), env, n.fetchImpl);
+    const token = tokenFrom(n.sent[0]);
+
+    const res = await handleConfirm(req({ token }, ORIGIN, '/api/confirm'), env, n.fetchImpl);
+    expect(res.status).toBe(200);
+    expect(await res.json()).toMatchObject({ status: 'confirmed', site: 'primer.bg' });
+    const [leadKey, raw] = [...env.LEADS.m.entries()].find(([k]) => k.startsWith('lead:'))!;
+    expect(JSON.parse(raw)).toMatchObject({ status: 'confirmed', optin: true });
+    expect(env.LEADS.ttl.get(leadKey)).toBeUndefined();
+    expect(env.LEADS.ttl.get('eik:000695406')).toBeUndefined();
+    expect(env.LEADS.ttl.get('site:primer.bg')).toBeUndefined();
+    expect(n.sent[1]).toMatchObject({ to: ['ross@example.com'], reply_to: 'ivan@primer.bg' });
+    expect(n.sent[1].subject).toContain('primer.bg');
+
+    // The link works once.
+    expect((await handleConfirm(req({ token }, ORIGIN, '/api/confirm'), env, n.fetchImpl)).status).toBe(410);
+  });
+
+  it('refuses unknown, malformed and cross-site tokens', async () => {
+    const env = envWith();
+    const n = net();
+    expect((await handleConfirm(req({ token: 'a'.repeat(64) }, ORIGIN, '/api/confirm'), env, n.fetchImpl)).status).toBe(410);
+    expect((await handleConfirm(req({ token: 'nope' }, ORIGIN, '/api/confirm'), env, n.fetchImpl)).status).toBe(400);
+    expect((await handleConfirm(req({ token: 'a'.repeat(64) }, 'https://evil.example', '/api/confirm'), env, n.fetchImpl)).status).toBe(403);
+  });
+
+  it('escapes form text in the emails', async () => {
+    const env = envWith(kv(), { NOTIFY_EMAIL: 'ross@example.com' });
+    const n = net();
+    await handleFreeCheck(req({ ...good, name: '<b>Ivan</b>', company: 'A&B <script>', turnstile: 't' }), env, n.fetchImpl);
+    expect(n.sent[0].html).not.toContain('<b>Ivan</b>');
+    await handleConfirm(req({ token: tokenFrom(n.sent[0]) }, ORIGIN, '/api/confirm'), env, n.fetchImpl);
+    expect(n.sent[1].html).not.toContain('<script>');
+    expect(n.sent[1].html).toContain('A&amp;B');
   });
 });
