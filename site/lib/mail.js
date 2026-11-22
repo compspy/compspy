@@ -65,6 +65,7 @@ export function newLeadEmail(lead, to) {
     ['Company', lead.company],
     ['EIK', lead.eik],
     ['Website', lead.site],
+    ['Rivals', (lead.rivals ?? []).join(', ')],
     ['Email', lead.email],
     ['Phone', lead.phone],
     ['Marketing emails', lead.optin ? 'yes' : 'no'],

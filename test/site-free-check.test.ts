@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 // @ts-ignore plain JS module shared with the browser
-import { isValidEik, normalizeSite, normalizePhone, validateLead } from '../site/public/shared/free-check.js';
+import { isValidEik, normalizeSite, normalizePhone, validateLead, parseRivals } from '../site/public/shared/free-check.js';
 // @ts-ignore plain JS form backend
 import { handleFreeCheck } from '../site/lib/free-check-handler.js';
 // @ts-ignore plain JS form backend
@@ -62,11 +62,25 @@ const good = {
   company: 'Пример ЕООД',
   eik: '000695406',
   site: 'https://www.primer.bg/',
+  rivals: 'rival1.bg, https://www.Rival2.bg/shop',
   email: 'Ivan@Primer.bg',
   phone: '+359 88 123 4567',
   consent: true,
   optin: false,
 };
+
+describe('rivals field', () => {
+  it('takes 1 to 3 rival sites, without duplicates or the own site', () => {
+    expect(parseRivals('a.bg, https://www.B.bg/x\nc.bg', 'own.bg')).toEqual(['a.bg', 'b.bg', 'c.bg']);
+    expect(parseRivals('own.bg a.bg a.bg', 'own.bg')).toEqual(['a.bg']);
+    expect(parseRivals(['a.bg', 'b.bg'])).toEqual(['a.bg', 'b.bg']);
+    expect(parseRivals('a.bg, not a site')).toBeNull();
+    expect(validateLead({ ...good, rivals: '' }).errors).toEqual(['rivals']);
+    expect(validateLead({ ...good, rivals: 'a.bg b.bg c.bg d.bg' }).errors).toEqual(['rivals']);
+    expect(validateLead({ ...good, rivals: 'primer.bg' }).errors).toEqual(['rivals']);
+    expect(validateLead(good).lead.rivals).toEqual(['rival1.bg', 'rival2.bg']);
+  });
+});
 
 describe('validateLead', () => {
   it('normalizes a good lead', () => {
@@ -143,7 +157,7 @@ describe('free-check function', () => {
     const res = await handleFreeCheck(req({ ...good, turnstile: 't' }), env, fetchImpl);
     expect(res.status).toBe(200);
     const [row] = [...env.LEADS.rows.values()];
-    expect(row).toMatchObject({ eik: '000695406', site: 'primer.bg', status: 'unconfirmed', ttl: 48 * 3600, consentVersion: '2026-11-22' });
+    expect(row).toMatchObject({ eik: '000695406', site: 'primer.bg', rivals: ['rival1.bg', 'rival2.bg'], status: 'unconfirmed', ttl: 48 * 3600, consentVersion: '2026-11-22' });
     expect(sent).toHaveLength(1);
     expect(sent[0]).toMatchObject({ to: ['ivan@primer.bg'], from: 'CompSpy <proverka@compspy.bg>' });
     expect(sent[0].subject).toContain('Потвърдете');
@@ -215,6 +229,7 @@ describe('confirm function', () => {
     expect(row).toMatchObject({ status: 'confirmed', optin: true, expiresAt: undefined });
     expect(n.sent[1]).toMatchObject({ to: ['ross@example.com'], reply_to: 'ivan@primer.bg' });
     expect(n.sent[1].subject).toContain('primer.bg');
+    expect(n.sent[1].text).toContain('Rivals: rival1.bg, rival2.bg');
 
     // The link works once, and the company stays taken after the 48 hours.
     expect((await handleConfirm(req({ token }, ORIGIN, '/api/confirm'), env, n.fetchImpl)).status).toBe(410);

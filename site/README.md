@@ -39,7 +39,7 @@ Until storage, Turnstile and email are all set, the form answers "not switched o
 3. It keeps the request for 48 hours as `unconfirmed` and emails a confirmation link (Bulgarian or English, as the visitor chose). Only a hash of the link's token is stored. If the email fails, nothing is kept, so they can try again.
 4. The link opens `confirm.html`. Its button (not the link itself, so email scanners can't confirm for someone) calls `/api/confirm`, which marks the request `confirmed` and keeps it for good (so the company stays used), and emails `NOTIFY_EMAIL`.
 5. Unconfirmed requests are deleted after 48 hours (an hourly job in Supabase, and again whenever the same company or site tries again), so nobody can block another company's free check by typing its EIK.
-6. Add the confirmed shop to `watch.json` with its `email`, and the daily run on GitHub Actions sends the snapshot (see the main README).
+6. Within 15 minutes `.github/workflows/free-checks.yml` picks it up, runs the snapshot for the site and the 1 to 3 rivals from the form, emails the PDF from `doklad@mail.compspy.com` and sets `snapshot_sent_at` (`src/free-checks.ts`). A failure is retried twice; after that `NOTIFY_EMAIL` is told.
 
 To read requests: Supabase, **Table Editor**, `leads`.
 
@@ -47,4 +47,3 @@ To read requests: Supabase, **Table Editor**, `leads`.
 
 - Company details in the privacy policy, and a legal review.
 - Unsubscribe link and list for the marketing opt-in. Only needed once marketing emails start; the choice is already stored with each request.
-- Queuing the free snapshot automatically after confirmation. For now you add confirmed shops to `watch.json` by hand.

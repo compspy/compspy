@@ -101,7 +101,7 @@ function show(msg) {
   form.querySelectorAll('[data-msg]').forEach((p) => (p.hidden = p.dataset.msg !== msg));
 }
 
-const FIELD = { name: 'f-name', company: 'f-company', eik: 'f-eik', site: 'f-site', email: 'f-email', phone: 'f-phone', consent: 'f-consent' };
+const FIELD = { name: 'f-name', company: 'f-company', eik: 'f-eik', site: 'f-site', rivals: 'f-rivals', email: 'f-email', phone: 'f-phone', consent: 'f-consent' };
 
 function markInvalid(errors) {
   Object.values(FIELD).forEach((id) => document.getElementById(id).removeAttribute('aria-invalid'));

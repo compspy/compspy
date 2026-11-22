@@ -58,7 +58,9 @@ The token expires after a year; GitHub's run will fail with a clear error then, 
 4. **Project Settings**, **API Keys**, **Secret keys**: create or reveal a secret key (`sb_secret_...`). It can read and change everything, so it goes only into Vercel: never into chat, the repo, or the page.
 5. In Vercel, **Settings**, **Environment Variables**, Production: `SUPABASE_URL` = the Project URL, and `SUPABASE_SECRET_KEY` = the secret key (tick **Sensitive**).
 
-To read requests: Supabase, **Table Editor**, `leads`. Confirmed ones have status `confirmed`.
+6. Run [`supabase/migrations/20261122010000_free_check_delivery.sql`](../supabase/migrations/20261122010000_free_check_delivery.sql) the same way. It adds the rivals and what the automatic free check needs (Step 6).
+
+To read requests: Supabase, **Table Editor**, `leads`. Confirmed ones have status `confirmed`; `snapshot_sent_at` shows when the free check went out, and `snapshot_error` why it didn't.
 
 The free plan pauses a project after a week with no requests at all. A paused project wakes in a minute from the dashboard, but the form fails until then, so keep an eye on it until there is steady traffic.
 
@@ -110,6 +112,14 @@ Together with `SUPABASE_URL` and `SUPABASE_SECRET_KEY` from Step 3. Then **Deplo
 
 - Secret `RESEND_API_KEY`: the same key.
 - Variables `MAIL_FROM` = `CompSpy <doklad@mail.compspy.com>` and `MAIL_REPLY_TO` = `hello@compspy.com`.
+
+For the automatic free check (`.github/workflows/free-checks.yml`, every 15 minutes), in the same place:
+
+- Variable `SUPABASE_URL` = the Project URL from Step 3.
+- Secret `SUPABASE_SECRET_KEY` = the same secret key as in Vercel.
+- Secret `NOTIFY_EMAIL` = your inbox; it hears about a free check that failed 3 times. (A secret, so it never shows in the public logs.)
+
+To check it: GitHub, **Actions**, **Free checks**. A run with nothing waiting says `Waiting: 0` and stops. GitHub pauses scheduled workflows in a repository with no commits for 60 days; it emails you first, and one click turns it back on. The 15-minute runs also keep the free Supabase project from pausing.
 
 ## Step 7. Your own mailbox: hello@ and ross@compspy.com (Zoho Mail, free)
 

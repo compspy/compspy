@@ -44,6 +44,20 @@ export function normalizePhone(value) {
   return (raw.startsWith('+') ? '+' : '') + digits;
 }
 
+// Rival websites: up to 3, separated by commas, spaces or new lines. Returns normalised hosts,
+// without duplicates or the shop's own site, and null when any entry isn't a usable address.
+export const MAX_RIVALS = 3;
+export function parseRivals(value, ownSite = '') {
+  const parts = (Array.isArray(value) ? value : String(value ?? '').split(/[\s,;]+/)).map((v) => String(v).trim()).filter(Boolean);
+  const hosts = [];
+  for (const part of parts) {
+    const host = normalizeSite(part);
+    if (!host) return null;
+    if (host !== ownSite && !hosts.includes(host)) hosts.push(host);
+  }
+  return hosts;
+}
+
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 const clean = (v, max) => String(v ?? '').trim().replace(/\s+/g, ' ').slice(0, max);
@@ -60,6 +74,7 @@ export function validateLead(input) {
   const phone = normalizePhone(input?.phone);
   const consent = input?.consent === true || input?.consent === 'on' || input?.consent === 'true';
   const optin = input?.optin === true || input?.optin === 'on' || input?.optin === 'true';
+  const rivals = parseRivals(input?.rivals, site);
 
   if (name.length < 2) errors.push('name');
   if (company.length < 2) errors.push('company');
@@ -67,8 +82,9 @@ export function validateLead(input) {
   if (!site) errors.push('site');
   if (!EMAIL.test(email)) errors.push('email');
   if (!phone) errors.push('phone');
+  if (!rivals || rivals.length < 1 || rivals.length > MAX_RIVALS) errors.push('rivals');
   if (!consent) errors.push('consent');
 
   if (errors.length) return { ok: false, errors };
-  return { ok: true, lead: { type, name, company, eik, site, email, phone, consent, optin } };
+  return { ok: true, lead: { type, name, company, eik, site, rivals, email, phone, consent, optin } };
 }

@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { exchangeToken } from "./collect/meta-ads.js";
 import { mailConfigFromEnv, sendReportEmail } from "./email.js";
+import { runFreeChecks, supabaseRpc } from "./free-checks.js";
 import { runSnapshot } from "./engine.js";
 import { htmlToPdf } from "./report/pdf.js";
 import { FileStore } from "./store.js";
@@ -12,6 +13,7 @@ import type { Branding } from "./types.js";
 const HELP = `Usage: compspy snapshot <your-site> --rivals <site>,<site> [options]
        compspy run-all <watch.json>             (every report in the file; shared rivals are crawled once)
        compspy meta-token <short-lived token>   (saves a 60-day Meta token to .env)
+       compspy free-checks                      (sends waiting free checks from the website form; see src/free-checks.ts)
 
 Options:
   --rivals, -r     Comma-separated rival sites (optional with a Google key: nearby rivals are suggested)
@@ -82,6 +84,7 @@ async function main() {
     },
   });
   if (positionals[0] === "meta-token") return metaToken(positionals[1]);
+  if (positionals[0] === "free-checks") return freeChecks(Number(values["max-pages"]));
   if (positionals[0] === "run-all") return runAll(positionals[1] ?? "watch.json", values.out!, values.data!, Number(values["max-pages"]), !!values.pdf);
   // Accept both "compspy snapshot site" and "compspy site".
   const args = positionals[0] === "snapshot" ? positionals.slice(1) : positionals;
@@ -186,6 +189,30 @@ async function emailReport(to: string, host: string, createdAt: string, html: st
   const pdf = pdfFile ? await readFile(pdfFile).catch(() => undefined) : undefined;
   const id = await sendReportEmail(cfg, { to, host, date: createdAt.slice(0, 10), html, pdf, brandName });
   console.log(`Emailed to ${to} (${id})`);
+}
+
+/** Sends waiting free checks. Needs SUPABASE_URL, SUPABASE_SECRET_KEY, RESEND_API_KEY and MAIL_FROM. */
+async function freeChecks(maxPages: number) {
+  const url = process.env.SUPABASE_URL;
+  const key = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const mail = mailConfigFromEnv();
+  if (!url || !key || !mail) {
+    console.error("Set SUPABASE_URL, SUPABASE_SECRET_KEY, RESEND_API_KEY and MAIL_FROM.");
+    process.exit(1);
+  }
+  const { failed } = await runFreeChecks({
+    db: supabaseRpc(url, key),
+    mail,
+    notifyEmail: process.env.NOTIFY_EMAIL || undefined,
+    runSnapshot,
+    toPdf: htmlToPdf,
+    snapshotOptions: {
+      maxProductPages: maxPages,
+      metaToken: process.env.META_ACCESS_TOKEN,
+      googleKey: process.env.GOOGLE_PLACES_API_KEY || undefined,
+    },
+  });
+  if (failed) process.exitCode = 1;
 }
 
 function parseFb(v?: string): Record<string, string[]> | undefined {
