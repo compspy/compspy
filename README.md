@@ -2,6 +2,10 @@
 
 Competitor snapshots for Bulgarian online shops and agencies. Give it your site and a few rivals, and it writes a one-page report in Bulgarian: what changed on their sites and prices, how your prices compare, and what to do about it.
 
+## Website
+
+The landing page lives in `site/` (static, free hosting on Cloudflare Pages). See [site/README.md](site/README.md).
+
 ## Run it
 
 Needs Node 20 or newer.
