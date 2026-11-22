@@ -22,7 +22,8 @@
   },
   "homepage": "https://github.com/compspy/compspy#readme",
   "dependencies": {
-    "cheerio": "^1.2.0"
+    "cheerio": "^1.2.0",
+    "playwright-core": "^1.65.1"
   },
   "devDependencies": {
     "@types/node": "^22.20.5",

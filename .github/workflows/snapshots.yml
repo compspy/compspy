@@ -27,7 +27,7 @@ jobs:
           key: snapshots-${{ github.run_id }}
           restore-keys: snapshots-
       - name: Run reports
-        run: npx tsx src/cli.ts run-all watch.json
+        run: npx tsx src/cli.ts run-all watch.json --pdf
         env:
           META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
           GOOGLE_PLACES_API_KEY: ${{ secrets.GOOGLE_PLACES_API_KEY }}

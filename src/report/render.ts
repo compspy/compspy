@@ -169,7 +169,7 @@ dt { color: var(--muted); font-size: 12px; } dd { margin: 0 0 6px; }
 .rival-product { font-size: 12px; color: var(--muted); } .rival-product a { color: inherit; }
 .table-wrap { overflow-x: auto; }
 footer { margin-top: 36px; padding-top: 12px; border-top: 1px solid #cfd8d5; color: var(--muted); font-size: 12px; }
-@media print { body { background: #fff; } .page { padding: 0; } .card, ol.actions li, table { break-inside: avoid; } }
+@media print { body { background: #fff; } .page { padding: 0; } .card, ol.actions li, table, .rival-changes { break-inside: avoid; } h2, h3 { break-after: avoid; } }
 @page { size: A4; margin: 14mm; }
 </style>
 </head>
