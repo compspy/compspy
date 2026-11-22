@@ -5,7 +5,7 @@ How to put the site on **compspy.com** with Vercel and send email from **mail.co
 | What | Where |
 | --- | --- |
 | Website and form backend | `https://compspy.com` on Vercel (`www.compspy.com` redirects to it) |
-| Form storage | Upstash Redis, free plan, added from Vercel |
+| Form storage | Supabase, free plan, Frankfurt (the January app can use the same project) |
 | Bot check | Cloudflare Turnstile (free; works without moving DNS to Cloudflare) |
 | Free-check confirmations | from `CompSpy <proverka@mail.compspy.com>` (Resend) |
 | Reports | from `CompSpy <doklad@mail.compspy.com>` (Resend, sent by the daily GitHub Actions run) |
@@ -50,11 +50,17 @@ The token expires after a year; GitHub's run will fail with a clear error then, 
 3. In Hostinger's DNS records, change the existing `A` record for `@` and the `CNAME` for `www` (they point at Hostinger's parked page) to the values above, or delete them and add new ones. TTL: leave the default.
 4. Back in Vercel, the domains turn green within minutes to a few hours, and Vercel adds a free certificate itself.
 
-## Step 3. Storage for the form (3 minutes)
+## Step 3. Storage for the form: Supabase (10 minutes)
 
-1. In the Vercel project, **Storage**, **Create Database**, pick **Upstash for Redis** (from the Marketplace).
-2. Choose the **Free** plan and region **Frankfurt (eu-central-1)**. Name it `compspy-leads`. Connect it to the `compspy` project for all environments.
-3. That's all: Vercel adds `KV_REST_API_URL` and `KV_REST_API_TOKEN` to the project itself.
+1. Sign up at supabase.com (free, no card). **New project**: name `compspy`, region **Central EU (Frankfurt)**, plan **Free**. Let it make a strong database password and save it in your password manager.
+2. When the project is ready: **SQL Editor**, **New query**. Paste all of [`supabase/migrations/20261122000000_leads.sql`](../supabase/migrations/20261122000000_leads.sql) from the repo and press **Run**. It creates the `leads` table, the two functions the form uses, and an hourly job that deletes unconfirmed requests after 48 hours. If the last part complains about `pg_cron`, turn it on under **Database**, **Extensions**, and run the file again (it is safe to run twice).
+3. **Project Settings**, **Data API**: copy the **Project URL** (`https://xxxx.supabase.co`).
+4. **Project Settings**, **API Keys**, **Secret keys**: create or reveal a secret key (`sb_secret_...`). It can read and change everything, so it goes only into Vercel: never into chat, the repo, or the page.
+5. In Vercel, **Settings**, **Environment Variables**, Production: `SUPABASE_URL` = the Project URL, and `SUPABASE_SECRET_KEY` = the secret key (tick **Sensitive**).
+
+To read requests: Supabase, **Table Editor**, `leads`. Confirmed ones have status `confirmed`.
+
+The free plan pauses a project after a week with no requests at all. A paused project wakes in a minute from the dashboard, but the form fails until then, so keep an eye on it until there is steady traffic.
 
 ## Step 4. Turnstile bot check (5 minutes)
 
@@ -98,7 +104,7 @@ The token expires after a year; GitHub's run will fail with a clear error then, 
 | `MAIL_REPLY_TO` | `hello@compspy.com` | |
 | `NOTIFY_EMAIL` | the inbox where you want new requests | |
 
-Then **Deployments**, the latest one, **Redeploy**, so it picks them up.
+Together with `SUPABASE_URL` and `SUPABASE_SECRET_KEY` from Step 3. Then **Deployments**, the latest one, **Redeploy**, so it picks them up.
 
 **In GitHub** (repository **Settings**, **Secrets and variables**, **Actions**), for the daily reports:
 

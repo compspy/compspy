@@ -1,32 +1,63 @@
-// Tiny key-value store on Upstash Redis's REST API (free plan: 500,000 commands a month).
-// Create it from the Vercel project's Storage tab (Upstash for Redis), which adds
-// KV_REST_API_URL and KV_REST_API_TOKEN to the project. UPSTASH_REDIS_REST_* names work too.
+// Form storage on Supabase (free plan, EU region), through its REST API with the project's secret key.
+// The leads table and its two functions come from supabase/migrations/20261122000000_leads.sql.
+// Needs SUPABASE_URL and SUPABASE_SECRET_KEY (SUPABASE_SERVICE_ROLE_KEY, the older name, works too).
+// Both stay on the server: the key never reaches the browser.
 
-export function upstashStore(url, token, fetchImpl = fetch) {
-  async function cmd(...args) {
-    const res = await fetchImpl(url, {
-      method: 'POST',
-      headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' },
-      body: JSON.stringify(args),
-    });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok || data.error) throw new Error(`Upstash ${res.status}: ${data.error ?? 'error'}`);
-    return data.result;
-  }
-  const ex = (o) => (o?.expirationTtl ? ['EX', String(o.expirationTtl)] : []);
+// Turns a table row into the record the handlers and emails use.
+export function fromRow(r) {
   return {
-    get: (k) => cmd('GET', k),
-    // A plain SET also clears any earlier expiry, which is how confirming makes a request permanent.
-    put: (k, v, o) => cmd('SET', k, v, ...ex(o)),
-    // Writes only when the key doesn't exist yet. True if it wrote.
-    add: async (k, v, o) => (await cmd('SET', k, v, 'NX', ...ex(o))) === 'OK',
-    delete: (k) => cmd('DEL', k),
+    id: r.id,
+    type: r.kind,
+    name: r.name,
+    company: r.company,
+    eik: r.eik,
+    site: r.site,
+    email: r.email,
+    phone: r.phone,
+    optin: r.marketing_optin,
+    lang: r.lang,
+    status: r.status,
+    createdAt: r.created_at,
+    confirmedAt: r.confirmed_at,
   };
+}
+
+export function supabaseStore(url, key, fetchImpl = fetch) {
+  const base = url.replace(/\/+$/, '') + '/rest/v1';
+  const headers = { apikey: key, 'content-type': 'application/json' };
+  // The older service_role key is a JWT and also goes in Authorization; the newer sb_secret_ key doesn't.
+  if (key.startsWith('eyJ')) headers.authorization = `Bearer ${key}`;
+
+  async function call(path, init) {
+    const res = await fetchImpl(base + path, { ...init, headers });
+    const text = await res.text();
+    if (!res.ok) throw new Error(`Supabase ${res.status}: ${text.slice(0, 200)}`);
+    return text ? JSON.parse(text) : null;
+  }
+  const rpc = (fn, args) => call(`/rpc/${fn}`, { method: 'POST', body: JSON.stringify(args) });
+
+  return {
+    // Stores an unconfirmed request. { ok: true, id } or { ok: false, reason: 'eik' | 'site' }.
+    create: (lead, tokenHash, ttlSeconds) => rpc('submit_free_check', { lead, token_hash: tokenHash, ttl_seconds: ttlSeconds }),
+    // Removes an unconfirmed request, used when its confirmation email couldn't be sent.
+    remove: (id) => call(`/leads?id=eq.${encodeURIComponent(id)}&status=eq.unconfirmed`, { method: 'DELETE' }),
+    // Confirms once. The confirmed record, or null when the token is unknown, used or expired.
+    confirm: async (tokenHash) => {
+      const rows = await rpc('confirm_free_check', { token_hash: tokenHash });
+      return rows?.[0] ? fromRow(rows[0]) : null;
+    },
+  };
+}
+
+// SHA-256 in hex, so only a hash of the emailed token is stored.
+export async function hashToken(token) {
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(token));
+  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
 // Builds the request env from process.env (or any object). LEADS is left out when storage isn't set up.
 export function envFrom(vars, fetchImpl = fetch) {
-  const url = vars.KV_REST_API_URL || vars.UPSTASH_REDIS_REST_URL;
-  const token = vars.KV_REST_API_TOKEN || vars.UPSTASH_REDIS_REST_TOKEN;
-  return { ...vars, LEADS: url && token ? upstashStore(url, token, fetchImpl) : undefined };
+  const url = vars.SUPABASE_URL;
+  const key = vars.SUPABASE_SECRET_KEY || vars.SUPABASE_SERVICE_ROLE_KEY;
+  return { ...vars, LEADS: url && key ? supabaseStore(url, key, fetchImpl) : undefined };
 }
