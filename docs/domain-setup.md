@@ -17,12 +17,24 @@ Menu names are as of November 2026 and may differ a little. In Hostinger, every 
 
 ---
 
-## Step 1. Create the Vercel project (10 minutes)
+## Step 1. The Vercel project and automatic deploys
 
-1. In Vercel, **Add New**, **Project**. Your existing account is fine: Hobby allows many projects.
-2. **Import** the GitHub repository `compspy/compspy` (not a repository of the same name under your personal account). If it isn't listed, click **Adjust GitHub App Permissions** and give Vercel access to the `compspy` organization (or just that repository).
-3. **Root Directory**: click Edit and choose `site`. **Framework Preset**: Other. Leave build and output settings as they are (`site/vercel.json` sets them).
-4. **Deploy**. You get a free address like `compspy.vercel.app`. The form there says "not switched on yet" until Step 6.
+The project `compspy` already exists in your Vercel account (Root Directory `site`, Framework Preset Other).
+
+Vercel can't link it to `compspy/compspy` directly: your Vercel login is tied to your personal GitHub account, and the repository belongs to the separate `compspy` GitHub account. So GitHub Actions deploys it instead (`.github/workflows/deploy-site.yml`): every change to `site/` on `main` goes live, and every pull request gets a preview link. It needs three repository secrets:
+
+1. In Vercel, click your avatar, **Account Settings**, **Tokens**, **Create Token**. Name `compspy-github-deploy`, scope your team (Tenon), expiry 1 year. Copy it; it is shown once.
+2. In GitHub, `compspy/compspy`, **Settings**, **Secrets and variables**, **Actions**, **New repository secret**, three times:
+
+   | Name | Value |
+   | --- | --- |
+   | `VERCEL_TOKEN` | the token from point 1 |
+   | `VERCEL_ORG_ID` | `team_GtAiMiT4jtoC0e1JQfpncUzj` |
+   | `VERCEL_PROJECT_ID` | `prj_F70T4HgYOQ2MJJt2eLt3KzgqsTr4` |
+
+3. GitHub, **Actions**, **Deploy site**, **Run workflow**. It deploys `main` to production in about a minute.
+
+The token expires after a year; GitHub's run will fail with a clear error then, and you make a new one the same way.
 
 ## Step 2. Point compspy.com at Vercel
 
