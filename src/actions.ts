@@ -1,0 +1,111 @@
+import type { PriceMatch } from "./compare.js";
+import type { Action, Change, CompanySnapshot } from "./types.js";
+
+const pct = (x: number) => `${Math.round(Math.abs(x) * 100)}%`;
+const quote = (s: string) => `„${s}“`;
+const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+
+/**
+ * Turn changes and price matches into short suggestions in Bulgarian.
+ * Plain rules, no AI: cheap, predictable, and easy to tune once we see which ones customers act on.
+ */
+export function suggestActions(input: {
+  self: CompanySnapshot;
+  rivals: CompanySnapshot[];
+  changes: Change[];
+  matches: PriceMatch[];
+  firstRun: boolean;
+}): Action[] {
+  const actions: Action[] = [];
+  const { rivals, changes, matches } = input;
+  const nameOf = (host: string) => rivals.find((r) => r.host === host)?.name ?? host;
+  const ownNames = new Set(input.self.website.products.map((p) => p.name.toLowerCase()));
+
+  for (const r of rivals) {
+    const mine = changes.filter((c) => c.host === r.host);
+    const name = nameOf(r.host);
+
+    const cuts = mine.filter((c) => c.kind === "price_down");
+    if (cuts.length) {
+      const avg = cuts.reduce((s, c) => s + (c.pct ?? 0), 0) / cuts.length;
+      actions.push({
+        priority: 90 + Math.min(cuts.length, 9),
+        text: `${name} намали цените на ${plural(cuts.length, "продукт", "продукта")} (средно с ${pct(avg)}). Проверете дали имате същите продукти и дали цената ви още е конкурентна.`,
+      });
+    }
+
+    const sales = mine.filter((c) => c.kind === "sale_started");
+    const promosAdded = mine.filter((c) => c.kind === "promo_added");
+    if (sales.length || promosAdded.length) {
+      const what = promosAdded[0]?.after ? ` (${quote(String(promosAdded[0].after))})` : "";
+      actions.push({
+        priority: 85,
+        text: `${name} пусна промоция${what}${sales.length ? ` на ${plural(sales.length, "продукт", "продукта")}` : ""}. Помислете за ответна оферта или подчертайте своето предимство: доставка, гаранция, обслужване.`,
+      });
+    }
+
+    const oos = mine.filter((c) => c.kind === "out_of_stock");
+    const oosYouHave = oos.filter((c) => c.productName && ownNames.has(c.productName.toLowerCase()));
+    if (oosYouHave.length) {
+      actions.push({
+        priority: 80,
+        text: `${name} изчерпа ${quote(oosYouHave[0].productName!)}${oosYouHave.length > 1 ? ` и още ${oosYouHave.length - 1}` : ""}, а вие го имате. Добър момент да го покажете в реклама или на началната страница.`,
+      });
+    } else if (oos.length >= 3) {
+      actions.push({
+        priority: 50,
+        text: `${name} има ${plural(oos.length, "изчерпан продукт", "изчерпани продукта")}. Ако продавате сходни, сега е моментът да ги покажете.`,
+      });
+    }
+
+    const added = mine.filter((c) => c.kind === "product_added");
+    if (added.length) {
+      actions.push({
+        priority: 60,
+        text: `${name} добави ${plural(added.length, "нов продукт", "нови продукта")}${added[0].productName ? `, например ${quote(added[0].productName)}` : ""}. Прегледайте дали запълват празнина в асортимента ви.`,
+      });
+    }
+
+    const ups = mine.filter((c) => c.kind === "price_up");
+    if (ups.length) {
+      actions.push({
+        priority: 55,
+        text: `${name} вдигна цените на ${plural(ups.length, "продукт", "продукта")}. Имате място да задържите своите или да ги повишите леко.`,
+      });
+    }
+
+    if (mine.some((c) => c.kind === "title_changed" || c.kind === "description_changed")) {
+      actions.push({
+        priority: 40,
+        text: `${name} смени заглавието или описанието на сайта си. Вижте дали не се насочва към нови клиенти или ново послание.`,
+      });
+    }
+  }
+
+  const pricier = matches.filter((m) => m.pct >= 0.1);
+  if (pricier.length) {
+    const top = pricier[0];
+    actions.push({
+      priority: 88,
+      text: `При ${plural(pricier.length, "сходен продукт", "сходни продукта")} сте с над 10% по-скъпи. Най-голяма е разликата при ${quote(top.name)}: ${pct(top.pct)} над ${nameOf(top.rivalHost)}. Преценете дали цената е оправдана и дали го казвате ясно на клиента.`,
+    });
+  }
+  const cheaper = matches.filter((m) => m.pct <= -0.1);
+  if (cheaper.length) {
+    actions.push({
+      priority: 45,
+      text: `При ${plural(cheaper.length, "сходен продукт", "сходни продукта")} сте с над 10% по-евтини. Покажете това в рекламите си или помислете за малко по-висока цена.`,
+    });
+  }
+
+  if (input.firstRun) {
+    actions.push({
+      priority: 10,
+      text: "Това е първата снимка на конкурентите ви. Следващата ще покаже какво са променили междувременно.",
+    });
+  } else if (!changes.length) {
+    actions.push({ priority: 10, text: "Конкурентите не са променили нищо видимо от последната проверка." });
+  }
+
+  return actions.sort((a, b) => b.priority - a.priority);
+}

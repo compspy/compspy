@@ -1,0 +1,97 @@
+/** One product as seen on a rival's site at a point in time. */
+export interface Product {
+  /** Stable key: canonical product URL, or SKU when there is no URL. */
+  id: string;
+  name: string;
+  url?: string;
+  /** Current selling price. */
+  price?: number;
+  /** Regular price when the product is on sale. */
+  regularPrice?: number;
+  currency?: string;
+  inStock?: boolean;
+}
+
+/** How products were found, so reports can say how complete the data is. */
+export type ProductSource = "shopify" | "woocommerce" | "jsonld" | "none";
+
+export interface WebsiteSnapshot {
+  url: string;
+  fetchedAt: string;
+  ok: boolean;
+  error?: string;
+  title?: string;
+  description?: string;
+  headings: string[];
+  /** Short promo phrases seen on the homepage (sales, discounts, free shipping). */
+  promos: string[];
+  /** Hash of the visible homepage text, to detect any change at all. */
+  textHash?: string;
+  productSource: ProductSource;
+  products: Product[];
+}
+
+/** Everything collected about one business in one run. */
+export interface CompanySnapshot {
+  host: string;
+  /** Display name: page title or host. */
+  name: string;
+  role: "self" | "rival";
+  website: WebsiteSnapshot;
+  // Filled in by later collectors (Meta ads, Google reviews).
+  ads?: unknown;
+  reviews?: unknown;
+}
+
+export interface Snapshot {
+  version: 1;
+  createdAt: string;
+  self: CompanySnapshot;
+  rivals: CompanySnapshot[];
+}
+
+export type ChangeKind =
+  | "price_down"
+  | "price_up"
+  | "sale_started"
+  | "sale_ended"
+  | "product_added"
+  | "product_removed"
+  | "out_of_stock"
+  | "back_in_stock"
+  | "promo_added"
+  | "promo_removed"
+  | "title_changed"
+  | "description_changed"
+  | "homepage_changed";
+
+export interface Change {
+  kind: ChangeKind;
+  host: string;
+  productName?: string;
+  url?: string;
+  before?: string | number;
+  after?: string | number;
+  /** Relative price change, e.g. -0.15 for 15% cheaper. */
+  pct?: number;
+}
+
+export interface Action {
+  /** Higher first. */
+  priority: number;
+  text: string;
+}
+
+/** White-label settings for agencies. */
+export interface Branding {
+  name: string;
+  logoUrl?: string;
+  /** Main colour (headings, header band). */
+  ink: string;
+  /** Highlight colour. */
+  accent: string;
+  paper: string;
+  footer?: string;
+  /** Who the report is prepared for, e.g. the agency's client. */
+  preparedFor?: string;
+}

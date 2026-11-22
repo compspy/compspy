@@ -1,0 +1,39 @@
+{
+  "name": "compspy",
+  "version": "1.0.0",
+  "description": "CompSpy snapshot engine: competitor website, price, ads and review snapshots with Bulgarian reports",
+  "scripts": {
+    "snapshot": "tsx src/cli.ts snapshot",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/compspy/compspy.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "bugs": {
+    "url": "https://github.com/compspy/compspy/issues"
+  },
+  "homepage": "https://github.com/compspy/compspy#readme",
+  "dependencies": {
+    "cheerio": "^1.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.5",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vitest": "^2.1.9"
+  },
+  "private": true,
+  "type": "module",
+  "bin": {
+    "compspy": "dist/cli.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

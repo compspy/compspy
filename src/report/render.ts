@@ -1,0 +1,183 @@
+import type { CompanyFacts, PriceMatch } from "../compare.js";
+import type { Action, Branding, Change } from "../types.js";
+
+export const DEFAULT_BRANDING: Branding = {
+  name: "CompSpy",
+  ink: "#0F2530",
+  accent: "#F2BF3A",
+  paper: "#F3F6F5",
+  footer: "CompSpy следи сайтовете, цените, рекламите и отзивите на конкурентите ви.",
+};
+
+export interface ReportInput {
+  branding: Branding;
+  generatedAt: Date;
+  self: CompanyFacts;
+  rivals: CompanyFacts[];
+  actions: Action[];
+  changes: Change[];
+  matches: PriceMatch[];
+  /** Date of the previous snapshot, if there was one. */
+  since?: Date;
+}
+
+const esc = (s: unknown) =>
+  String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
+
+const money = (n?: number) =>
+  n === undefined ? "–" : new Intl.NumberFormat("bg-BG", { style: "currency", currency: "EUR", maximumFractionDigits: 2 }).format(n);
+
+const date = (d: Date) => new Intl.DateTimeFormat("bg-BG", { day: "numeric", month: "long", year: "numeric" }).format(d);
+
+const signedPct = (x: number) => `${x > 0 ? "+" : "−"}${Math.round(Math.abs(x) * 100)}%`;
+
+export function describeChange(c: Change): string {
+  const p = c.productName ? `„${esc(c.productName)}“` : "";
+  switch (c.kind) {
+    case "price_down":
+    case "price_up":
+      return `${p}: ${money(Number(c.before))} → <b>${money(Number(c.after))}</b> (${signedPct(c.pct ?? 0)})`;
+    case "sale_started":
+      return `${p} е в промоция: <b>${money(Number(c.after))}</b> вместо ${money(Number(c.before))}`;
+    case "sale_ended":
+      return `Промоцията на ${p} приключи, цената е ${money(Number(c.after))}`;
+    case "product_added":
+      return `Нов продукт: ${p}${c.after !== undefined ? `, ${money(Number(c.after))}` : ""}`;
+    case "product_removed":
+      return `Премахнат продукт: ${p}`;
+    case "out_of_stock":
+      return `${p} е изчерпан`;
+    case "back_in_stock":
+      return `${p} отново е наличен`;
+    case "promo_added":
+      return `Ново послание за оферта: „${esc(c.after)}“`;
+    case "promo_removed":
+      return `Махнато послание за оферта: „${esc(c.before)}“`;
+    case "title_changed":
+      return `Ново заглавие на сайта: „${esc(c.after)}“ (беше „${esc(c.before)}“)`;
+    case "description_changed":
+      return `Ново описание на сайта: „${esc(c.after)}“`;
+    case "homepage_changed":
+      return "Началната страница е променена";
+  }
+}
+
+/** Order changes so the ones that matter most come first in each rival's list. */
+const WEIGHT: Record<Change["kind"], number> = {
+  price_down: 10, sale_started: 9, promo_added: 8, price_up: 7, out_of_stock: 6, product_added: 5,
+  title_changed: 4, description_changed: 4, sale_ended: 3, back_in_stock: 3, product_removed: 2, promo_removed: 2, homepage_changed: 1,
+};
+
+const MAX_CHANGES_PER_RIVAL = 8;
+
+export function renderReport(r: ReportInput): string {
+  const b = r.branding;
+  const byHost = new Map<string, Change[]>();
+  for (const c of r.changes) byHost.set(c.host, [...(byHost.get(c.host) ?? []), c]);
+
+  const changesHtml = r.rivals
+    .map((f) => {
+      const list = (byHost.get(f.host) ?? []).sort((x, y) => WEIGHT[y.kind] - WEIGHT[x.kind]);
+      if (!list.length) return "";
+      const shown = list.slice(0, MAX_CHANGES_PER_RIVAL);
+      const more = list.length - shown.length;
+      return `<div class="rival-changes"><h3>${esc(f.name)}</h3><ul>${shown.map((c) => `<li>${describeChange(c)}</li>`).join("")}${
+        more > 0 ? `<li class="muted">и още ${more} промени</li>` : ""
+      }</ul></div>`;
+    })
+    .join("");
+
+  const matchRows = r.matches
+    .slice(0, 10)
+    .map(
+      (m) => `<tr><td>${esc(m.name)}</td><td class="num">${money(m.ownPrice)}</td><td>${esc(hostName(r.rivals, m.rivalHost))}</td><td class="num">${money(m.rivalPrice)}</td><td class="num ${m.pct > 0 ? "bad" : "good"}">${signedPct(m.pct)}</td></tr>`,
+    )
+    .join("");
+
+  const factCards = r.rivals
+    .map(
+      (f) => `<div class="card"><h3>${esc(f.name)}</h3><div class="host">${esc(f.host)}</div>${
+        !f.ok
+          ? `<p class="muted">Сайтът не отговори (${esc(f.error)}).</p>`
+          : `<dl>
+            <dt>Продукти, които следим</dt><dd>${f.productCount || "няма открити"}</dd>
+            ${f.productCount ? `<dt>Цени</dt><dd>${money(f.minPrice)} – ${money(f.maxPrice)}, средно ${money(f.avgPrice)}</dd>` : ""}
+            ${f.productCount ? `<dt>В промоция</dt><dd>${f.onSaleCount} от ${f.productCount}</dd>` : ""}
+          </dl>${f.promos.length ? `<div class="promos">${f.promos.slice(0, 3).map((p) => `<span>${esc(p)}</span>`).join("")}</div>` : ""}`
+      }</div>`,
+    )
+    .join("");
+
+  return `<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Конкурентите на ${esc(r.self.name)} · ${esc(date(r.generatedAt))}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600&family=Manrope:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root { --ink: ${b.ink}; --accent: ${b.accent}; --paper: ${b.paper}; --muted: #5b6b72; --good: #1f7a4d; --bad: #b3261e; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.5 "Golos Text", system-ui, sans-serif; }
+.page { max-width: 820px; margin: 0 auto; padding: 32px 16px 48px; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 16px; border-bottom: 3px solid var(--ink); padding-bottom: 14px; }
+header img { max-height: 40px; max-width: 180px; }
+.brand { font: 800 20px "Manrope", sans-serif; }
+.meta { text-align: right; color: var(--muted); font-size: 13px; }
+h1 { font: 800 28px/1.2 "Manrope", sans-serif; margin: 24px 0 4px; }
+h2 { font: 800 18px "Manrope", sans-serif; margin: 28px 0 10px; }
+h3 { font: 600 15px "Manrope", sans-serif; margin: 0 0 6px; }
+.sub { color: var(--muted); margin: 0; }
+ol.actions { list-style: none; padding: 0; margin: 0; counter-reset: a; }
+ol.actions li { counter-increment: a; background: #fff; border-left: 5px solid var(--accent); padding: 10px 14px 10px 44px; margin-bottom: 8px; position: relative; border-radius: 4px; }
+ol.actions li::before { content: counter(a); position: absolute; left: 14px; top: 10px; font: 800 15px "Manrope", sans-serif; }
+.rival-changes { margin-bottom: 14px; }
+.rival-changes ul { margin: 0; padding-left: 20px; }
+table { width: 100%; border-collapse: collapse; background: #fff; font-size: 14px; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid #e1e7e5; vertical-align: top; }
+th { font-weight: 600; background: var(--ink); color: #fff; }
+.num { text-align: right; white-space: nowrap; }
+.good { color: var(--good); } .bad { color: var(--bad); }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+.card { background: #fff; padding: 14px; border-radius: 6px; }
+.host { color: var(--muted); font-size: 13px; margin-bottom: 8px; }
+dl { margin: 0; display: grid; grid-template-columns: auto; gap: 0; }
+dt { color: var(--muted); font-size: 12px; } dd { margin: 0 0 6px; }
+.promos span { display: inline-block; background: var(--accent); color: var(--ink); font-size: 12px; padding: 2px 8px; border-radius: 10px; margin: 4px 4px 0 0; }
+.muted { color: var(--muted); }
+.table-wrap { overflow-x: auto; }
+footer { margin-top: 36px; padding-top: 12px; border-top: 1px solid #cfd8d5; color: var(--muted); font-size: 12px; }
+@media print { body { background: #fff; } .page { padding: 0; } .card, ol.actions li, table { break-inside: avoid; } }
+@page { size: A4; margin: 14mm; }
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+  ${b.logoUrl ? `<img src="${esc(b.logoUrl)}" alt="${esc(b.name)}">` : `<div class="brand">${esc(b.name)}</div>`}
+  <div class="meta">${b.preparedFor ? `Изготвен за ${esc(b.preparedFor)}<br>` : ""}${esc(date(r.generatedAt))}</div>
+</header>
+
+<h1>Какво правят конкурентите на ${esc(r.self.name)}</h1>
+<p class="sub">${r.since ? `Промени от ${esc(date(r.since))} до днес` : "Първа снимка"} · следим ${r.rivals.length} ${r.rivals.length === 1 ? "конкурент" : "конкурента"}</p>
+
+<h2>Какво да направите</h2>
+<ol class="actions">${r.actions.map((a) => `<li>${esc(a.text)}</li>`).join("")}</ol>
+
+${changesHtml ? `<h2>Какво се промени</h2>${changesHtml}` : ""}
+
+${matchRows ? `<h2>Вашите цени срещу техните</h2><div class="table-wrap"><table><thead><tr><th>Продукт</th><th class="num">Вие</th><th>Конкурент</th><th class="num">Те</th><th class="num">Разлика</th></tr></thead><tbody>${matchRows}</tbody></table></div>` : ""}
+
+<h2>Конкурентите накратко</h2>
+<div class="cards">${factCards}</div>
+
+${b.footer ? `<footer>${esc(b.footer)}</footer>` : ""}
+</div>
+</body>
+</html>`;
+}
+
+function hostName(rivals: CompanyFacts[], host: string): string {
+  return rivals.find((r) => r.host === host)?.name ?? host;
+}
