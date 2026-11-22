@@ -90,6 +90,14 @@ export function suggestActions(input: {
       });
     }
 
+    const bad = mine.filter((c) => c.kind === "bad_review");
+    if (bad.length) {
+      actions.push({
+        priority: 83,
+        text: `${name} получи ${plural(bad.length, "нов лош отзив", "нови лоши отзива")} в Google${bad[0].after ? `: ${quote(short(String(bad[0].after)))}` : ""}. Недоволните им клиенти търсят алтернатива. Покажете точно това, в което сте по-добри.`,
+      });
+    }
+
     const ups = mine.filter((c) => c.kind === "price_up");
     if (ups.length) {
       actions.push({
@@ -113,6 +121,25 @@ export function suggestActions(input: {
       priority: 70,
       text: `${advertisers.map((r) => r.name).join(" и ")} ${advertisers.length === 1 ? "върти" : "въртят"} реклами във Facebook и Instagram, а вие нямате активни. Дори малък бюджет ще ви държи пред очите на същите клиенти.`,
     });
+  }
+
+  // Google rating: yours against the rivals'.
+  const own = input.self.reviews;
+  const rated = rivals.filter((r) => r.reviews?.status === "ok" && r.reviews.rating !== undefined);
+  if (own?.status === "ok" && own.rating !== undefined && rated.length) {
+    const avg = rated.reduce((s, r) => s + r.reviews!.rating!, 0) / rated.length;
+    const best = [...rated].sort((a, b) => b.reviews!.rating! - a.reviews!.rating!)[0];
+    if (own.rating < avg - 0.1) {
+      actions.push({
+        priority: 75,
+        text: `Рейтингът ви в Google е ${own.rating.toFixed(1)}, а на конкурентите средно ${avg.toFixed(1)} (${best.name}: ${best.reviews!.rating!.toFixed(1)}). Помолете доволните си клиенти за отзив и отговаряйте на всеки отзив, особено на лошите.`,
+      });
+    } else if (own.rating > avg + 0.1) {
+      actions.push({
+        priority: 42,
+        text: `Рейтингът ви в Google (${own.rating.toFixed(1)}) е по-висок от средния за конкурентите (${avg.toFixed(1)}). Покажете го на сайта и в рекламите си.`,
+      });
+    }
   }
 
   const pricier = matches.filter((m) => m.pct >= 0.1);

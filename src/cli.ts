@@ -11,14 +11,16 @@ const HELP = `Usage: compspy snapshot <your-site> --rivals <site>,<site> [option
        compspy meta-token <short-lived token>   (saves a 60-day Meta token to .env)
 
 Options:
-  --rivals, -r     Comma-separated rival sites (required)
+  --rivals, -r     Comma-separated rival sites (optional with a Google key: nearby rivals are suggested)
+  --city           City to help find shops on Google Maps, e.g. Бургас
   --brand, -b      JSON file with agency branding (name, logoUrl, ink, accent, paper, footer, preparedFor)
   --out, -o        Folder for the HTML report (default: reports)
   --data           Folder for saved snapshots (default: data/snapshots)
   --max-pages      Most product pages to open per site without a product feed (default: 40)
   --fb             Facebook page IDs when the brand search finds the wrong page: shoes.bg=123,other.bg=456
 
-Ads need META_ACCESS_TOKEN in .env (see README). Without it the report skips ads.
+Ads need META_ACCESS_TOKEN and reviews need GOOGLE_PLACES_API_KEY in .env (see README).
+Without them the report skips that part.
 `;
 
 /** Read KEY=value lines from .env into process.env (secrets stay on this computer). */
@@ -68,6 +70,7 @@ async function main() {
       data: { type: "string", default: "data/snapshots" },
       "max-pages": { type: "string", default: "40" },
       fb: { type: "string" },
+      city: { type: "string" },
       help: { type: "boolean", short: "h" },
     },
   });
@@ -76,7 +79,8 @@ async function main() {
   const args = positionals[0] === "snapshot" ? positionals.slice(1) : positionals;
   const site = args[0];
   const rivals = (values.rivals ?? "").split(",").map((s) => s.trim()).filter(Boolean);
-  if (values.help || !site || !rivals.length) {
+  const googleKey = process.env.GOOGLE_PLACES_API_KEY || undefined;
+  if (values.help || !site || (!rivals.length && !googleKey)) {
     console.log(HELP);
     process.exit(values.help ? 0 : 1);
   }
@@ -91,6 +95,8 @@ async function main() {
     maxProductPages: Number(values["max-pages"]),
     metaToken: process.env.META_ACCESS_TOKEN,
     facebookPages: parseFb(values.fb),
+    googleKey,
+    city: values.city,
   });
   const expires = process.env.META_TOKEN_EXPIRES;
   if (expires && Date.parse(expires) - Date.now() < 7 * 86_400_000) {
@@ -104,7 +110,9 @@ async function main() {
   for (const c of [snapshot.self, ...snapshot.rivals]) {
     const w = c.website;
     const ads = c.ads?.status === "ok" ? `${c.ads.active.length} ads (${c.ads.pages.join(", ") || "no page"})` : `ads ${c.ads?.status ?? "skipped"}${c.ads?.error ? `: ${c.ads.error}` : ""}`;
-    console.log(`${c.host.padEnd(32)} ${w.ok ? `${w.products.length} products (${w.productSource}), ${w.promos.length} promos` : `failed: ${w.error}`}, ${ads}`);
+    const rv = c.reviews;
+    const reviews = rv?.status === "ok" ? `Google ${rv.rating ?? "–"}★ (${rv.count ?? 0})` : `reviews ${rv?.status ?? "skipped"}${rv?.error ? `: ${rv.error}` : ""}`;
+    console.log(`${c.host.padEnd(32)} ${w.ok ? `${w.products.length} products (${w.productSource}), ${w.promos.length} promos` : `failed: ${w.error}`}, ${ads}, ${reviews}`);
   }
   console.log(`${firstRun ? "First snapshot, nothing to compare yet." : `${changes.length} changes since last run.`} Report: ${file} (${((Date.now() - started) / 1000).toFixed(1)}s)`);
 }

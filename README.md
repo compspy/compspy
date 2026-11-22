@@ -32,6 +32,18 @@ The engine searches the Ad Library by each shop's brand name and keeps only ads 
 
 It lists every active ad shown in Bulgaria (all ads in the EU are public under the Digital Services Act), the newest first, and on later runs which ads started or stopped. Reports link to the public Ad Library page of each ad.
 
+## Google reviews and nearby rivals (Google Places)
+
+Optional. Google Cloud asks for a card on a billing account, but a few snapshots a day stay inside the free monthly allowance. Set a budget alert anyway.
+
+1. In Google Cloud Console, create a project, link a billing account and add a budget alert (Billing, Budgets & alerts).
+2. Enable "Places API (New)".
+3. Create an API key (APIs & Services, Credentials), restrict it to Places API (New), and put it in `.env` as `GOOGLE_PLACES_API_KEY`.
+
+For each shop the engine searches Google Maps by name (add `--city Бургас` to help) and only accepts a place whose website is the shop's own domain, so it never reports someone else's reviews. It shows the rating, the number of reviews, and rivals' latest complaints (1-3 stars), and on later runs new bad reviews and rating changes. Review texts appear only in the report; between runs only review IDs and star ratings are kept.
+
+For shops with a Maps listing it also suggests nearby businesses of the same type. Run without `--rivals` and it tracks the top three automatically.
+
 ## How it collects data
 
 The engine is a plain command-line job, so long crawls never run inside a serverless function. It can run on any computer, on a schedule in GitHub Actions, or later on a small server.

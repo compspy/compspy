@@ -41,8 +41,31 @@ export interface CompanySnapshot {
   role: "self" | "rival";
   website: WebsiteSnapshot;
   ads?: AdsSnapshot;
-  // Filled in by a later collector (Google reviews).
-  reviews?: unknown;
+  reviews?: ReviewsSnapshot;
+}
+
+export interface Review {
+  /** Google's review resource name, used to spot new reviews between runs. */
+  id: string;
+  rating: number;
+  /** Review text and author are shown in the current report only and are not saved between runs. */
+  text?: string;
+  author?: string;
+  publishedAt?: string;
+}
+
+export interface ReviewsSnapshot {
+  status: "ok" | "skipped" | "not_found" | "error";
+  error?: string;
+  fetchedAt: string;
+  placeId?: string;
+  placeName?: string;
+  address?: string;
+  mapsUrl?: string;
+  rating?: number;
+  count?: number;
+  /** Up to 5 reviews Google returns (newest first). */
+  recent: Review[];
 }
 
 /** One ad from the Meta Ad Library (Facebook, Instagram, Messenger, Audience Network). */
@@ -92,7 +115,10 @@ export type ChangeKind =
   | "description_changed"
   | "homepage_changed"
   | "ad_started"
-  | "ad_stopped";
+  | "ad_stopped"
+  | "rating_changed"
+  | "reviews_added"
+  | "bad_review";
 
 export interface Change {
   kind: ChangeKind;

@@ -6,7 +6,7 @@ const MIN_PRICE_PCT = 0.01;
 /** Compare one company's previous and current snapshot. */
 export function diffCompany(prev: CompanySnapshot | undefined, curr: CompanySnapshot): Change[] {
   if (!prev) return [];
-  if (!prev.website.ok || !curr.website.ok) return diffAds(prev, curr);
+  if (!prev.website.ok || !curr.website.ok) return [...diffAds(prev, curr), ...diffReviews(prev, curr)];
   const host = curr.host;
   const changes: Change[] = [];
   const a = prev.website;
@@ -26,7 +26,7 @@ export function diffCompany(prev: CompanySnapshot | undefined, curr: CompanySnap
     changes.push(...diffProducts(host, a.products, b.products));
   }
 
-  changes.push(...diffAds(prev, curr));
+  changes.push(...diffAds(prev, curr), ...diffReviews(prev, curr));
 
   const pageChanged = a.textHash && b.textHash && a.textHash !== b.textHash;
   if (pageChanged && changes.length === 0) changes.push({ kind: "homepage_changed", host });
@@ -72,4 +72,22 @@ export function diffAds(prev: CompanySnapshot, curr: CompanySnapshot): Change[] 
     ...curr.ads.active.filter((a) => !before.has(a.id)).map((a) => ({ kind: "ad_started" as const, host: curr.host, after: a.text ?? a.title, url: a.libraryUrl })),
     ...prev.ads.active.filter((a) => !after.has(a.id)).map((a) => ({ kind: "ad_stopped" as const, host: curr.host, before: a.text ?? a.title, url: a.libraryUrl })),
   ];
+}
+
+/** Rating moves, new reviews and new bad reviews (1-2 stars), when both runs read Google. */
+export function diffReviews(prev: CompanySnapshot, curr: CompanySnapshot): Change[] {
+  const a = prev.reviews;
+  const b = curr.reviews;
+  if (a?.status !== "ok" || b?.status !== "ok") return [];
+  const host = curr.host;
+  const out: Change[] = [];
+  if (a.rating !== undefined && b.rating !== undefined && Math.abs(b.rating - a.rating) >= 0.1)
+    out.push({ kind: "rating_changed", host, before: a.rating, after: b.rating });
+  const added = (b.count ?? 0) - (a.count ?? 0);
+  if (added > 0) out.push({ kind: "reviews_added", host, after: added });
+  const seen = new Set(a.recent.map((r) => r.id));
+  for (const r of b.recent) {
+    if (!seen.has(r.id) && r.rating <= 2) out.push({ kind: "bad_review", host, after: r.text ?? "", before: r.rating });
+  }
+  return out;
 }

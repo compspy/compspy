@@ -19,6 +19,8 @@ export interface ReportInput {
   matches: PriceMatch[];
   /** Date of the previous snapshot, if there was one. */
   since?: Date;
+  /** Nearby businesses of the same type, from Google Maps. */
+  suggestions?: { name: string; website?: string; rating?: number; count?: number }[];
 }
 
 const esc = (s: unknown) =>
@@ -67,6 +69,12 @@ export function describeChange(c: Change): string {
       return "Началната страница е променена";
     case "ad_started":
       return `Нова реклама${c.after ? `: „${esc(short(String(c.after)))}“` : ""}${c.url ? ` (<a href="${esc(c.url)}">виж</a>)` : ""}`;
+    case "rating_changed":
+      return `Рейтинг в Google: ${Number(c.before).toFixed(1)} → <b>${Number(c.after).toFixed(1)}</b>`;
+    case "reviews_added":
+      return `${c.after} ${Number(c.after) === 1 ? "нов отзив" : "нови отзива"} в Google`;
+    case "bad_review":
+      return `Нов отзив с ${c.before} ${Number(c.before) === 1 ? "звезда" : "звезди"}${c.after ? `: „${esc(short(String(c.after)))}“` : ""}`;
     case "ad_stopped":
       return `Спряна реклама${c.before ? `: „${esc(short(String(c.before)))}“` : ""}`;
   }
@@ -74,7 +82,7 @@ export function describeChange(c: Change): string {
 
 /** Order changes so the ones that matter most come first in each rival's list. */
 const WEIGHT: Record<Change["kind"], number> = {
-  price_down: 10, ad_started: 9, sale_started: 9, ad_stopped: 2, promo_added: 8, price_up: 7, out_of_stock: 6, product_added: 5,
+  price_down: 10, ad_started: 9, sale_started: 9, bad_review: 9, ad_stopped: 2, rating_changed: 6, reviews_added: 3, promo_added: 8, price_up: 7, out_of_stock: 6, product_added: 5,
   title_changed: 4, description_changed: 4, sale_ended: 3, back_in_stock: 3, product_removed: 2, promo_removed: 2, homepage_changed: 1,
 };
 
@@ -114,6 +122,7 @@ export function renderReport(r: ReportInput): string {
             ${f.productCount ? `<dt>Цени</dt><dd>${money(f.minPrice)} – ${money(f.maxPrice)}, типична ${money(f.medianPrice)}</dd>` : ""}
             ${f.productCount ? `<dt>В промоция</dt><dd>${f.onSaleCount} от ${f.productCount}</dd>` : ""}
             ${f.ads.status === "ok" ? `<dt>Активни реклами (Facebook, Instagram)</dt><dd>${f.ads.count}</dd>` : ""}
+            ${f.reviews?.status === "ok" && f.reviews.rating !== undefined ? `<dt>Google</dt><dd>${f.reviews.rating.toFixed(1)} ★ от ${f.reviews.count ?? 0} отзива</dd>` : ""}
           </dl>${f.promos.length ? `<div class="promos">${f.promos.slice(0, 3).map((p) => `<span>${esc(p)}</span>`).join(" ")}</div>` : ""}`
       }</div>`,
     )
@@ -184,6 +193,12 @@ ${matchRows ? `<h2>Вашите цени срещу техните</h2><div clas
 
 ${adsSection(r)}
 
+${reviewsSection(r)}
+
+${r.suggestions?.length ? `<h2>Може да следите и</h2><p class="muted">Наблизо в Google Maps, със същия вид дейност:</p><ul>${r.suggestions
+    .map((s) => `<li>${esc(s.name)}${s.rating !== undefined ? ` · ${s.rating.toFixed(1)} ★ (${s.count ?? 0})` : ""}${s.website ? ` · ${esc(s.website)}` : ""}</li>`)
+    .join("")}</ul>` : ""}
+
 <h2>Конкурентите накратко</h2>
 <div class="cards">${factCards}</div>
 
@@ -191,6 +206,28 @@ ${b.footer ? `<footer>${esc(b.footer)}</footer>` : ""}
 </div>
 </body>
 </html>`;
+}
+
+function reviewsSection(r: ReportInput): string {
+  const all = [r.self, ...r.rivals].filter((f) => f.reviews?.status === "ok");
+  if (!all.length) return "";
+  const rows = all
+    .map((f) => {
+      const rv = f.reviews!;
+      return `<tr><td>${esc(f.name)}${f === r.self ? " (вие)" : ""}</td><td class="num">${rv.rating?.toFixed(1) ?? "–"} ★</td><td class="num">${rv.count ?? 0}</td></tr>`;
+    })
+    .join("");
+  // Latest bad reviews of rivals: what their customers complain about.
+  const bad = r.rivals
+    .flatMap((f) => (f.reviews?.status === "ok" ? f.reviews.recent.filter((x) => x.rating <= 3 && x.text).map((x) => ({ f, x })) : []))
+    .slice(0, 4);
+  return `<h2>Отзиви в Google</h2><div class="table-wrap"><table><thead><tr><th>Фирма</th><th class="num">Рейтинг</th><th class="num">Отзиви</th></tr></thead><tbody>${rows}</tbody></table></div>${
+    bad.length
+      ? `<h3 style="margin-top:14px">От какво се оплакват клиентите им</h3><ul>${bad
+          .map(({ f, x }) => `<li>${esc(f.name)}, ${x.rating} ★: „${esc(short(x.text!, 160))}“<span class="muted"> · ${esc(x.author ?? "")}${x.publishedAt ? `, ${esc(x.publishedAt)}` : ""}</span></li>`)
+          .join("")}</ul>`
+      : ""
+  }<p class="muted">Отзиви и рейтинги от Google.</p>`;
 }
 
 function adsSection(r: ReportInput): string {

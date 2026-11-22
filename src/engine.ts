@@ -1,4 +1,5 @@
 import { suggestActions } from "./actions.js";
+import { collectReviews, forStorage, suggestRivals, type FoundPlace } from "./collect/google-places.js";
 import { brandTerms, collectMetaAds } from "./collect/meta-ads.js";
 import { collectWebsite, type WebsiteOptions } from "./collect/website.js";
 import { facts, matchPrices } from "./compare.js";
@@ -19,6 +20,12 @@ export interface RunOptions extends WebsiteOptions {
   metaToken?: string;
   /** Known Facebook page IDs per site, e.g. { "shoes.bg": ["1234567890"] }. Otherwise we search by brand name. */
   facebookPages?: Record<string, string[]>;
+  /** Google Places key. Without it, reviews and rival suggestions are skipped. */
+  googleKey?: string;
+  /** City to help find the shop on Google Maps, e.g. "Бургас". */
+  city?: string;
+  /** How many nearby rivals to add automatically when none are given. */
+  autoRivals?: number;
 }
 
 export interface RunResult {
@@ -59,9 +66,24 @@ export function shortName(title?: string): string | undefined {
 /** One full run: fetch every site, compare with the last run, write a report. */
 export async function runSnapshot(opts: RunOptions): Promise<RunResult> {
   const store = opts.store ?? new FileStore();
-  const all = [{ input: opts.site, role: "self" as const }, ...opts.rivals.map((input) => ({ input, role: "rival" as const }))];
-  const companies = await mapLimit(all, opts.siteConcurrency ?? 2, (c) => collectCompany(c.input, c.role, opts));
-  const [self, ...rivals] = companies;
+  const self = await collectCompany(opts.site, "self", opts);
+  const selfReviews = await collectReviews({ key: opts.googleKey, name: self.name, host: self.host, city: opts.city });
+  self.reviews = selfReviews;
+
+  // Rivals nearby on Google Maps: shown as suggestions, and used as the rival list when none was given.
+  let suggestions: FoundPlace[] = [];
+  if (opts.googleKey && selfReviews.place) {
+    try {
+      suggestions = await suggestRivals({ key: opts.googleKey, place: selfReviews.place });
+    } catch {
+      suggestions = [];
+    }
+  }
+  const given = new Set(opts.rivals.map((r) => hostOf(normaliseSite(r))));
+  const rivalInputs = opts.rivals.length ? opts.rivals : suggestions.slice(0, opts.autoRivals ?? 3).map((s) => s.website!);
+  const rivals = await mapLimit(rivalInputs, opts.siteConcurrency ?? 2, (input) => collectCompany(input, "rival", opts));
+  const companies = [self, ...rivals];
+  for (const r of rivals) r.reviews = await collectReviews({ key: opts.googleKey, name: r.name, host: r.host, city: opts.city });
 
   // Ads one company at a time: the Ad Library API has an hourly call limit.
   for (const c of companies) {
@@ -91,8 +113,10 @@ export async function runSnapshot(opts: RunOptions): Promise<RunResult> {
     changes,
     matches,
     since,
+    suggestions: suggestions.filter((s) => s.website && !given.has(hostOf(normaliseSite(s.website))) && !rivals.some((r) => s.website!.includes(r.host))),
   });
 
-  await store.save(snapshot);
+  // Review texts appear in this report only; between runs we keep IDs and star ratings.
+  await store.save({ ...snapshot, self: { ...self, reviews: forStorage(self.reviews) }, rivals: rivals.map((r) => ({ ...r, reviews: forStorage(r.reviews) })) });
   return { snapshot, changes, html, firstRun: !since };
 }
