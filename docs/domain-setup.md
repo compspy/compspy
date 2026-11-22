@@ -17,12 +17,24 @@ Menu names are as of November 2026 and may differ a little. In Hostinger, every 
 
 ---
 
-## Step 1. Create the Vercel project (10 minutes)
+## Step 1. The Vercel project and automatic deploys
 
-1. In Vercel, **Add New**, **Project**. Your existing account is fine: Hobby allows many projects.
-2. **Import** the GitHub repository `compspy/compspy`. If it isn't listed, click **Adjust GitHub App Permissions** and give Vercel access to the `compspy` organization (or just that repository).
-3. **Root Directory**: click Edit and choose `site`. **Framework Preset**: Other. Leave build and output settings as they are (`site/vercel.json` sets them).
-4. **Deploy**. You get a free address like `compspy.vercel.app`. The form there says "not switched on yet" until Step 6.
+The project `compspy` already exists in your Vercel account (Root Directory `site`, Framework Preset Other).
+
+Vercel can't link it to `compspy/compspy` directly: your Vercel login is tied to your personal GitHub account, and the repository belongs to the separate `compspy` GitHub account. So GitHub Actions deploys it instead (`.github/workflows/deploy-site.yml`): every change to `site/` on `main` goes live, and every pull request gets a preview link. It needs three repository secrets:
+
+1. In Vercel, click your avatar, **Account Settings**, **Tokens**, **Create Token**. Name `compspy-github-deploy`, scope your team (Tenon), expiry 1 year. Copy it; it is shown once.
+2. In GitHub, `compspy/compspy`, **Settings**, **Secrets and variables**, **Actions**, **New repository secret**, three times:
+
+   | Name | Value |
+   | --- | --- |
+   | `VERCEL_TOKEN` | the token from point 1 |
+   | `VERCEL_ORG_ID` | `team_GtAiMiT4jtoC0e1JQfpncUzj` |
+   | `VERCEL_PROJECT_ID` | `prj_F70T4HgYOQ2MJJt2eLt3KzgqsTr4` |
+
+3. GitHub, **Actions**, **Deploy site**, **Run workflow**. It deploys `main` to production in about a minute.
+
+The token expires after a year; GitHub's run will fail with a clear error then, and you make a new one the same way.
 
 ## Step 2. Point compspy.com at Vercel
 
@@ -31,11 +43,11 @@ Menu names are as of November 2026 and may differ a little. In Hostinger, every 
 
    | Type | Name (in Hostinger) | Points to |
    | --- | --- | --- |
-   | A | `@` | `76.76.21.21` |
-   | CNAME | `www` | `cname.vercel-dns.com` |
+   | A | `@` | the IP Vercel shows, e.g. `216.198.79.1` |
+   | CNAME | `www` | the address Vercel shows, e.g. `0726fe6e6cab8d19.vercel-dns-017.com` |
 
-   **Use the exact values Vercel shows you**, because it sometimes gives a project-specific address instead.
-3. In Hostinger's DNS records, **delete** the existing `A` record for `@` and the `CNAME` for `www` (they point at Hostinger's parked page), then add the two records above. TTL: leave the default.
+   **Copy the exact values from Vercel's Domains page** (click "View DNS configuration" under each domain). They are specific to the project. In Hostinger you can simply **edit** the existing `A @` and `CNAME www` records and press Save.
+3. In Hostinger's DNS records, change the existing `A` record for `@` and the `CNAME` for `www` (they point at Hostinger's parked page) to the values above, or delete them and add new ones. TTL: leave the default.
 4. Back in Vercel, the domains turn green within minutes to a few hours, and Vercel adds a free certificate itself.
 
 ## Step 3. Storage for the form (3 minutes)
