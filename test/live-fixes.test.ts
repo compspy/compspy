@@ -120,3 +120,16 @@ describe("third live run", () => {
     expect(companyName("Онлайн магазин за кафе", "Онлайн магазин за кафе", "mrcoffee.bg")).toBe("mrcoffee.bg");
   });
 });
+
+describe("bookpoint.bg markup", () => {
+  it("reads the main sell price and cover price, not related-book cards", () => {
+    const html = `<h1 class='viewItemTitle'>Физика на тъгата</h1>
+      <div class='coverPrice'>Корична цена: <span>18.00 &euro; </span></div><div class='sellPrice'>Цена: <span>16.00&nbsp;&euro; </span></div>
+      <div class="BookInfoPrice">6.29 &euro;</div>`;
+    expect(extractJsonLdProducts(html, "https://www.bookpoint.bg/?cid=3&pid=1")[0]).toMatchObject({ name: "Физика на тъгата", price: 16, regularPrice: 18, currency: "EUR" });
+  });
+  it("skips add-to-cart links that carry a product id", () => {
+    const html = `<a href="/?cid=3&amp;pid=157127">Книга</a><a href="/?cid=10&amp;pt=0&amp;pid=157127">Купи</a>`;
+    expect(productLinks(html, "https://www.bookpoint.bg/")).toEqual(["https://www.bookpoint.bg/?cid=3&pid=157127"]);
+  });
+});

@@ -100,7 +100,7 @@ export function renderReport(r: ReportInput): string {
   const matchRows = r.matches
     .slice(0, 10)
     .map(
-      (m) => `<tr><td>${esc(m.name)}</td><td class="num">${money(m.ownPrice)}</td><td>${esc(hostName(r.rivals, m.rivalHost))}<div class="rival-product">${m.rivalUrl ? `<a href="${esc(m.rivalUrl)}">${esc(m.rivalName)}</a>` : esc(m.rivalName)}</div></td><td class="num">${money(m.rivalPrice)}</td><td class="num ${m.pct > 0 ? "bad" : "good"}">${signedPct(m.pct)}</td></tr>`,
+      (m) => `<tr><td>${esc(m.name)}</td><td class="num">${money(m.ownPrice)}</td><td>${esc(hostName(r.rivals, m.rivalHost))} <div class="rival-product">${m.rivalUrl ? `<a href="${esc(m.rivalUrl)}">${esc(m.rivalName)}</a>` : esc(m.rivalName)}</div></td><td class="num">${money(m.rivalPrice)}</td><td class="num ${m.pct > 0 ? "bad" : "good"}">${signedPct(m.pct)}</td></tr>`,
     )
     .join("");
 

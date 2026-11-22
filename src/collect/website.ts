@@ -291,12 +291,17 @@ export function extractJsonLdProducts(html: string, pageUrl: string): Product[] 
   if (!out.length) {
     // Plain HTML product page (Magento and many custom shops): the h1 plus the main price box.
     const name = clean($("h1").first().text());
-    const el = $('[itemprop="price"], .product-info-main .price, .product-view .price-box .price, .price-box .price, [id^="product-price-"]').first();
+    // Main item only: "related products" cards further down carry their own prices.
+    const el = $(
+      '[itemprop="price"], .product-info-main .price, .product-view .price-box .price, .price-box .price, [id^="product-price-"], .sellPrice span, .sell-price',
+    ).first();
     const raw = el.attr("content") ?? clean(el.text());
     const amount = num(raw);
     if (name && amount !== undefined && $("h1").length <= 2) {
       const currency = /лв|bgn/i.test(raw) ? "BGN" : /€|eur/i.test(raw) ? "EUR" : undefined;
-      out.push({ id: pageUrl, name, url: pageUrl, price: amount, currency });
+      // Old price, e.g. bookpoint's "Корична цена".
+      const old = num(clean($(".coverPrice span, .old-price .price, .regular-price-old").first().text()));
+      out.push({ id: pageUrl, name, url: pageUrl, price: amount, regularPrice: old && old > amount ? old : undefined, currency });
     }
   }
   return out;
@@ -416,7 +421,8 @@ export function productLinks(html: string, base: string): string[] {
   $("a[href]").each((_, el) => {
     const u = safeUrl($(el).attr("href")!, base);
     // Same site even if the link says http:// or www.
-    if (u && sameSite(u, base) && PRODUCT_URL_RE.test(u)) out.push(u.replace(/#.*$/, "").replace(/^http:/, "https:"));
+    // Never follow add-to-cart or wishlist links, even if they carry a product id.
+    if (u && sameSite(u, base) && PRODUCT_URL_RE.test(u) && !/cart|basket|add-?to|checkout|wishlist|[?&]pt=/i.test(u)) out.push(u.replace(/#.*$/, "").replace(/^http:/, "https:"));
   });
   return uniq(out);
 }
