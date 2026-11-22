@@ -3,6 +3,10 @@ import type { Action, Change, CompanySnapshot } from "./types.js";
 
 const pct = (x: number) => `${Math.round(Math.abs(x) * 100)}%`;
 const quote = (s: string) => `„${s}“`;
+const short = (s: string, n = 70) => {
+  const t = s.replace(/\s+/g, " ").trim();
+  return t.length > n ? t.slice(0, n - 1) + "…" : t;
+};
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
 /**
@@ -68,6 +72,24 @@ export function suggestActions(input: {
       });
     }
 
+    const newAds = mine.filter((c) => c.kind === "ad_started");
+    if (newAds.length) {
+      actions.push({
+        priority: 87,
+        text: `${name} пусна ${plural(newAds.length, "нова реклама", "нови реклами")} във Facebook и Instagram${newAds[0].after ? `, например ${quote(short(String(newAds[0].after)))}` : ""}. Вижте какво предлагат и дали е насочено към вашите клиенти.`,
+      });
+    }
+
+    // An ad that has run for a month or more is probably paying off for them.
+    const longest = r.ads?.status === "ok" ? r.ads.active.filter((a) => a.startedAt).sort((a, b) => a.startedAt!.localeCompare(b.startedAt!))[0] : undefined;
+    const days = longest ? Math.floor((Date.now() - Date.parse(longest.startedAt!)) / 86_400_000) : 0;
+    if (longest && days >= 30) {
+      actions.push({
+        priority: 65,
+        text: `Рекламата на ${name}${longest.text ? ` ${quote(short(longest.text))}` : ""} върви от ${days} дни, значи вероятно им носи продажби. Разгледайте я в Meta Ad Library и помислете какво от нея важи и за вас.`,
+      });
+    }
+
     const ups = mine.filter((c) => c.kind === "price_up");
     if (ups.length) {
       actions.push({
@@ -82,6 +104,15 @@ export function suggestActions(input: {
         text: `${name} смени заглавието или описанието на сайта си. Вижте дали не се насочва към нови клиенти или ново послание.`,
       });
     }
+  }
+
+  const selfAds = input.self.ads;
+  const advertisers = rivals.filter((r) => r.ads?.status === "ok" && r.ads.active.length > 0);
+  if (selfAds?.status === "ok" && selfAds.active.length === 0 && advertisers.length) {
+    actions.push({
+      priority: 70,
+      text: `${advertisers.map((r) => r.name).join(" и ")} ${advertisers.length === 1 ? "върти" : "въртят"} реклами във Facebook и Instagram, а вие нямате активни. Дори малък бюджет ще ви държи пред очите на същите клиенти.`,
+    });
   }
 
   const pricier = matches.filter((m) => m.pct >= 0.1);

@@ -19,6 +19,19 @@ Agency (white-label) version: pass a branding file.
 npm run snapshot -- clientshop.bg --rivals rival1.bg,rival2.bg --brand examples/agency-brand.json
 ```
 
+## Facebook and Instagram ads (Meta Ad Library)
+
+Optional, free. Without it the report simply leaves ads out.
+
+1. Confirm your identity at https://www.facebook.com/ID (the Ad Library API requires it; it can take a few days).
+2. Copy `.env.example` to `.env`. Fill in `META_APP_ID` and `META_APP_SECRET` from developers.facebook.com, your app, App settings, Basic. `.env` stays on your computer and is ignored by git.
+3. Open the Graph API Explorer (https://developers.facebook.com/tools/explorer), choose your app, and press "Generate Access Token". No extra permissions are needed.
+4. Turn that short-lived token into a 60-day one: `npm run meta-token -- <token>`. It is saved to `.env`. The snapshot warns a week before it expires.
+
+The engine searches the Ad Library by each shop's brand name and keeps only ads whose page name or link matches the shop. If it picks the wrong page, give the page ID (from the page's Ad Library link, `view_all_page_id=...`): `--fb rival.bg=1234567890`.
+
+It lists every active ad shown in Bulgaria (all ads in the EU are public under the Digital Services Act), the newest first, and on later runs which ads started or stopped. Reports link to the public Ad Library page of each ad.
+
 ## How it collects data
 
 The engine is a plain command-line job, so long crawls never run inside a serverless function. It can run on any computer, on a schedule in GitHub Actions, or later on a small server.
@@ -45,7 +58,6 @@ Suggested actions come from plain rules in `src/actions.ts`, with no AI cost. Ea
 
 ## Coming next
 
-- Meta Ad Library: rivals' live ads (needs a free Meta developer app).
 - Google reviews and rating, and rival suggestions from Google Maps for local businesses (needs a Google Places API key).
 - PDF export, scheduled runs, and the self-serve app.
 

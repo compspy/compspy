@@ -1,4 +1,4 @@
-import type { CompanySnapshot, Product } from "./types.js";
+import type { Ad, CompanySnapshot, Product } from "./types.js";
 
 export interface PriceMatch {
   name: string;
@@ -116,6 +116,7 @@ export interface CompanyFacts {
   promos: string[];
   /** True when this run is the first time we see the company. */
   firstSeen?: boolean;
+  ads: { status: "ok" | "skipped" | "error" | "none"; count: number; latest: Ad[] };
 }
 
 export function facts(c: CompanySnapshot): CompanyFacts {
@@ -132,6 +133,7 @@ export function facts(c: CompanySnapshot): CompanyFacts {
     minPrice: prices.length ? Math.min(...prices) : undefined,
     maxPrice: prices.length ? Math.max(...prices) : undefined,
     promos: c.website.promos,
+    ads: { status: c.ads?.status ?? "none", count: c.ads?.active.length ?? 0, latest: c.ads?.active.slice(0, 3) ?? [] },
   };
 }
 

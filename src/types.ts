@@ -40,9 +40,34 @@ export interface CompanySnapshot {
   name: string;
   role: "self" | "rival";
   website: WebsiteSnapshot;
-  // Filled in by later collectors (Meta ads, Google reviews).
-  ads?: unknown;
+  ads?: AdsSnapshot;
+  // Filled in by a later collector (Google reviews).
   reviews?: unknown;
+}
+
+/** One ad from the Meta Ad Library (Facebook, Instagram, Messenger, Audience Network). */
+export interface Ad {
+  id: string;
+  pageName: string;
+  /** Day the ad started running, YYYY-MM-DD. */
+  startedAt?: string;
+  text?: string;
+  title?: string;
+  /** Domain or caption shown under the ad, e.g. "shoes.bg". */
+  caption?: string;
+  platforms: string[];
+  /** Public Ad Library link (never the API's snapshot link, which carries our token). */
+  libraryUrl: string;
+}
+
+export interface AdsSnapshot {
+  /** "skipped" when no token is set up, so reports can say ads were not checked. */
+  status: "ok" | "skipped" | "error";
+  error?: string;
+  fetchedAt: string;
+  /** Facebook pages the ads were matched to. */
+  pages: string[];
+  active: Ad[];
 }
 
 export interface Snapshot {
@@ -65,7 +90,9 @@ export type ChangeKind =
   | "promo_removed"
   | "title_changed"
   | "description_changed"
-  | "homepage_changed";
+  | "homepage_changed"
+  | "ad_started"
+  | "ad_stopped";
 
 export interface Change {
   kind: ChangeKind;

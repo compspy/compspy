@@ -1,4 +1,5 @@
 import { suggestActions } from "./actions.js";
+import { brandTerms, collectMetaAds } from "./collect/meta-ads.js";
 import { collectWebsite, type WebsiteOptions } from "./collect/website.js";
 import { facts, matchPrices } from "./compare.js";
 import { diffCompany } from "./diff.js";
@@ -14,6 +15,10 @@ export interface RunOptions extends WebsiteOptions {
   store?: FileStore;
   /** Sites fetched at the same time. Kept low to be polite and to stay cheap. */
   siteConcurrency?: number;
+  /** Meta Ad Library token. Without it, ads are skipped and the report says so. */
+  metaToken?: string;
+  /** Known Facebook page IDs per site, e.g. { "shoes.bg": ["1234567890"] }. Otherwise we search by brand name. */
+  facebookPages?: Record<string, string[]>;
 }
 
 export interface RunResult {
@@ -56,6 +61,12 @@ export async function runSnapshot(opts: RunOptions): Promise<RunResult> {
   const all = [{ input: opts.site, role: "self" as const }, ...opts.rivals.map((input) => ({ input, role: "rival" as const }))];
   const companies = await mapLimit(all, opts.siteConcurrency ?? 2, (c) => collectCompany(c.input, c.role, opts));
   const [self, ...rivals] = companies;
+
+  // Ads one company at a time: the Ad Library API has an hourly call limit.
+  for (const c of companies) {
+    const pageIds = opts.facebookPages?.[c.host];
+    c.ads = await collectMetaAds({ token: opts.metaToken, host: c.host, pageIds, searchTerms: brandTerms(c.name, c.host) });
+  }
 
   const previous = await Promise.all(companies.map((c) => store.latest(c.host)));
   const rivalPrev = previous.slice(1);

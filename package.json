@@ -6,7 +6,8 @@
     "snapshot": "tsx src/cli.ts snapshot",
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "meta-token": "tsx src/cli.ts meta-token"
   },
   "repository": {
     "type": "git",

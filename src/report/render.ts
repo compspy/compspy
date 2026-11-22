@@ -65,12 +65,16 @@ export function describeChange(c: Change): string {
       return `Ново описание на сайта: „${esc(c.after)}“`;
     case "homepage_changed":
       return "Началната страница е променена";
+    case "ad_started":
+      return `Нова реклама${c.after ? `: „${esc(short(String(c.after)))}“` : ""}${c.url ? ` (<a href="${esc(c.url)}">виж</a>)` : ""}`;
+    case "ad_stopped":
+      return `Спряна реклама${c.before ? `: „${esc(short(String(c.before)))}“` : ""}`;
   }
 }
 
 /** Order changes so the ones that matter most come first in each rival's list. */
 const WEIGHT: Record<Change["kind"], number> = {
-  price_down: 10, sale_started: 9, promo_added: 8, price_up: 7, out_of_stock: 6, product_added: 5,
+  price_down: 10, ad_started: 9, sale_started: 9, ad_stopped: 2, promo_added: 8, price_up: 7, out_of_stock: 6, product_added: 5,
   title_changed: 4, description_changed: 4, sale_ended: 3, back_in_stock: 3, product_removed: 2, promo_removed: 2, homepage_changed: 1,
 };
 
@@ -109,6 +113,7 @@ export function renderReport(r: ReportInput): string {
             <dt>Продукти, които следим</dt><dd>${f.productCount || "няма открити"}</dd>
             ${f.productCount ? `<dt>Цени</dt><dd>${money(f.minPrice)} – ${money(f.maxPrice)}, типична ${money(f.medianPrice)}</dd>` : ""}
             ${f.productCount ? `<dt>В промоция</dt><dd>${f.onSaleCount} от ${f.productCount}</dd>` : ""}
+            ${f.ads.status === "ok" ? `<dt>Активни реклами (Facebook, Instagram)</dt><dd>${f.ads.count}</dd>` : ""}
           </dl>${f.promos.length ? `<div class="promos">${f.promos.slice(0, 3).map((p) => `<span>${esc(p)}</span>`).join(" ")}</div>` : ""}`
       }</div>`,
     )
@@ -177,6 +182,8 @@ ${changesHtml ? `<h2>Какво се промени</h2>${changesHtml}` : ""}
 ${!matchRows && r.self.productCount === 0 ? `<h2>Вашите цени срещу техните</h2><p class="muted">Не успяхме да прочетем продуктите и цените от вашия сайт, затова тук няма сравнение.</p>` : ""}
 ${matchRows ? `<h2>Вашите цени срещу техните</h2><div class="table-wrap"><table><thead><tr><th>Продукт</th><th class="num">Вие</th><th>Конкурент</th><th class="num">Те</th><th class="num">Разлика</th></tr></thead><tbody>${matchRows}</tbody></table></div>` : ""}
 
+${adsSection(r)}
+
 <h2>Конкурентите накратко</h2>
 <div class="cards">${factCards}</div>
 
@@ -184,6 +191,29 @@ ${b.footer ? `<footer>${esc(b.footer)}</footer>` : ""}
 </div>
 </body>
 </html>`;
+}
+
+function adsSection(r: ReportInput): string {
+  const checked = r.rivals.filter((f) => f.ads.status === "ok");
+  if (!checked.length) return "";
+  const blocks = checked
+    .filter((f) => f.ads.count)
+    .map(
+      (f) => `<div class="rival-changes"><h3>${esc(f.name)} · ${f.ads.count} ${f.ads.count === 1 ? "активна реклама" : "активни реклами"}</h3><ul>${f.ads.latest
+        .map(
+          (a) =>
+            `<li>${a.text ? `„${esc(short(a.text, 140))}“` : esc(a.title ?? "Реклама без текст")}<span class="muted"> · от ${esc(a.startedAt ?? "?")} · <a href="${esc(a.libraryUrl)}">виж в Ad Library</a></span></li>`,
+        )
+        .join("")}</ul></div>`,
+    )
+    .join("");
+  const quiet = checked.filter((f) => !f.ads.count).map((f) => esc(f.name));
+  return `<h2>Реклами във Facebook и Instagram</h2>${blocks}${quiet.length ? `<p class="muted">Без активни реклами в момента: ${quiet.join(", ")}.</p>` : ""}`;
+}
+
+function short(s: string, n = 90): string {
+  const t = s.replace(/\s+/g, " ").trim();
+  return t.length > n ? t.slice(0, n - 1) + "…" : t;
 }
 
 function hostName(rivals: CompanyFacts[], host: string): string {

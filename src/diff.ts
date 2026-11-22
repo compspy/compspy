@@ -5,7 +5,8 @@ const MIN_PRICE_PCT = 0.01;
 
 /** Compare one company's previous and current snapshot. */
 export function diffCompany(prev: CompanySnapshot | undefined, curr: CompanySnapshot): Change[] {
-  if (!prev || !prev.website.ok || !curr.website.ok) return [];
+  if (!prev) return [];
+  if (!prev.website.ok || !curr.website.ok) return diffAds(prev, curr);
   const host = curr.host;
   const changes: Change[] = [];
   const a = prev.website;
@@ -24,6 +25,8 @@ export function diffCompany(prev: CompanySnapshot | undefined, curr: CompanySnap
   if (a.productSource === b.productSource && a.productSource !== "none") {
     changes.push(...diffProducts(host, a.products, b.products));
   }
+
+  changes.push(...diffAds(prev, curr));
 
   const pageChanged = a.textHash && b.textHash && a.textHash !== b.textHash;
   if (pageChanged && changes.length === 0) changes.push({ kind: "homepage_changed", host });
@@ -58,4 +61,15 @@ export function diffProducts(host: string, prev: Product[], curr: Product[]): Ch
     if (!now.has(o.id)) changes.push({ kind: "product_removed", host, productName: o.name, url: o.url, before: o.price });
   }
   return changes;
+}
+
+/** New and stopped ads, only when both runs actually checked ads. */
+export function diffAds(prev: CompanySnapshot, curr: CompanySnapshot): Change[] {
+  if (prev.ads?.status !== "ok" || curr.ads?.status !== "ok") return [];
+  const before = new Set(prev.ads.active.map((a) => a.id));
+  const after = new Set(curr.ads.active.map((a) => a.id));
+  return [
+    ...curr.ads.active.filter((a) => !before.has(a.id)).map((a) => ({ kind: "ad_started" as const, host: curr.host, after: a.text ?? a.title, url: a.libraryUrl })),
+    ...prev.ads.active.filter((a) => !after.has(a.id)).map((a) => ({ kind: "ad_stopped" as const, host: curr.host, before: a.text ?? a.title, url: a.libraryUrl })),
+  ];
 }
