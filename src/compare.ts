@@ -32,6 +32,38 @@ export function similarity(a: string, b: string): number {
   return common / (x.size + y.size - common);
 }
 
+const UNIT: Record<string, [string, number]> = {
+  кг: ["g", 1000], kg: ["g", 1000], г: ["g", 1], гр: ["g", 1], g: ["g", 1],
+  л: ["ml", 1000], l: ["ml", 1000], мл: ["ml", 1], ml: ["ml", 1],
+  бр: ["pcs", 1], pcs: ["pcs", 1], капсули: ["pcs", 1], капс: ["pcs", 1],
+};
+
+/**
+ * Pack size from a product name: "1 кг" -> 1000 g, "5 × 1 КГ" -> 5000 g, "50 бр." -> 50 pcs.
+ * Returns the largest amount found per unit, so "5 КГ | 5 × 1 КГ" reads as 5000 g.
+ */
+export function packSize(name: string): Map<string, number> {
+  const out = new Map<string, number>();
+  const re = /(?:(\d+)\s*[×x*]\s*)?(\d+(?:[.,]\d+)?)\s*(кг|kg|гр|г|g|мл|ml|л|l|бр|pcs|капсули|капс)(?![\p{L}])/giu;
+  for (const m of name.matchAll(re)) {
+    const [base, factor] = UNIT[m[3].toLowerCase()];
+    const amount = Number(m[2].replace(",", ".")) * factor * (m[1] ? Number(m[1]) : 1);
+    out.set(base, Math.max(out.get(base) ?? 0, amount));
+  }
+  return out;
+}
+
+/** False when both names state a pack size in the same unit and the sizes differ. */
+export function samePack(a: string, b: string): boolean {
+  const x = packSize(a);
+  const y = packSize(b);
+  for (const [unit, amount] of x) {
+    const other = y.get(unit);
+    if (other !== undefined && Math.abs(amount - other) / Math.max(amount, other) > 0.05) return false;
+  }
+  return true;
+}
+
 /**
  * Pair our products with the closest-named rival product. Token overlap is crude but cheap,
  * and good enough for shops that sell the same branded goods (same model names, sizes).
@@ -48,7 +80,7 @@ export function matchPrices(self: CompanySnapshot, rivals: CompanySnapshot[], th
       let bestScore = threshold;
       for (const q of theirs) {
         const s = similarity(p.name, q.name);
-        if (s >= bestScore) {
+        if (s >= bestScore && samePack(p.name, q.name)) {
           best = q;
           bestScore = s;
         }

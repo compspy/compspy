@@ -39,7 +39,7 @@ async function main() {
 
   const branding = values.brand ? (JSON.parse(await readFile(values.brand, "utf8")) as Partial<Branding>) : undefined;
   const started = Date.now();
-  const { snapshot, changes, html } = await runSnapshot({
+  const { snapshot, changes, html, firstRun } = await runSnapshot({
     site,
     rivals,
     branding,
@@ -55,7 +55,7 @@ async function main() {
     const w = c.website;
     console.log(`${c.host.padEnd(32)} ${w.ok ? `${w.products.length} products (${w.productSource}), ${w.promos.length} promos` : `failed: ${w.error}`}`);
   }
-  console.log(`${changes.length} changes since last run. Report: ${file} (${((Date.now() - started) / 1000).toFixed(1)}s)`);
+  console.log(`${firstRun ? "First snapshot, nothing to compare yet." : `${changes.length} changes since last run.`} Report: ${file} (${((Date.now() - started) / 1000).toFixed(1)}s)`);
 }
 
 main().catch((e) => {

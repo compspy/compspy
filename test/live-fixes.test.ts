@@ -69,3 +69,33 @@ describe("names and first runs", () => {
     expect(a.map((x) => x.text).join()).not.toMatch(/не са променили/);
   });
 });
+
+import { packSize, samePack, matchPrices } from "../src/compare.js";
+import { isNoise, pickSample } from "../src/collect/website.js";
+
+describe("second live run", () => {
+  it("reads pack sizes and refuses 1 kg vs 5 kg pairs", () => {
+    expect(packSize("ELIA ESPRESSO VENDING CREMA 5 КГ | 5 × 1 КГ").get("g")).toBe(5000);
+    expect(packSize("Кафе капсули Elia Suprema 50 бр.").get("pcs")).toBe(50);
+    expect(samePack("Кафе Elia Espresso Vending Crema – 1 кг.", "ELIA ESPRESSO VENDING CREMA 5 КГ | 5 × 1 КГ")).toBe(false);
+    expect(samePack("Elia Crema 1 кг", "Elia Crema 1000 г")).toBe(true);
+    expect(samePack("Elia Crema", "Elia Crema 1 кг")).toBe(true);
+    const c = (host: string, name: string, price: number) => ({ host, name: host, role: "rival" as const,
+      website: { url: "", fetchedAt: "", ok: true, headings: [], promos: [], productSource: "woocommerce" as const, products: [{ id: name, name, price }] } });
+    expect(matchPrices(c("me.bg", "Кафе Elia Espresso Vending Crema – 1 кг.", 13.65), [c("r.bg", "ELIA ESPRESSO VENDING CREMA 5 КГ | 5 × 1 КГ", 61.36)])).toEqual([]);
+  });
+  it("treats badges and menu labels as noise", () => {
+    for (const t of ["-9% Последни бройки", "-8% Най-продаван", "Промоции", "Виж офертите", "Промо цена"]) expect(isNoise(t), t).toBe(true);
+    for (const t of ["БЕЗПЛАТНА ДОСТАВКА", "Черен петък", "-15% на всички ботуши до неделя", "Безплатна доставка над 50 €"]) expect(isNoise(t), t).toBe(false);
+  });
+  it("samples newest sitemap pages, or spreads evenly without dates", () => {
+    expect(pickSample([{ url: "a", lastmod: "2019-01-01" }, { url: "b", lastmod: "2026-11-01" }, { url: "c" }], 1)).toEqual(["b"]);
+    expect(pickSample(["a", "b", "c", "d"].map((url) => ({ url })), 2)).toEqual(["a", "c"]);
+  });
+  it("puts a space between child elements in promo text", () => {
+    expect(parseHomepage(`<body><div><span>Супер</span><b>оферта</b> за кафе</div></body>`).promos).toContain("Супер оферта за кафе");
+  });
+  it("follows http:// and www. product links on the same site", () => {
+    expect(productLinks(`<a href="http://www.bookpoint.bg/?cid=3&pid=7">x</a>`, "https://bookpoint.bg/")).toEqual(["https://www.bookpoint.bg/?cid=3&pid=7"]);
+  });
+});

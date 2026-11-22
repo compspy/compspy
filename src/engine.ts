@@ -20,6 +20,8 @@ export interface RunResult {
   snapshot: Snapshot;
   changes: Change[];
   html: string;
+  /** No rival had an earlier snapshot. */
+  firstRun: boolean;
 }
 
 async function collectCompany(input: string, role: CompanySnapshot["role"], opts: WebsiteOptions): Promise<CompanySnapshot> {
@@ -80,5 +82,5 @@ export async function runSnapshot(opts: RunOptions): Promise<RunResult> {
   });
 
   await store.save(snapshot);
-  return { snapshot, changes, html };
+  return { snapshot, changes, html, firstRun: !since };
 }

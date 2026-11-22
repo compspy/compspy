@@ -96,7 +96,7 @@ export function renderReport(r: ReportInput): string {
   const matchRows = r.matches
     .slice(0, 10)
     .map(
-      (m) => `<tr><td>${esc(m.name)}</td><td class="num">${money(m.ownPrice)}</td><td>${esc(hostName(r.rivals, m.rivalHost))}</td><td class="num">${money(m.rivalPrice)}</td><td class="num ${m.pct > 0 ? "bad" : "good"}">${signedPct(m.pct)}</td></tr>`,
+      (m) => `<tr><td>${esc(m.name)}</td><td class="num">${money(m.ownPrice)}</td><td>${esc(hostName(r.rivals, m.rivalHost))}<div class="rival-product">${m.rivalUrl ? `<a href="${esc(m.rivalUrl)}">${esc(m.rivalName)}</a>` : esc(m.rivalName)}</div></td><td class="num">${money(m.rivalPrice)}</td><td class="num ${m.pct > 0 ? "bad" : "good"}">${signedPct(m.pct)}</td></tr>`,
     )
     .join("");
 
@@ -152,6 +152,7 @@ dl { margin: 0; display: grid; grid-template-columns: auto; gap: 0; }
 dt { color: var(--muted); font-size: 12px; } dd { margin: 0 0 6px; }
 .promos span { display: inline-block; background: var(--accent); color: var(--ink); font-size: 12px; padding: 2px 8px; border-radius: 10px; margin: 4px 4px 0 0; }
 .muted { color: var(--muted); }
+.rival-product { font-size: 12px; color: var(--muted); } .rival-product a { color: inherit; }
 .table-wrap { overflow-x: auto; }
 footer { margin-top: 36px; padding-top: 12px; border-top: 1px solid #cfd8d5; color: var(--muted); font-size: 12px; }
 @media print { body { background: #fff; } .page { padding: 0; } .card, ol.actions li, table { break-inside: avoid; } }

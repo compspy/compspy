@@ -18,6 +18,32 @@ const BADGE_RE = /^[-–]?\s?\d{1,2}\s?%$/;
 /** Text with a price in it is a product card or listing, not a campaign message. */
 const HAS_PRICE_RE = /\d+[.,]\d{2}\s?(€|лв|bgn|eur)/i;
 
+/** Words that make a short label a real offer rather than a menu item. */
+const STRONG_PROMO_RE = /безплатна доставка|черен петък|black\s?friday|cyber|киберпонеделник|подарък/i;
+
+/**
+ * Badges ("-9% Последни бройки"), product cards (with a price) and menu labels ("Промоции", "Виж офертите")
+ * show up on every shop all the time; they say nothing about a campaign.
+ */
+export function isNoise(t: string): boolean {
+  if (BADGE_RE.test(t) || HAS_PRICE_RE.test(t)) return true;
+  // "-8% Най-продаван": a badge followed by a short label.
+  const badge = t.match(/^[-–]\s?\d{1,2}\s?%\s*(.*)$/);
+  // A campaign says what it covers ("-20% на всички ботуши", "-15% до неделя"); a badge doesn't.
+  if (badge && !STRONG_PROMO_RE.test(badge[1]) && !/(^|\s)(на|за|до|при|върху|всички|целия)(\s|$)/i.test(badge[1])) return true;
+  const words = t.split(/\s+/).length;
+  return words <= 3 && !/\d/.test(t) && !STRONG_PROMO_RE.test(t);
+}
+
+/** Element text with a space between child elements, so "Онлайн цена" + "Най-продаван" don't run together. */
+function spacedText($: cheerio.CheerioAPI, el: Parameters<cheerio.CheerioAPI>[0]): string {
+  return $(el)
+    .contents()
+    .map((_, c) => (c.type === "text" ? c.data : spacedText($, c)))
+    .get()
+    .join(" ");
+}
+
 /** Bulgaria joined the euro on 1 January 2026 at this fixed rate. */
 export const BGN_PER_EUR = 1.95583;
 
@@ -50,7 +76,7 @@ export async function collectWebsite(site: URL, opts: WebsiteOptions = {}): Prom
   Object.assign(snap, parseHomepage(html));
 
   const origin = new URL(snap.url).origin;
-  const pages = opts.maxFeedPages ?? 10;
+  const pages = opts.maxFeedPages ?? 20;
   const found =
     (await shopifyProducts(origin, Math.ceil(pages / 2))) ?? (await wooProducts(origin, pages)) ?? (await jsonLdProducts(origin, html, opts));
   if (found) {
@@ -109,8 +135,8 @@ export function parseHomepage(
   $("body *").each((_, el) => {
     const node = $(el);
     if (node.children().length > 3) return; // only leaf-ish elements
-    const t = clean(node.text());
-    if (t.length >= 4 && t.length <= 120 && PROMO_RE.test(t) && !BADGE_RE.test(t) && !HAS_PRICE_RE.test(t)) promos.push(t);
+    const t = clean(spacedText($, el));
+    if (t.length >= 4 && t.length <= 120 && PROMO_RE.test(t) && !isNoise(t)) promos.push(t);
   });
   // Prefer the shortest distinct phrases; drop ones that contain another kept phrase.
   const kept: string[] = [];
@@ -204,17 +230,18 @@ async function jsonLdProducts(
   homepageHtml: string,
   opts: WebsiteOptions,
 ): Promise<{ source: ProductSource; products: Product[] } | undefined> {
-  const products = extractJsonLdProducts(homepageHtml, origin);
+  // Homepage JSON-LD products, minus the shop describing itself as a product.
+  const products = extractJsonLdProducts(homepageHtml, origin).filter((p) => !p.url || new URL(p.url).pathname.length > 1);
   const robots = await loadRobots(origin);
-  let candidates = await productUrlsFromSitemaps(origin, robots.sitemaps);
+  let found = await productUrlsFromSitemaps(origin, robots.sitemaps);
   // No sitemap: fall back to product links on the homepage.
-  if (!candidates.length) candidates = productLinks(homepageHtml, origin);
-  const urls = candidates
+  if (!found.length) found = productLinks(homepageHtml, origin).map((url) => ({ url }));
+  const candidates = found
     .filter((u) => {
-      const x = new URL(u);
+      const x = new URL(u.url);
       return robots.allowed(x.pathname + x.search);
-    })
-    .slice(0, opts.maxProductPages ?? 40);
+    });
+  const urls = pickSample(candidates, opts.maxProductPages ?? 40);
   // Respect Crawl-delay (capped at 10 s) by fetching one page at a time.
   const delayMs = Math.min(robots.crawlDelay ?? 0, 10) * 1000;
   const pages = await mapLimit(urls, delayMs ? 1 : (opts.concurrency ?? 3), async (u) => {
@@ -378,24 +405,44 @@ const PRODUCT_URL_RE = /\/(product|products|produkt|produkti|p)\/|[-_/]p[-_]?\d+
 /** Same-site links on a page that look like product pages. */
 export function productLinks(html: string, base: string): string[] {
   const $ = cheerio.load(html);
-  const origin = new URL(base).origin;
   const out: string[] = [];
   $("a[href]").each((_, el) => {
     const u = safeUrl($(el).attr("href")!, base);
-    if (u && u.startsWith(origin) && PRODUCT_URL_RE.test(u)) out.push(u.replace(/#.*$/, ""));
+    // Same site even if the link says http:// or www.
+    if (u && sameSite(u, base) && PRODUCT_URL_RE.test(u)) out.push(u.replace(/#.*$/, "").replace(/^http:/, "https:"));
   });
   return uniq(out);
 }
 
-async function productUrlsFromSitemaps(origin: string, fromRobots: string[]): Promise<string[]> {
+const sameSite = (a: string, b: string) => new URL(a).hostname.replace(/^www\./, "") === new URL(b).hostname.replace(/^www\./, "");
+
+export interface SitemapEntry {
+  url: string;
+  lastmod?: string;
+}
+
+/**
+ * Choose which product pages to open. Sitemaps often start with old, discontinued products,
+ * so take the most recently changed ones, or spread evenly across the list when there are no dates.
+ */
+export function pickSample<T extends SitemapEntry>(entries: T[], n: number): string[] {
+  if (entries.length <= n) return entries.map((e) => e.url);
+  if (entries.some((e) => e.lastmod)) {
+    return [...entries].sort((a, b) => (b.lastmod ?? "").localeCompare(a.lastmod ?? "")).slice(0, n).map((e) => e.url);
+  }
+  const step = entries.length / n;
+  return Array.from({ length: n }, (_, i) => entries[Math.floor(i * step)].url);
+}
+
+async function productUrlsFromSitemaps(origin: string, fromRobots: string[]): Promise<SitemapEntry[]> {
   // Product sitemaps first, wherever they are listed.
   const byProduct = (a: string, b: string) => Number(/product/i.test(b)) - Number(/product/i.test(a));
   const queue = fromRobots.length ? [...fromRobots].sort(byProduct) : [`${origin}/sitemap.xml`, `${origin}/sitemap_index.xml`];
   const seen = new Set<string>();
-  const productSitemapUrls: string[] = [];
-  const otherUrls: string[] = [];
+  const productSitemapUrls: SitemapEntry[] = [];
+  const otherUrls: SitemapEntry[] = [];
   let fetched = 0;
-  while (queue.length && fetched < 15 && productSitemapUrls.length < 1000) {
+  while (queue.length && fetched < 15 && productSitemapUrls.length < 20000) {
     const sm = queue.shift()!;
     if (seen.has(sm)) continue;
     seen.add(sm);
@@ -408,20 +455,27 @@ async function productUrlsFromSitemaps(origin: string, fromRobots: string[]): Pr
     } catch {
       continue;
     }
-    const { sitemaps, urls } = parseSitemap(xml);
+    const { sitemaps, entries: urls } = parseSitemap(xml);
     // Visit product sitemaps first.
     queue.unshift(...sitemaps.filter((s) => /product/i.test(s)));
     queue.push(...sitemaps.filter((s) => !/product/i.test(s)));
     (/product/i.test(sm) ? productSitemapUrls : otherUrls).push(...urls);
   }
-  return uniq([...productSitemapUrls, ...otherUrls.filter((u) => PRODUCT_URL_RE.test(u))]);
+  const all = [...productSitemapUrls, ...otherUrls.filter((u) => PRODUCT_URL_RE.test(u.url))];
+  const seenUrl = new Set<string>();
+  return all.filter((e) => !seenUrl.has(e.url) && seenUrl.add(e.url));
 }
 
-export function parseSitemap(xml: string): { sitemaps: string[]; urls: string[] } {
+export function parseSitemap(xml: string): { sitemaps: string[]; urls: string[]; entries: SitemapEntry[] } {
   const $ = cheerio.load(xml, { xml: true });
+  const entries = $("url")
+    .map((_, el) => ({ url: $(el).children("loc").text().trim(), lastmod: $(el).children("lastmod").text().trim() || undefined }))
+    .get()
+    .filter((e) => e.url);
   return {
     sitemaps: $("sitemap > loc").map((_, el) => $(el).text().trim()).get(),
-    urls: $("url > loc").map((_, el) => $(el).text().trim()).get(),
+    urls: entries.map((e) => e.url),
+    entries,
   };
 }
 
