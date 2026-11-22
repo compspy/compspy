@@ -1,15 +1,21 @@
 // Cloudflare Pages Function: POST /api/free-check
 //
-// Free on Cloudflare's plan: Pages Functions (100,000 requests a day), KV and Turnstile.
+// Free: Cloudflare Pages Functions (100,000 requests a day), KV and Turnstile, plus Resend (3,000 emails a month).
 // Needs, in the Pages project settings (never in the repo):
 //   - KV namespace bound as LEADS
 //   - secret TURNSTILE_SECRET (the public site key goes in public/index.html, meta turnstile-sitekey)
-// Until both are set it answers 503 and the page says the form is not live yet.
+//   - secret RESEND_API_KEY and variable MAIL_FROM, e.g. "CompSpy <proverka@your-domain.bg>"
+//     (optional: MAIL_REPLY_TO, and NOTIFY_EMAIL to hear about each confirmed request)
+// Until all of these are set it answers 503 and the page says the form is not live yet.
 //
-// Not done yet: the confirmation email. Leads are stored as "unconfirmed" and nothing is sent.
-// Sending needs an email provider, which is a new service, so it waits for Ross's go-ahead.
+// A request is kept for 48 hours as "unconfirmed" and a confirmation link is emailed.
+// The link opens confirm.html, whose button calls /api/confirm (see confirm.js). Unconfirmed
+// requests expire on their own, so nobody can block a company's free check by typing its EIK.
 
 import { validateLead } from '../../public/shared/free-check.js';
+import { sendEmail, confirmationEmail } from '../../lib/mail.js';
+
+export const PENDING_TTL = 48 * 3600;
 
 const CONSENT_VERSION = '2026-11-22';
 const TURNSTILE_VERIFY = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
@@ -36,7 +42,7 @@ async function verifyTurnstile(token, secret, ip, fetchImpl) {
 }
 
 export async function handleFreeCheck(request, env, fetchImpl = fetch) {
-  if (!env.LEADS || !env.TURNSTILE_SECRET) return json(503, { error: 'not_configured' });
+  if (!env.LEADS || !env.TURNSTILE_SECRET || !env.RESEND_API_KEY || !env.MAIL_FROM) return json(503, { error: 'not_configured' });
 
   // Only accept posts from this site's own pages.
   const origin = request.headers.get('origin');
@@ -76,10 +82,26 @@ export async function handleFreeCheck(request, env, fetchImpl = fetch) {
     consentVersion: CONSENT_VERSION,
     lang: body.lang === 'en' ? 'en' : 'bg',
   };
-  await env.LEADS.put(`lead:${id}`, JSON.stringify(record));
-  await Promise.all([env.LEADS.put(eikKey, id), env.LEADS.put(siteKey, id)]);
+  const token = crypto.randomUUID().replace(/-/g, '') + crypto.randomUUID().replace(/-/g, '');
+  const ttl = { expirationTtl: PENDING_TTL };
+  await Promise.all([
+    env.LEADS.put(`lead:${id}`, JSON.stringify(record), ttl),
+    env.LEADS.put(eikKey, id, ttl),
+    env.LEADS.put(siteKey, id, ttl),
+    env.LEADS.put(`token:${token}`, id, ttl),
+  ]);
 
-  return json(200, { status: 'received', emailConfirmation: false });
+  const link = `${new URL(request.url).origin}/confirm.html?t=${token}&lang=${record.lang}`;
+  try {
+    await sendEmail(env, confirmationEmail(record, link), fetchImpl);
+  } catch (e) {
+    console.error('confirmation email failed', e.message);
+    // Undo, so the person can simply try again.
+    await Promise.all([`lead:${id}`, eikKey, siteKey, `token:${token}`].map((k) => env.LEADS.delete(k)));
+    return json(502, { error: 'email' });
+  }
+
+  return json(200, { status: 'received', emailConfirmation: true });
 }
 
 export const onRequestPost = ({ request, env }) => handleFreeCheck(request, env);

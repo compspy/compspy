@@ -144,6 +144,7 @@ form.addEventListener('submit', async (e) => {
       show('invalid');
     } else if (res.status === 409) show('duplicate');
     else if (res.status === 403 && body.error === 'turnstile') show('turnstile');
+    // 502: the confirmation email could not be sent; nothing was kept, so they can retry.
     // 404/405: static hosting without the function. 503: function without KV/Turnstile set up.
     else if ([404, 405, 501, 503].includes(res.status)) show('not_live');
     else show('error');

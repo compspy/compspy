@@ -31,6 +31,18 @@ Storage keeps only what's needed: the latest crawl of each site and a log of cha
 
 `.github/workflows/snapshots.yml` runs `watch.json` every morning at 07:00 Sofia time on GitHub Actions (about 2-5 minutes a day, inside the free allowance). Add `META_ACCESS_TOKEN` and `GOOGLE_PLACES_API_KEY` as repository secrets to include ads and reviews. Reports are attached to each run for download.
 
+## Emailing reports (Resend)
+
+Optional, free (3,000 emails a month, 100 a day, no card). Needs a domain verified in Resend; the steps and DNS records are in [site/README.md](site/README.md#switching-the-form-on).
+
+Put `RESEND_API_KEY` and `MAIL_FROM` in `.env` (or as GitHub secret and variable for the daily run). Then:
+
+```sh
+npm run snapshot -- yourshop.bg --rivals rival1.bg --pdf --email owner@yourshop.bg
+```
+
+In `watch.json`, give a job an `"email"` and the daily run sends it its report. The PDF is attached when `--pdf` worked, otherwise the HTML file. For a job with an agency `brand`, the sender name and the text use the agency's name instead of CompSpy (the address is still yours, so for full white-label send it to the agency, who forwards it). Without the key the report is still saved and the run only warns.
+
 ## Facebook and Instagram ads (Meta Ad Library)
 
 Optional, free. Without it the report simply leaves ads out.

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="bg" data-lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Потвърждение · CompSpy</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0F2530">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="legal confirm">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 32 32">
+    <path d="M16 5 A11 11 0 1 0 27 16" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/>
+    <circle cx="16" cy="16" r="3.4" fill="currentColor"/>
+    <path d="M20.5 12.5 L24 4.5 L28.5 12.5 Z" fill="#F2BF3A" stroke="#F2BF3A" stroke-width="1.2" stroke-linejoin="round"/>
+  </symbol>
+</svg>
+<nav class="nav" aria-label="Main"><div class="wrap">
+  <a class="logo" href="./" aria-label="CompSpy"><svg width="30" height="30" aria-hidden="true"><use href="#mark"/></svg><span class="word">comp<span>spy</span></span></a>
+  <div class="right">
+    <div class="seg" role="group" aria-label="Език / Language">
+      <button type="button" data-lang="bg" aria-pressed="true" lang="bg">БГ</button>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+    </div>
+  </div>
+</div></nav>
+
+<main><div class="wrap">
+  <p class="eyebrow"><span class="bg">Безплатна проверка</span><span class="en">Free check</span></p>
+  <div data-step="ask">
+    <h1><span class="bg">Потвърдете заявката си</span><span class="en">Confirm your request</span></h1>
+    <p><span class="bg">Натиснете бутона, за да потвърдите, че заявката е от вас.</span><span class="en">Press the button to confirm the request is yours.</span></p>
+    <p style="margin-top:20px"><button class="btn" type="button" id="confirm-btn"><span class="bg">Потвърждавам</span><span class="en">Confirm</span></button></p>
+  </div>
+  <div data-step="done" hidden>
+    <h1><span class="bg">Готово, благодарим!</span><span class="en">Done, thank you!</span></h1>
+    <p><span class="bg">Заявката е потвърдена. Ще получите доклада за конкурентите на <b class="site"></b> по имейл.</span><span class="en">Your request is confirmed. You’ll get the competitor report for <b class="site"></b> by email.</span></p>
+  </div>
+  <div data-step="expired" hidden>
+    <h1><span class="bg">Линкът е изтекъл</span><span class="en">This link has expired</span></h1>
+    <p><span class="bg">Линкът важи 48 часа и може да се използва веднъж. Изпратете заявката отново от началната страница.</span><span class="en">Links work for 48 hours and only once. Send the request again from the home page.</span></p>
+    <p style="margin-top:20px"><a class="btn" href="./#start"><span class="bg">Към формата</span><span class="en">Go to the form</span></a></p>
+  </div>
+  <div data-step="error" hidden>
+    <h1><span class="bg">Нещо се обърка</span><span class="en">Something went wrong</span></h1>
+    <p><span class="bg">Опитайте отново след малко.</span><span class="en">Please try again shortly.</span></p>
+  </div>
+</div></main>
+
+<footer class="site"><div class="wrap">
+  <a class="logo" href="./"><svg width="22" height="22" aria-hidden="true"><use href="#mark"/></svg><span class="word" style="font-size:.95rem">comp<span>spy</span></span></a>
+  <span><span class="bg">Бургас, България · Само публични данни</span><span class="en">Burgas, Bulgaria · Public data only</span></span>
+</div></footer>
+
+<script src="lang.js"></script>
+<script src="confirm.js"></script>
+</body>
+</html>
