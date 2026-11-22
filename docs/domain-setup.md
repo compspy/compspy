@@ -67,7 +67,7 @@ The free plan pauses a project after a week with no requests at all. A paused pr
 1. Sign in to dash.cloudflare.com (free account; nothing about the domain moves there).
 2. **Turnstile**, **Add widget**. Name `CompSpy form`. Hostnames: `compspy.com` (add `compspy.vercel.app` too if you want to test there). Mode: **Managed**. Create.
 3. Copy the **Site key** (public, fine to share) and the **Secret key** (never share).
-4. The site key goes in `site/public/index.html`, in `<meta name="turnstile-sitekey" content="">`. Send it to Claude, or edit it on GitHub yourself.
+4. The site key goes in `site/public/index.html`, in `<meta name="turnstile-sitekey" content="...">` (set 22 Nov 2026).
 
 ## Step 5. Email sending with Resend
 
