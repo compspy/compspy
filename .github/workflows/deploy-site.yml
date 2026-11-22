@@ -20,7 +20,7 @@ jobs:
     # Forks get no secrets, so skip them instead of failing.
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
     permissions:
       contents: read
       pull-requests: write
@@ -46,14 +46,15 @@ jobs:
         if: env.SKIP != '1'
         id: deploy
         run: |
+          # --no-wait: the upload is the deploy; waiting for Vercel to report "ready" hung the first run.
           npm install --global vercel@65.11.0
           vercel pull --yes --environment="$TARGET" --token="$VERCEL_TOKEN"
           if [ "$TARGET" = production ]; then
             vercel build --prod --token="$VERCEL_TOKEN"
-            url=$(vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN")
+            url=$(vercel deploy --prebuilt --prod --no-wait --token="$VERCEL_TOKEN")
           else
             vercel build --token="$VERCEL_TOKEN"
-            url=$(vercel deploy --prebuilt --token="$VERCEL_TOKEN")
+            url=$(vercel deploy --prebuilt --no-wait --token="$VERCEL_TOKEN")
           fi
           echo "url=$url" >> "$GITHUB_OUTPUT"
           echo "Deployed ($TARGET): $url" >> "$GITHUB_STEP_SUMMARY"
