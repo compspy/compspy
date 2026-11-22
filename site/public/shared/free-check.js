@@ -75,6 +75,8 @@ export function validateLead(input) {
   const consent = input?.consent === true || input?.consent === 'on' || input?.consent === 'true';
   const optin = input?.optin === true || input?.optin === 'on' || input?.optin === 'true';
   const rivals = parseRivals(input?.rivals, site);
+  const refRaw = String(input?.referrer ?? '').trim();
+  const referrer = refRaw ? normalizeSite(refRaw) : '';
 
   if (name.length < 2) errors.push('name');
   if (company.length < 2) errors.push('company');
@@ -83,8 +85,32 @@ export function validateLead(input) {
   if (!EMAIL.test(email)) errors.push('email');
   if (!phone) errors.push('phone');
   if (!rivals || rivals.length < 1 || rivals.length > MAX_RIVALS) errors.push('rivals');
+  if (refRaw && (!referrer || referrer === site)) errors.push('referrer');
   if (!consent) errors.push('consent');
 
   if (errors.length) return { ok: false, errors };
-  return { ok: true, lead: { type, name, company, eik, site, rivals, email, phone, consent, optin } };
+  return { ok: true, lead: { type, name, company, eik, site, rivals, referrer, email, phone, consent, optin } };
+}
+
+// The Agency Custom contact form. Returns { ok: true, request } or { ok: false, errors }.
+export const CLIENT_RANGES = ['11-25', '26-50', '50+'];
+export function validateContact(input) {
+  const errors = [];
+  const name = clean(input?.name, 120);
+  const agency = clean(input?.agency, 160);
+  const email = clean(input?.email, 200).toLowerCase();
+  const phoneRaw = String(input?.phone ?? '').trim();
+  const phone = phoneRaw ? normalizePhone(phoneRaw) : '';
+  const clients = CLIENT_RANGES.includes(input?.clients) ? input.clients : '';
+  const needs = String(input?.needs ?? '').trim().slice(0, 2000);
+  const consent = input?.consent === true || input?.consent === 'on' || input?.consent === 'true';
+  if (name.length < 2) errors.push('name');
+  if (agency.length < 2) errors.push('agency');
+  if (!EMAIL.test(email)) errors.push('email');
+  if (phoneRaw && !phone) errors.push('phone');
+  if (!clients) errors.push('clients');
+  if (needs.length < 5) errors.push('needs');
+  if (!consent) errors.push('consent');
+  if (errors.length) return { ok: false, errors };
+  return { ok: true, request: { name, agency, email, phone, clients, needs } };
 }

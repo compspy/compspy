@@ -1,6 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
 // @ts-ignore plain JS module shared with the browser
-import { isValidEik, normalizeSite, normalizePhone, validateLead, parseRivals } from '../site/public/shared/free-check.js';
+import { isValidEik, normalizeSite, normalizePhone, validateLead, parseRivals, validateContact } from '../site/public/shared/free-check.js';
+// @ts-ignore plain JS form backend
+import { handleContact } from '../site/lib/contact-handler.js';
 // @ts-ignore plain JS form backend
 import { handleFreeCheck } from '../site/lib/free-check-handler.js';
 // @ts-ignore plain JS form backend
@@ -306,5 +308,44 @@ describe('Supabase store', () => {
     expect(envFrom({ SUPABASE_URL: 'u' }).LEADS).toBeUndefined();
     expect(envFrom({ SUPABASE_URL: 'u', SUPABASE_SECRET_KEY: 'k' }).LEADS).toBeDefined();
     expect(envFrom({ SUPABASE_URL: 'u', SUPABASE_SERVICE_ROLE_KEY: 'k' }).LEADS).toBeDefined();
+  });
+});
+
+describe('referrer field', () => {
+  it('is optional, must be a site, and not your own', () => {
+    expect(validateLead(good).lead.referrer).toBe('');
+    expect(validateLead({ ...good, referrer: 'https://www.Friend.bg/' }).lead.referrer).toBe('friend.bg');
+    expect(validateLead({ ...good, referrer: 'not a site' }).errors).toEqual(['referrer']);
+    expect(validateLead({ ...good, referrer: 'primer.bg' }).errors).toEqual(['referrer']);
+  });
+
+  it('is stored and shown in the new-request email', async () => {
+    const env = envWith(mem(), { NOTIFY_EMAIL: 'ross@example.com' });
+    const n = net();
+    await handleFreeCheck(req({ ...good, referrer: 'friend.bg', turnstile: 't' }), env, n.fetchImpl);
+    expect([...env.LEADS.rows.values()][0].referrer).toBe('friend.bg');
+    await handleConfirm(req({ token: tokenFrom(n.sent[0]) }, ORIGIN, '/api/confirm'), env, n.fetchImpl);
+    expect(n.sent[1].text).toContain('Referred by: friend.bg');
+  });
+});
+
+describe('Agency Custom contact form', () => {
+  const ok = { name: 'Мария', agency: 'Агенция А', email: 'M@Agency.bg', phone: '', clients: '26-50', needs: 'Около 30 клиента, седмични доклади.', consent: true };
+
+  it('validates the fields', () => {
+    expect(validateContact(ok)).toMatchObject({ ok: true, request: { email: 'm@agency.bg', phone: '', clients: '26-50' } });
+    expect(validateContact({ ...ok, clients: '5', needs: '', consent: false, phone: 'abc' }).errors).toEqual(['phone', 'clients', 'needs', 'consent']);
+  });
+
+  it('emails the request to the owner, with replies going to the agency', async () => {
+    const env = { TURNSTILE_SECRET: 's', RESEND_API_KEY: 'k', MAIL_FROM: 'compspy <proverka@compspy.bg>', NOTIFY_EMAIL: 'ross@example.com' };
+    const n = net();
+    const res = await handleContact(req({ ...ok, turnstile: 't' }, ORIGIN, '/api/contact'), env, n.fetchImpl);
+    expect(res.status).toBe(200);
+    expect(n.sent[0]).toMatchObject({ to: ['ross@example.com'], reply_to: 'm@agency.bg' });
+    expect(n.sent[0].subject).toBe('Agency Custom request: Агенция А (26-50 clients)');
+    expect((await handleContact(req({ ...ok, turnstile: 't' }, ORIGIN, '/api/contact'), env, net(false).fetchImpl)).status).toBe(403);
+    expect((await handleContact(req({ ...ok, email: 'x' }, ORIGIN, '/api/contact'), env, n.fetchImpl)).status).toBe(400);
+    expect((await handleContact(req(ok, ORIGIN, '/api/contact'), { ...env, NOTIFY_EMAIL: '' }, n.fetchImpl)).status).toBe(503);
   });
 });
