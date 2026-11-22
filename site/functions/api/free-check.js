@@ -4,7 +4,7 @@
 // Needs, in the Pages project settings (never in the repo):
 //   - KV namespace bound as LEADS
 //   - secret TURNSTILE_SECRET (the public site key goes in public/index.html, meta turnstile-sitekey)
-//   - secret RESEND_API_KEY and variable MAIL_FROM, e.g. "CompSpy <proverka@your-domain.bg>"
+//   - secret RESEND_API_KEY and variable MAIL_FROM, e.g. "CompSpy <proverka@mail.compspy.com>"
 //     (optional: MAIL_REPLY_TO, and NOTIFY_EMAIL to hear about each confirmed request)
 // Until all of these are set it answers 503 and the page says the form is not live yet.
 //

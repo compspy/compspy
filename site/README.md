@@ -36,6 +36,8 @@ GitHub Pages would also work for the page alone, but the form would stay switche
 
 ## Switching the form on
 
+For compspy.com, follow [docs/domain-setup.md](../docs/domain-setup.md): it covers Hostinger, Cloudflare, Resend DNS records and these settings in order. The steps below are the generic version.
+
 All on free plans. Until every step is done the form answers "not switched on yet" and stores nothing.
 
 **0. A domain (needed first, the only thing that costs money).** Email can only go out from a domain you own and have verified, and the site will want one anyway. A `.bg` costs roughly €20-30 a year, a `.com` roughly €10-15. Easiest is to buy it at Cloudflare Registrar (at cost) or move its DNS to Cloudflare, so the Pages site and the email records live in one place. Without a domain, Resend only lets you send test emails to your own Resend login address.
@@ -44,7 +46,7 @@ All on free plans. Until every step is done the form answers "not switched on ye
 2. **Storage:** Workers & Pages, KV, create a namespace (e.g. `compspy-leads`). In the Pages project, Settings, Bindings, add a KV binding named `LEADS` pointing to it.
 3. **Email (Resend, free: 3,000 emails a month, 100 a day, no card):**
    1. Sign up at resend.com.
-   2. Domains, Add Domain. Use a subdomain such as `mail.your-domain.bg` (keeps your main domain's email reputation separate) and choose the **EU (Ireland)** region.
+   2. Domains, Add Domain. Use `mail.compspy.com` (keeps your main domain's email reputation separate) and choose the **EU (Ireland)** region.
    3. Resend shows the DNS records to add. Copy them exactly from that screen into your DNS (Cloudflare: DNS, Records; Resend can also add them for you if the domain is on Cloudflare). They are:
       - **DKIM:** a TXT record named `resend._domainkey` (on your subdomain) with a long public key.
       - **SPF:** a TXT record on `send.` plus your subdomain, value like `v=spf1 include:amazonses.com ~all`.
@@ -52,7 +54,7 @@ All on free plans. Until every step is done the form answers "not switched on ye
       - **DMARC (recommended, add yourself):** a TXT record named `_dmarc` on your main domain, value `v=DMARC1; p=none;` to start.
    4. Press Verify. It usually takes minutes, up to a few hours.
    5. API Keys, Create API Key with "Sending access" only. In the Pages project add it as secret `RESEND_API_KEY`.
-   6. In the Pages project add variables `MAIL_FROM` (e.g. `CompSpy <proverka@mail.your-domain.bg>`), and optionally `MAIL_REPLY_TO` (where replies go) and `NOTIFY_EMAIL` (you get an email for each confirmed request).
+   6. In the Pages project add variables `MAIL_FROM` (`CompSpy <proverka@mail.compspy.com>`), and optionally `MAIL_REPLY_TO` (where replies go) and `NOTIFY_EMAIL` (you get an email for each confirmed request).
    7. For emailed reports, add the same `RESEND_API_KEY` as a GitHub repository secret and `MAIL_FROM` (and optional `MAIL_REPLY_TO`) as repository variables (Settings, Secrets and variables, Actions).
 
 Never commit any of the secrets.
