@@ -1,0 +1,6 @@
+{
+  "jobs": [
+    { "site": "cafeshop.bg", "rivals": ["mrcoffee.bg", "kafeto.bg"] },
+    { "site": "clientshop.bg", "rivals": ["mrcoffee.bg", "dabov.coffee"], "brand": "examples/agency-brand.json", "city": "Бургас" }
+  ]
+}

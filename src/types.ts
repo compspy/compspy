@@ -1,0 +1,152 @@
+/** One product as seen on a rival's site at a point in time. */
+export interface Product {
+  /** Stable key: canonical product URL, or SKU when there is no URL. */
+  id: string;
+  name: string;
+  url?: string;
+  /** Current selling price. */
+  price?: number;
+  /** Regular price when the product is on sale. */
+  regularPrice?: number;
+  currency?: string;
+  inStock?: boolean;
+}
+
+/** How products were found, so reports can say how complete the data is. */
+export type ProductSource = "shopify" | "woocommerce" | "jsonld" | "none";
+
+export interface WebsiteSnapshot {
+  url: string;
+  fetchedAt: string;
+  ok: boolean;
+  error?: string;
+  title?: string;
+  /** og:site_name, the shop's own name when it sets one. */
+  siteName?: string;
+  description?: string;
+  headings: string[];
+  /** Short promo phrases seen on the homepage (sales, discounts, free shipping). */
+  promos: string[];
+  /** Hash of the visible homepage text, to detect any change at all. */
+  textHash?: string;
+  productSource: ProductSource;
+  products: Product[];
+}
+
+/** Everything collected about one business in one run. */
+export interface CompanySnapshot {
+  host: string;
+  /** Display name: page title or host. */
+  name: string;
+  role: "self" | "rival";
+  website: WebsiteSnapshot;
+  ads?: AdsSnapshot;
+  reviews?: ReviewsSnapshot;
+}
+
+export interface Review {
+  /** Google's review resource name, used to spot new reviews between runs. */
+  id: string;
+  rating: number;
+  /** Review text and author are shown in the current report only and are not saved between runs. */
+  text?: string;
+  author?: string;
+  publishedAt?: string;
+}
+
+export interface ReviewsSnapshot {
+  status: "ok" | "skipped" | "not_found" | "error";
+  error?: string;
+  fetchedAt: string;
+  placeId?: string;
+  placeName?: string;
+  address?: string;
+  mapsUrl?: string;
+  rating?: number;
+  count?: number;
+  /** Up to 5 reviews Google returns (newest first). */
+  recent: Review[];
+}
+
+/** One ad from the Meta Ad Library (Facebook, Instagram, Messenger, Audience Network). */
+export interface Ad {
+  id: string;
+  pageName: string;
+  /** Day the ad started running, YYYY-MM-DD. */
+  startedAt?: string;
+  text?: string;
+  title?: string;
+  /** Domain or caption shown under the ad, e.g. "shoes.bg". */
+  caption?: string;
+  platforms: string[];
+  /** Public Ad Library link (never the API's snapshot link, which carries our token). */
+  libraryUrl: string;
+}
+
+export interface AdsSnapshot {
+  /** "skipped" when no token is set up, so reports can say ads were not checked. */
+  status: "ok" | "skipped" | "error";
+  error?: string;
+  fetchedAt: string;
+  /** Facebook pages the ads were matched to. */
+  pages: string[];
+  active: Ad[];
+}
+
+export interface Snapshot {
+  version: 1;
+  createdAt: string;
+  self: CompanySnapshot;
+  rivals: CompanySnapshot[];
+}
+
+export type ChangeKind =
+  | "price_down"
+  | "price_up"
+  | "sale_started"
+  | "sale_ended"
+  | "product_added"
+  | "product_removed"
+  | "out_of_stock"
+  | "back_in_stock"
+  | "promo_added"
+  | "promo_removed"
+  | "title_changed"
+  | "description_changed"
+  | "homepage_changed"
+  | "ad_started"
+  | "ad_stopped"
+  | "rating_changed"
+  | "reviews_added"
+  | "bad_review";
+
+export interface Change {
+  kind: ChangeKind;
+  host: string;
+  productName?: string;
+  url?: string;
+  before?: string | number;
+  after?: string | number;
+  /** Relative price change, e.g. -0.15 for 15% cheaper. */
+  pct?: number;
+}
+
+export interface Action {
+  /** Higher first. */
+  priority: number;
+  text: string;
+}
+
+/** White-label settings for agencies. */
+export interface Branding {
+  name: string;
+  logoUrl?: string;
+  /** Main colour (headings, header band). */
+  ink: string;
+  /** Highlight colour. */
+  accent: string;
+  paper: string;
+  footer?: string;
+  /** Who the report is prepared for, e.g. the agency's client. */
+  preparedFor?: string;
+}

@@ -1,0 +1,9 @@
+{
+  "name": "Агенция Вълна",
+  "logoUrl": "https://example.com/logo.png",
+  "ink": "#1B1F3B",
+  "accent": "#FF6B4A",
+  "paper": "#F7F7F9",
+  "preparedFor": "Магазин Пример",
+  "footer": "Изготвено от Агенция Вълна. Въпроси: hello@example.com"
+}

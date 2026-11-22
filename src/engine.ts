@@ -1,0 +1,137 @@
+import { suggestActions } from "./actions.js";
+import { collectReviews, forStorage, suggestRivals, type FoundPlace } from "./collect/google-places.js";
+import { brandTerms, collectMetaAds } from "./collect/meta-ads.js";
+import { collectWebsite, type WebsiteOptions } from "./collect/website.js";
+import { facts, matchPrices } from "./compare.js";
+import { diffCompany } from "./diff.js";
+import { hostOf, mapLimit, normaliseSite } from "./http.js";
+import { DEFAULT_BRANDING, renderReport } from "./report/render.js";
+import { FileStore } from "./store.js";
+import type { Branding, Change, CompanySnapshot, Snapshot } from "./types.js";
+
+const HOUR = 3_600_000;
+
+export interface CrawlOptions extends WebsiteOptions {
+  store?: FileStore;
+  /** Meta Ad Library token. Without it, ads are skipped and the report says so. */
+  metaToken?: string;
+  /** Known Facebook page IDs per site, e.g. { "shoes.bg": ["1234567890"] }. Otherwise we search by brand name. */
+  facebookPages?: Record<string, string[]>;
+  /** Google Places key. Without it, reviews and rival suggestions are skipped. */
+  googleKey?: string;
+  /** City to help find the shop on Google Maps, e.g. "Бургас". */
+  city?: string;
+  /** Reuse a site's last crawl if it is younger than this, so a rival shared by many customers is crawled once. Default 20 h. */
+  maxAgeHours?: number;
+  /** Google reviews are refreshed this often. Default 7 days. */
+  reviewsMaxAgeDays?: number;
+}
+
+export interface RunOptions extends CrawlOptions {
+  site: string;
+  rivals: string[];
+  branding?: Partial<Branding>;
+  /** Sites fetched at the same time. Kept low to be polite and to stay cheap. */
+  siteConcurrency?: number;
+  /** How many nearby rivals to add automatically when none are given. */
+  autoRivals?: number;
+}
+
+export interface RunResult {
+  snapshot: Snapshot;
+  changes: Change[];
+  html: string;
+  /** This customer has no earlier report. */
+  firstRun: boolean;
+}
+
+/**
+ * Bring one site up to date: reuse a fresh crawl, else crawl it, diff against the last crawl,
+ * and store only the latest state plus the changes.
+ */
+export async function refreshCompany(input: string, role: CompanySnapshot["role"], opts: CrawlOptions): Promise<{ company: CompanySnapshot; crawled: boolean }> {
+  const store = opts.store ?? new FileStore();
+  const host = hostOf(normaliseSite(input));
+  const prev = await store.latest(host);
+  const age = (iso?: string) => (iso ? Date.now() - Date.parse(iso) : Infinity);
+  // A failed crawl is never reused: try the site again next time.
+  if (prev?.website.ok && age(prev.website.fetchedAt) < (opts.maxAgeHours ?? 20) * HOUR) return { company: { ...prev, role }, crawled: false };
+
+  const website = await collectWebsite(normaliseSite(input), opts);
+  const company: CompanySnapshot = { host, name: companyName(website.siteName, website.title, hostOf(website.url)), role, website };
+  company.ads = await collectMetaAds({ token: opts.metaToken, host, pageIds: opts.facebookPages?.[host], searchTerms: brandTerms(company.name, host) });
+
+  // Reviews change slowly and cost money: weekly, cached in between.
+  const reviewsFresh = prev?.reviews?.status === "ok" && age(prev.reviews.fetchedAt) < (opts.reviewsMaxAgeDays ?? 7) * 24 * HOUR;
+  company.reviews = reviewsFresh ? prev!.reviews : await collectReviews({ key: opts.googleKey, name: company.name, host, city: opts.city });
+
+  const changes = diffCompany(prev, company);
+  await store.save({ ...company, reviews: forStorage(company.reviews) }, changes);
+  return { company, crawled: true };
+}
+
+/** og:site_name, else a domain-like part of the title, else the domain itself. */
+export function companyName(siteName: string | undefined, title: string | undefined, host: string): string {
+  // Skip generic site names such as "Онлайн магазин за кафе".
+  if (siteName && siteName.length <= 40 && !/магазин|онлайн|online|shop|store/i.test(siteName)) return siteName;
+  const fromTitle = shortName(title);
+  return fromTitle && /\.\p{L}{2,}$/u.test(fromTitle) ? fromTitle : host;
+}
+
+/**
+ * Page title -> business name. "Обувки онлайн | Shoes.bg" -> "Shoes.bg", "Стъпка.бг - обувки онлайн" -> "Стъпка.бг".
+ * Prefers a part that looks like a domain, else the shortest part (brand names are usually shorter than slogans).
+ */
+export function shortName(title?: string): string | undefined {
+  if (!title) return undefined;
+  const parts = title.split(/\s[|–—-]\s|\s[|–—]|[|–—]\s/).map((s) => s.trim()).filter(Boolean);
+  const domain = parts.find((p) => /\.\p{L}{2,}$/u.test(p));
+  const pick = domain ?? [...parts].sort((a, b) => a.length - b.length)[0];
+  return pick && pick.length <= 40 ? pick : undefined;
+}
+
+/** One report: refresh every site (sharing fresh crawls), collect the changes this customer hasn't seen, write the report. */
+export async function runSnapshot(opts: RunOptions): Promise<RunResult> {
+  const store = opts.store ?? new FileStore();
+  opts = { ...opts, store };
+  const { company: self } = await refreshCompany(opts.site, "self", opts);
+
+  // Rivals nearby on Google Maps: shown as suggestions, and used as the rival list when none was given.
+  let suggestions: FoundPlace[] = [];
+  const place = (self.reviews as { place?: FoundPlace } | undefined)?.place;
+  if (opts.googleKey && place) {
+    try {
+      suggestions = await suggestRivals({ key: opts.googleKey, place });
+    } catch {
+      suggestions = [];
+    }
+  }
+  const rivalInputs = opts.rivals.length ? opts.rivals : suggestions.slice(0, opts.autoRivals ?? 3).map((s) => s.website!);
+  const rivals = (await mapLimit(rivalInputs, opts.siteConcurrency ?? 2, (input) => refreshCompany(input, "rival", opts))).map((r) => r.company);
+
+  const state = await store.customer(self.host);
+  const since = state.lastReportAt ? new Date(state.lastReportAt) : undefined;
+  const changes = (await Promise.all(rivals.map((r) => store.changesSince(r.host, state.lastReportAt)))).flat();
+  const newRivals = rivals.filter((r) => !state.rivals.includes(r.host)).map((r) => r.host);
+
+  const matches = matchPrices(self, rivals);
+  const actions = suggestActions({ self, rivals, changes, matches, firstRun: !since, newRivals });
+  const snapshot: Snapshot = { version: 1, createdAt: new Date().toISOString(), self, rivals };
+
+  const tracked = new Set(rivals.map((r) => r.host));
+  const html = renderReport({
+    // A white-label report never mentions CompSpy unless the agency writes it into its own footer.
+    branding: opts.branding?.name ? { ...DEFAULT_BRANDING, footer: undefined, ...opts.branding } : { ...DEFAULT_BRANDING, ...opts.branding },
+    generatedAt: new Date(snapshot.createdAt),
+    self: facts(self),
+    rivals: rivals.map((r) => ({ ...facts(r), firstSeen: !!since && newRivals.includes(r.host) })),
+    actions,
+    changes,
+    matches,
+    since,
+    suggestions: suggestions.filter((s) => s.website && !tracked.has(hostOf(normaliseSite(s.website)))),
+  });
+
+  await store.saveCustomer(self.host, { lastReportAt: snapshot.createdAt, rivals: [...tracked] });
+  return { snapshot, changes, html, firstRun: !since };
+}
