@@ -4,7 +4,7 @@ Competitor snapshots for Bulgarian online shops and agencies. Give it your site 
 
 ## Website
 
-The landing page lives in `site/` (static, free hosting on Cloudflare Pages). See [site/README.md](site/README.md).
+The landing page lives in `site/` (static, hosted on Vercel; setup in [docs/domain-setup.md](docs/domain-setup.md)). See [site/README.md](site/README.md).
 
 ## Run it
 
@@ -33,7 +33,7 @@ Storage keeps only what's needed: the latest crawl of each site and a log of cha
 
 ## Emailing reports (Resend)
 
-Optional, free (3,000 emails a month, 100 a day, no card). Needs a domain verified in Resend; the steps and DNS records are in [site/README.md](site/README.md#switching-the-form-on).
+Optional, free (3,000 emails a month, 100 a day, no card). Needs a domain verified in Resend; for compspy.com the steps and DNS records are in [docs/domain-setup.md](docs/domain-setup.md).
 
 Put `RESEND_API_KEY` and `MAIL_FROM` in `.env` (or as GitHub secret and variable for the daily run). Then:
 
