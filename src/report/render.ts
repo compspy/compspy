@@ -25,7 +25,13 @@ const esc = (s: unknown) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
 const money = (n?: number) =>
-  n === undefined ? "–" : new Intl.NumberFormat("bg-BG", { style: "currency", currency: "EUR", maximumFractionDigits: 2 }).format(n);
+  n === undefined ? "–" : new Intl.NumberFormat("bg-BG", {
+        style: "currency",
+        currency: "EUR",
+        maximumFractionDigits: 2,
+        // Group thousands always, so "1 528,76 €" and "10 500,00 €" look alike.
+        useGrouping: "always" as unknown as boolean,
+      }).format(n);
 
 const date = (d: Date) => new Intl.DateTimeFormat("bg-BG", { day: "numeric", month: "long", year: "numeric" }).format(d);
 
@@ -96,14 +102,14 @@ export function renderReport(r: ReportInput): string {
 
   const factCards = r.rivals
     .map(
-      (f) => `<div class="card"><h3>${esc(f.name)}</h3><div class="host">${esc(f.host)}</div>${
+      (f) => `<div class="card"><h3>${esc(f.name)}</h3><div class="host">${esc(f.host)}${f.firstSeen ? " · първа снимка" : ""}</div>${
         !f.ok
           ? `<p class="muted">Сайтът не отговори (${esc(f.error)}).</p>`
           : `<dl>
             <dt>Продукти, които следим</dt><dd>${f.productCount || "няма открити"}</dd>
-            ${f.productCount ? `<dt>Цени</dt><dd>${money(f.minPrice)} – ${money(f.maxPrice)}, средно ${money(f.avgPrice)}</dd>` : ""}
+            ${f.productCount ? `<dt>Цени</dt><dd>${money(f.minPrice)} – ${money(f.maxPrice)}, типична ${money(f.medianPrice)}</dd>` : ""}
             ${f.productCount ? `<dt>В промоция</dt><dd>${f.onSaleCount} от ${f.productCount}</dd>` : ""}
-          </dl>${f.promos.length ? `<div class="promos">${f.promos.slice(0, 3).map((p) => `<span>${esc(p)}</span>`).join("")}</div>` : ""}`
+          </dl>${f.promos.length ? `<div class="promos">${f.promos.slice(0, 3).map((p) => `<span>${esc(p)}</span>`).join(" ")}</div>` : ""}`
       }</div>`,
     )
     .join("");
@@ -167,6 +173,7 @@ footer { margin-top: 36px; padding-top: 12px; border-top: 1px solid #cfd8d5; col
 
 ${changesHtml ? `<h2>Какво се промени</h2>${changesHtml}` : ""}
 
+${!matchRows && r.self.productCount === 0 ? `<h2>Вашите цени срещу техните</h2><p class="muted">Не успяхме да прочетем продуктите и цените от вашия сайт, затова тук няма сравнение.</p>` : ""}
 ${matchRows ? `<h2>Вашите цени срещу техните</h2><div class="table-wrap"><table><thead><tr><th>Продукт</th><th class="num">Вие</th><th>Конкурент</th><th class="num">Те</th><th class="num">Разлика</th></tr></thead><tbody>${matchRows}</tbody></table></div>` : ""}
 
 <h2>Конкурентите накратко</h2>

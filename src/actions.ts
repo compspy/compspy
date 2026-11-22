@@ -15,6 +15,8 @@ export function suggestActions(input: {
   changes: Change[];
   matches: PriceMatch[];
   firstRun: boolean;
+  /** Rivals with no earlier snapshot, so no changes can be shown for them yet. */
+  newRivals?: string[];
 }): Action[] {
   const actions: Action[] = [];
   const { rivals, changes, matches } = input;
@@ -103,7 +105,7 @@ export function suggestActions(input: {
       priority: 10,
       text: "Това е първата снимка на конкурентите ви. Следващата ще покаже какво са променили междувременно.",
     });
-  } else if (!changes.length) {
+  } else if (!changes.length && !input.newRivals?.length) {
     actions.push({ priority: 10, text: "Конкурентите не са променили нищо видимо от последната проверка." });
   }
 

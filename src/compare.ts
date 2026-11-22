@@ -38,9 +38,11 @@ export function similarity(a: string, b: string): number {
  */
 export function matchPrices(self: CompanySnapshot, rivals: CompanySnapshot[], threshold = 0.6): PriceMatch[] {
   const out: PriceMatch[] = [];
-  const own = self.website.products.filter((p) => p.price);
+  // Only compare prices in the same currency (everything Bulgarian is in euro after collection).
+  const priced = (ps: Product[]) => ps.filter((p) => p.price && (p.currency ?? "EUR") === "EUR");
+  const own = priced(self.website.products);
   for (const r of rivals) {
-    const theirs = r.website.products.filter((p) => p.price);
+    const theirs = priced(r.website.products);
     for (const p of own) {
       let best: Product | undefined;
       let bestScore = threshold;
@@ -75,10 +77,13 @@ export interface CompanyFacts {
   productCount: number;
   productSource: string;
   onSaleCount: number;
-  avgPrice?: number;
+  /** Median, not mean: one 10,000 € bulk item would skew an average. */
+  medianPrice?: number;
   minPrice?: number;
   maxPrice?: number;
   promos: string[];
+  /** True when this run is the first time we see the company. */
+  firstSeen?: boolean;
 }
 
 export function facts(c: CompanySnapshot): CompanyFacts {
@@ -91,9 +96,16 @@ export function facts(c: CompanySnapshot): CompanyFacts {
     productCount: c.website.products.length,
     productSource: c.website.productSource,
     onSaleCount: c.website.products.filter((p) => p.regularPrice !== undefined).length,
-    avgPrice: prices.length ? prices.reduce((s, x) => s + x, 0) / prices.length : undefined,
+    medianPrice: median(prices),
     minPrice: prices.length ? Math.min(...prices) : undefined,
     maxPrice: prices.length ? Math.max(...prices) : undefined,
     promos: c.website.promos,
   };
+}
+
+export function median(xs: number[]): number | undefined {
+  if (!xs.length) return undefined;
+  const s = [...xs].sort((a, b) => a - b);
+  const m = s.length >> 1;
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
 }

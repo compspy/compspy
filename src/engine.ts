@@ -26,7 +26,14 @@ async function collectCompany(input: string, role: CompanySnapshot["role"], opts
   const url = normaliseSite(input);
   const website = await collectWebsite(url, opts);
   const host = hostOf(website.url);
-  return { host, name: shortName(website.title) ?? host, role, website };
+  return { host, name: companyName(website.siteName, website.title, host), role, website };
+}
+
+/** og:site_name, else a domain-like part of the title, else the domain itself. */
+export function companyName(siteName: string | undefined, title: string | undefined, host: string): string {
+  if (siteName && siteName.length <= 40) return siteName;
+  const fromTitle = shortName(title);
+  return fromTitle && /\.\p{L}{2,}$/u.test(fromTitle) ? fromTitle : host;
 }
 
 /**
@@ -49,12 +56,15 @@ export async function runSnapshot(opts: RunOptions): Promise<RunResult> {
   const [self, ...rivals] = companies;
 
   const previous = await Promise.all(companies.map((c) => store.latest(c.host)));
-  const changes = rivals.flatMap((r, i) => diffCompany(previous[i + 1], r));
-  const prevDates = previous.filter(Boolean).map((p) => new Date(p!.website.fetchedAt).getTime());
+  const rivalPrev = previous.slice(1);
+  const changes = rivals.flatMap((r, i) => diffCompany(rivalPrev[i], r));
+  // "Since" only counts rivals we saw before; new rivals are marked as first seen.
+  const prevDates = rivalPrev.filter(Boolean).map((p) => new Date(p!.website.fetchedAt).getTime());
   const since = prevDates.length ? new Date(Math.min(...prevDates)) : undefined;
+  const newRivals = rivals.filter((_, i) => !rivalPrev[i]).map((r) => r.host);
 
   const matches = matchPrices(self, rivals);
-  const actions = suggestActions({ self, rivals, changes, matches, firstRun: !since });
+  const actions = suggestActions({ self, rivals, changes, matches, firstRun: !since, newRivals });
   const snapshot: Snapshot = { version: 1, createdAt: new Date().toISOString(), self, rivals };
 
   const html = renderReport({
@@ -62,7 +72,7 @@ export async function runSnapshot(opts: RunOptions): Promise<RunResult> {
     branding: opts.branding?.name ? { ...DEFAULT_BRANDING, footer: undefined, ...opts.branding } : { ...DEFAULT_BRANDING, ...opts.branding },
     generatedAt: new Date(snapshot.createdAt),
     self: facts(self),
-    rivals: rivals.map(facts),
+    rivals: rivals.map((r, i) => ({ ...facts(r), firstSeen: !rivalPrev[i] })),
     actions,
     changes,
     matches,

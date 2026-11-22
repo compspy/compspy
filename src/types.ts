@@ -21,6 +21,8 @@ export interface WebsiteSnapshot {
   ok: boolean;
   error?: string;
   title?: string;
+  /** og:site_name, the shop's own name when it sets one. */
+  siteName?: string;
   description?: string;
   headings: string[];
   /** Short promo phrases seen on the homepage (sales, discounts, free shipping). */

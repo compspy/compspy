@@ -48,7 +48,7 @@ async function main() {
   });
 
   await mkdir(values.out!, { recursive: true });
-  const file = join(values.out!, `${snapshot.self.host}-${snapshot.createdAt.slice(0, 10)}.html`);
+  const file = join(values.out!, `${snapshot.self.host.replace(/[^a-z0-9.-]/gi, "_")}-${snapshot.createdAt.slice(0, 16).replace(/[T:]/g, "-")}.html`);
   await writeFile(file, html);
 
   for (const c of [snapshot.self, ...snapshot.rivals]) {
