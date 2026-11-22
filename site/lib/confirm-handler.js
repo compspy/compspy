@@ -1,10 +1,10 @@
-// Cloudflare Pages Function: POST /api/confirm  { token }
+// POST /api/confirm  { token }  (served by api/confirm.js on Vercel)
 // Called by the button on confirm.html (a button, not the email link itself, so email
 // scanners that open links can't confirm on someone's behalf).
 // Makes the request permanent, keeps the "one free check" markers for good, and
 // emails NOTIFY_EMAIL (if set) so the free snapshot can be queued.
 
-import { sendEmail, newLeadEmail } from '../../lib/mail.js';
+import { sendEmail, newLeadEmail } from './mail.js';
 
 const json = (status, body) =>
   new Response(JSON.stringify(body), {
@@ -48,5 +48,3 @@ export async function handleConfirm(request, env, fetchImpl = fetch) {
   await env.LEADS.delete(`token:${token}`);
   return json(200, { status: 'confirmed', site: lead.site });
 }
-
-export const onRequestPost = ({ request, env }) => handleConfirm(request, env);

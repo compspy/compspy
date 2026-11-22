@@ -4,7 +4,7 @@ Competitor snapshots for Bulgarian online shops and agencies. Give it your site 
 
 ## Website
 
-The landing page lives in `site/` (static, free hosting on Cloudflare Pages). See [site/README.md](site/README.md).
+The landing page lives in `site/` (static, hosted on Vercel; setup in [docs/domain-setup.md](docs/domain-setup.md)). See [site/README.md](site/README.md).
 
 ## Run it
 

@@ -1,5 +1,5 @@
 // Validation for the free-check form. Used by the page (app.js) and by the
-// Cloudflare Pages Function (functions/api/free-check.js), so both apply the same rules.
+// form backend (lib/free-check-handler.js), so both apply the same rules.
 
 // Bulgarian EIK / BULSTAT: 9 digits, or 13 digits for a branch. The last digit is a check digit.
 function checkDigit(digits, weights, fallbackWeights) {

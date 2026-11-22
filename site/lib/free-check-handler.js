@@ -1,19 +1,15 @@
-// Cloudflare Pages Function: POST /api/free-check
+// POST /api/free-check (served by api/free-check.js on Vercel).
 //
-// Free: Cloudflare Pages Functions (100,000 requests a day), KV and Turnstile, plus Resend (3,000 emails a month).
-// Needs, in the Pages project settings (never in the repo):
-//   - KV namespace bound as LEADS
-//   - secret TURNSTILE_SECRET (the public site key goes in public/index.html, meta turnstile-sitekey)
-//   - secret RESEND_API_KEY and variable MAIL_FROM, e.g. "CompSpy <proverka@mail.compspy.com>"
-//     (optional: MAIL_REPLY_TO, and NOTIFY_EMAIL to hear about each confirmed request)
-// Until all of these are set it answers 503 and the page says the form is not live yet.
+// env.LEADS is a small key-value store (lib/store.js, Upstash Redis on its free plan).
+// Also needs TURNSTILE_SECRET, RESEND_API_KEY and MAIL_FROM. Until all are set it answers 503
+// and the page says the form is not live yet. See docs/domain-setup.md.
 //
 // A request is kept for 48 hours as "unconfirmed" and a confirmation link is emailed.
-// The link opens confirm.html, whose button calls /api/confirm (see confirm.js). Unconfirmed
-// requests expire on their own, so nobody can block a company's free check by typing its EIK.
+// The link opens confirm.html, whose button calls /api/confirm (lib/confirm-handler.js).
+// Unconfirmed requests expire on their own, so nobody can block a company's free check by typing its EIK.
 
-import { validateLead } from '../../public/shared/free-check.js';
-import { sendEmail, confirmationEmail } from '../../lib/mail.js';
+import { validateLead } from '../public/shared/free-check.js';
+import { sendEmail, confirmationEmail } from './mail.js';
 
 export const PENDING_TTL = 48 * 3600;
 
@@ -62,7 +58,7 @@ export async function handleFreeCheck(request, env, fetchImpl = fetch) {
   if (!result.ok) return json(400, { error: 'invalid', errors: result.errors });
   const lead = result.lead;
 
-  const ip = request.headers.get('cf-connecting-ip') || '';
+  const ip = request.headers.get('x-real-ip') || (request.headers.get('x-forwarded-for') || '').split(',')[0].trim();
   if (!(await verifyTurnstile(body.turnstile, env.TURNSTILE_SECRET, ip, fetchImpl))) {
     return json(403, { error: 'turnstile' });
   }
@@ -70,10 +66,15 @@ export async function handleFreeCheck(request, env, fetchImpl = fetch) {
   // One free check per company (first 9 digits of the EIK, so branches count as the company) and per website.
   const eikKey = `eik:${lead.eik.slice(0, 9)}`;
   const siteKey = `site:${lead.site}`;
-  const [eikTaken, siteTaken] = await Promise.all([env.LEADS.get(eikKey), env.LEADS.get(siteKey)]);
-  if (eikTaken || siteTaken) return json(409, { error: 'duplicate', reason: eikTaken ? 'eik' : 'site' });
-
   const id = crypto.randomUUID();
+  const ttl = { expirationTtl: PENDING_TTL };
+  // "add" only writes when the key is free, in one step, so two requests at once can't both get through.
+  if (!(await env.LEADS.add(eikKey, id, ttl))) return json(409, { error: 'duplicate', reason: 'eik' });
+  if (!(await env.LEADS.add(siteKey, id, ttl))) {
+    await env.LEADS.delete(eikKey);
+    return json(409, { error: 'duplicate', reason: 'site' });
+  }
+
   const record = {
     id,
     ...lead,
@@ -83,11 +84,8 @@ export async function handleFreeCheck(request, env, fetchImpl = fetch) {
     lang: body.lang === 'en' ? 'en' : 'bg',
   };
   const token = crypto.randomUUID().replace(/-/g, '') + crypto.randomUUID().replace(/-/g, '');
-  const ttl = { expirationTtl: PENDING_TTL };
   await Promise.all([
     env.LEADS.put(`lead:${id}`, JSON.stringify(record), ttl),
-    env.LEADS.put(eikKey, id, ttl),
-    env.LEADS.put(siteKey, id, ttl),
     env.LEADS.put(`token:${token}`, id, ttl),
   ]);
 
@@ -103,5 +101,3 @@ export async function handleFreeCheck(request, env, fetchImpl = fetch) {
 
   return json(200, { status: 'received', emailConfirmation: true });
 }
-
-export const onRequestPost = ({ request, env }) => handleFreeCheck(request, env);

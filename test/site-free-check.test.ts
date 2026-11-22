@@ -1,10 +1,12 @@
 import { describe, expect, it, vi } from 'vitest';
 // @ts-ignore plain JS module shared with the browser
 import { isValidEik, normalizeSite, normalizePhone, validateLead } from '../site/public/shared/free-check.js';
-// @ts-ignore plain JS Cloudflare Pages Function
-import { handleFreeCheck } from '../site/functions/api/free-check.js';
-// @ts-ignore plain JS Cloudflare Pages Function
-import { handleConfirm } from '../site/functions/api/confirm.js';
+// @ts-ignore plain JS form backend
+import { handleFreeCheck } from '../site/lib/free-check-handler.js';
+// @ts-ignore plain JS form backend
+import { handleConfirm } from '../site/lib/confirm-handler.js';
+// @ts-ignore plain JS
+import { upstashStore, envFrom } from '../site/lib/store.js';
 
 // Builds a valid 13-digit EIK from a valid 9-digit one, using the same rule as the module.
 function branchEik(base9: string, mid: string): string {
@@ -90,6 +92,12 @@ function kv() {
     get: async (k: string) => m.get(k) ?? null,
     put: async (k: string, v: string, o?: { expirationTtl?: number }) => void (m.set(k, v), ttl.set(k, o?.expirationTtl)),
     delete: async (k: string) => void (m.delete(k), ttl.delete(k)),
+    add: async (k: string, v: string, o?: { expirationTtl?: number }) => {
+      if (m.has(k)) return false;
+      m.set(k, v);
+      ttl.set(k, o?.expirationTtl);
+      return true;
+    },
   };
 }
 const ORIGIN = 'https://compspy.pages.dev';
@@ -211,5 +219,36 @@ describe('confirm function', () => {
     await handleConfirm(req({ token: tokenFrom(n.sent[0]) }, ORIGIN, '/api/confirm'), env, n.fetchImpl);
     expect(n.sent[1].html).not.toContain('<script>');
     expect(n.sent[1].html).toContain('A&amp;B');
+  });
+});
+
+describe('Upstash store', () => {
+  it('sends Redis commands over REST, with expiry and set-if-free', async () => {
+    const calls: unknown[] = [];
+    const replies: unknown[] = ['OK', null, 'v', 1];
+    const fetchImpl = vi.fn(async (_u: string, init: any) => {
+      calls.push(JSON.parse(init.body));
+      expect(init.headers.authorization).toBe('Bearer tok');
+      return new Response(JSON.stringify({ result: replies.shift() }));
+    });
+    const s = upstashStore('https://x.upstash.io', 'tok', fetchImpl);
+    expect(await s.add('eik:1', 'id', { expirationTtl: 60 })).toBe(true);
+    expect(await s.add('eik:1', 'id2', { expirationTtl: 60 })).toBe(false);
+    expect(await s.get('k')).toBe('v');
+    await s.delete('k');
+    expect(calls).toEqual([
+      ['SET', 'eik:1', 'id', 'NX', 'EX', '60'],
+      ['SET', 'eik:1', 'id2', 'NX', 'EX', '60'],
+      ['GET', 'k'],
+      ['DEL', 'k'],
+    ]);
+  });
+
+  it('throws on an Upstash error, and has no store without settings', async () => {
+    const s = upstashStore('https://x', 't', vi.fn(async () => new Response(JSON.stringify({ error: 'WRONGPASS' }), { status: 401 })));
+    await expect(s.get('k')).rejects.toThrow('Upstash 401');
+    expect(envFrom({}).LEADS).toBeUndefined();
+    expect(envFrom({ KV_REST_API_URL: 'u', KV_REST_API_TOKEN: 't' }).LEADS).toBeDefined();
+    expect(envFrom({ UPSTASH_REDIS_REST_URL: 'u', UPSTASH_REDIS_REST_TOKEN: 't' }).LEADS).toBeDefined();
   });
 });
