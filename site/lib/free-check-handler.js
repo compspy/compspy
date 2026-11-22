@@ -1,6 +1,6 @@
 // POST /api/free-check (served by api/free-check.js on Vercel).
 //
-// env.LEADS is a small key-value store (lib/store.js, Upstash Redis on its free plan).
+// env.LEADS is the form storage (lib/store.js, Supabase on its free plan).
 // Also needs TURNSTILE_SECRET, RESEND_API_KEY and MAIL_FROM. Until all are set it answers 503
 // and the page says the form is not live yet. See docs/domain-setup.md.
 //
@@ -10,6 +10,7 @@
 
 import { validateLead } from '../public/shared/free-check.js';
 import { sendEmail, confirmationEmail } from './mail.js';
+import { hashToken } from './store.js';
 
 export const PENDING_TTL = 48 * 3600;
 
@@ -63,20 +64,7 @@ export async function handleFreeCheck(request, env, fetchImpl = fetch) {
     return json(403, { error: 'turnstile' });
   }
 
-  // One free check per company (first 9 digits of the EIK, so branches count as the company) and per website.
-  const eikKey = `eik:${lead.eik.slice(0, 9)}`;
-  const siteKey = `site:${lead.site}`;
-  const id = crypto.randomUUID();
-  const ttl = { expirationTtl: PENDING_TTL };
-  // "add" only writes when the key is free, in one step, so two requests at once can't both get through.
-  if (!(await env.LEADS.add(eikKey, id, ttl))) return json(409, { error: 'duplicate', reason: 'eik' });
-  if (!(await env.LEADS.add(siteKey, id, ttl))) {
-    await env.LEADS.delete(eikKey);
-    return json(409, { error: 'duplicate', reason: 'site' });
-  }
-
   const record = {
-    id,
     ...lead,
     status: 'unconfirmed',
     createdAt: new Date().toISOString(),
@@ -84,10 +72,12 @@ export async function handleFreeCheck(request, env, fetchImpl = fetch) {
     lang: body.lang === 'en' ? 'en' : 'bg',
   };
   const token = crypto.randomUUID().replace(/-/g, '') + crypto.randomUUID().replace(/-/g, '');
-  await Promise.all([
-    env.LEADS.put(`lead:${id}`, JSON.stringify(record), ttl),
-    env.LEADS.put(`token:${token}`, id, ttl),
-  ]);
+
+  // One free check per company (first 9 digits of the EIK, so branches count as the company) and per
+  // website. The database checks and writes in one step, so two requests at once can't both get through.
+  const made = await env.LEADS.create(record, await hashToken(token), PENDING_TTL);
+  if (!made.ok) return json(409, { error: 'duplicate', reason: made.reason });
+  record.id = made.id;
 
   const link = `${new URL(request.url).origin}/confirm.html?t=${token}&lang=${record.lang}`;
   try {
@@ -95,7 +85,7 @@ export async function handleFreeCheck(request, env, fetchImpl = fetch) {
   } catch (e) {
     console.error('confirmation email failed', e.message);
     // Undo, so the person can simply try again.
-    await Promise.all([`lead:${id}`, eikKey, siteKey, `token:${token}`].map((k) => env.LEADS.delete(k)));
+    await env.LEADS.remove(made.id);
     return json(502, { error: 'email' });
   }
 

@@ -6,7 +6,7 @@ import { handleFreeCheck } from '../site/lib/free-check-handler.js';
 // @ts-ignore plain JS form backend
 import { handleConfirm } from '../site/lib/confirm-handler.js';
 // @ts-ignore plain JS
-import { upstashStore, envFrom } from '../site/lib/store.js';
+import { supabaseStore, envFrom, hashToken } from '../site/lib/store.js';
 
 // Builds a valid 13-digit EIK from a valid 9-digit one, using the same rule as the module.
 function branchEik(base9: string, mid: string): string {
@@ -83,20 +83,29 @@ describe('validateLead', () => {
   });
 });
 
-function kv() {
-  const m = new Map<string, string>();
-  const ttl = new Map<string, number | undefined>();
+/** In-memory stand-in for the Supabase leads table, with the same rules as the SQL functions. */
+function mem() {
+  const rows = new Map<string, any>();
+  let now = Date.now();
+  const live = (r: any) => r.status === 'confirmed' || r.expiresAt > now;
   return {
-    m,
-    ttl,
-    get: async (k: string) => m.get(k) ?? null,
-    put: async (k: string, v: string, o?: { expirationTtl?: number }) => void (m.set(k, v), ttl.set(k, o?.expirationTtl)),
-    delete: async (k: string) => void (m.delete(k), ttl.delete(k)),
-    add: async (k: string, v: string, o?: { expirationTtl?: number }) => {
-      if (m.has(k)) return false;
-      m.set(k, v);
-      ttl.set(k, o?.expirationTtl);
-      return true;
+    rows,
+    advance: (seconds: number) => void (now += seconds * 1000),
+    create: async (lead: any, tokenHash: string, ttl: number) => {
+      for (const [id, r] of rows) if (!live(r)) rows.delete(id);
+      const taken = [...rows.values()];
+      if (taken.some((r) => r.eik.slice(0, 9) === lead.eik.slice(0, 9))) return { ok: false, reason: 'eik' };
+      if (taken.some((r) => r.site === lead.site)) return { ok: false, reason: 'site' };
+      const id = crypto.randomUUID();
+      rows.set(id, { ...lead, id, tokenHash, ttl, expiresAt: now + ttl * 1000 });
+      return { ok: true, id };
+    },
+    remove: async (id: string) => void (rows.get(id)?.status === 'unconfirmed' && rows.delete(id)),
+    confirm: async (tokenHash: string) => {
+      const r = [...rows.values()].find((x) => x.tokenHash === tokenHash && x.status === 'unconfirmed' && x.expiresAt > now);
+      if (!r) return null;
+      Object.assign(r, { status: 'confirmed', confirmedAt: new Date(now).toISOString(), expiresAt: undefined, tokenHash: null });
+      return { ...r };
     },
   };
 }
@@ -118,14 +127,14 @@ function net(human = true, mailOk = true) {
   });
   return { fetchImpl, sent };
 }
-const envWith = (LEADS = kv(), extra = {}) => ({ LEADS, TURNSTILE_SECRET: 's', RESEND_API_KEY: 'k', MAIL_FROM: 'CompSpy <proverka@compspy.bg>', ...extra });
+const envWith = (LEADS = mem(), extra = {}) => ({ LEADS, TURNSTILE_SECRET: 's', RESEND_API_KEY: 'k', MAIL_FROM: 'CompSpy <proverka@compspy.bg>', ...extra });
 const tokenFrom = (mail: any) => /t=([a-f0-9]{64})/.exec(mail.text)![1];
 
 describe('free-check function', () => {
-  it('answers 503 until KV, Turnstile and email are configured', async () => {
+  it('answers 503 until storage, Turnstile and email are configured', async () => {
     const { fetchImpl } = net();
     expect((await handleFreeCheck(req(good), {}, fetchImpl)).status).toBe(503);
-    expect((await handleFreeCheck(req(good), { LEADS: kv(), TURNSTILE_SECRET: 's' }, fetchImpl)).status).toBe(503);
+    expect((await handleFreeCheck(req(good), { LEADS: mem(), TURNSTILE_SECRET: 's' }, fetchImpl)).status).toBe(503);
   });
 
   it('keeps an unconfirmed request for 48 hours and emails a confirmation link', async () => {
@@ -133,14 +142,16 @@ describe('free-check function', () => {
     const { fetchImpl, sent } = net();
     const res = await handleFreeCheck(req({ ...good, turnstile: 't' }), env, fetchImpl);
     expect(res.status).toBe(200);
-    const [leadKey, raw] = [...env.LEADS.m.entries()].find(([k]) => k.startsWith('lead:'))!;
-    expect(JSON.parse(raw)).toMatchObject({ eik: '000695406', site: 'primer.bg', status: 'unconfirmed' });
-    expect(env.LEADS.ttl.get(leadKey)).toBe(48 * 3600);
-    expect(env.LEADS.ttl.get('eik:000695406')).toBe(48 * 3600);
+    const [row] = [...env.LEADS.rows.values()];
+    expect(row).toMatchObject({ eik: '000695406', site: 'primer.bg', status: 'unconfirmed', ttl: 48 * 3600, consentVersion: '2026-11-22' });
     expect(sent).toHaveLength(1);
     expect(sent[0]).toMatchObject({ to: ['ivan@primer.bg'], from: 'CompSpy <proverka@compspy.bg>' });
     expect(sent[0].subject).toContain('Потвърдете');
     expect(sent[0].html).toContain(`${ORIGIN}/confirm.html?t=`);
+    // Only a hash of the emailed token is stored.
+    const token = tokenFrom(sent[0]);
+    expect(row.tokenHash).toBe(await hashToken(token));
+    expect(row.tokenHash).not.toBe(token);
   });
 
   it('refuses a second check for the same company, branch or website', async () => {
@@ -162,11 +173,20 @@ describe('free-check function', () => {
     expect(await sameSite.json()).toMatchObject({ reason: 'site' });
   });
 
+  it('frees the company again once an unconfirmed request has expired', async () => {
+    const env = envWith();
+    const { fetchImpl } = net();
+    expect((await handleFreeCheck(req({ ...good, turnstile: 't' }), env, fetchImpl)).status).toBe(200);
+    env.LEADS.advance(48 * 3600 + 1);
+    expect((await handleFreeCheck(req({ ...good, turnstile: 't' }), env, fetchImpl)).status).toBe(200);
+    expect(env.LEADS.rows.size).toBe(1);
+  });
+
   it('keeps nothing when the confirmation email fails, so the person can retry', async () => {
     const env = envWith();
     const res = await handleFreeCheck(req({ ...good, turnstile: 't' }), env, net(true, false).fetchImpl);
     expect(res.status).toBe(502);
-    expect(env.LEADS.m.size).toBe(0);
+    expect(env.LEADS.rows.size).toBe(0);
   });
 
   it('refuses failed Turnstile, other origins, bad fields, and silently drops bots', async () => {
@@ -176,14 +196,14 @@ describe('free-check function', () => {
     expect((await handleFreeCheck(req({ ...good, eik: '1', turnstile: 't' }), env, net().fetchImpl)).status).toBe(400);
     const bot = net();
     expect((await handleFreeCheck(req({ ...good, hp: 'x' }), env, bot.fetchImpl)).status).toBe(200);
-    expect(env.LEADS.m.size).toBe(0);
+    expect(env.LEADS.rows.size).toBe(0);
     expect(bot.sent).toHaveLength(0);
   });
 });
 
 describe('confirm function', () => {
-  it('confirms once, keeps the markers for good and tells Ross', async () => {
-    const env = envWith(kv(), { NOTIFY_EMAIL: 'ross@example.com' });
+  it('confirms once, keeps the request for good and tells Ross', async () => {
+    const env = envWith(mem(), { NOTIFY_EMAIL: 'ross@example.com' });
     const n = net();
     await handleFreeCheck(req({ ...good, optin: true, turnstile: 't' }), env, n.fetchImpl);
     const token = tokenFrom(n.sent[0]);
@@ -191,28 +211,30 @@ describe('confirm function', () => {
     const res = await handleConfirm(req({ token }, ORIGIN, '/api/confirm'), env, n.fetchImpl);
     expect(res.status).toBe(200);
     expect(await res.json()).toMatchObject({ status: 'confirmed', site: 'primer.bg' });
-    const [leadKey, raw] = [...env.LEADS.m.entries()].find(([k]) => k.startsWith('lead:'))!;
-    expect(JSON.parse(raw)).toMatchObject({ status: 'confirmed', optin: true });
-    expect(env.LEADS.ttl.get(leadKey)).toBeUndefined();
-    expect(env.LEADS.ttl.get('eik:000695406')).toBeUndefined();
-    expect(env.LEADS.ttl.get('site:primer.bg')).toBeUndefined();
+    const [row] = [...env.LEADS.rows.values()];
+    expect(row).toMatchObject({ status: 'confirmed', optin: true, expiresAt: undefined });
     expect(n.sent[1]).toMatchObject({ to: ['ross@example.com'], reply_to: 'ivan@primer.bg' });
     expect(n.sent[1].subject).toContain('primer.bg');
 
-    // The link works once.
+    // The link works once, and the company stays taken after the 48 hours.
     expect((await handleConfirm(req({ token }, ORIGIN, '/api/confirm'), env, n.fetchImpl)).status).toBe(410);
+    env.LEADS.advance(72 * 3600);
+    expect((await handleFreeCheck(req({ ...good, turnstile: 't' }), env, n.fetchImpl)).status).toBe(409);
   });
 
-  it('refuses unknown, malformed and cross-site tokens', async () => {
+  it('refuses expired, unknown, malformed and cross-site tokens', async () => {
     const env = envWith();
     const n = net();
+    await handleFreeCheck(req({ ...good, turnstile: 't' }), env, n.fetchImpl);
+    env.LEADS.advance(48 * 3600 + 1);
+    expect((await handleConfirm(req({ token: tokenFrom(n.sent[0]) }, ORIGIN, '/api/confirm'), env, n.fetchImpl)).status).toBe(410);
     expect((await handleConfirm(req({ token: 'a'.repeat(64) }, ORIGIN, '/api/confirm'), env, n.fetchImpl)).status).toBe(410);
     expect((await handleConfirm(req({ token: 'nope' }, ORIGIN, '/api/confirm'), env, n.fetchImpl)).status).toBe(400);
     expect((await handleConfirm(req({ token: 'a'.repeat(64) }, 'https://evil.example', '/api/confirm'), env, n.fetchImpl)).status).toBe(403);
   });
 
   it('escapes form text in the emails', async () => {
-    const env = envWith(kv(), { NOTIFY_EMAIL: 'ross@example.com' });
+    const env = envWith(mem(), { NOTIFY_EMAIL: 'ross@example.com' });
     const n = net();
     await handleFreeCheck(req({ ...good, name: '<b>Ivan</b>', company: 'A&B <script>', turnstile: 't' }), env, n.fetchImpl);
     expect(n.sent[0].html).not.toContain('<b>Ivan</b>');
@@ -222,33 +244,52 @@ describe('confirm function', () => {
   });
 });
 
-describe('Upstash store', () => {
-  it('sends Redis commands over REST, with expiry and set-if-free', async () => {
-    const calls: unknown[] = [];
-    const replies: unknown[] = ['OK', null, 'v', 1];
-    const fetchImpl = vi.fn(async (_u: string, init: any) => {
-      calls.push(JSON.parse(init.body));
-      expect(init.headers.authorization).toBe('Bearer tok');
-      return new Response(JSON.stringify({ result: replies.shift() }));
+describe('Supabase store', () => {
+  const row = {
+    id: 'u1', kind: 'shop', name: 'Ivan', company: 'Primer', eik: '000695406', site: 'primer.bg', email: 'ivan@primer.bg',
+    phone: '+359888123456', marketing_optin: true, lang: 'bg', status: 'confirmed', created_at: 'c', confirmed_at: 'd',
+  };
+  function rest(replies: [number, string][]) {
+    const calls: any[] = [];
+    const fetchImpl = vi.fn(async (url: string, init: any) => {
+      calls.push({ url, method: init.method, headers: init.headers, body: init.body && JSON.parse(init.body) });
+      const [status, body] = replies.shift()!;
+      return new Response(body || null, { status });
     });
-    const s = upstashStore('https://x.upstash.io', 'tok', fetchImpl);
-    expect(await s.add('eik:1', 'id', { expirationTtl: 60 })).toBe(true);
-    expect(await s.add('eik:1', 'id2', { expirationTtl: 60 })).toBe(false);
-    expect(await s.get('k')).toBe('v');
-    await s.delete('k');
-    expect(calls).toEqual([
-      ['SET', 'eik:1', 'id', 'NX', 'EX', '60'],
-      ['SET', 'eik:1', 'id2', 'NX', 'EX', '60'],
-      ['GET', 'k'],
-      ['DEL', 'k'],
+    return { calls, fetchImpl };
+  }
+
+  it('calls the SQL functions over REST with the secret key', async () => {
+    const { calls, fetchImpl } = rest([
+      [200, JSON.stringify({ ok: true, id: 'u1' })],
+      [200, JSON.stringify([row])],
+      [200, '[]'],
+      [204, ''],
     ]);
+    const s = supabaseStore('https://abc.supabase.co/', 'sb_secret_x', fetchImpl);
+    expect(await s.create({ eik: '000695406' }, 'h', 60)).toEqual({ ok: true, id: 'u1' });
+    expect(await s.confirm('h')).toMatchObject({ id: 'u1', type: 'shop', optin: true, confirmedAt: 'd' });
+    expect(await s.confirm('h')).toBeNull();
+    await s.remove('u1');
+    expect(calls.map((c) => `${c.method} ${c.url}`)).toEqual([
+      'POST https://abc.supabase.co/rest/v1/rpc/submit_free_check',
+      'POST https://abc.supabase.co/rest/v1/rpc/confirm_free_check',
+      'POST https://abc.supabase.co/rest/v1/rpc/confirm_free_check',
+      'DELETE https://abc.supabase.co/rest/v1/leads?id=eq.u1&status=eq.unconfirmed',
+    ]);
+    expect(calls[0].body).toEqual({ lead: { eik: '000695406' }, token_hash: 'h', ttl_seconds: 60 });
+    expect(calls[0].headers.apikey).toBe('sb_secret_x');
+    expect(calls[0].headers.authorization).toBeUndefined();
   });
 
-  it('throws on an Upstash error, and has no store without settings', async () => {
-    const s = upstashStore('https://x', 't', vi.fn(async () => new Response(JSON.stringify({ error: 'WRONGPASS' }), { status: 401 })));
-    await expect(s.get('k')).rejects.toThrow('Upstash 401');
+  it('sends an older JWT key as a bearer too, throws on errors, and has no store without settings', async () => {
+    const { calls, fetchImpl } = rest([[401, '{"message":"Invalid API key"}']]);
+    const s = supabaseStore('https://abc.supabase.co', 'eyJabc', fetchImpl);
+    await expect(s.confirm('h')).rejects.toThrow('Supabase 401');
+    expect(calls[0].headers.authorization).toBe('Bearer eyJabc');
     expect(envFrom({}).LEADS).toBeUndefined();
-    expect(envFrom({ KV_REST_API_URL: 'u', KV_REST_API_TOKEN: 't' }).LEADS).toBeDefined();
-    expect(envFrom({ UPSTASH_REDIS_REST_URL: 'u', UPSTASH_REDIS_REST_TOKEN: 't' }).LEADS).toBeDefined();
+    expect(envFrom({ SUPABASE_URL: 'u' }).LEADS).toBeUndefined();
+    expect(envFrom({ SUPABASE_URL: 'u', SUPABASE_SECRET_KEY: 'k' }).LEADS).toBeDefined();
+    expect(envFrom({ SUPABASE_URL: 'u', SUPABASE_SERVICE_ROLE_KEY: 'k' }).LEADS).toBeDefined();
   });
 });
