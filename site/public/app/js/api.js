@@ -128,22 +128,26 @@ export const savePush = (sub) => {
 };
 export const dropPush = (endpoint) => sb.from('push_subscriptions').delete().eq('endpoint', endpoint).then(check);
 
-// ---------- Billing hook ----------
-// Payments aren't switched on yet: while an account is on trial, choosing a plan just changes its limits.
-// When Stripe arrives, set "billing": true in /api/app-config and add /api/billing/checkout, which returns
-// { url } for Stripe Checkout. Its webhook then calls set_account_plan() in the database.
+// ---------- Payments (Stripe) ----------
+// With Stripe switched on (/api/app-config says billing: true), choosing a plan opens Stripe Checkout and paying
+// customers manage their plan in Stripe's portal; the webhook (site/lib/billing.js) sets the plan here.
+// Without it, a plan can be swapped freely during the trial.
+async function billingCall(path, body) {
+  const token = (await auth.session())?.access_token;
+  const res = await fetch(path, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` },
+    body: JSON.stringify(body),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || !data.url) throw new Error(data.error || 'unknown');
+  location.assign(data.url);
+  return { ok: true, redirected: true };
+}
+
 export async function startCheckout(plan, period) {
-  if (config?.billing) {
-    const token = (await auth.session())?.access_token;
-    const res = await fetch('/api/billing/checkout', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` },
-      body: JSON.stringify({ plan, period }),
-    });
-    if (!res.ok) throw new Error('checkout');
-    const { url } = await res.json();
-    location.assign(url);
-    return { ok: true, redirected: true };
-  }
+  if (config?.billing) return billingCall('/api/billing/checkout', { plan, period, lang: document.documentElement.lang });
   return choosePlan(plan, period);
 }
+
+export const openPortal = () => billingCall('/api/billing/portal', { lang: document.documentElement.lang });

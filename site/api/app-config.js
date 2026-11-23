@@ -5,7 +5,7 @@ export function GET() {
   const supabaseUrl = process.env.SUPABASE_URL;
   const supabaseKey = process.env.SUPABASE_PUBLISHABLE_KEY || process.env.SUPABASE_ANON_KEY;
   const body = supabaseUrl && supabaseKey
-    ? { supabaseUrl, supabaseKey, vapidPublicKey: process.env.VAPID_PUBLIC_KEY || null, billing: process.env.BILLING_ENABLED === '1' }
+    ? { supabaseUrl, supabaseKey, vapidPublicKey: process.env.VAPID_PUBLIC_KEY || null, billing: !!process.env.STRIPE_SECRET_KEY }
     : { error: 'not_configured' };
   return new Response(JSON.stringify(body), {
     status: supabaseUrl && supabaseKey ? 200 : 503,

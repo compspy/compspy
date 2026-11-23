@@ -11,7 +11,8 @@
     "run-all": "tsx src/cli.ts run-all",
     "site:en": "node scripts/site-en.mjs",
     "app": "tsx src/cli.ts app",
-    "vapid": "tsx src/cli.ts vapid"
+    "vapid": "tsx src/cli.ts vapid",
+    "stripe:setup": "node scripts/stripe-setup.mjs"
   },
   "repository": {
     "type": "git",

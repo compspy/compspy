@@ -70,7 +70,7 @@ function projectSwitch() {
 function banner() {
   if (!state.account) return null;
   if (!accountActive()) {
-    return h('div', { class: 'banner bad' }, t('banner.ended'), ' ', h('a', { href: '#/plans' }, t('banner.seePlans')));
+    return h('div', { class: 'banner bad' }, t(state.account.status === 'canceled' ? 'banner.canceled' : 'banner.ended'), ' ', h('a', { href: '#/plans' }, t('banner.upgrade')));
   }
   const days = trialDaysLeft();
   if (days !== null && days <= 5) {

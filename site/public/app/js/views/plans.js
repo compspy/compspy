@@ -1,5 +1,5 @@
 // Plans and limits. Payments aren't switched on yet: during the trial, picking a plan just changes the limits.
-import { errorCode, getConfig, startCheckout } from '../api.js';
+import { errorCode, getConfig, openPortal, startCheckout } from '../api.js';
 import { busy, h, toast } from '../dom.js';
 import { markStep, tip } from '../guide.js';
 import { getLang, t } from '../i18n.js';
@@ -45,6 +45,16 @@ export async function plansView({ rerender }) {
   else if (a.status === 'past_due') status = t('plans.pastDue');
   else status = t('plans.canceled');
 
+  const billing = !!getConfig()?.billing;
+  // Paying customers change plan, card or invoices in Stripe's portal, so they never get two subscriptions.
+  const paying = billing && !!a.billing_subscription_id && a.status !== 'canceled';
+  if (location.hash.includes('?paid')) {
+    history.replaceState(null, '', '#/plans');
+    toast(t('plans.thanks'));
+    // Stripe tells us a few seconds after the payment; look again shortly.
+    setTimeout(() => reload(), 4000);
+  }
+
   const choose = (p) => async (button) => {
     await busy(button, async () => {
       try {
@@ -57,31 +67,46 @@ export async function plansView({ rerender }) {
           toast(t(`plans.err.${r?.reason ?? 'unknown'}`, { n: r?.limit }), 'bad');
         }
       } catch (ex) {
-        toast(t(`plans.err.${errorCode(ex)}`) || t('auth.err.unknown'), 'bad');
+        toast(t(`plans.err.${ex?.message}`) || t(`plans.err.${errorCode(ex)}`) || t('auth.err.unknown'), 'bad');
       }
     });
   };
 
-  const canSwitch = owner && (a.status === 'trialing' ? accountActive() : !!getConfig()?.billing);
+  const portal = async (e) => {
+    await busy(e.target, async () => {
+      try {
+        await openPortal();
+      } catch {
+        toast(t('auth.err.unknown'), 'bad');
+      }
+    });
+  };
+
+  // Without payments switched on, plans can only be swapped during an active trial.
+  const canSwitch = owner && !paying && (billing || (a.status === 'trialing' && accountActive()));
+  const label = !billing ? 'plans.switch' : accountActive() && a.status === 'trialing' ? 'plans.subscribeTrial' : 'plans.upgrade';
 
   return h('div', { class: 'stack-lg' },
     pageHead(t('nav.plans'), 'plans', rerender),
     tip('plans', t('tip.plans.title'), t('tip.plans.text')),
     h('section', { class: `card ${accountActive() ? '' : 'warn'}` },
       h('p', {}, status),
-      !accountActive() ? h('p', {}, t('plans.contact'), ' ', h('a', { href: 'mailto:hello@compspy.com' }, 'hello@compspy.com')) : null,
-      a.status === 'trialing' ? h('p', { class: 'small muted' }, t('plans.noPaymentYet')) : null),
+      !accountActive() && billing ? h('p', {}, t('plans.upgradeText')) : null,
+      !billing && a.status === 'trialing' ? h('p', { class: 'small muted' }, t('plans.noPaymentYet')) : null,
+      billing && a.status === 'trialing' && accountActive() ? h('p', { class: 'small muted' }, t('plans.trialCarries')) : null,
+      paying && owner ? h('div', { class: 'row-end' }, h('button', { type: 'button', class: 'btn', onclick: portal }, t('plans.manage'))) : null),
     h('div', { class: 'seg billing', role: 'group', 'aria-label': t('plans.billing') },
       ['month', 'year'].map((p) => h('button', { type: 'button', 'aria-pressed': String(period === p), onclick: () => { period = p; rerender(); } },
         t(`plans.${p}`), p === 'year' ? h('span', { class: 'save' }, t('plans.save')) : null))),
     h('div', { class: 'plans' }, kindPlans.map((p) => {
-      const current = p.id === a.plan && period === a.billing_period;
+      const current = p.id === a.plan && period === a.billing_period && (paying || (!billing && a.status === 'trialing'));
       return planCard(p, period, {
         selected: p.id === a.plan,
         current,
-        action: current || !canSwitch ? null : { label: t(a.status === 'trialing' ? 'plans.switch' : 'plans.choose'), run: choose(p) },
+        action: current || !canSwitch ? null : { label: t(label), run: choose(p) },
       });
     })),
+    billing ? h('p', { class: 'small muted' }, t('plans.vatNote')) : null,
     a.kind === 'agency'
       ? h('p', { class: 'small muted' }, t('plans.custom'), ' ', h('a', { href: 'mailto:hello@compspy.com' }, 'hello@compspy.com'))
       : null,
