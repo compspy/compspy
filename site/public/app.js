@@ -3,14 +3,14 @@ import { validateLead, validateContact } from './shared/free-check.js';
 const root = document.documentElement;
 const META = {
   bg: {
-    title: 'compspy · Следете конкурентите на вашия онлайн бизнес',
+    title: 'Следене на цените и рекламите на конкурентите | compspy',
     description:
-      'compspy следи цените по сайтовете на конкурентите, рекламите им в Meta и отзивите в Google. Сигнализира ви при промени и предлага подобрения. От €49 на месец.',
+      'compspy следи цените, наличността, рекламите в Meta и отзивите в Google на конкурентите ви и ви казва кога нещо се промени. Безплатна проверка. От €49 на месец.',
   },
   en: {
-    title: 'compspy · Watch your online business’s competitors',
+    title: 'Track competitors’ prices and ads | compspy',
     description:
-      'compspy watches competitors’ website prices, Meta ads and Google reviews. It alerts you to changes and suggests improvements. From €49 a month.',
+      'compspy tracks your competitors’ prices, stock, Meta ads and Google reviews and tells you when something changes. Free check. From €49 a month.',
   },
 };
 
@@ -30,15 +30,28 @@ function setLang(lang) {
   } catch {}
 }
 
-let initial = 'bg';
+// Each language has its own address (/ and /en/), so search engines can list both. The page says which one it is.
+let initial = root.dataset.lang === 'en' ? 'en' : 'bg';
 const q = new URLSearchParams(location.search).get('lang');
 if (q === 'en' || q === 'bg') initial = q;
-else
-  try {
-    initial = localStorage.getItem('cs-lang') === 'en' ? 'en' : 'bg';
-  } catch {}
 setLang(initial);
-document.querySelectorAll('button[data-lang]').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang)));
+showLangInUrl(initial);
+
+// Switching language keeps you where you are on the page and moves the address to that language's page.
+function showLangInUrl(lang) {
+  const params = new URLSearchParams(location.search);
+  params.delete('lang');
+  const search = params.toString() ? `?${params}` : '';
+  try {
+    history.replaceState(null, '', (lang === 'en' ? '/en/' : '/') + search + location.hash);
+  } catch {}
+}
+document.querySelectorAll('button[data-lang]').forEach((b) =>
+  b.addEventListener('click', () => {
+    setLang(b.dataset.lang);
+    showLangInUrl(b.dataset.lang);
+  }),
+);
 
 // ---------- sample report tabs ----------
 const tabs = [...document.querySelectorAll('[role=tab]')];
