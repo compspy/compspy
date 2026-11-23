@@ -98,7 +98,10 @@ export async function dashboardView({ project: p, rerender }) {
     parts.push(h('section', { class: 'card' },
       h('h2', {}, t('dash.actions')),
       lang === 'en' ? h('p', { class: 'small muted' }, t('dash.actionsBg')) : null,
-      h('ol', { class: 'actions' }, sum.actions.slice(0, 5).map((a) => h('li', { lang: 'bg' }, a.text)))));
+      h('ol', { class: 'actions' }, sum.actions.slice(0, 5).map((a) => h('li', { lang: 'bg' }, a.text,
+        // Where the fact comes from, and anything we only assume, kept apart from the fact (src/actions.ts).
+        a.source ? h('span', { class: 'small muted', style: { display: 'block', marginTop: '4px' } }, `Източник: ${a.source}`) : null,
+        a.assumption ? h('span', { class: 'small muted', style: { display: 'block', marginTop: '2px' } }, h('b', {}, 'Предположение: '), a.assumption) : null)))));
   }
 
   parts.push(h('section', { class: 'card' },

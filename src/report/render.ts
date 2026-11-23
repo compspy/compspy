@@ -21,6 +21,8 @@ export interface ReportInput {
   since?: Date;
   /** Nearby businesses of the same type, from Google Maps. */
   suggestions?: { name: string; website?: string; rating?: number; count?: number }[];
+  /** A demonstration report with made-up businesses: shows a banner saying so on every page. */
+  demo?: boolean;
 }
 
 const esc = (s: unknown) =>
@@ -168,6 +170,13 @@ dt { color: var(--muted); font-size: 12px; } dd { margin: 0 0 6px; }
 .muted { color: var(--muted); }
 .rival-product { font-size: 12px; color: var(--muted); } .rival-product a { color: inherit; }
 .table-wrap { overflow-x: auto; }
+.legend-note { font-size: 13px; margin: 0 0 10px; }
+ol.actions li .src { display: block; font-size: 12px; color: var(--muted); margin-top: 4px; }
+ol.actions li .src a { color: inherit; }
+ol.actions li .assume { display: block; font-size: 12px; margin-top: 4px; }
+.assume-tag { display: inline-block; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; background: #FCEFD0; color: #7A4A00; padding: 1px 6px; border-radius: 4px; }
+.demo { background: var(--ink); color: #fff; font: 600 13px "Golos Text", sans-serif; text-align: center; padding: 8px 12px; border-radius: 6px; margin-bottom: 16px; }
+.coverage td:first-child { white-space: nowrap; }
 footer { margin-top: 36px; padding-top: 12px; border-top: 1px solid #cfd8d5; color: var(--muted); font-size: 12px; }
 @media print { body { background: #fff; } .page { padding: 0; } .card, ol.actions li, table, .rival-changes { break-inside: avoid; } h2, h3 { break-after: avoid; } }
 @page { size: A4; margin: 14mm; }
@@ -175,6 +184,7 @@ footer { margin-top: 36px; padding-top: 12px; border-top: 1px solid #cfd8d5; col
 </head>
 <body>
 <div class="page">
+${r.demo ? `<div class="demo">Примерен доклад · фирмите, продуктите, цените, рекламите и отзивите са измислени</div>` : ""}
 <header>
   ${b.logoUrl ? `<img src="${esc(b.logoUrl)}" alt="${esc(b.name)}">` : `<div class="brand">${esc(b.name)}</div>`}
   <div class="meta">${b.preparedFor ? `Изготвен за ${esc(b.preparedFor)}<br>` : ""}${esc(date(r.generatedAt))}</div>
@@ -184,7 +194,8 @@ footer { margin-top: 36px; padding-top: 12px; border-top: 1px solid #cfd8d5; col
 <p class="sub">${r.since ? `Промени от ${esc(date(r.since))} до днес` : "Първа снимка"} · следим ${r.rivals.length} ${r.rivals.length === 1 ? "конкурент" : "конкурента"}</p>
 
 <h2>Какво да направите</h2>
-<ol class="actions">${r.actions.map((a) => `<li>${esc(a.text)}</li>`).join("")}</ol>
+<p class="muted legend-note">Всяко предложение е автоматично правило върху публични данни, без изкуствен интелект. Под него пише откъде е фактът и кога е проверен. Това, което не можем да проверим, е отбелязано като <span class="assume-tag">Предположение</span>. Решението е ваше.</p>
+<ol class="actions">${r.actions.map(actionHtml).join("")}</ol>
 
 ${changesHtml ? `<h2>Какво се промени</h2>${changesHtml}` : ""}
 
@@ -202,10 +213,50 @@ ${r.suggestions?.length ? `<h2>Може да следите и</h2><p class="mut
 <h2>Конкурентите накратко</h2>
 <div class="cards">${factCards}</div>
 
+${coverageSection(r)}
+
 ${b.footer ? `<footer>${esc(b.footer)}</footer>` : ""}
 </div>
 </body>
 </html>`;
+}
+
+function actionHtml(a: Action): string {
+  const src = a.source ? `<span class="src">Източник: ${esc(a.source)}${a.url && /^https:\/\//.test(a.url) ? ` · <a href="${esc(a.url)}">виж</a>` : ""}</span>` : "";
+  const assume = a.assumption ? `<span class="assume"><span class="assume-tag">Предположение</span> ${esc(a.assumption)}</span>` : "";
+  return `<li>${esc(a.text)}${src}${assume}</li>`;
+}
+
+const SOURCE_NAME: Record<string, string> = {
+  shopify: "продуктовият списък на Shopify",
+  woocommerce: "продуктовият списък на WooCommerce",
+  jsonld: "продуктовите страници (структурирани данни)",
+};
+
+/** What was checked for each business, and what could not be, so missing data is never silent. */
+export function coverageSection(r: ReportInput): string {
+  const rows = [r.self, ...r.rivals]
+    .map((f) => {
+      const site = !f.ok
+        ? `не отговори (${esc(f.error ?? "грешка")})`
+        : f.productCount
+          ? `${f.productCount} продукта от ${esc(SOURCE_NAME[f.productSource] ?? "сайта")}`
+          : "началната страница; не открихме продукти с цени";
+      const ads =
+        f.ads.status === "ok" ? `проверено, ${f.ads.count} активни`
+        : f.ads.status === "error" ? "не успяхме да проверим този път"
+        : "не е проверено";
+      const rv = f.reviews;
+      const reviews =
+        rv?.status === "ok" ? `проверено${rv.rating !== undefined ? `, ${rv.rating.toFixed(1)} ★` : ""}`
+        : rv?.status === "not_found" ? "не намерихме профил в Google Maps"
+        : rv?.status === "error" ? "не успяхме да проверим този път"
+        : "не е проверено";
+      return `<tr><td>${esc(f.name)}${f === r.self ? " (вие)" : ""}</td><td>${site}</td><td>${ads}</td><td>${reviews}</td></tr>`;
+    })
+    .join("");
+  return `<h2>Какво проверихме</h2><div class="table-wrap"><table class="coverage"><thead><tr><th>Фирма</th><th>Сайт</th><th>Реклами в Meta</th><th>Отзиви в Google</th></tr></thead><tbody>${rows}</tbody></table></div>
+<p class="muted" style="font-size:13px">Данните са публични и са към датата на доклада. Спазваме robots.txt на сайтовете, затова някои страници може да липсват. Цените са на продукти, които сме открили; съвпаденията между вашите и техните продукти са автоматични, по име. Meta Ad Library показва активните реклами, но не и колко струват или колко продават. Google дава до 5 последни отзива за всеки профил. „Не е проверено“ означава, че този източник още не е включен или не е наличен за тази фирма.</p>`;
 }
 
 function reviewsSection(r: ReportInput): string {

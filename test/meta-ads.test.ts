@@ -73,6 +73,6 @@ describe("ad changes and suggestions", () => {
     }).map((a) => a.text).join("\n");
     expect(text).toMatch(/пусна 1 нова реклама/);
     expect(text).toMatch(/върви от \d+ дни/);
-    expect(text).toMatch(/а вие нямате активни/);
+    expect(text).toMatch(/а за вас не открихме активни/);
   });
 });
