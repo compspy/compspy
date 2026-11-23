@@ -4,7 +4,7 @@ import { describeChange, isHot, money } from '../changes.js';
 import { h } from '../dom.js';
 import { checklist, helpButton, tip } from '../guide.js';
 import { getLang, t } from '../i18n.js';
-import { accountActive, isAgency, plan, rivalsOf, siteStatus } from '../state.js';
+import { accountActive, isAgency, plan, rivalsOf, siteStatus, state, trialDaysLeft } from '../state.js';
 
 export const fmtDate = (iso, opts = { day: 'numeric', month: 'short' }) =>
   iso ? new Intl.DateTimeFormat(getLang() === 'en' ? 'en-GB' : 'bg-BG', opts).format(new Date(iso)) : '–';
@@ -49,6 +49,21 @@ export function changeRow(c, lang = getLang()) {
     h('time', { datetime: c.at, class: 'muted small' }, fmtDate(c.at)));
 }
 
+/** The plan at the top right: its name, plus where the account stands (trial days left, active, ended). */
+function planBadge() {
+  const pl = plan();
+  const a = state.account;
+  if (!pl || !a) return null;
+  const days = trialDaysLeft();
+  let detail;
+  if (!accountActive()) detail = t('badge.ended');
+  else if (a.status === 'past_due') detail = t('badge.pastDue');
+  else if (days !== null) detail = days <= 1 ? t('badge.trialOne') : t('badge.trial', { days });
+  else detail = isAgency() ? t('badge.activeAgency', { clients: pl.max_projects }) : t('badge.active', { rivals: pl.max_rivals });
+  const bad = !accountActive() || a.status === 'past_due';
+  return h('a', { class: `plan-badge${bad ? ' bad' : ''}`, href: '#/plans', title: t('badge.title') }, h('b', {}, pl.name), h('small', {}, detail));
+}
+
 export async function dashboardView({ project: p, rerender }) {
   const lang = getLang();
   const intro = sessionStorage.getItem('cs-just-set-up')
@@ -56,7 +71,7 @@ export async function dashboardView({ project: p, rerender }) {
     : null;
   sessionStorage.removeItem('cs-just-set-up');
   const head = pageHead(p ? (p.prepared_for || p.name || p.site) : t('nav.dashboard'), 'dashboard', rerender,
-    p ? h('span', { class: 'chip' }, plan()?.name ?? '') : null);
+    p ? planBadge() : null);
 
   const rivals = p ? rivalsOf(p.id) : [];
   const parts = [head, p ? readStatus(p, rivals) : null, intro, intro ? null : tip('dashboard', t('tip.dashboard.title'), t('tip.dashboard.text')), await checklist()];

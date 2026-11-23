@@ -2,7 +2,7 @@
 :root{
   --paper:#F3F6F5; --surface:#FFFFFF; --ink:#0F2530; --ink-2:#4B5E66; --line:#D3DDDB;
   --marker:#F2BF3A; --hl:rgba(242,191,58,.55); --hl-text:#D9800F; --up:#1C7A52; --down:#B23E28; --chip:#E7EEEC;
-  --btn:#0F2530; --btn-fg:#F3F6F5; --wait:#8A6A10;
+  --btn:#0F2530; --btn-fg:#F3F6F5; --wait:#8A6A10; --accent:#D9800F;
   --f-display:"Manrope","Segoe UI",system-ui,sans-serif;
   --f-body:"Golos Text","Segoe UI",system-ui,sans-serif;
   --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
@@ -11,11 +11,11 @@
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --paper:#0B1920; --surface:#11232B; --ink:#E6EEED; --ink-2:#98ACB0; --line:#23404A;
   --marker:#E9B934; --hl:rgba(233,185,52,.38); --hl-text:#F2BF3A; --up:#4CC48C; --down:#F17C64; --chip:#18313A;
-  --btn:#E9B934; --btn-fg:#0B1920; --wait:#E9B934; color-scheme:dark }}
+  --btn:#E9B934; --btn-fg:#0B1920; --wait:#E9B934; --accent:#EE9A35; color-scheme:dark }}
 :root[data-theme="dark"]{
   --paper:#0B1920; --surface:#11232B; --ink:#E6EEED; --ink-2:#98ACB0; --line:#23404A;
   --marker:#E9B934; --hl:rgba(233,185,52,.38); --hl-text:#F2BF3A; --up:#4CC48C; --down:#F17C64; --chip:#18313A;
-  --btn:#E9B934; --btn-fg:#0B1920; --wait:#E9B934; color-scheme:dark }
+  --btn:#E9B934; --btn-fg:#0B1920; --wait:#E9B934; --accent:#EE9A35; color-scheme:dark }
 
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -72,7 +72,12 @@ p{margin:0} a{color:inherit} a:hover{color:var(--hl-text)}
 .page-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .page-head h1{margin-right:auto;overflow-wrap:anywhere}
 .chip{display:inline-block;background:var(--chip);border-radius:999px;padding:3px 10px;font:600 .78rem var(--f-mono);color:var(--ink-2)}
-.chip.current{background:var(--hl);color:var(--ink);justify-self:start}
+.chip.current{background:var(--accent);color:#0F2530;justify-self:start}
+.plan-badge{display:inline-grid;gap:1px;text-decoration:none;background:color-mix(in srgb,var(--accent) 14%,var(--surface));border:1.5px solid var(--accent);border-radius:10px;padding:5px 12px;line-height:1.25}
+.plan-badge b{font:800 .92rem var(--f-display);color:var(--ink)}
+.plan-badge small{font:500 .78rem var(--f-body);color:var(--ink-2)}
+.plan-badge:hover{background:color-mix(in srgb,var(--accent) 24%,var(--surface))}
+.plan-badge.bad{border-color:var(--down);background:color-mix(in srgb,var(--down) 10%,var(--surface))}
 .help{all:unset;cursor:pointer;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font:700 .9rem var(--f-display);color:var(--ink-2)}
 .help:hover{border-color:var(--ink);color:var(--ink)}
 .help:focus-visible{outline:3px solid var(--marker)}
@@ -128,6 +133,7 @@ fieldset.choice legend{font-weight:600;margin-bottom:10px}
 .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;align-items:stretch}
 .plan{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px 20px;display:grid;gap:12px;align-content:start;grid-template-rows:auto auto 1fr auto auto}
 .plan.featured{border:1.5px solid var(--ink)}
+.plan.spy_plus{border:2px solid var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 14%,transparent)}
 .plan .amount{font:800 2rem/1 var(--f-display);font-variant-numeric:tabular-nums;white-space:nowrap}
 .plan .amount small{font:500 .92rem var(--f-body);color:var(--ink-2)}
 .plan .pop{position:absolute;top:-11px;left:20px;font:600 .68rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;background:var(--marker);color:#0F2530;padding:4px 8px;border-radius:5px}
