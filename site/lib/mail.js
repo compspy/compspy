@@ -60,7 +60,7 @@ export function confirmationEmail(lead, link) {
 // Tells Ross a request was confirmed, so the free snapshot can be queued.
 export function newLeadEmail(lead, to) {
   const rows = [
-    ['Type', lead.type],
+    ['Type', lead.type === 'agency' ? 'agency' : 'business'],
     ['Name', lead.name],
     ['Company', lead.company],
     ['EIK', lead.eik],

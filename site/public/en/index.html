@@ -402,7 +402,7 @@
     <form id="lead" action="/api/free-check" method="post" novalidate>
       <fieldset style="border:0;padding:0;margin:0;display:flex;gap:16px;flex-wrap:wrap">
         <legend style="font-size:.85rem;font-weight:500;margin-bottom:6px"><span class="bg">Вие сте</span><span class="en">You are</span></legend>
-        <label for="f-shop" style="display:flex;gap:6px;align-items:center"><input type="radio" id="f-shop" name="type" value="shop" checked style="width:auto"><span class="bg">Онлайн магазин</span><span class="en">Online shop</span></label>
+        <label for="f-shop" style="display:flex;gap:6px;align-items:center"><input type="radio" id="f-shop" name="type" value="shop" checked style="width:auto"><span class="bg">Онлайн бизнес</span><span class="en">Online business</span></label>
         <label for="f-agency-type" style="display:flex;gap:6px;align-items:center"><input type="radio" id="f-agency-type" name="type" value="agency" style="width:auto"><span class="bg">Агенция</span><span class="en">Agency</span></label>
       </fieldset>
       <div class="frow">
@@ -411,12 +411,12 @@
       </div>
       <div class="frow">
         <label for="f-eik"><span class="bg">ЕИК / Булстат</span><span class="en">Company ID (EIK)</span><input id="f-eik" name="eik" inputmode="numeric" required placeholder="123456789" pattern="[0-9]{9}([0-9]{4})?" maxlength="13"></label>
-        <label for="f-site"><span class="bg">Вашият сайт</span><span class="en">Your website</span><input id="f-site" name="site" autocomplete="url" required placeholder="moiat-magazin.bg" data-ph-en="myshop.bg"></label>
+        <label for="f-site"><span class="bg">Вашият сайт</span><span class="en">Your website</span><input id="f-site" name="site" autocomplete="url" required placeholder="moiat-biznes.bg" data-ph-en="mybusiness.bg"></label>
       </div>
       <label for="f-rivals"><span class="bg">Сайтове на конкуренти (1 до 3, разделени със запетая)</span><span class="en">Competitors’ websites (1 to 3, separated by commas)</span><input id="f-rivals" name="rivals" required placeholder="konkurent1.bg, konkurent2.bg" data-ph-en="rival1.bg, rival2.bg"></label>
       <label for="f-ref"><span class="bg">Кой ви препоръча? (сайт на фирмата, по желание)</span><span class="en">Who referred you? (their website, optional)</span><input id="f-ref" name="referrer" placeholder="priatel.bg" data-ph-en="friend.bg"></label>
       <div class="frow">
-        <label for="f-email"><span class="bg">Имейл</span><span class="en">Email</span><input id="f-email" name="email" type="email" autocomplete="email" required maxlength="200" placeholder="ivan@moiat-magazin.bg" data-ph-en="ivan@myshop.bg"></label>
+        <label for="f-email"><span class="bg">Имейл</span><span class="en">Email</span><input id="f-email" name="email" type="email" autocomplete="email" required maxlength="200" placeholder="ivan@moiat-biznes.bg" data-ph-en="ivan@mybusiness.bg"></label>
         <label for="f-phone"><span class="bg">Телефон</span><span class="en">Phone</span><input id="f-phone" name="phone" type="tel" autocomplete="tel" required placeholder="+359 88 123 4567"></label>
       </div>
       <div class="hp" aria-hidden="true"><label for="f-hp">Leave empty<input id="f-hp" name="hp" tabindex="-1" autocomplete="off"></label></div>
@@ -425,7 +425,7 @@
       <div class="cf-turnstile" id="turnstile"></div>
       <button class="btn" type="submit"><span class="bg">Искам безплатна проверка</span><span class="en">Send me a free check</span></button>
       <div aria-live="polite">
-        <p class="err" data-msg="invalid" hidden><span class="bg">Проверете полетата в червено. ЕИК е 9 или 13 цифри, а сайтовете са адреси като moiat-magazin.bg (от 1 до 3 конкурента).</span><span class="en">Check the fields in red. The EIK is 9 or 13 digits, and websites are addresses like myshop.bg (1 to 3 competitors).</span></p>
+        <p class="err" data-msg="invalid" hidden><span class="bg">Проверете полетата в червено. ЕИК е 9 или 13 цифри, а сайтовете са адреси като moiat-biznes.bg (от 1 до 3 конкурента).</span><span class="en">Check the fields in red. The EIK is 9 or 13 digits, and websites are addresses like mybusiness.bg (1 to 3 competitors).</span></p>
         <p class="err" data-msg="duplicate" hidden><span class="bg">За тази фирма или този сайт вече има заявена безплатна проверка. Пишете ни, ако е грешка.</span><span class="en">A free check was already requested for this company or website. Write to us if that’s a mistake.</span></p>
         <p class="err" data-msg="turnstile" hidden><span class="bg">Не успяхме да потвърдим, че сте човек. Опитайте отново.</span><span class="en">We couldn’t confirm you’re human. Please try again.</span></p>
         <p class="err" data-msg="error" hidden><span class="bg">Нещо се обърка. Опитайте отново след малко.</span><span class="en">Something went wrong. Please try again shortly.</span></p>
