@@ -192,4 +192,13 @@ select pg_temp.expect((select count(*) = 0 from projects where account_id = :'an
 select pg_temp.expect((select count(*) = 0 from auth.users where email = 'ana@shop.bg'), 'login deleted');
 select pg_temp.expect((select count(*) = 0 from push_subscriptions), 'push subscriptions deleted');
 
+-- Old free-check requests lose their personal details after 12 months (20261123010000_lead_retention.sql).
+insert into leads (kind, name, company, eik, site, rivals, email, phone, consent_version, status, confirmed_at, created_at)
+  values ('shop', 'Old Lead', 'Old Co', '111111110', 'old-lead.bg', '{a.bg}', 'old@lead.bg', '', 'v', 'confirmed', now() - interval '13 months', now() - interval '13 months'),
+         ('shop', 'New Lead', 'New Co', '222222220', 'new-lead.bg', '{a.bg}', 'new@lead.bg', '', 'v', 'confirmed', now() - interval '2 months', now() - interval '2 months');
+select pg_temp.expect(public.purge_old_leads() >= 1, 'old requests are wiped');
+select pg_temp.expect((select name = '' and email = '' and eik = '111111110' and site = 'old-lead.bg' from leads where site = 'old-lead.bg'), 'only EIK and site stay');
+select pg_temp.expect((select email = 'new@lead.bg' from leads where site = 'new-lead.bg'), 'recent requests are kept');
+select pg_temp.expect(public.purge_old_leads() = 0, 'running again changes nothing');
+
 \echo ALL APP SQL CHECKS PASSED

@@ -121,6 +121,16 @@ For the automatic free check (`.github/workflows/free-checks.yml`, every 15 minu
 
 To check it: GitHub, **Actions**, **Free checks**. A run with nothing waiting says `Waiting: 0` and stops. GitHub pauses scheduled workflows in a repository with no commits for 60 days; it emails you first, and one click turns it back on. The 15-minute runs also keep the free Supabase project from pausing.
 
+### Step 6b. Faster free checks and data clean-up (recommended, free)
+
+GitHub's free scheduler often starts the free-checks job only every 60 to 90 minutes, so the page promises "usually within 2 hours". To start it the moment a visitor confirms:
+
+1. Make a GitHub fine-grained token (the same kind as in docs/app-setup.md step 7; you can reuse that token): resource owner `compspy`, only `compspy/compspy`, **Repository permissions, Actions: Read and write**, nothing else. Don't paste it into chat.
+2. Vercel, project `compspy`, **Settings, Environment Variables**: add `GITHUB_DISPATCH_TOKEN` = the token, for Production. Redeploy.
+3. To check: confirm a test request, then GitHub, **Actions**, **Free checks** should show a new "workflow_dispatch" run within a minute.
+
+So the privacy policy's "12 months" is true, run `supabase/migrations/20261123010000_lead_retention.sql` once in Supabase (**SQL Editor**, **New query**, paste, **Run**). It wipes personal details from old free-check requests every night and keeps only the EIK and website.
+
 ## Step 7. Your own mailbox: hello@ and ross@compspy.com (Zoho Mail, free)
 
 Zoho's free plan gives up to 5 mailboxes on your domain, in the browser and the Zoho Mail phone app, and lets you send as well as receive, so you can do outreach from `ross@compspy.com`.
