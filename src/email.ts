@@ -17,6 +17,8 @@ export interface ReportMail {
   pdf?: Buffer;
   /** Agency name for white-label reports. The email then never mentions CompSpy. */
   brandName?: string;
+  /** The one free check from the website form, in the language the visitor chose. */
+  freeCheck?: { lang: "bg" | "en" };
 }
 
 export function mailConfigFromEnv(env: NodeJS.ProcessEnv = process.env): MailConfig | undefined {
@@ -29,13 +31,24 @@ const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 export function buildReportEmail(m: ReportMail) {
   const date = m.date.split("-").reverse().join(".");
   const who = m.brandName ?? "CompSpy";
-  const subject = `Доклад за конкурентите: ${m.host} · ${date}`;
-  const attach = m.pdf ? "PDF файл" : "HTML файл (отваря се в браузъра)";
-  const text = `Здравейте,\n\nНовият доклад за конкурентите на ${m.host} е прикачен като ${attach}.\n\n${who}`;
-  const html = `<!doctype html><html lang="bg"><body style="font-family:Segoe UI,Arial,sans-serif;color:#0F2530;background:#F3F6F5;margin:0">
+  const en = m.freeCheck?.lang === "en";
+  const attach = m.pdf ? (en ? "a PDF file" : "PDF файл") : en ? "an HTML file (opens in your browser)" : "HTML файл (отваря се в браузъра)";
+  let subject: string;
+  let lines: string[];
+  if (m.freeCheck && en) {
+    subject = `Your free competitor check: ${m.host}`;
+    lines = ["Hello,", `Here is your free competitor check for ${m.host}, attached as ${attach}. The report itself is in Bulgarian.`, "Questions? Just reply to this email."];
+  } else if (m.freeCheck) {
+    subject = `Вашата безплатна проверка на конкурентите: ${m.host}`;
+    lines = ["Здравейте,", `Ето безплатната проверка на конкурентите на ${m.host}, прикачена като ${attach}.`, "Имате въпроси? Просто отговорете на този имейл."];
+  } else {
+    subject = `Доклад за конкурентите: ${m.host} · ${date}`;
+    lines = ["Здравейте,", `Новият доклад за конкурентите на ${m.host} е прикачен като ${attach}.`];
+  }
+  const text = `${lines.join("\n\n")}\n\n${who}`;
+  const html = `<!doctype html><html lang="${en ? "en" : "bg"}"><body style="font-family:Segoe UI,Arial,sans-serif;color:#0F2530;background:#F3F6F5;margin:0">
 <div style="max-width:520px;margin:0 auto;padding:28px 20px"><div style="background:#fff;border:1px solid #D3DDDB;border-radius:12px;padding:22px">
-<p style="margin:0 0 12px">Здравейте,</p>
-<p style="margin:0 0 12px">Новият доклад за конкурентите на <b>${esc(m.host)}</b> е прикачен като ${esc(attach)}.</p>
+${lines.map((l) => `<p style="margin:0 0 12px">${esc(l).replace(esc(m.host), `<b>${esc(m.host)}</b>`)}</p>`).join("\n")}
 <p style="margin:0;color:#4B5E66">${esc(who)}</p></div></div></body></html>`;
   const base = `${m.host.replace(/[^a-z0-9.-]/gi, "_")}-${m.date}`;
   const attachments = m.pdf
@@ -58,4 +71,14 @@ export async function sendReportEmail(cfg: MailConfig, m: ReportMail, fetchImpl:
   });
   if (!res.ok) throw new Error(`Resend ${res.status}: ${(await res.text()).slice(0, 200)}`);
   return ((await res.json()) as { id: string }).id;
+}
+
+/** A short plain email, e.g. telling Ross that a free check couldn't be sent. */
+export async function sendNotice(cfg: MailConfig, to: string, subject: string, text: string, fetchImpl: typeof fetch = fetch): Promise<void> {
+  const res = await fetchImpl("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { authorization: `Bearer ${cfg.apiKey}`, "content-type": "application/json" },
+    body: JSON.stringify({ from: cfg.from, to: [to], subject, text }),
+  });
+  if (!res.ok) throw new Error(`Resend ${res.status}: ${(await res.text()).slice(0, 200)}`);
 }

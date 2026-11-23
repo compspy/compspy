@@ -12,6 +12,8 @@ export function fromRow(r) {
     company: r.company,
     eik: r.eik,
     site: r.site,
+    rivals: r.rivals ?? [],
+    referrer: r.referred_by ?? '',
     email: r.email,
     phone: r.phone,
     optin: r.marketing_optin,

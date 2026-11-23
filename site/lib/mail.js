@@ -28,7 +28,7 @@ const COPY = {
     body: 'Получихме заявка за безплатна проверка на конкурентите за',
     button: 'Потвърждавам заявката',
     expiry: 'Линкът важи 48 часа. Ако не сте пращали заявка, просто игнорирайте този имейл и данните ще бъдат изтрити.',
-    footer: 'CompSpy · Бургас, България · Само публични данни',
+    footer: 'compspy · Бургас, България · Само публични данни',
   },
   en: {
     subject: 'Confirm your free competitor check',
@@ -36,7 +36,7 @@ const COPY = {
     body: 'We received a request for a free competitor check for',
     button: 'Confirm my request',
     expiry: 'The link works for 48 hours. If you didn’t ask for this, ignore this email and the details will be deleted.',
-    footer: 'CompSpy · Burgas, Bulgaria · Public data only',
+    footer: 'compspy · Burgas, Bulgaria · Public data only',
   },
 };
 
@@ -65,6 +65,8 @@ export function newLeadEmail(lead, to) {
     ['Company', lead.company],
     ['EIK', lead.eik],
     ['Website', lead.site],
+    ['Rivals', (lead.rivals ?? []).join(', ')],
+    ['Referred by', lead.referrer || '-'],
     ['Email', lead.email],
     ['Phone', lead.phone],
     ['Marketing emails', lead.optin ? 'yes' : 'no'],
@@ -77,4 +79,21 @@ export function newLeadEmail(lead, to) {
     .join('')}</table>`;
   const text = rows.map(([k, v]) => `${k}: ${v}`).join('\n');
   return { to, subject: `New free check: ${lead.site} (${lead.company})`, html, text, replyTo: lead.email };
+}
+
+// Tells Ross about an Agency Custom request from the website.
+export function contactEmail(r, to) {
+  const rows = [
+    ['Name', r.name],
+    ['Agency', r.agency],
+    ['Email', r.email],
+    ['Phone', r.phone || '-'],
+    ['Clients', r.clients],
+    ['Needs', r.needs],
+  ];
+  const html = `<table cellpadding="6" style="font-family:Arial,sans-serif;font-size:14px;border-collapse:collapse">${rows
+    .map(([k, v]) => `<tr><td style="color:#4B5E66;vertical-align:top">${esc(k)}</td><td><b style="white-space:pre-wrap">${esc(v)}</b></td></tr>`)
+    .join('')}</table>`;
+  const text = rows.map(([k, v]) => `${k}: ${v}`).join('\n');
+  return { to, subject: `Agency Custom request: ${r.agency} (${r.clients} clients)`, html, text, replyTo: r.email };
 }

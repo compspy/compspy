@@ -1,16 +1,16 @@
-import { validateLead } from './shared/free-check.js';
+import { validateLead, validateContact } from './shared/free-check.js';
 
 const root = document.documentElement;
 const META = {
   bg: {
-    title: 'CompSpy · Следете конкурентите на вашия онлайн магазин',
+    title: 'compspy · Следете конкурентите на вашия онлайн бизнес',
     description:
-      'CompSpy следи цените по сайтовете на конкурентите, рекламите им в Meta и отзивите в Google. Казва ви кое се промени и как да отговорите. От €49 на месец.',
+      'compspy следи цените по сайтовете на конкурентите, рекламите им в Meta и отзивите в Google. Сигнализира ви при промени и предлага подобрения. От €49 на месец.',
   },
   en: {
-    title: 'CompSpy · Watch your online shop’s competitors',
+    title: 'compspy · Watch your online business’s competitors',
     description:
-      'CompSpy watches competitors’ website prices, Meta ads and Google reviews. It tells you what changed and how to respond. From €49 a month.',
+      'compspy watches competitors’ website prices, Meta ads and Google reviews. It alerts you to changes and suggests improvements. From €49 a month.',
   },
 };
 
@@ -76,20 +76,36 @@ if (resell) {
   calc();
 }
 
+// ---------- monthly / yearly prices ----------
+document.querySelectorAll('[data-billing]').forEach((b) =>
+  b.addEventListener('click', () => {
+    const yearly = b.dataset.billing === 'year';
+    document.querySelectorAll('[data-billing]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    document.querySelectorAll('.amount[data-month]').forEach((a) => {
+      a.firstChild.textContent = yearly ? a.dataset.year : a.dataset.month;
+    });
+    document.querySelectorAll('.amount .per').forEach((p) => {
+      p.innerHTML = yearly ? '<span class="bg"> / година</span><span class="en"> / year</span>' : '<span class="bg"> / месец</span><span class="en"> / month</span>';
+    });
+    document.querySelectorAll('[data-note]').forEach((n) => (n.hidden = n.dataset.note !== (yearly ? 'year' : 'month')));
+  }),
+);
+
 // ---------- free-check form ----------
 const form = document.getElementById('lead');
 const sitekey = document.querySelector('meta[name=turnstile-sitekey]')?.content.trim();
 let turnstileToken = '';
 let turnstileId;
+let contactToken = '';
+let contactTurnstileId;
 
 if (sitekey) {
   window.onTurnstileLoad = () => {
-    turnstileId = window.turnstile.render('#turnstile', {
-      sitekey,
-      language: root.lang,
-      callback: (t) => (turnstileToken = t),
-      'expired-callback': () => (turnstileToken = ''),
-    });
+    const opts = (set) => ({ sitekey, language: root.lang, callback: (t) => set(t), 'expired-callback': () => set('') });
+    turnstileId = window.turnstile.render('#turnstile', opts((t) => (turnstileToken = t)));
+    if (document.getElementById('turnstile-contact')) {
+      contactTurnstileId = window.turnstile.render('#turnstile-contact', opts((t) => (contactToken = t)));
+    }
   };
   const s = document.createElement('script');
   s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileLoad&render=explicit';
@@ -101,7 +117,7 @@ function show(msg) {
   form.querySelectorAll('[data-msg]').forEach((p) => (p.hidden = p.dataset.msg !== msg));
 }
 
-const FIELD = { name: 'f-name', company: 'f-company', eik: 'f-eik', site: 'f-site', email: 'f-email', phone: 'f-phone', consent: 'f-consent' };
+const FIELD = { name: 'f-name', company: 'f-company', eik: 'f-eik', site: 'f-site', rivals: 'f-rivals', referrer: 'f-ref', email: 'f-email', phone: 'f-phone', consent: 'f-consent' };
 
 function markInvalid(errors) {
   Object.values(FIELD).forEach((id) => document.getElementById(id).removeAttribute('aria-invalid'));
@@ -159,3 +175,56 @@ form.addEventListener('submit', async (e) => {
     }
   }
 });
+
+// ---------- Agency Custom contact form ----------
+const contact = document.getElementById('contact');
+if (contact) {
+  const C_FIELD = { name: 'c-name', agency: 'c-agency', email: 'c-email', phone: 'c-phone', clients: 'c-clients', needs: 'c-needs', consent: 'c-consent' };
+  const cShow = (msg) => contact.querySelectorAll('[data-msg]').forEach((p) => (p.hidden = p.dataset.msg !== msg));
+  const cMark = (errors) => {
+    Object.values(C_FIELD).forEach((id) => document.getElementById(id).removeAttribute('aria-invalid'));
+    errors.forEach((f) => C_FIELD[f] && document.getElementById(C_FIELD[f]).setAttribute('aria-invalid', 'true'));
+    if (errors[0] && C_FIELD[errors[0]]) document.getElementById(C_FIELD[errors[0]]).focus();
+  };
+  contact.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(contact));
+    data.consent = contact.consent.checked;
+    data.lang = root.lang;
+    data.turnstile = contactToken;
+    const check = validateContact(data);
+    if (!check.ok) {
+      cMark(check.errors);
+      cShow('invalid');
+      return;
+    }
+    cMark([]);
+    const btn = contact.querySelector('button[type=submit]');
+    btn.disabled = true;
+    let done = false;
+    try {
+      const res = await fetch(contact.action, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) });
+      const body = await res.json().catch(() => ({}));
+      if (res.ok) {
+        done = true;
+        cShow('ok');
+        contact.querySelectorAll('input, select, textarea, button').forEach((el) => (el.disabled = true));
+      } else if (res.status === 400 && body.errors) {
+        cMark(body.errors);
+        cShow('invalid');
+      } else if (res.status === 403 && body.error === 'turnstile') cShow('turnstile');
+      else if ([404, 405, 501, 503].includes(res.status)) cShow('not_live');
+      else cShow('error');
+    } catch {
+      cShow('error');
+    } finally {
+      if (!done) {
+        btn.disabled = false;
+        if (contactTurnstileId !== undefined) {
+          window.turnstile.reset(contactTurnstileId);
+          contactToken = '';
+        }
+      }
+    }
+  });
+}

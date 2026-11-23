@@ -23,7 +23,7 @@ const json = (status, body) =>
     headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
   });
 
-async function verifyTurnstile(token, secret, ip, fetchImpl) {
+export async function verifyTurnstile(token, secret, ip, fetchImpl) {
   if (!token) return false;
   const form = new FormData();
   form.append('secret', secret);

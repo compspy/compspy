@@ -2,7 +2,7 @@
   var root = document.documentElement;
   function setLang(l) {
     root.dataset.lang = l; root.lang = l;
-    document.title = l === 'en' ? 'Privacy · CompSpy' : 'Поверителност · CompSpy';
+    document.title = l === 'en' ? 'Privacy · compspy' : 'Поверителност · compspy';
     document.querySelectorAll('button[data-lang]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === l)); });
     try { localStorage.setItem('cs-lang', l); } catch (e) {}
   }
