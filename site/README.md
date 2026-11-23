@@ -47,3 +47,8 @@ To read requests: Supabase, **Table Editor**, `leads`.
 
 - Company details in the privacy policy, and a legal review.
 - Unsubscribe link and list for the marketing opt-in. Only needed once marketing emails start; the choice is already stored with each request.
+
+## English page and search engines
+- The English page at `/en/` is built from `public/index.html` by `scripts/site-en.mjs`. After editing `index.html`, run `npm run site:en` and commit both files; a test fails if they differ.
+- Each page loads files from the site root (`/styles.css`, not `styles.css`), so the copy in `/en/` finds them.
+- `public/sitemap.xml` lists both language pages; `public/og-bg.png` and `og-en.png` are the link previews; structured data is in the `<head>` of `index.html`.

@@ -8,7 +8,8 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
     "meta-token": "tsx src/cli.ts meta-token",
-    "run-all": "tsx src/cli.ts run-all"
+    "run-all": "tsx src/cli.ts run-all",
+    "site:en": "node scripts/site-en.mjs"
   },
   "repository": {
     "type": "git",
