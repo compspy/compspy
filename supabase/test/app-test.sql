@@ -184,6 +184,25 @@ select pg_temp.expect(public.crawl_round_start(1, '2026-11-23 03:00Z') = '2026-1
 select pg_temp.expect(public.crawl_round_start(2, '2026-11-23 13:00Z') = '2026-11-23 12:00Z', 'second round starts 14:00 Sofia');
 select pg_temp.expect(public.crawl_round_start(2, '2026-11-23 03:00Z') = '2026-11-22 12:00Z', 'early morning belongs to yesterday afternoon');
 
+-- Starting the background job from Supabase (20261124000000_app_kick.sql).
+select pg_temp.expect(public.app_kick() = false, 'no GitHub token: nothing is sent');
+insert into vault.decrypted_secrets values ('github_dispatch_token', 'ghp_test');
+update app_kicks set at = 'epoch';
+insert into project_rivals (project_id, host) select id, 'kick1.bg' from projects where site <> 'shop.bg' limit 1;
+insert into project_rivals (project_id, host) select id, 'kick2.bg' from projects where site <> 'shop.bg' limit 1;
+select pg_temp.expect((select count(*) = 1 from net.calls), 'adding rivals starts the job once a minute at most');
+select pg_temp.expect((select url like '%/actions/workflows/app.yml/dispatches' and headers->>'Authorization' = 'Bearer ghp_test' from net.calls limit 1), 'it calls GitHub with the token');
+select pg_temp.expect(public.app_kick(interval '5 minutes') = false, 'the 15-minute timer skips a fresh kick');
+select pg_temp.expect(public.app_kick() = true, 'an explicit kick goes through');
+select pg_temp.expect((select count(*) = 2 from net.calls), 'and is sent');
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000b');
+do $$ begin
+  perform public.app_kick();
+  raise exception 'customers must not start the job directly';
+exception when insufficient_privilege then null;
+end $$;
+reset role;
+
 -- Deleting an account removes everything in it and the login.
 select pg_temp.as_user('00000000-0000-0000-0000-00000000000a');
 select public.delete_my_account();

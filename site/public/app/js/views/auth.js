@@ -27,6 +27,21 @@ function shell(title, lead, body, footer) {
 const field = (name, label, attrs = {}) =>
   h('label', { class: 'field' }, h('span', {}, label), h('input', { name, required: true, ...attrs }));
 
+/** A password field with a button that shows or hides what was typed. */
+function passwordField(label, attrs = {}) {
+  const input = h('input', { name: 'password', type: 'password', required: true, ...attrs });
+  const btn = h('button', { type: 'button', class: 'reveal', 'aria-pressed': 'false', 'aria-label': t('auth.showPassword') }, t('auth.show'));
+  btn.onclick = () => {
+    const show = input.type === 'password';
+    input.type = show ? 'text' : 'password';
+    btn.setAttribute('aria-pressed', String(show));
+    btn.setAttribute('aria-label', t(show ? 'auth.hidePassword' : 'auth.showPassword'));
+    btn.textContent = t(show ? 'auth.hide' : 'auth.show');
+    input.focus();
+  };
+  return h('label', { class: 'field' }, h('span', {}, label), h('div', { class: 'pw' }, input, btn));
+}
+
 function errorBox() {
   return h('p', { class: 'form-error', role: 'alert', hidden: true });
 }
@@ -65,7 +80,7 @@ function login() {
       go('dashboard');
     }, [
       field('email', t('auth.email'), { type: 'email', autocomplete: 'email', value: pending.get() }),
-      field('password', t('auth.password'), { type: 'password', autocomplete: 'current-password' }),
+      passwordField(t('auth.password'), { autocomplete: 'current-password' }),
       h('p', { class: 'small right' }, h('a', { href: '#/reset' }, t('auth.forgot'))),
     ], t('auth.loginButton')),
     [
@@ -84,7 +99,7 @@ function signup() {
       go('verify');
     }, [
       field('email', t('auth.email'), { type: 'email', autocomplete: 'email', value: pending.get() }),
-      field('password', t('auth.newPassword'), { type: 'password', autocomplete: 'new-password', minlength: '8' }),
+      passwordField(t('auth.newPassword'), { autocomplete: 'new-password', minlength: '8' }),
       h('p', { class: 'small muted' }, t('auth.passwordHint')),
       h('label', { class: 'check' }, h('input', { type: 'checkbox', name: 'terms', required: true }),
         h('span', {}, t('auth.terms'), ' ', h('a', { href: '/privacy.html', target: '_blank', rel: 'noopener' }, t('auth.privacy')))),
@@ -144,7 +159,7 @@ function reset() {
       await auth.setPassword(d.password);
       toast(t('auth.passwordSaved'));
       go('dashboard');
-    }, [codeField(), field('password', t('auth.newPassword'), { type: 'password', autocomplete: 'new-password', minlength: '8' })], t('auth.savePassword')));
+    }, [codeField(), passwordField(t('auth.newPassword'), { autocomplete: 'new-password', minlength: '8' })], t('auth.savePassword')));
   const step1 = form(async (d) => {
     sent.email = d.email.trim();
     pending.set(sent.email);
@@ -164,7 +179,7 @@ function newPassword() {
       await auth.setPassword(d.password);
       toast(t('auth.passwordSaved'));
       go('dashboard');
-    }, [field('password', t('auth.newPassword'), { type: 'password', autocomplete: 'new-password', minlength: '8' })], t('auth.savePassword')));
+    }, [passwordField(t('auth.newPassword'), { autocomplete: 'new-password', minlength: '8' })], t('auth.savePassword')));
 }
 
 export function authView(screen) {
