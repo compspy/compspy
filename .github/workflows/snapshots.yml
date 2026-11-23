@@ -10,23 +10,31 @@ concurrency: snapshots
 
 jobs:
   snapshots:
-    if: ${{ hashFiles('watch.json') != '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+      # hashFiles() can't be used in a job-level `if`, so the check for watch.json is a step.
+      - name: Anything to run?
+        id: watch
+        run: |
+          if [ -f watch.json ]; then echo "found=true" >> "$GITHUB_OUTPUT"; else echo "No watch.json, nothing to run."; fi
       - uses: actions/setup-node@v4
+        if: steps.watch.outputs.found == 'true'
         with:
           node-version: 22
           cache: npm
       - run: npm ci
+        if: steps.watch.outputs.found == 'true'
       - name: Restore snapshots
+        if: steps.watch.outputs.found == 'true'
         uses: actions/cache@v4
         with:
           path: data
           key: snapshots-${{ github.run_id }}
           restore-keys: snapshots-
       - name: Run reports
+        if: steps.watch.outputs.found == 'true'
         run: npx tsx src/cli.ts run-all watch.json --pdf
         env:
           META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
@@ -35,7 +43,7 @@ jobs:
           MAIL_FROM: ${{ vars.MAIL_FROM }}
           MAIL_REPLY_TO: ${{ vars.MAIL_REPLY_TO }}
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && steps.watch.outputs.found == 'true'
         with:
           name: reports-${{ github.run_id }}
           path: reports/
