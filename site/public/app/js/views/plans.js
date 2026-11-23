@@ -19,7 +19,7 @@ const eur = (n) => `€${Number(n).toLocaleString('en-US')}`;
 export function planCard(p, period, { selected = false, current = false, action = null } = {}) {
   const price = period === 'year' ? p.price_year_eur : p.price_month_eur;
   const vars = { rivals: p.max_rivals, products: p.max_products.toLocaleString(getLang() === 'en' ? 'en-GB' : 'bg-BG'), clients: p.max_projects };
-  return h('div', { class: `plan ${selected ? 'featured' : ''}` },
+  return h('div', { class: `plan ${p.id} ${selected ? 'featured' : ''}` },
     p.id === 'spy_plus' ? h('span', { class: 'pop' }, t('plans.recommended')) : null,
     h('h3', {}, p.name),
     h('div', { class: 'amount' }, eur(price), h('small', { class: 'per' }, period === 'year' ? t('plans.perYear') : t('plans.perMonth'))),
