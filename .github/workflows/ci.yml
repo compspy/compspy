@@ -7,6 +7,20 @@ jobs:
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    # A throwaway Postgres for the app's database rules (test/app-sql.test.ts).
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      APP_SQL_TEST: "1"
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: postgres
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

@@ -9,7 +9,9 @@
     "test": "vitest run",
     "meta-token": "tsx src/cli.ts meta-token",
     "run-all": "tsx src/cli.ts run-all",
-    "site:en": "node scripts/site-en.mjs"
+    "site:en": "node scripts/site-en.mjs",
+    "app": "tsx src/cli.ts app",
+    "vapid": "tsx src/cli.ts vapid"
   },
   "repository": {
     "type": "git",
@@ -24,10 +26,12 @@
   "homepage": "https://github.com/compspy/compspy#readme",
   "dependencies": {
     "cheerio": "^1.2.0",
-    "playwright-core": "^1.65.1"
+    "playwright-core": "^1.65.1",
+    "web-push": "^3.6.7"
   },
   "devDependencies": {
     "@types/node": "^22.20.5",
+    "@types/web-push": "^3.6.4",
     "tsx": "^4.23.15",
     "typescript": "^5.9.3",
     "vitest": "^2.1.9"
