@@ -2,17 +2,19 @@ import { suggestActions } from "./actions.js";
 import { collectReviews, forStorage, suggestRivals, type FoundPlace } from "./collect/google-places.js";
 import { brandTerms, collectMetaAds } from "./collect/meta-ads.js";
 import { collectWebsite, type WebsiteOptions } from "./collect/website.js";
-import { facts, matchPrices } from "./compare.js";
+import { facts, matchPrices, type CompanyFacts, type PriceMatch } from "./compare.js";
 import { diffCompany } from "./diff.js";
 import { hostOf, mapLimit, normaliseSite } from "./http.js";
 import { DEFAULT_BRANDING, renderReport } from "./report/render.js";
-import { FileStore } from "./store.js";
-import type { Branding, Change, CompanySnapshot, Snapshot } from "./types.js";
+import { FileStore, type Store } from "./store.js";
+import type { Action, Branding, Change, CompanySnapshot, Snapshot } from "./types.js";
 
 const HOUR = 3_600_000;
 
 export interface CrawlOptions extends WebsiteOptions {
-  store?: FileStore;
+  store?: Store;
+  /** Most products kept per site (the plan's limit). Default: no limit. */
+  maxProducts?: number;
   /** Meta Ad Library token. Without it, ads are skipped and the report says so. */
   metaToken?: string;
   /** Known Facebook page IDs per site, e.g. { "shoes.bg": ["1234567890"] }. Otherwise we search by brand name. */
@@ -25,6 +27,8 @@ export interface CrawlOptions extends WebsiteOptions {
   maxAgeHours?: number;
   /** Google reviews are refreshed this often. Default 7 days. */
   reviewsMaxAgeDays?: number;
+  /** Reuse a fresh crawl even when it failed (the app retries failed sites in its next crawl round instead). */
+  reuseFailed?: boolean;
 }
 
 export interface RunOptions extends CrawlOptions {
@@ -35,6 +39,10 @@ export interface RunOptions extends CrawlOptions {
   siteConcurrency?: number;
   /** How many nearby rivals to add automatically when none are given. */
   autoRivals?: number;
+  /** Look up nearby rivals on Google Maps (costs a Places request). Default true. */
+  suggestRivals?: boolean;
+  /** Record this report as seen, so the next one shows only newer changes. Default true. */
+  saveState?: boolean;
 }
 
 export interface RunResult {
@@ -43,6 +51,11 @@ export interface RunResult {
   html: string;
   /** This customer has no earlier report. */
   firstRun: boolean;
+  actions: Action[];
+  matches: PriceMatch[];
+  self: CompanyFacts;
+  rivals: CompanyFacts[];
+  suggestions: FoundPlace[];
 }
 
 /**
@@ -54,10 +67,11 @@ export async function refreshCompany(input: string, role: CompanySnapshot["role"
   const host = hostOf(normaliseSite(input));
   const prev = await store.latest(host);
   const age = (iso?: string) => (iso ? Date.now() - Date.parse(iso) : Infinity);
-  // A failed crawl is never reused: try the site again next time.
-  if (prev?.website.ok && age(prev.website.fetchedAt) < (opts.maxAgeHours ?? 20) * HOUR) return { company: { ...prev, role }, crawled: false };
+  // A failed crawl is not reused (unless asked): try the site again next time.
+  if (prev && (prev.website.ok || opts.reuseFailed) && age(prev.website.fetchedAt) < (opts.maxAgeHours ?? 20) * HOUR) return { company: { ...prev, role }, crawled: false };
 
   const website = await collectWebsite(normaliseSite(input), opts);
+  if (opts.maxProducts !== undefined && website.products.length > opts.maxProducts) website.products = website.products.slice(0, opts.maxProducts);
   const company: CompanySnapshot = { host, name: companyName(website.siteName, website.title, hostOf(website.url)), role, website };
   company.ads = await collectMetaAds({ token: opts.metaToken, host, pageIds: opts.facebookPages?.[host], searchTerms: brandTerms(company.name, host) });
 
@@ -99,7 +113,7 @@ export async function runSnapshot(opts: RunOptions): Promise<RunResult> {
   // Rivals nearby on Google Maps: shown as suggestions, and used as the rival list when none was given.
   let suggestions: FoundPlace[] = [];
   const place = (self.reviews as { place?: FoundPlace } | undefined)?.place;
-  if (opts.googleKey && place) {
+  if (opts.googleKey && place && opts.suggestRivals !== false) {
     try {
       suggestions = await suggestRivals({ key: opts.googleKey, place });
     } catch {
@@ -119,19 +133,22 @@ export async function runSnapshot(opts: RunOptions): Promise<RunResult> {
   const snapshot: Snapshot = { version: 1, createdAt: new Date().toISOString(), self, rivals };
 
   const tracked = new Set(rivals.map((r) => r.host));
+  const selfFacts = facts(self);
+  const rivalFacts = rivals.map((r) => ({ ...facts(r), firstSeen: !!since && newRivals.includes(r.host) }));
+  const newSuggestions = suggestions.filter((s) => s.website && !tracked.has(hostOf(normaliseSite(s.website))));
   const html = renderReport({
     // A white-label report never mentions CompSpy unless the agency writes it into its own footer.
     branding: opts.branding?.name ? { ...DEFAULT_BRANDING, footer: undefined, ...opts.branding } : { ...DEFAULT_BRANDING, ...opts.branding },
     generatedAt: new Date(snapshot.createdAt),
-    self: facts(self),
-    rivals: rivals.map((r) => ({ ...facts(r), firstSeen: !!since && newRivals.includes(r.host) })),
+    self: selfFacts,
+    rivals: rivalFacts,
     actions,
     changes,
     matches,
     since,
-    suggestions: suggestions.filter((s) => s.website && !tracked.has(hostOf(normaliseSite(s.website)))),
+    suggestions: newSuggestions,
   });
 
-  await store.saveCustomer(self.host, { lastReportAt: snapshot.createdAt, rivals: [...tracked] });
-  return { snapshot, changes, html, firstRun: !since };
+  if (opts.saveState !== false) await store.saveCustomer(self.host, { lastReportAt: snapshot.createdAt, rivals: [...tracked] });
+  return { snapshot, changes, html, firstRun: !since, actions, matches, self: selfFacts, rivals: rivalFacts, suggestions: newSuggestions };
 }

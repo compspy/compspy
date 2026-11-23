@@ -1,0 +1,134 @@
+// The overview: getting-started steps, what to do this week, how you compare, and the latest changes.
+import { changes as loadChanges } from '../api.js';
+import { describeChange, isHot, money } from '../changes.js';
+import { h } from '../dom.js';
+import { checklist, helpButton, tip } from '../guide.js';
+import { getLang, t } from '../i18n.js';
+import { accountActive, isAgency, plan, rivalsOf, siteStatus } from '../state.js';
+
+export const fmtDate = (iso, opts = { day: 'numeric', month: 'short' }) =>
+  iso ? new Intl.DateTimeFormat(getLang() === 'en' ? 'en-GB' : 'bg-BG', opts).format(new Date(iso)) : '–';
+
+export const fmtTime = (iso) => fmtDate(iso, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+
+export function pageHead(title, tipId, rerender, extra) {
+  return h('div', { class: 'page-head' }, h('h1', {}, title), tipId ? helpButton(tipId, rerender) : null, extra ?? null);
+}
+
+export function emptyProject() {
+  return h('section', { class: 'card empty' },
+    h('h2', {}, t(isAgency() ? 'dash.noClient' : 'dash.noSite')),
+    h('p', {}, t(isAgency() ? 'dash.noClientText' : 'dash.noSiteText')),
+    h('a', { class: 'btn', href: isAgency() ? '#/clients' : '#/rivals' }, t(isAgency() ? 'clients.add' : 'rivals.addSite')));
+}
+
+function stat(label, value, note) {
+  return h('div', { class: 'stat' }, h('span', { class: 'label' }, label), h('b', { class: 'mono' }, value), note ? h('small', {}, note) : null);
+}
+
+/** The newest crawl status of the project's sites, in one line. */
+function readStatus(p, rivals) {
+  const hosts = [p.site, ...rivals];
+  const st = hosts.map(siteStatus);
+  const waiting = st.filter((s) => !s?.crawled_at).length;
+  const failed = st.filter((s) => s && s.ok === false).length;
+  const last = st.map((s) => s?.crawled_at).filter(Boolean).sort().at(-1);
+  if (!accountActive()) return h('p', { class: 'status bad' }, t('dash.paused'));
+  if (waiting === hosts.length) return h('p', { class: 'status wait' }, h('span', { class: 'pulse', 'aria-hidden': 'true' }), t('dash.firstRead'));
+  return h('p', { class: 'status' },
+    t('dash.lastRead', { when: fmtTime(last) }),
+    waiting ? ` · ${t(waiting === 1 ? 'dash.waitingOne' : 'dash.waiting', { n: waiting })}` : '',
+    failed ? h('span', { class: 'bad' }, ` · ${t(failed === 1 ? 'dash.failedOne' : 'dash.failed', { n: failed })}`) : '');
+}
+
+export function changeRow(c, lang = getLang()) {
+  const d = { ...c.data, kind: c.kind };
+  return h('li', { class: `change ${isHot(c.kind) ? 'hot' : ''}` },
+    h('span', { class: 'tag' }, c.host),
+    h('span', { class: 'what' }, describeChange(d, lang)),
+    h('time', { datetime: c.at, class: 'muted small' }, fmtDate(c.at)));
+}
+
+export async function dashboardView({ project: p, rerender }) {
+  const lang = getLang();
+  const intro = sessionStorage.getItem('cs-just-set-up')
+    ? h('section', { class: 'card welcome' }, h('h2', {}, t('dash.welcome')), h('p', {}, t('dash.welcomeText')))
+    : null;
+  sessionStorage.removeItem('cs-just-set-up');
+  const head = pageHead(p ? (p.prepared_for || p.name || p.site) : t('nav.dashboard'), 'dashboard', rerender,
+    p ? h('span', { class: 'chip' }, plan()?.name ?? '') : null);
+
+  const rivals = p ? rivalsOf(p.id) : [];
+  const parts = [head, p ? readStatus(p, rivals) : null, intro, intro ? null : tip('dashboard', t('tip.dashboard.title'), t('tip.dashboard.text')), await checklist()];
+  if (!p) return h('div', { class: 'stack-lg' }, parts, emptyProject());
+
+  const sum = p.summary;
+  const since = p.last_report_at ?? new Date(Date.now() - 7 * 86_400_000).toISOString();
+  const recent = rivals.length ? await loadChanges(rivals, since, 60).catch(() => []) : [];
+
+  if (!rivals.length) {
+    parts.push(h('section', { class: 'card empty' }, h('h2', {}, t('dash.noRivals')), h('p', {}, t('dash.noRivalsText')), h('a', { class: 'btn', href: '#/rivals' }, t('rivals.add'))));
+    return h('div', { class: 'stack-lg' }, parts);
+  }
+
+  const dearer = (sum?.matches ?? []).filter((m) => m.pct > 0.02).length;
+  const ads = (sum?.rivals ?? []).reduce((n, r) => n + (r.ads?.count ?? 0), 0);
+  parts.push(h('section', { class: 'stats', 'aria-label': t('dash.numbers') },
+    stat(t('dash.rivals'), String(rivals.length), t('dash.ofMax', { max: plan()?.max_rivals ?? '–' })),
+    stat(t('dash.changes'), String(recent.length), p.last_report_at ? t('dash.sinceReport') : t('dash.lastWeek')),
+    stat(t('dash.dearer'), sum ? String(dearer) : '–', t('dash.dearerNote')),
+    stat(t('dash.ads'), sum ? String(ads) : '–', t('dash.adsNote'))));
+
+  if (sum?.actions?.length) {
+    parts.push(h('section', { class: 'card' },
+      h('h2', {}, t('dash.actions')),
+      lang === 'en' ? h('p', { class: 'small muted' }, t('dash.actionsBg')) : null,
+      h('ol', { class: 'actions' }, sum.actions.slice(0, 5).map((a) => h('li', { lang: 'bg' }, a.text)))));
+  }
+
+  parts.push(h('section', { class: 'card' },
+    h('div', { class: 'row' }, h('h2', {}, t('dash.recent')), h('a', { href: '#/changes', class: 'small' }, t('dash.allChanges'))),
+    recent.length
+      ? h('ul', { class: 'changes' }, recent.slice(0, 8).map((c) => changeRow(c, lang)))
+      : h('p', { class: 'muted' }, sum ? t('dash.noChanges') : t('dash.noChangesYet'))));
+
+  if (sum?.rivals?.length) {
+    parts.push(h('section', { class: 'card' },
+      h('h2', {}, t('dash.compare')),
+      h('div', { class: 'table-wrap' }, h('table', { class: 'grid' },
+        h('thead', {}, h('tr', {}, [t('dash.col.site'), t('dash.col.products'), t('dash.col.median'), t('dash.col.sale'), t('dash.col.ads'), t('dash.col.rating')].map((c) => h('th', { scope: 'col' }, c)))),
+        h('tbody', {}, [sum.self, ...sum.rivals].map((r, i) => h('tr', { class: i === 0 ? 'self' : undefined },
+          h('th', { scope: 'row' }, i === 0 ? t('dash.you') : r.name, h('small', {}, r.host), r.ok === false ? h('small', { class: 'bad' }, t('dash.notRead')) : null),
+          h('td', { class: 'mono' }, r.productCount || '–'),
+          h('td', { class: 'mono' }, money(r.medianPrice, lang)),
+          h('td', { class: 'mono' }, r.onSaleCount || '–'),
+          h('td', { class: 'mono' }, r.ads?.status === 'ok' ? r.ads.count : '–'),
+          h('td', { class: 'mono' }, r.reviews?.rating ? `${Number(r.reviews.rating).toFixed(1)} (${r.reviews.count ?? 0})` : '–')))))),
+      h('p', { class: 'small muted' }, t('dash.compareNote'))));
+  }
+
+  if (sum?.matches?.length) {
+    const all = plan()?.id !== 'spy';
+    const rows = all ? sum.matches.slice(0, 20) : sum.matches.slice(0, 3);
+    parts.push(h('section', { class: 'card' },
+      h('h2', {}, t('dash.prices')),
+      h('div', { class: 'table-wrap' }, h('table', { class: 'grid' },
+        h('thead', {}, h('tr', {}, [t('dash.col.product'), t('dash.col.yours'), t('dash.col.theirs'), t('dash.col.diff')].map((c) => h('th', { scope: 'col' }, c)))),
+        h('tbody', {}, rows.map((m) => h('tr', {},
+          h('th', { scope: 'row' }, m.name, h('small', {}, m.rivalName ? `${m.rivalHost}: ${m.rivalName}` : m.rivalHost)),
+          h('td', { class: 'mono' }, money(m.ownPrice, lang)),
+          h('td', { class: 'mono' }, money(m.rivalPrice, lang)),
+          h('td', { class: `mono ${m.pct > 0 ? 'bad' : 'good'}` }, Math.round(Math.abs(m.pct) * 100) === 0 ? '0%' : `${m.pct > 0 ? '+' : '−'}${Math.round(Math.abs(m.pct) * 100)}%`)))))),
+      all ? null : h('p', { class: 'small muted' }, t('dash.pricesMore', { n: sum.matches.length }), ' ', h('a', { href: '#/plans' }, t('dash.seePlus')))));
+  }
+
+  if (sum?.suggestions?.length) {
+    parts.push(h('section', { class: 'card' },
+      h('h2', {}, t('dash.suggested')),
+      h('p', { class: 'small muted' }, t('dash.suggestedText')),
+      h('a', { href: '#/rivals', class: 'btn ghost' }, t('dash.reviewSuggested'))));
+  }
+
+  if (sum?.generatedAt) parts.push(h('p', { class: 'small muted' }, t('dash.updated', { when: fmtTime(sum.generatedAt) })));
+  return h('div', { class: 'stack-lg' }, parts);
+}

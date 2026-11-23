@@ -2,10 +2,13 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
+import { appDb } from "./app-store.js";
+import { runApp } from "./app-worker.js";
 import { exchangeToken } from "./collect/meta-ads.js";
 import { mailConfigFromEnv, sendReportEmail } from "./email.js";
 import { runFreeChecks, supabaseRpc } from "./free-checks.js";
 import { runSnapshot } from "./engine.js";
+import { newVapidKeys, pushSender } from "./push.js";
 import { htmlToPdf } from "./report/pdf.js";
 import { FileStore } from "./store.js";
 import type { Branding } from "./types.js";
@@ -14,6 +17,8 @@ const HELP = `Usage: compspy snapshot <your-site> --rivals <site>,<site> [option
        compspy run-all <watch.json>             (every report in the file; shared rivals are crawled once)
        compspy meta-token <short-lived token>   (saves a 60-day Meta token to .env)
        compspy free-checks                      (sends waiting free checks from the website form; see src/free-checks.ts)
+       compspy app                              (the customer app's crawls, reports and alerts; see src/app-worker.ts)
+       compspy vapid                            (makes the key pair for push alerts; see docs/app-setup.md)
 
 Options:
   --rivals, -r     Comma-separated rival sites (optional with a Google key: nearby rivals are suggested)
@@ -85,6 +90,8 @@ async function main() {
   });
   if (positionals[0] === "meta-token") return metaToken(positionals[1]);
   if (positionals[0] === "free-checks") return freeChecks(Number(values["max-pages"]));
+  if (positionals[0] === "app") return app(Number(values["max-pages"]));
+  if (positionals[0] === "vapid") return vapid();
   if (positionals[0] === "run-all") return runAll(positionals[1] ?? "watch.json", values.out!, values.data!, Number(values["max-pages"]), !!values.pdf);
   // Accept both "compspy snapshot site" and "compspy site".
   const args = positionals[0] === "snapshot" ? positionals.slice(1) : positionals;
@@ -213,6 +220,41 @@ async function freeChecks(maxPages: number) {
     },
   });
   if (failed) process.exitCode = 1;
+}
+
+/** The customer app's job. Needs SUPABASE_URL and SUPABASE_SECRET_KEY; email and push are optional. */
+async function app(maxPages: number) {
+  const url = process.env.SUPABASE_URL;
+  const key = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!url || !key) {
+    console.error("Set SUPABASE_URL and SUPABASE_SECRET_KEY.");
+    process.exit(1);
+  }
+  const mail = mailConfigFromEnv();
+  if (!mail) console.warn("RESEND_API_KEY or MAIL_FROM is not set: reports and alerts are kept in the app but not emailed.");
+  const vapidPublic = process.env.VAPID_PUBLIC_KEY;
+  const vapidPrivate = process.env.VAPID_PRIVATE_KEY;
+  const { failed } = await runApp({
+    db: appDb(url, key),
+    mail,
+    push: vapidPublic && vapidPrivate ? pushSender(vapidPublic, vapidPrivate) : undefined,
+    runSnapshot,
+    toPdf: htmlToPdf,
+    appUrl: process.env.APP_URL || undefined,
+    crawlOptions: {
+      maxProductPages: maxPages,
+      metaToken: process.env.META_ACCESS_TOKEN,
+      googleKey: process.env.GOOGLE_PLACES_API_KEY || undefined,
+    },
+  });
+  if (failed) process.exitCode = 1;
+}
+
+/** Prints a new key pair for push alerts. The private key goes into GitHub secrets only. */
+function vapid() {
+  const k = newVapidKeys();
+  console.log(`Public key (Vercel setting VAPID_PUBLIC_KEY and GitHub variable VAPID_PUBLIC_KEY):\n${k.publicKey}\n`);
+  console.log(`Private key (GitHub secret VAPID_PRIVATE_KEY only; don't share it):\n${k.privateKey}`);
 }
 
 function parseFb(v?: string): Record<string, string[]> | undefined {

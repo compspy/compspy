@@ -6,6 +6,10 @@ Competitor snapshots for Bulgarian online shops and agencies. Give it your site 
 
 The landing page lives in `site/` (static, hosted on Vercel; setup in [docs/domain-setup.md](docs/domain-setup.md)). See [site/README.md](site/README.md).
 
+## Customer app
+
+The app at compspy.com/app/ (sign-up, setup, dashboard, rivals, changes, reports, plans, agency clients and branding, getting-started checklist, in-app tips, Bulgarian and English). It is an installable web app with push notices, built as plain JavaScript in `site/public/app/` on Supabase (logins and data). Its background job is `src/app-worker.ts`, run every 15 minutes by `.github/workflows/app.yml`. Switching it on, step by step: [docs/app-setup.md](docs/app-setup.md). The database rules are tested in CI on a real Postgres (`supabase/test/app-test.sql`).
+
 ## Run it
 
 Needs Node 20 or newer.
