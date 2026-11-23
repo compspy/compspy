@@ -9,7 +9,7 @@
     "test": "vitest run",
     "meta-token": "tsx src/cli.ts meta-token",
     "run-all": "tsx src/cli.ts run-all",
-    "site:en": "node scripts/site-en.mjs",
+    "site:build": "node scripts/site-build.mjs",
     "app": "tsx src/cli.ts app",
     "vapid": "tsx src/cli.ts vapid",
     "stripe:setup": "node scripts/stripe-setup.mjs",

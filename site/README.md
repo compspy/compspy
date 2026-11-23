@@ -48,7 +48,9 @@ To read requests: Supabase, **Table Editor**, `leads`.
 - Company details in the privacy policy, and a legal review.
 - Unsubscribe link and list for the marketing opt-in. Only needed once marketing emails start; the choice is already stored with each request.
 
-## English page and search engines
-- The English page at `/en/` is built from `public/index.html` by `scripts/site-en.mjs`. After editing `index.html`, run `npm run site:en` and commit both files; a test fails if they differ.
-- Each page loads files from the site root (`/styles.css`, not `styles.css`), so the copy in `/en/` finds them.
-- `public/sitemap.xml` lists both language pages; `public/og-bg.png` and `og-en.png` are the link previews; structured data is in the `<head>` of `index.html`.
+## Pages, languages and search engines
+- Each public page is one bilingual template in `src/pages/` (Bulgarian in `class="bg"`, English in `class="en"`), with shared bits in `src/partials/` and titles, descriptions and URLs in `src/pages.mjs`.
+- `npm run site:build` (`scripts/site-build.mjs`) writes one page per language, each holding only its own language: `public/bg/...` and `public/en/...`, plus `public/sitemap.xml`. It fills in the title, description, canonical, hreflang (bg, en, x-default = English), Open Graph and JSON-LD (Organization, WebSite, WebPage, SoftwareApplication on home, BreadcrumbList and FAQPage built from the visible FAQ). Commit the output; a test fails if it is out of step.
+- Links between pages use `{{link:<page id>}}`, so each language links to its own pages. The БГ/EN switch is a plain link to the same page in the other language.
+- `/` and the old `/index.html` and `/privacy.html` redirect permanently (308) to the Bulgarian pages; `?lang=en` goes to the English ones (`vercel.json`).
+- Never edit `public/bg/` or `public/en/` by hand. `public/llms.txt` is a hand-written summary for AI tools; keep its facts and prices in step with the pages.

@@ -15,7 +15,7 @@ function shell(title, lead, body, footer) {
   return h('div', { class: 'center' },
     h('div', { class: 'card narrow auth' },
       h('div', { class: 'auth-top' },
-        h('a', { class: 'logo', href: '/', 'aria-label': 'compspy' }, mark(30), h('span', { class: 'word' }, 'comp', h('span', {}, 'spy'))),
+        h('a', { class: 'logo', href: getLang() === 'en' ? '/en/' : '/bg/', 'aria-label': 'compspy' }, mark(30), h('span', { class: 'word' }, 'comp', h('span', {}, 'spy'))),
         h('div', { class: 'seg', role: 'group', 'aria-label': 'Език / Language' },
           ['bg', 'en'].map((l) => h('button', { type: 'button', 'aria-pressed': String(getLang() === l), onclick: () => setLang(l) }, l === 'bg' ? 'БГ' : 'EN')))),
       h('h1', {}, title),
@@ -102,7 +102,7 @@ function signup() {
       passwordField(t('auth.newPassword'), { autocomplete: 'new-password', minlength: '8' }),
       h('p', { class: 'small muted' }, t('auth.passwordHint')),
       h('label', { class: 'check' }, h('input', { type: 'checkbox', name: 'terms', required: true }),
-        h('span', {}, t('auth.terms'), ' ', h('a', { href: '/privacy.html', target: '_blank', rel: 'noopener' }, t('auth.privacy')))),
+        h('span', {}, t('auth.terms'), ' ', h('a', { href: getLang() === 'en' ? '/en/privacy/' : '/bg/poveritelnost/', target: '_blank', rel: 'noopener' }, t('auth.privacy')))),
     ], t('auth.signupButton')),
     [h('p', {}, t('auth.haveAccount'), ' ', h('a', { href: '#/login' }, t('auth.loginLink')))]);
 }

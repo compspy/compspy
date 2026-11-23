@@ -1,57 +1,8 @@
 import { validateLead, validateContact } from './shared/free-check.js';
 
 const root = document.documentElement;
-const META = {
-  bg: {
-    title: 'Следене на цените и рекламите на конкурентите | compspy',
-    description:
-      'compspy следи цените, наличността, рекламите в Meta и отзивите в Google на конкурентите ви и ви казва кога нещо се промени. Безплатна проверка. От €49 на месец.',
-  },
-  en: {
-    title: 'Track competitors’ prices and ads | compspy',
-    description:
-      'compspy tracks your competitors’ prices, stock, Meta ads and Google reviews and tells you when something changes. Free check. From €49 a month.',
-  },
-};
-
-// ---------- language ----------
-const phBg = new Map();
-document.querySelectorAll('[data-ph-en]').forEach((el) => phBg.set(el, el.placeholder));
-
-function setLang(lang) {
-  root.dataset.lang = lang;
-  root.lang = lang;
-  document.title = META[lang].title;
-  document.querySelector('meta[name=description]').content = META[lang].description;
-  document.querySelectorAll('button[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
-  phBg.forEach((bg, el) => (el.placeholder = lang === 'en' ? el.dataset.phEn : bg));
-  try {
-    localStorage.setItem('cs-lang', lang);
-  } catch {}
-}
-
-// Each language has its own address (/ and /en/), so search engines can list both. The page says which one it is.
-let initial = root.dataset.lang === 'en' ? 'en' : 'bg';
-const q = new URLSearchParams(location.search).get('lang');
-if (q === 'en' || q === 'bg') initial = q;
-setLang(initial);
-showLangInUrl(initial);
-
-// Switching language keeps you where you are on the page and moves the address to that language's page.
-function showLangInUrl(lang) {
-  const params = new URLSearchParams(location.search);
-  params.delete('lang');
-  const search = params.toString() ? `?${params}` : '';
-  try {
-    history.replaceState(null, '', (lang === 'en' ? '/en/' : '/') + search + location.hash);
-  } catch {}
-}
-document.querySelectorAll('button[data-lang]').forEach((b) =>
-  b.addEventListener('click', () => {
-    setLang(b.dataset.lang);
-    showLangInUrl(b.dataset.lang);
-  }),
-);
+// Each language is its own page (/bg/ and /en/), built by scripts/site-build.mjs, so nothing here switches language.
+// <html lang> says which page this is; the forms send it so emails and the report come in that language.
 
 // ---------- sample report tabs ----------
 const tabs = [...document.querySelectorAll('[role=tab]')];
