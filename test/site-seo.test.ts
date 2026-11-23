@@ -32,3 +32,35 @@ describe("search engine setup", () => {
     expect(html).not.toMatch(/(?:href|src)="(?!\/|https?:|#|mailto:)[^"]+"/);
   });
 });
+
+describe("production audit checks", () => {
+  const pages = ["index.html", "en/index.html", "privacy.html", "confirm.html"];
+  it("shows no draft text, placeholders or 'form isn't switched on' messages", () => {
+    for (const page of pages) {
+      const html = read(page);
+      expect(html, page).not.toMatch(/\[(фирма|company|ЕИК|EIK|адрес|address)[^\]]*\]/i);
+      expect(html, page).not.toMatch(/class="draft"|Чернова\.|not_live|isn’t switched on/);
+    }
+  });
+  it("doesn't promise a report within an hour", () => {
+    for (const page of pages) expect(read(page), page).not.toMatch(/до час\b|within an hour/);
+  });
+  it("makes the phone optional and explains the EIK", () => {
+    const html = read("index.html");
+    expect(html).toMatch(/<input id="f-phone"(?![^>]*required)[^>]*>/);
+    expect(html).toContain('aria-describedby="f-eik-why"');
+  });
+  it("lists every indexable page in the sitemap, and no noindex page", () => {
+    const sitemap = read("sitemap.xml");
+    for (const loc of [...sitemap.matchAll(/<loc>https:\/\/compspy\.com\/([^<]*)<\/loc>/g)].map((m) => m[1] || "index.html")) {
+      const file = loc.endsWith("/") ? `${loc}index.html` : loc;
+      expect(read(file), file).not.toContain('content="noindex"');
+    }
+  });
+  it("has a clearly labelled sample report, with no links to made-up sites", () => {
+    const html = read("sample-report.html");
+    expect(html).toContain("Примерен доклад");
+    expect(html).toContain("измислени");
+    expect(html).not.toMatch(/href="https?:/);
+  });
+});

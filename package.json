@@ -12,7 +12,8 @@
     "site:en": "node scripts/site-en.mjs",
     "app": "tsx src/cli.ts app",
     "vapid": "tsx src/cli.ts vapid",
-    "stripe:setup": "node scripts/stripe-setup.mjs"
+    "stripe:setup": "node scripts/stripe-setup.mjs",
+    "sample:report": "tsx scripts/sample-report.ts --pdf"
   },
   "repository": {
     "type": "git",

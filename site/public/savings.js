@@ -18,7 +18,7 @@ if (box) {
       min: (v) => `${v} мин`,
       hours: (v) => `${num(v, 1)} ч`,
       chart: (v, p, plan) => `Стойност за вас ${v} на месец срещу ${p} за плана ${plan}`,
-      win: (x, net, plan) => `Плащате ${eur(plan.price)}, получавате около <b>${x}×</b> повече. Това е <b>${net}</b> на месец над цената на ${plan.name}.`,
+      win: (x, net, plan) => `По вашите стойности ${plan.name} за ${eur(plan.price)} носи около <b>${x}×</b> цената си, или <b>${net}</b> на месец над нея. Това е оценка, не обещан резултат.`,
       lose: (plan) => `При тези стойности ${plan.name} не се изплаща от спестено време и реакции. Безплатната проверка ще ви покаже дали си струва.`,
     },
     en: {
@@ -26,7 +26,7 @@ if (box) {
       min: (v) => `${v} min`,
       hours: (v) => `${num(v, 1)} h`,
       chart: (v, p, plan) => `Value to you ${v} a month against ${p} for the ${plan} plan`,
-      win: (x, net, plan) => `You pay ${eur(plan.price)} and get back about <b>${x}×</b> that. That is <b>${net}</b> a month above the cost of ${plan.name}.`,
+      win: (x, net, plan) => `On your figures ${plan.name} at ${eur(plan.price)} returns about <b>${x}×</b> its price, or <b>${net}</b> a month above it. This is an estimate, not a promised result.`,
       lose: (plan) => `At these values ${plan.name} doesn’t pay for itself from saved time and reactions. The free check will show you whether it’s worth it.`,
     },
   };
