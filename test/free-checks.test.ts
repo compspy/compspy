@@ -68,8 +68,10 @@ describe("free checks", () => {
 
     const last = setup([lead({ snapshot_attempts: MAX_ATTEMPTS })], boom);
     await runFreeChecks(last.deps);
-    expect(last.mails).toHaveLength(1);
-    expect(last.mails[0]).toMatchObject({ to: ["owner@example.com"], subject: "Free check not sent: primer.bg" });
+    expect(last.mails).toHaveLength(2);
+    expect(last.mails[0]).toMatchObject({ to: ["ivan@primer.bg"], subject: "Безплатната проверка за primer.bg се бави" });
+    expect(last.mails[0].text).toContain("до 2 работни дни");
+    expect(last.mails[1]).toMatchObject({ to: ["owner@example.com"], subject: "Free check not sent: primer.bg" });
   });
 
   it("refuses a request without rivals, and keeps names and emails out of the log", async () => {
