@@ -113,7 +113,7 @@ function jsonLd(page, lang, body) {
         price: o.price,
         priceCurrency: 'EUR',
         url: `${abs(byId.home[lang].path)}#pricing`,
-        priceSpecification: { '@type': 'UnitPriceSpecification', price: o.price, priceCurrency: 'EUR', unitCode: 'MON', referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' } },
+        priceSpecification: { '@type': 'UnitPriceSpecification', price: o.price, priceCurrency: 'EUR', valueAddedTaxIncluded: true, unitCode: 'MON', referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' } },
       })),
     });
   }

@@ -9,7 +9,7 @@ Facts that are easy to get wrong:
 - Data comes only from public sources. compspy follows robots.txt, never logs into accounts and does not get around blocks.
 - Prices are read from public Shopify and WooCommerce product feeds first, then from the sitemap and product pages.
 - compspy does not change the customer's prices and does not connect to the customer's shop.
-- Plans (per month, no fixed-term contract; paying yearly gives 12 months for the price of 10):
+- Plans (per month, prices include VAT, no fixed-term contract; paying yearly gives 12 months for the price of 10):
   - Spy, €49: 1 own site, up to 5 competitors, up to 200 products per site, checked once a day.
   - Spy Plus, €99: up to 15 competitors, up to 2,000 products per site, checked twice a day, same-day email and phone alerts, product-by-product price comparison, PDF report.
   - Agency, €299: up to 10 clients with up to 5 competitors each, a separate weekly report per client in the agency's logo and colours.
