@@ -60,16 +60,6 @@
       "permanent": true
     },
     {
-      "source": "/:lang(bg|en)",
-      "destination": "/:lang/",
-      "permanent": true
-    },
-    {
-      "source": "/:lang(bg|en)/:slug([a-z0-9-]+)",
-      "destination": "/:lang/:slug/",
-      "permanent": true
-    },
-    {
       "source": "/app",
       "destination": "/app/",
       "permanent": false
