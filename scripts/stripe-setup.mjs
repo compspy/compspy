@@ -45,9 +45,15 @@ for (const plan of PLANS) {
         unit_amount: plan[period],
         recurring: { interval: period },
         lookup_key: lookup,
+        // Prices on compspy.com include VAT (Ross, 2026-11-24).
+        tax_behavior: 'inclusive',
         nickname: `${plan.name} ${period === 'month' ? 'monthly' : 'yearly'}`,
       });
       console.log(`Created price ${lookup}: €${plan[period] / 100}`);
+    } else if (price.tax_behavior === 'unspecified') {
+      // Stripe lets this be set once on an existing price.
+      price = await stripe.post(`/prices/${price.id}`, { tax_behavior: 'inclusive' });
+      console.log(`Marked price ${lookup} as VAT-inclusive`);
     }
     priceIds.push(price.id);
   }

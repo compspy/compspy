@@ -54,9 +54,9 @@
       "description": "Tracks competitors’ prices, stock, Meta ads and Google reviews and alerts you to changes.",
       "publisher": { "@id": "https://compspy.com/#org" },
       "offers": [
-        { "@type": "Offer", "name": "Spy", "price": "49", "priceCurrency": "EUR" },
-        { "@type": "Offer", "name": "Spy Plus", "price": "99", "priceCurrency": "EUR" },
-        { "@type": "Offer", "name": "Agency", "price": "299", "priceCurrency": "EUR" }
+        { "@type": "Offer", "name": "Spy", "price": "49", "priceCurrency": "EUR", "priceSpecification": { "@type": "UnitPriceSpecification", "price": "49", "priceCurrency": "EUR", "valueAddedTaxIncluded": true } },
+        { "@type": "Offer", "name": "Spy Plus", "price": "99", "priceCurrency": "EUR", "priceSpecification": { "@type": "UnitPriceSpecification", "price": "99", "priceCurrency": "EUR", "valueAddedTaxIncluded": true } },
+        { "@type": "Offer", "name": "Agency", "price": "299", "priceCurrency": "EUR", "priceSpecification": { "@type": "UnitPriceSpecification", "price": "299", "priceCurrency": "EUR", "valueAddedTaxIncluded": true } }
       ]
     }
   ]
@@ -117,7 +117,7 @@
         <a class="btn" href="#start"><span class="bg">Безплатна проверка на конкурентите</span><span class="en">Free competitor check</span></a>
         <a class="btn ghost" href="#pricing"><span class="bg">Вижте цените</span><span class="en">See pricing</span></a>
       </div>
-      <p class="fine"><span class="bg">От €49 на месец. Без договор, спирате когато искате.</span><span class="en">From €49 a month. No contract, cancel any time.</span></p>
+      <p class="fine"><span class="bg">От €49 на месец с ДДС. Без договор, спирате когато искате.</span><span class="en">From €49 a month, VAT included. No contract, cancel any time.</span></p>
     </div>
 
     <article class="report" aria-label="Example alerts">
@@ -373,7 +373,7 @@
         <a class="btn ghost" href="#custom"><span class="bg">Свържете се с нас</span><span class="en">Contact us</span></a>
       </div>
     </div>
-    <p class="plans-note"><span class="bg">Всички планове: без договор за срок, спирате когато искате. Пълният доклад е на български.</span><span class="en">All plans: no fixed-term contract, cancel any time. The full report is in Bulgarian.</span> <span class="bg" data-note="month">Цените са на месец.</span><span class="en" data-note="month">Prices are per month.</span><span class="bg" data-note="year" hidden>Годишно плащане: 12 месеца на цената на 10.</span><span class="en" data-note="year" hidden>Paid yearly: 12 months for the price of 10.</span></p>
+    <p class="plans-note"><span class="bg">Всички цени са с включен ДДС. Всички планове: без договор за срок, спирате когато искате. Пълният доклад е на български.</span><span class="en">All prices include VAT. All plans: no fixed-term contract, cancel any time. The full report is in Bulgarian.</span> <span class="bg" data-note="month">Цените са на месец.</span><span class="en" data-note="month">Prices are per month.</span><span class="bg" data-note="year" hidden>Годишно плащане: 12 месеца на цената на 10.</span><span class="en" data-note="year" hidden>Paid yearly: 12 months for the price of 10.</span></p>
   </div></section>
 
   <section class="block" id="agencies"><div class="wrap agency">
@@ -393,9 +393,9 @@
       <label for="resell"><span class="bg">Колко взимате от клиент на месец за доклада?</span><span class="en">What do you charge each client per month for it?</span> <b class="mono" id="resell-out">€80</b></label>
       <input type="range" id="resell" min="30" max="200" step="10" value="80">
       <div class="row"><span><span class="bg">Приход: клиенти × цена</span><span class="en">Revenue: clients × price</span></span><span class="mono" id="m-rev">€800</span></div>
-      <div class="row"><span><span class="bg">Абонамент compspy Agency</span><span class="en">compspy Agency subscription</span></span><span class="mono">−€299</span></div>
+      <div class="row"><span><span class="bg">Абонамент compspy Agency (с ДДС)</span><span class="en">compspy Agency subscription (VAT incl.)</span></span><span class="mono">−€299</span></div>
       <div class="row"><span><span class="bg">Брутен марж на месец</span><span class="en">Gross margin per month</span></span><span class="mono" id="m-net">€501</span></div>
-      <p class="note" id="m-note"><span class="bg">Брутният марж е преди вашето време за изпращане и обсъждане на докладите, ДДС и данъците, така че нетната ви печалба ще е по-малка. Цената за препродажба е ваше решение; €80 е само пример.</span><span class="en">Gross margin is before your time spent sending and discussing the reports, VAT and taxes, so your net profit will be lower. The resale price is yours to set; €80 is only an example.</span></p>
+      <p class="note" id="m-note"><span class="bg">Брутният марж е преди вашето време за изпращане и обсъждане на докладите, ДДС върху вашата цена и данъците, така че нетната ви печалба ще е по-малка. Цената за препродажба е ваше решение; €80 е само пример.</span><span class="en">Gross margin is before your time spent sending and discussing the reports, VAT on your price and taxes, so your net profit will be lower. The resale price is yours to set; €80 is only an example.</span></p>
     </div>
   </div></section>
 
