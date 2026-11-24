@@ -1,0 +1,38 @@
+# compspy
+
+> compspy is a competitor monitoring service for online shops and marketing agencies in Bulgaria. It checks competitors' public websites every day for price changes, sales, promotions, stock and new or removed products, alerts the customer to changes, and sends a weekly report with rule-based suggestions (no AI). Meta (Facebook/Instagram) ads and Google reviews are built but not switched on yet. Reports are in Bulgarian; the website and app are in Bulgarian and English.
+
+compspy is a brand of Apptonom, based in Burgas, Bulgaria. Contact: hello@compspy.com.
+
+Facts that are easy to get wrong:
+
+- Data comes only from public sources. compspy follows robots.txt, never logs into accounts and does not get around blocks.
+- Prices are read from public Shopify and WooCommerce product feeds first, then from the sitemap and product pages.
+- compspy does not change the customer's prices and does not connect to the customer's shop.
+- Plans (per month, prices include VAT, no fixed-term contract; paying yearly gives 12 months for the price of 10):
+  - Spy, €49: 1 own site, up to 5 competitors, up to 200 products per site, checked once a day.
+  - Spy Plus, €99: up to 15 competitors, up to 2,000 products per site, checked twice a day, same-day email and phone alerts, product-by-product price comparison, PDF report.
+  - Agency, €299: up to 10 clients with up to 5 competitors each, a separate weekly report per client in the agency's logo and colours.
+  - Agency Custom: priced on volume.
+- Free check: the customer enters their site and up to 3 competitors and gets a report by email, usually within 2 hours of confirming their email. One free check per company and per website.
+
+## Bulgarian pages
+
+- [Начало](https://compspy.com/bg/): следене на конкурентите, планове и цени, безплатна проверка
+- [Следене на цените на конкурентите](https://compspy.com/bg/sledene-na-ceni-na-konkurenti/)
+- [Следене на промоциите и сайтовете на конкурентите](https://compspy.com/bg/sledene-na-promocii-na-konkurenti/)
+- [Седмичен доклад за конкурентите](https://compspy.com/bg/sedmichen-doklad-za-konkurentite/)
+- [За агенции](https://compspy.com/bg/za-agencii/)
+
+## English pages
+
+- [Home](https://compspy.com/en/): competitor monitoring, plans and pricing, free check
+- [Competitor price tracking](https://compspy.com/en/competitor-price-tracking/)
+- [Competitor website and promotion monitoring](https://compspy.com/en/competitor-website-monitoring/)
+- [Weekly competitor report](https://compspy.com/en/weekly-competitor-report/)
+- [For agencies](https://compspy.com/en/for-agencies/)
+
+## Optional
+
+- [Sample report (Bulgarian, made-up businesses)](https://compspy.com/sample-report.html)
+- [Privacy policy](https://compspy.com/en/privacy/)

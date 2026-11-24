@@ -1,6 +1,8 @@
+# compspy.com: the public pages are open to all search engines and AI crawlers.
 User-agent: *
 Allow: /
 Disallow: /api/
+Disallow: /app/
 Disallow: /confirm.html
 
 Sitemap: https://compspy.com/sitemap.xml

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="{{lang}}" data-lang="{{lang}}">
+<head>
+<!--include:head-->
+</head>
+<body>
+<!--include:page-top-->
+
+<main id="main">
+  <header class="hero"><div class="wrap">
+    <div>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="{{link:home}}">compspy</a> <span aria-hidden="true">/</span> <span aria-current="page"><span class="bg">Следене на цени</span><span class="en">Price tracking</span></span></nav>
+      <h1 style="margin-top:16px">
+        <span class="bg">Следене на цените на конкурентите, <span class="hl">всеки ден</span>, без ръчна работа.</span>
+        <span class="en">Competitor price tracking, <span class="hl">every day</span>, without the manual work.</span>
+      </h1>
+      <p class="lead">
+        <span class="bg">Добавяте сайтовете на конкурентите си, а compspy проверява продуктите и цените им всяка сутрин. Виждате кой е намалил, кой е поскъпнал, кой е пуснал разпродажба и какво се е изчерпало, и как това се сравнява с вашите цени.</span>
+        <span class="en">Add your competitors’ websites and compspy checks their products and prices every morning. You see who cut prices, who raised them, who started a sale and what sold out, and how it compares with your own prices.</span>
+      </p>
+      <div class="ctas">
+        <a class="btn" href="{{link:home}}#start"><span class="bg">Безплатна проверка на цените им</span><span class="en">Free check of their prices</span></a>
+        <a class="btn ghost" href="{{link:home}}#pricing"><span class="bg">Вижте плановете</span><span class="en">See the plans</span></a>
+      </div>
+      <p class="fine"><span class="bg">От €49 на месец с ДДС, за до 5 конкурента. Без договор.</span><span class="en">From €49 a month, VAT included, for up to 5 competitors. No contract.</span></p>
+    </div>
+
+    <article class="report" aria-label="Example price alerts">
+      <div class="sample-flag"><span class="bg">Пример · измислени магазини и данни</span><span class="en">Example · made-up shops and data</span></div>
+      <header><div class="agency-badge"><i></i><span class="bg">Цени по сайтовете</span><span class="en">Website prices</span></div><span class="week"><span class="bg">Днес, 06:40</span><span class="en">Today, 06:40</span></span></header>
+      <div class="diff"><span class="tag">VeloMarket</span><span class="what"><span class="bg">Планински велосипед 29″</span><span class="en">Mountain bike 29″</span><span class="who"><span class="bg">при вас: €529</span><span class="en">yours: €529</span></span></span><span class="val"><s>€549</s><b class="bad">€499</b></span></div>
+      <div class="diff"><span class="tag">SportZona</span><span class="what"><span class="bg">Каска за колоездене</span><span class="en">Cycling helmet</span><span class="who"><span class="bg">поскъпване 15%</span><span class="en">up 15%</span></span></span><span class="val"><s>€39</s><b>€45</b></span></div>
+      <div class="diff"><span class="tag">SportZona</span><span class="what"><span class="bg">Електрическа тротинетка</span><span class="en">E-scooter</span><span class="who"><span class="bg">изчерпана</span><span class="en">sold out</span></span></span><span class="val"><span class="bg">няма</span><span class="en">out</span></span></div>
+      <p class="action"><strong><span class="bg">Предложение</span><span class="en">Suggestion</span></strong><span class="bg">VeloMarket намали цените на 1 продукт (средно с 9%). Проверете дали имате същите продукти и дали цената ви още е конкурентна.</span><span class="en">VeloMarket cut the price of 1 product (by 9% on average). Check whether you sell the same products and whether your price is still competitive.</span></p>
+    </article>
+  </div></header>
+
+  <section class="block"><div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow"><span class="bg">Какво засичаме</span><span class="en">What we pick up</span></p>
+      <h2><span class="bg">Всяка промяна в цените и наличността на конкурентите.</span><span class="en">Every change in your competitors’ prices and stock.</span></h2>
+      <p><span class="bg">compspy не пази копия на страниците, а само последната проверка и списък с промените. Така в таблото и в доклада виждате само това, което наистина се е случило.</span><span class="en">compspy keeps no copies of the pages, only the latest check and a log of changes. So the dashboard and the report show only what actually happened.</span></p>
+    </div>
+    <div class="table-scroll" role="region" aria-label="Price changes compspy detects" tabindex="0">
+    <table class="data-table">
+      <thead><tr><th scope="col"><span class="bg">Промяна</span><span class="en">Change</span></th><th scope="col"><span class="bg">Какво виждате</span><span class="en">What you see</span></th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><span class="bg">Намаление или поскъпване</span><span class="en">Price cut or rise</span></th><td data-label-bg="Какво виждате" data-label-en="What you see"><span class="bg">Старата и новата цена и с колко процента. Движения под 1% се пропускат, за да не ви засипваме със закръгляния.</span><span class="en">The old and new price and the percentage. Moves under 1% are skipped, so rounding doesn’t flood you.</span></td></tr>
+        <tr><th scope="row"><span class="bg">Начало и край на разпродажба</span><span class="en">Sale starts and ends</span></th><td data-label-bg="Какво виждате" data-label-en="What you see"><span class="bg">Когато продукт получи намалена цена до редовната и когато намалението свърши.</span><span class="en">When a product gets a sale price next to its regular price, and when the sale ends.</span></td></tr>
+        <tr><th scope="row"><span class="bg">Изчерпан или отново наличен</span><span class="en">Sold out or back in stock</span></th><td data-label-bg="Какво виждате" data-label-en="What you see"><span class="bg">Кога продукт на конкурента свърши и кога се върне. Ако и вие го продавате, предложението ви казва да го покажете.</span><span class="en">When a competitor’s product sells out and when it’s back. If you sell it too, the suggestion tells you to show yours.</span></td></tr>
+        <tr><th scope="row"><span class="bg">Нов или премахнат продукт</span><span class="en">New or removed product</span></th><td data-label-bg="Какво виждате" data-label-en="What you see"><span class="bg">Какво добавиха и какво махнаха от сайта си, с цената.</span><span class="en">What they added to or dropped from their site, with the price.</span></td></tr>
+        <tr><th scope="row"><span class="bg">Вашата цена срещу тяхната</span><span class="en">Your price against theirs</span></th><td data-label-bg="Какво виждате" data-label-en="What you see"><span class="bg">Със Spy Plus: сравнение продукт по продукт. Продуктите се сдвояват автоматично по име, а вие проверявате и потвърждавате списъка.</span><span class="en">With Spy Plus: a product-by-product comparison. Products are paired automatically by name, and you check and confirm the list.</span></td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow"><span class="bg">Как взимаме цените</span><span class="en">How we get the prices</span></p>
+      <h2><span class="bg">Първо от публичните продуктови списъци, после от страниците.</span><span class="en">Public product feeds first, product pages second.</span></h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <h3><span class="bg">Продуктов списък</span><span class="en">Product feed</span></h3>
+        <p><span class="bg">Много магазини на Shopify и WooCommerce публикуват списък с продуктите и цените си. Когато го има, го ползваме: бързо е и точно.</span><span class="en">Many Shopify and WooCommerce shops publish a list of their products and prices. When it’s there we use it: it’s fast and accurate.</span></p>
+      </div>
+      <div class="step">
+        <h3><span class="bg">Карта на сайта и продуктови страници</span><span class="en">Sitemap and product pages</span></h3>
+        <p><span class="bg">При CloudCart, OpenCart или собствен сайт намираме продуктите от картата на сайта и четем цената от продуктовата страница.</span><span class="en">On CloudCart, OpenCart or a custom site we find the products in the sitemap and read the price from each product page.</span></p>
+      </div>
+      <div class="step">
+        <h3><span class="bg">По правилата на сайта</span><span class="en">By the site’s rules</span></h3>
+        <p><span class="bg">Спазваме robots.txt и не заобикаляме блокировки. Ако сайт не отговори, докладът го казва, вместо да показва стари цени като нови. Цени в лева се превръщат в евро по фиксирания курс 1,95583.</span><span class="en">We follow robots.txt and never get around blocks. If a site doesn’t respond, the report says so rather than showing old prices as new. Prices in leva are converted to euro at the fixed rate of 1.95583.</span></p>
+      </div>
+    </div>
+    <p class="more-links"><span class="bg">Повече за източниците и ограниченията: <a href="{{link:home}}#data">откъде са данните</a>.</span><span class="en">More on sources and limits: <a href="{{link:home}}#data">where the data comes from</a>.</span></p>
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow"><span class="bg">Колко често</span><span class="en">How often</span></p>
+      <h2><span class="bg">Сутрин всеки ден. Със Spy Plus и следобед, със сигнал още същия ден.</span><span class="en">Every morning. With Spy Plus also in the afternoon, with a same-day alert.</span></h2>
+    </div>
+    <div class="table-scroll" role="region" aria-label="Plans" tabindex="0">
+    <table class="data-table">
+      <thead><tr><th scope="col"><span class="bg">План</span><span class="en">Plan</span></th><th scope="col"><span class="bg">Конкуренти и продукти</span><span class="en">Competitors and products</span></th><th scope="col"><span class="bg">Проверки</span><span class="en">Checks</span></th><th scope="col"><span class="bg">Сигнали</span><span class="en">Alerts</span></th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Spy · €49</th><td data-label-bg="Конкуренти и продукти" data-label-en="Competitors and products"><span class="bg">До 5 конкурента, до 200 продукта на сайт</span><span class="en">Up to 5 competitors, up to 200 products per site</span></td><td data-label-bg="Проверки" data-label-en="Checks"><span class="bg">Веднъж дневно, сутрин</span><span class="en">Once a day, in the morning</span></td><td data-label-bg="Сигнали" data-label-en="Alerts"><span class="bg">Табло и седмичен доклад</span><span class="en">Dashboard and weekly report</span></td></tr>
+        <tr><th scope="row">Spy Plus · €99</th><td data-label-bg="Конкуренти и продукти" data-label-en="Competitors and products"><span class="bg">До 15 конкурента, до 2000 продукта на сайт</span><span class="en">Up to 15 competitors, up to 2,000 products per site</span></td><td data-label-bg="Проверки" data-label-en="Checks"><span class="bg">Два пъти дневно</span><span class="en">Twice a day</span></td><td data-label-bg="Сигнали" data-label-en="Alerts"><span class="bg">Имейл и известие в телефона в същия ден, плюс сравнение на цените</span><span class="en">Same-day email and phone notification, plus price comparison</span></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="more-links"><span class="bg">За агенции: <a href="{{link:agencies}}">доклади за конкурентите на всеки клиент</a>. Пълните планове са в <a href="{{link:home}}#pricing">цените</a>.</span><span class="en">For agencies: <a href="{{link:agencies}}">competitor reports for every client</a>. Full plans are on the <a href="{{link:home}}#pricing">pricing</a> section.</span></p>
+  </div></section>
+
+  <section class="block"><div class="wrap two-col">
+    <div class="sec-head" style="margin-bottom:0">
+      <p class="eyebrow"><span class="bg">Защо не на ръка</span><span class="en">Why not by hand</span></p>
+      <h2><span class="bg">Ръчното следене спира точно когато е най-нужно.</span><span class="en">Checking by hand stops exactly when it matters most.</span></h2>
+    </div>
+    <div class="prose">
+      <p><span class="bg">Повечето магазини проверяват конкурентите, когато имат време: веднъж седмично, по няколко продукта. Промоциите обаче идват в най-натоварените седмици, като Черен петък и празниците, точно когато нямате време да отваряте чужди сайтове.</span><span class="en">Most shops check competitors when they have time: once a week, a few products at a time. Yet promotions come in the busiest weeks, like Black Friday and the holidays, exactly when there’s no time to open other people’s sites.</span></p>
+      <p><span class="bg">compspy проверява всички продукти на всички конкуренти по един и същ начин всеки ден и ви показва само разликите. Вие решавате какво да направите. compspy не променя цените ви автоматично.</span><span class="en">compspy checks every product of every competitor the same way each day and shows you only the differences. You decide what to do. compspy never changes your prices automatically.</span></p>
+      <p><span class="bg">Пресметнете колко време ви струва сега: <a href="{{link:home}}#savings">калкулатор за ръчното следене</a>. Освен цените следим и <a href="{{link:promos}}">промоциите и началните страници на конкурентите</a>.</span><span class="en">Work out what it costs you now: <a href="{{link:home}}#savings">the manual checking calculator</a>. Besides prices we also watch <a href="{{link:promos}}">competitors’ promotions and homepages</a>.</span></p>
+    </div>
+  </div></section>
+
+  <section class="block" id="faq"><div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow"><span class="bg">Въпроси</span><span class="en">FAQ</span></p>
+      <h2><span class="bg">Въпроси за следенето на цени</span><span class="en">Questions about price tracking</span></h2>
+    </div>
+    <div class="faq">
+      <details><summary><span class="bg">Законно ли е да следя цените на конкурентите?</span><span class="en">Is it legal to track competitors’ prices?</span></summary><p><span class="bg">Да. Цените в един онлайн магазин са публични и всеки купувач ги вижда. compspy чете само публичните страници, спазва robots.txt, не влиза в акаунти и не заобикаля блокировки.</span><span class="en">Yes. Prices in an online shop are public and every shopper sees them. compspy reads only public pages, follows robots.txt, never logs into accounts and never gets around blocks.</span></p></details>
+      <details><summary><span class="bg">Работи ли, ако конкурентът не е на Shopify или WooCommerce?</span><span class="en">Does it work if the competitor isn’t on Shopify or WooCommerce?</span></summary><p><span class="bg">Да, в повечето случаи. Тогава намираме продуктите от картата на сайта и четем цените от продуктовите страници. Ако сайтът блокира проверките, докладът го казва ясно.</span><span class="en">Yes, in most cases. We then find the products in the sitemap and read prices from the product pages. If the site blocks the checks, the report says so plainly.</span></p></details>
+      <details><summary><span class="bg">Колко точно е сравнението с моите цени?</span><span class="en">How accurate is the comparison with my prices?</span></summary><p><span class="bg">Цените са точно тези от сайта на конкурента в момента на проверката. Сдвояването на вашите и техните продукти е автоматично по име, затова е приблизително. Затова вие преглеждате и потвърждавате списъка.</span><span class="en">Prices are exactly what the competitor’s site showed at the time of the check. Pairing your products with theirs is done automatically by name, so it is approximate. That’s why you review and confirm the list.</span></p></details>
+      <details><summary><span class="bg">Ще променя ли compspy цените ми автоматично?</span><span class="en">Will compspy change my prices automatically?</span></summary><p><span class="bg">Не. compspy не се свързва с вашия магазин. Показва ви промените и предлага какво може да направите, а решението остава ваше.</span><span class="en">No. compspy doesn’t connect to your shop. It shows you the changes and suggests what you could do, and the decision stays yours.</span></p></details>
+    </div>
+  </div></section>
+
+<!--include:cta-check-->
+</main>
+
+<!--include:footer-->
+</body>
+</html>
