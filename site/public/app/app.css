@@ -99,6 +99,11 @@ p{margin:0} a{color:inherit} a:hover{color:var(--hl-text)}
 .link:hover{color:var(--ink)} .link:focus-visible{outline:2px solid var(--marker)}
 .field{display:grid;gap:6px}
 .field > span{font-weight:600;font-size:.92rem}
+.pw{position:relative;display:grid}
+.pw input{padding-right:84px}
+.pw .reveal{all:unset;cursor:pointer;position:absolute;right:6px;top:50%;transform:translateY(-50%);font:600 .82rem var(--f-body);color:var(--ink-2);padding:6px 10px;border-radius:7px}
+.pw .reveal:hover{color:var(--ink);background:var(--chip)}
+.pw .reveal:focus-visible{outline:2px solid var(--marker)}
 input,select,textarea{font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%;max-width:100%}
 input:focus,select:focus,textarea:focus{border-color:var(--ink);outline:none;box-shadow:0 0 0 3px var(--hl)}
 input[type=checkbox],input[type=radio]{width:18px;height:18px;min-height:0;accent-color:var(--ink);margin:3px 0 0;flex:none}

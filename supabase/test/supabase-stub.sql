@@ -30,3 +30,11 @@ grant execute on function auth.jwt() to anon, authenticated, service_role;
 -- pg_cron stand-in.
 create schema if not exists cron;
 create or replace function cron.schedule(name text, sched text, command text) returns bigint language sql as $$ select 1::bigint $$;
+
+-- pg_net and Vault stand-ins: record the calls instead of sending them.
+create schema if not exists net;
+create table if not exists net.calls (url text, body jsonb, headers jsonb);
+create or replace function net.http_post(url text, body jsonb default '{}', params jsonb default '{}', headers jsonb default '{}', timeout_milliseconds int default 5000)
+returns bigint language plpgsql as $$ begin insert into net.calls values (url, body, headers); return 1; end $$;
+create schema if not exists vault;
+create table if not exists vault.decrypted_secrets (name text, decrypted_secret text);

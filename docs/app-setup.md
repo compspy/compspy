@@ -2,7 +2,7 @@
 
 The app lives at **https://compspy.com/app/**. It is part of the website (`site/public/app/`), so Vercel deploys it with the site. Its background work runs on GitHub Actions (`.github/workflows/app.yml`). Everything here is free: Supabase free plan, Vercel Hobby, GitHub Actions on a public repository, Resend free plan.
 
-Do these once, in order. Steps 1 to 4 switch the app on; step 5 switches on payments; step 6 (phone notifications) is optional and can wait.
+Do these once, in order. Steps 1 to 4 switch the app on; step 5 switches on payments; step 6 (phone notifications) is optional and can wait; step 7 makes the background job run on time.
 
 ## 1. Create the app's tables in Supabase
 
@@ -111,6 +111,24 @@ Without this the app works the same, with email only.
 2. Public key: add it in **Vercel** as environment variable `VAPID_PUBLIC_KEY`, and in **GitHub** (Settings, Secrets and variables, Actions, tab **Variables**) as variable `VAPID_PUBLIC_KEY`.
 3. Private key: **GitHub** only, tab **Secrets**, as secret `VAPID_PRIVATE_KEY`.
 4. Redeploy on Vercel (as in step 3).
+
+## 7. Run the background job every 15 minutes (recommended)
+
+GitHub's free scheduler often starts the job only about once an hour. With this, Supabase starts it every 15 minutes, and within a minute when someone adds rivals, so new customers see results quickly. It's free.
+
+1. GitHub: your profile picture, **Settings**, **Developer settings**, **Personal access tokens**, **Fine-grained tokens**, **Generate new token**.
+   - Name: `compspy Supabase`
+   - Expiration: the longest offered (put a reminder in your calendar to renew it)
+   - Resource owner: `compspy`. Repository access: **Only select repositories**, `compspy/compspy`
+   - Permissions, **Repository permissions**, **Actions**: **Read and write**. Nothing else.
+   - **Generate token** and copy it (shown once). Don't paste it into chat.
+2. Supabase, **SQL Editor**, **New query**. Paste this, put the token between the first pair of quotes, and press **Run**:
+   ```sql
+   select vault.create_secret('PASTE_TOKEN_HERE', 'github_dispatch_token');
+   ```
+3. Supabase, **SQL Editor**, **New query**: open `supabase/migrations/20261124000000_app_kick.sql` on GitHub, press **Raw**, copy everything, paste and **Run**.
+
+To check: GitHub, **Actions**, **Customer app**. New runs now appear every 15 minutes, marked "workflow_dispatch". To replace an expired token: `select vault.update_secret((select id from vault.secrets where name = 'github_dispatch_token'), 'NEW_TOKEN');`
 
 ## Try it
 

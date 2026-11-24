@@ -19,7 +19,7 @@ describe.skipIf(!enabled)("app database rules", () => {
       psql(["-d", db, "-f", "supabase/test/supabase-stub.sql"]);
       for (const f of readdirSync("supabase/migrations").sort()) {
         // pg_cron isn't on a plain Postgres; the stub stands in for cron.schedule.
-        const sql = readFileSync(`supabase/migrations/${f}`, "utf8").replace(/^create extension if not exists pg_cron.*$/m, "");
+        const sql = readFileSync(`supabase/migrations/${f}`, "utf8").replace(/^create extension if not exists pg_(cron|net).*$/gm, "");
         psql(["-d", db], sql);
         psql(["-d", db], sql); // safe to run again
       }
