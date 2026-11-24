@@ -77,7 +77,7 @@ To see it work: GitHub, **Actions**, **Customer app**, **Run workflow**. A run w
 
 Stripe charges per payment only (no monthly fee). Do it first in **test mode**, try a payment with a test card, then repeat with the live keys.
 
-1. Create an account at https://dashboard.stripe.com/register (country Bulgaria, currency EUR). For live payments Stripe asks for the company details (Apptonom) and a bank account; test mode works right away.
+1. Create an account at https://dashboard.stripe.com/register (country Bulgaria, currency EUR). For live payments Stripe asks for the company details (MJ Finance) and a bank account; test mode works right away.
 2. In Stripe, make sure **Test mode** is on (switch at the top). Go to **Developers**, **API keys** and reveal the **Secret key** (`sk_test_...`).
 3. On your computer, in the compspy folder, open `.env` in Notepad and add a line `STRIPE_SECRET_KEY=` followed by that key. Save. (`.env` never leaves your computer.)
 4. In a terminal in the same folder run:

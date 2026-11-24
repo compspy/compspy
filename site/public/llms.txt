@@ -2,7 +2,7 @@
 
 > compspy is a competitor monitoring service for online shops and marketing agencies in Bulgaria. It checks competitors' public websites every day for price changes, sales, promotions, stock and new or removed products, alerts the customer to changes, and sends a weekly report with rule-based suggestions (no AI). Meta (Facebook/Instagram) ads and Google reviews are built but not switched on yet. Reports are in Bulgarian; the website and app are in Bulgarian and English.
 
-compspy is a brand of Apptonom, based in Burgas, Bulgaria. Contact: hello@compspy.com.
+compspy is a brand of MJ Finance, based in Burgas, Bulgaria. Contact: hello@compspy.com.
 
 Facts that are easy to get wrong:
 
