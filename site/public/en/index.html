@@ -81,31 +81,37 @@
       <p class="fine"><span class="en">From €49 a month. No contract, cancel any time.</span></p>
     </div>
 
-    <article class="report" aria-label="Example alerts">
-      <div class="sample-flag"><span class="en">Example · made-up shops and data</span></div>
-      <header>
-        <div class="agency-badge"><i></i><span class="en">Your business</span></div>
-        <span class="week"><span class="en">Today, 09:12</span></span>
-      </header>
-      <div class="diff">
-        <span class="tag"><span class="en">Price</span></span>
-        <span class="what"><span class="en">Mountain bike 29″</span><span class="who">velomarket.bg</span></span>
-        <span class="val"><s>€549</s><b class="bad">€499</b></span>
+    <div class="calc hero-calc" id="calc">
+      <h2 class="calc-title" id="savings"><span class="en">What does <span class="hl">checking by hand</span> cost you?</span></h2>
+      <div class="calc-in">
+        <label class="slider"><span class="lbl"><span class="en">What one hour of your time is worth</span></span><output class="mono" data-out="rate"></output>
+          <input type="range" data-in="rate" min="5" max="60" step="1" value="15"></label>
+        <label class="slider"><span class="lbl"><span class="en">Minutes a day spent checking competitors</span></span><output class="mono" data-out="minutes"></output>
+          <input type="range" data-in="minutes" min="5" max="120" step="5" value="30"></label>
+        <label class="slider"><span class="lbl"><span class="en">How many competitors you want to track</span></span><output class="mono" data-out="rivals"></output>
+          <input type="range" data-in="rivals" min="1" max="15" step="1" value="3"></label>
+        <label class="slider"><span class="lbl"><span class="en">Rival moves you react to in time each month</span><small><span class="en">a price cut, a sold-out item, a new ad</span></small></span><output class="mono" data-out="moves"></output>
+          <input type="range" data-in="moves" min="0" max="10" step="1" value="2"></label>
+        <label class="slider"><span class="lbl"><span class="en">Profit from one timely reaction</span><small><span class="en">margin kept or sales that didn’t go to a rival</span></small></span><output class="mono" data-out="value"></output>
+          <input type="range" data-in="value" min="10" max="500" step="10" value="50"></label>
       </div>
-      <div class="diff">
-        <span class="tag">Meta</span>
-        <span class="what"><span class="en">3 new ads “Free delivery”</span><span class="who">sportzona.bg</span></span>
-        <span class="val">+3</span>
+      <div class="calc-out" aria-live="polite">
+        <div class="tiles">
+          <div class="tile"><span class="en">Time saved per month</span><b class="mono" data-res="hours"></b></div>
+          <div class="tile"><span class="en">Value of saved time</span><b class="mono" data-res="time"></b></div>
+          <div class="tile"><span class="en">Profit from timely reactions</span><b class="mono" data-res="moves"></b></div>
+          <div class="tile total"><span class="en">Total monthly value</span><b class="mono" data-res="total"></b></div>
+        </div>
+        <div class="bars" role="img" data-res="chart">
+          <div class="bar-row"><span class="bar-lbl"><span class="en">Value to you</span></span><div class="bar"><i class="b-time"></i><i class="b-moves"></i></div><span class="mono" data-res="total2"></span></div>
+          <div class="bar-row"><span class="bar-lbl" data-res="plan"></span><div class="bar"><i class="b-plan"></i></div><span class="mono" data-res="price"></span></div>
+          <p class="legend"><span><i class="b-time"></i><span class="en">Time</span></span><span><i class="b-moves"></i><span class="en">Reactions</span></span><span><i class="b-plan"></i><span class="en">Plan price</span></span></p>
+        </div>
+        <p class="verdict" data-res="verdict"></p>
       </div>
-      <div class="diff">
-        <span class="tag">Google</span>
-        <span class="what"><span class="en">Complaints about slow delivery</span><span class="who">velomarket.bg</span></span>
-        <span class="val"><s>4.6</s><b class="bad">4.3</b></span>
-      </div>
-      <p class="action"><strong><span class="en">Suggestion</span></strong>
-        <span class="en">Instead of cutting your price, add “delivery within 24 h” to your site. VeloMarket’s new reviews complain about slow delivery.</span>
-      </p>
-    </article>
+      <p class="calc-note"><span class="en">Illustrative figures, not promised results. We assume you spend about 5 minutes a day on compspy’s alerts and report, over 22 working days a month. Saved time is only worth money if you put it to other work. The number and value of timely reactions are your own estimate.</span></p>
+    </div>
+    </div>
   </div></header>
 
   <section class="block" id="how"><div class="wrap">
@@ -222,43 +228,6 @@
     <p class="sample-more"><a class="btn ghost" href="/sample-report.html"><span class="en">See a full sample report</span></a> <a href="/en/weekly-competitor-report/"><span class="en">What’s in the weekly report</span></a> <a href="/sample-report.pdf" download><span class="en">Download as PDF</span></a> <span class="fine"><span class="en">Made-up businesses and data. The report itself is in Bulgarian.</span></span></p>
   </div></section>
 
-  <section class="block" id="savings"><div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow"><span class="en">Calculator</span></p>
-      <h2><span class="en">What does <span class="hl">checking by hand</span> cost you?</span></h2>
-      <p><span class="en">Move the sliders to see how much time and money compspy could save you each month.</span></p>
-    </div>
-    <div class="calc" id="calc">
-      <div class="calc-in">
-        <label class="slider"><span class="lbl"><span class="en">What one hour of your time is worth</span></span><output class="mono" data-out="rate"></output>
-          <input type="range" data-in="rate" min="5" max="60" step="1" value="15"></label>
-        <label class="slider"><span class="lbl"><span class="en">Minutes a day spent checking competitors</span></span><output class="mono" data-out="minutes"></output>
-          <input type="range" data-in="minutes" min="5" max="120" step="5" value="30"></label>
-        <label class="slider"><span class="lbl"><span class="en">How many competitors you want to track</span></span><output class="mono" data-out="rivals"></output>
-          <input type="range" data-in="rivals" min="1" max="15" step="1" value="3"></label>
-        <label class="slider"><span class="lbl"><span class="en">Rival moves you react to in time each month</span><small><span class="en">a price cut, a sold-out item, a new ad</span></small></span><output class="mono" data-out="moves"></output>
-          <input type="range" data-in="moves" min="0" max="10" step="1" value="2"></label>
-        <label class="slider"><span class="lbl"><span class="en">Profit from one timely reaction</span><small><span class="en">margin kept or sales that didn’t go to a rival</span></small></span><output class="mono" data-out="value"></output>
-          <input type="range" data-in="value" min="10" max="500" step="10" value="50"></label>
-      </div>
-      <div class="calc-out" aria-live="polite">
-        <div class="tiles">
-          <div class="tile"><span class="en">Time saved per month</span><b class="mono" data-res="hours"></b></div>
-          <div class="tile"><span class="en">Value of saved time</span><b class="mono" data-res="time"></b></div>
-          <div class="tile"><span class="en">Profit from timely reactions</span><b class="mono" data-res="moves"></b></div>
-          <div class="tile total"><span class="en">Total monthly value</span><b class="mono" data-res="total"></b></div>
-        </div>
-        <div class="bars" role="img" data-res="chart">
-          <div class="bar-row"><span class="bar-lbl"><span class="en">Value to you</span></span><div class="bar"><i class="b-time"></i><i class="b-moves"></i></div><span class="mono" data-res="total2"></span></div>
-          <div class="bar-row"><span class="bar-lbl" data-res="plan"></span><div class="bar"><i class="b-plan"></i></div><span class="mono" data-res="price"></span></div>
-          <p class="legend"><span><i class="b-time"></i><span class="en">Time</span></span><span><i class="b-moves"></i><span class="en">Reactions</span></span><span><i class="b-plan"></i><span class="en">Plan price</span></span></p>
-        </div>
-        <p class="verdict" data-res="verdict"></p>
-        <a class="btn" href="#start"><span class="en">Free check of your competitors</span></a>
-      </div>
-      <p class="calc-note"><span class="en">Illustrative figures, not promised results. We assume you spend about 5 minutes a day on compspy’s alerts and report, over 22 working days a month. Saved time is only worth money if you put it to other work. The number and value of timely reactions are your own estimate.</span></p>
-    </div>
-  </div></section>
 
   <section class="block" id="pricing"><div class="wrap">
     <div class="sec-head">
@@ -330,71 +299,13 @@
           <li><span class="en">Everything in Agency</span></li>
           <li><span class="en">Priced on volume</span></li>
         </ul>
-        <a class="btn ghost" href="#custom"><span class="en">Contact us</span></a>
+        <a class="btn ghost" href="/en/for-agencies/#custom"><span class="en">Contact us</span></a>
       </div>
     </div>
     <p class="plans-note"><span class="en">All plans: no fixed-term contract, cancel any time. The full report is in Bulgarian.</span> <span class="en" data-note="month">Prices are per month.</span><span class="en" data-note="year" hidden>Paid yearly: 12 months for the price of 10.</span></p>
   </div></section>
 
-  <section class="block" id="agencies"><div class="wrap agency">
-    <div>
-      <p class="eyebrow"><span class="en">For agencies</span></p>
-      <h2 style="margin-top:12px"><span class="en">A new service, <span class="hl">without a new hire</span>.</span></h2>
-      <ul class="checks">
-        <li><span class="en">A weekly report for each client in your logo and colors.</span></li>
-        <li><span class="en">A reason to write to each client every week with something useful.</span></li>
-        <li><span class="en">Campaign ideas based on what competitors actually did.</span></li>
-      </ul>
-      <a class="btn" href="#start" style="margin-top:22px"><span class="en">Free report for one client</span></a>
-      <p style="margin-top:14px"><a href="/en/for-agencies/"><span class="en">More about reports for agencies</span></a></p>
-    </div>
-    <div class="math">
-      <label for="clients"><span class="en">How many clients will get the report?</span> <b class="mono" id="clients-out">10</b></label>
-      <input type="range" id="clients" min="1" max="10" step="1" value="10">
-      <label for="resell"><span class="en">What do you charge each client per month for it?</span> <b class="mono" id="resell-out">€80</b></label>
-      <input type="range" id="resell" min="30" max="200" step="10" value="80">
-      <div class="row"><span><span class="en">Revenue: clients × price</span></span><span class="mono" id="m-rev">€800</span></div>
-      <div class="row"><span><span class="en">compspy Agency subscription</span></span><span class="mono">−€299</span></div>
-      <div class="row"><span><span class="en">Gross margin per month</span></span><span class="mono" id="m-net">€501</span></div>
-      <p class="note" id="m-note"><span class="en">Gross margin is before your time spent sending and discussing the reports, VAT and taxes, so your net profit will be lower. The resale price is yours to set; €80 is only an example.</span></p>
-    </div>
-  </div></section>
 
-  <section class="cta-band" id="custom"><div class="wrap">
-    <div>
-      <p class="eyebrow"><span class="en">Agency Custom</span></p>
-      <h2><span class="en">More clients or special needs?</span></h2>
-      <p><span class="en">Tell us what you need and we’ll send you a proposal within 2 working days.</span></p>
-    </div>
-    <form id="contact" action="/api/contact" method="post" novalidate>
-      <div class="frow">
-        <label for="c-name"><span class="en">Full name</span><input id="c-name" name="name" autocomplete="name" required maxlength="120"></label>
-        <label for="c-agency"><span class="en">Agency</span><input id="c-agency" name="agency" autocomplete="organization" required maxlength="160"></label>
-      </div>
-      <div class="frow">
-        <label for="c-email"><span class="en">Email</span><input id="c-email" name="email" type="email" autocomplete="email" required maxlength="200"></label>
-        <label for="c-phone"><span class="en">Phone (optional)</span><input id="c-phone" name="phone" type="tel" autocomplete="tel" maxlength="30"></label>
-      </div>
-      <label for="c-clients"><span class="en">How many clients do you want to track?</span>
-        <select id="c-clients" name="clients" required>
-          <option value="11-25">11–25</option>
-          <option value="26-50">26–50</option>
-          <option value="50+">50+</option>
-        </select>
-      </label>
-      <label for="c-needs"><span class="en">What do you need?</span><textarea id="c-needs" name="needs" required maxlength="2000" rows="4"></textarea></label>
-      <div class="hp" aria-hidden="true"><label for="c-hp">Leave empty<input id="c-hp" name="hp" tabindex="-1" autocomplete="off"></label></div>
-      <label for="c-consent" class="consent"><input type="checkbox" id="c-consent" name="consent" required><span><span class="en">I agree that compspy may use my details to answer this request. I have read the <a href="/en/privacy/">privacy policy</a>.</span></span></label>
-      <div class="cf-turnstile" id="turnstile-contact"></div>
-      <button class="btn" type="submit"><span class="en">Send request</span></button>
-      <div aria-live="polite">
-        <p class="err" data-msg="invalid" hidden><span class="en">Check the fields in red.</span></p>
-        <p class="err" data-msg="turnstile" hidden><span class="en">We couldn’t confirm you’re human. Please try again.</span></p>
-        <p class="err" data-msg="error" hidden><span class="en">Your request wasn’t sent. Please try again shortly or write to <a href="mailto:hello@compspy.com">hello@compspy.com</a>.</span></p>
-        <p class="ok" data-msg="ok" hidden><span class="en">Thank you! We got your request and will write to you within 2 working days.</span></p>
-      </div>
-    </form>
-  </div></section>
 
   <section class="block" id="referral"><div class="wrap">
     <div class="sec-head">

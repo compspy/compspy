@@ -76,7 +76,7 @@ let contactTurnstileId;
 if (sitekey) {
   window.onTurnstileLoad = () => {
     const opts = (set) => ({ sitekey, language: root.lang, callback: (t) => set(t), 'expired-callback': () => set('') });
-    turnstileId = window.turnstile.render('#turnstile', opts((t) => (turnstileToken = t)));
+    if (form) turnstileId = window.turnstile.render('#turnstile', opts((t) => (turnstileToken = t)));
     if (document.getElementById('turnstile-contact')) {
       contactTurnstileId = window.turnstile.render('#turnstile-contact', opts((t) => (contactToken = t)));
     }
@@ -127,7 +127,8 @@ function markInvalid(errors) {
   if (errors[0] && FIELD[errors[0]]) document.getElementById(FIELD[errors[0]]).focus();
 }
 
-form.addEventListener('submit', async (e) => {
+// The free-check form is on the home pages only; the agency pages have just the Agency Custom form.
+form?.addEventListener('submit', async (e) => {
   e.preventDefault();
   const data = Object.fromEntries(new FormData(form));
   data.consent = form.consent.checked;

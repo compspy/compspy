@@ -31,6 +31,8 @@
 <link rel="preload" href="/fonts/golos-text-latin.woff2" as="font" type="font/woff2" crossorigin class="en">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/styles.css">
+<!-- Cloudflare Turnstile site key (public, not a secret), for the Agency Custom form. -->
+<meta name="turnstile-sitekey" content="0x4AAAAAAGNkbhOfFuHogfAu">
 </head>
 <body>
 <a class="skip" href="#main"><span class="en">Skip to content</span></a>
@@ -72,7 +74,7 @@
       </p>
       <div class="ctas">
         <a class="btn" href="/en/#start"><span class="en">Free report for one client</span></a>
-        <a class="btn ghost" href="/en/#custom"><span class="en">More than 10 clients?</span></a>
+        <a class="btn ghost" href="#custom"><span class="en">More than 10 clients?</span></a>
       </div>
       <p class="fine"><span class="en">Agency: €299 a month for up to 10 clients. No contract.</span></p>
     </div>
@@ -110,18 +112,21 @@
     </div>
   </div></section>
 
-  <section class="block"><div class="wrap two-col">
+  <section class="block" id="agency-math"><div class="wrap two-col">
     <div class="sec-head" style="margin-bottom:0">
       <p class="eyebrow"><span class="en">The maths</span></p>
-      <h2><span class="en">Example: 10 clients at €80 a month.</span></h2>
+      <h2><span class="en">What could your agency earn?</span></h2>
+      <p><span class="en">Move the sliders: how many clients will get the report and what you charge each of them a month.</span></p>
     </div>
-    <div class="prose">
-      <div class="math" style="margin-top:0">
-        <div class="row"><span><span class="en">Revenue: 10 clients × €80</span></span><span class="mono">€800</span></div>
-        <div class="row"><span><span class="en">compspy Agency subscription</span></span><span class="mono">−€299</span></div>
-        <div class="row"><span><span class="en">Gross margin per month</span></span><span class="mono">€501</span></div>
-      </div>
-      <p><span class="en">Gross margin is before your time on the reports, VAT and taxes. The resale price is yours to set; €80 is only an example. Try your own numbers in the <a href="/en/#agencies">agency calculator</a>.</span></p>
+    <div class="math">
+      <label for="clients"><span class="en">How many clients will get the report?</span> <b class="mono" id="clients-out">10</b></label>
+      <input type="range" id="clients" min="1" max="10" step="1" value="10">
+      <label for="resell"><span class="en">What do you charge each client per month for it?</span> <b class="mono" id="resell-out">€80</b></label>
+      <input type="range" id="resell" min="30" max="200" step="10" value="80">
+      <div class="row"><span><span class="en">Revenue: clients × price</span></span><span class="mono" id="m-rev">€800</span></div>
+      <div class="row"><span><span class="en">compspy Agency subscription</span></span><span class="mono">−€299</span></div>
+      <div class="row"><span><span class="en">Gross margin per month</span></span><span class="mono" id="m-net">€501</span></div>
+      <p class="note" id="m-note"><span class="en">Gross margin is before your time spent sending and discussing the reports, VAT and taxes, so your net profit will be lower. The resale price is yours to set; €80 is only an example.</span></p>
     </div>
   </div></section>
 
@@ -158,6 +163,42 @@
     </div>
   </div></section>
 
+  <section class="cta-band" id="custom"><div class="wrap">
+    <div>
+      <p class="eyebrow"><span class="en">Agency Custom</span></p>
+      <h2><span class="en">More clients or special needs?</span></h2>
+      <p><span class="en">Tell us what you need and we’ll send you a proposal within 2 working days.</span></p>
+    </div>
+    <form id="contact" action="/api/contact" method="post" novalidate>
+      <div class="frow">
+        <label for="c-name"><span class="en">Full name</span><input id="c-name" name="name" autocomplete="name" required maxlength="120"></label>
+        <label for="c-agency"><span class="en">Agency</span><input id="c-agency" name="agency" autocomplete="organization" required maxlength="160"></label>
+      </div>
+      <div class="frow">
+        <label for="c-email"><span class="en">Email</span><input id="c-email" name="email" type="email" autocomplete="email" required maxlength="200"></label>
+        <label for="c-phone"><span class="en">Phone (optional)</span><input id="c-phone" name="phone" type="tel" autocomplete="tel" maxlength="30"></label>
+      </div>
+      <label for="c-clients"><span class="en">How many clients do you want to track?</span>
+        <select id="c-clients" name="clients" required>
+          <option value="11-25">11–25</option>
+          <option value="26-50">26–50</option>
+          <option value="50+">50+</option>
+        </select>
+      </label>
+      <label for="c-needs"><span class="en">What do you need?</span><textarea id="c-needs" name="needs" required maxlength="2000" rows="4"></textarea></label>
+      <div class="hp" aria-hidden="true"><label for="c-hp">Leave empty<input id="c-hp" name="hp" tabindex="-1" autocomplete="off"></label></div>
+      <label for="c-consent" class="consent"><input type="checkbox" id="c-consent" name="consent" required><span><span class="en">I agree that compspy may use my details to answer this request. I have read the <a href="/en/privacy/">privacy policy</a>.</span></span></label>
+      <div class="cf-turnstile" id="turnstile-contact"></div>
+      <button class="btn" type="submit"><span class="en">Send request</span></button>
+      <div aria-live="polite">
+        <p class="err" data-msg="invalid" hidden><span class="en">Check the fields in red.</span></p>
+        <p class="err" data-msg="turnstile" hidden><span class="en">We couldn’t confirm you’re human. Please try again.</span></p>
+        <p class="err" data-msg="error" hidden><span class="en">Your request wasn’t sent. Please try again shortly or write to <a href="mailto:hello@compspy.com">hello@compspy.com</a>.</span></p>
+        <p class="ok" data-msg="ok" hidden><span class="en">Thank you! We got your request and will write to you within 2 working days.</span></p>
+      </div>
+    </form>
+  </div></section>
+
   <section class="cta-band"><div class="wrap">
     <div>
       <h2><span class="en">A free check of your competitors.</span></h2>
@@ -181,6 +222,8 @@
   </nav>
   <nav aria-label="Legal"><a href="/en/#data"><span class="en">Data sources</span></a><a href="/sample-report.html"><span class="en">Sample report</span></a><a href="/en/privacy/"><span class="en">Privacy</span></a></nav>
 </div></footer>
+
+<script type="module" src="/app.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://compspy.com/#org","name":"compspy","url":"https://compspy.com/","logo":{"@type":"ImageObject","url":"https://compspy.com/logo.png","width":512,"height":512},"email":"hello@compspy.com","address":{"@type":"PostalAddress","addressLocality":"Burgas","addressCountry":"BG"},"areaServed":{"@type":"Country","name":"Bulgaria"}},{"@type":"WebSite","@id":"https://compspy.com/#site","name":"compspy","url":"https://compspy.com/","inLanguage":["bg","en"],"publisher":{"@id":"https://compspy.com/#org"}},{"@type":"WebPage","@id":"https://compspy.com/en/for-agencies/#page","url":"https://compspy.com/en/for-agencies/","name":"White-label competitor reports for agencies | compspy","description":"A weekly competitor report for every client, in your agency’s logo and colours. Up to 10 clients for €299 a month. Try a free report for one client.","inLanguage":"en","isPartOf":{"@id":"https://compspy.com/#site"},"breadcrumb":{"@id":"https://compspy.com/en/for-agencies/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://compspy.com/en/for-agencies/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"compspy","item":"https://compspy.com/en/"},{"@type":"ListItem","position":2,"name":"For agencies","item":"https://compspy.com/en/for-agencies/"}]},{"@type":"FAQPage","@id":"https://compspy.com/en/for-agencies/#faq","mainEntity":[{"@type":"Question","name":"Does the client see the report comes from compspy?","acceptedAnswer":{"@type":"Answer","text":"No. The report carries your logo and colours, and emails go out under your agency’s name."}},{"@type":"Question","name":"What if two clients share a competitor?","acceptedAnswer":{"@type":"Answer","text":"A shared competitor is checked once and counts once, and its changes go into the report of every client that tracks it."}},{"@type":"Question","name":"Do the reports include ads and reviews?","acceptedAnswer":{"@type":"Answer","text":"Meta ads and Google reviews are built and switch on as soon as our access to those sources is approved. Until then reports cover prices, promotions and stock and say clearly which sources weren’t checked."}}],"inLanguage":"en"}]}</script>
 </body>
 </html>
