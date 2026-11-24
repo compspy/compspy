@@ -5,6 +5,13 @@
 export const ORIGIN = 'https://compspy.com';
 export const LANGS = ['bg', 'en'];
 
+/**
+ * Cloudflare Web Analytics (cookieless). The token is public: it sits in every page, like the Turnstile site key.
+ * From Cloudflare dashboard > Analytics & Logs > Web Analytics > compspy.com > Manage site > JS snippet.
+ * Empty = no analytics script on the pages.
+ */
+export const CLOUDFLARE_ANALYTICS_TOKEN = '57c1261aa36847fab52993a1c38c60ca';
+
 /** Public business identity. No legal form, EIK or street address until Ross confirms them. */
 export const ORG = {
   name: 'compspy',
