@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { suggestActions } from "../src/actions.js";
-import { belongsTo, brandTerms, collectMetaAds } from "../src/collect/meta-ads.js";
+import { belongsTo, brandTerms, checkToken, collectMetaAds, explainError } from "../src/collect/meta-ads.js";
 import { diffAds } from "../src/diff.js";
 import type { Ad, CompanySnapshot } from "../src/types.js";
 
@@ -74,5 +74,34 @@ describe("ad changes and suggestions", () => {
     expect(text).toMatch(/пусна 1 нова реклама/);
     expect(text).toMatch(/върви от \d+ дни/);
     expect(text).toMatch(/а за вас не открихме активни/);
+  });
+});
+
+describe("checkToken", () => {
+  const NOW = Date.parse("2026-11-24T12:00:00Z");
+  const reply = (body: object) => vi.stubGlobal("fetch", async () => new Response(JSON.stringify(body)));
+
+  it("reports the earlier of the two expiry dates", async () => {
+    reply({ data: { is_valid: true, expires_at: NOW / 1000 + 20 * 86400, data_access_expires_at: NOW / 1000 + 90 * 86400 } });
+    expect(await checkToken("SECRET", NOW)).toEqual({ valid: true, expires: "2026-12-14", daysLeft: 20 });
+  });
+
+  it("knows a token that never expires", async () => {
+    reply({ data: { is_valid: true, expires_at: 0 } });
+    expect(await checkToken("SECRET", NOW)).toEqual({ valid: true, expires: null });
+  });
+
+  it("explains an expired token without leaking it", async () => {
+    reply({ error: { message: "Session for SECRET has expired", code: 190 } });
+    const s = await checkToken("SECRET", NOW);
+    expect(s.valid).toBe(false);
+    expect(s.error).toMatch(/npm run meta-token/);
+    expect(s.error).not.toContain("SECRET");
+  });
+});
+
+describe("explainError", () => {
+  it("points to the Ad Library API page when access is not set up yet", () => {
+    expect(explainError({ message: "Application does not have permission", code: 10 })).toMatch(/ads\/library\/api/);
   });
 });

@@ -72,8 +72,7 @@ export async function collectMetaAds(opts: MetaAdsOptions): Promise<AdsSnapshot>
       const r = await get(url, { accept: "application/json", timeoutMs: 30_000 });
       const body = JSON.parse(r.body) as ApiPage;
       if (body.error) {
-        // 190 = expired or revoked token: say how to fix it instead of a raw API message.
-        const msg = body.error.code === 190 ? "Meta token expired or invalid. Renew it: npm run meta-token -- <new token>" : body.error.message;
+        const msg = explainError(body.error);
         return { ...base, status: "error", error: redact(msg, opts.token) };
       }
       raw.push(...(body.data ?? []));
@@ -110,6 +109,42 @@ export function toAd(a: ApiAd): Ad {
     platforms: a.publisher_platforms ?? [],
     libraryUrl: `https://www.facebook.com/ads/library/?id=${encodeURIComponent(a.id)}`,
   };
+}
+
+/** Turn the API errors we know into a next step instead of a raw message. */
+export function explainError(e: { message: string; code?: number }): string {
+  // 190 = expired or revoked token.
+  if (e.code === 190) return "Meta token expired or invalid. Renew it: npm run meta-token";
+  // 10 = no permission: the account has not finished the Ad Library API steps yet.
+  if (e.code === 10) return "This Facebook account has no Ad Library API access yet. Finish the steps at https://www.facebook.com/ads/library/api";
+  return e.message;
+}
+
+export interface TokenStatus {
+  valid: boolean;
+  /** YYYY-MM-DD, or null when the token never expires. */
+  expires?: string | null;
+  daysLeft?: number;
+  error?: string;
+}
+
+/** Ask Meta when a token expires. A user token may inspect itself, so no app secret is needed. */
+export async function checkToken(token: string, now = Date.now()): Promise<TokenStatus> {
+  const params = new URLSearchParams({ input_token: token, access_token: token });
+  try {
+    const r = await get(`${GRAPH}/debug_token?${params}`, { accept: "application/json", timeoutMs: 30_000 });
+    const body = JSON.parse(r.body) as { data?: { is_valid?: boolean; expires_at?: number; data_access_expires_at?: number }; error?: { message: string; code?: number } };
+    if (body.error) return { valid: false, error: redact(explainError(body.error), token) };
+    const d = body.data ?? {};
+    if (!d.is_valid) return { valid: false, error: "Meta says the token is no longer valid." };
+    // The token works until the earlier of its own expiry and the data-access expiry (both unix seconds, 0 = never).
+    const ends = [d.expires_at, d.data_access_expires_at].filter((t): t is number => !!t).map((t) => t * 1000);
+    if (!ends.length) return { valid: true, expires: null };
+    const end = Math.min(...ends);
+    return { valid: true, expires: new Date(end).toISOString().slice(0, 10), daysLeft: Math.floor((end - now) / 86_400_000) };
+  } catch (e) {
+    return { valid: false, error: redact((e as Error).message, token) };
+  }
 }
 
 function redact(msg: string, token: string): string {

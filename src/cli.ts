@@ -4,8 +4,9 @@ import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { appDb } from "./app-store.js";
 import { runApp } from "./app-worker.js";
-import { exchangeToken } from "./collect/meta-ads.js";
-import { mailConfigFromEnv, sendReportEmail } from "./email.js";
+import { spawnSync } from "node:child_process";
+import { checkToken, exchangeToken } from "./collect/meta-ads.js";
+import { mailConfigFromEnv, sendNotice, sendReportEmail } from "./email.js";
 import { runFreeChecks, supabaseRpc } from "./free-checks.js";
 import { runSnapshot } from "./engine.js";
 import { newVapidKeys, pushSender } from "./push.js";
@@ -15,7 +16,9 @@ import type { Branding } from "./types.js";
 
 const HELP = `Usage: compspy snapshot <your-site> --rivals <site>,<site> [options]
        compspy run-all <watch.json>             (every report in the file; shared rivals are crawled once)
-       compspy meta-token <short-lived token>   (saves a 60-day Meta token to .env)
+       compspy meta-token [--github]            (asks for a token from the Graph API Explorer, saves a 60-day one to .env;
+                                                --github also stores it as the repo's META_ACCESS_TOKEN secret via the gh tool)
+       compspy meta-check                       (says when the Meta token expires; emails a reminder 10 days before)
        compspy free-checks                      (sends waiting free checks from the website form; see src/free-checks.ts)
        compspy app                              (the customer app's crawls, reports and alerts; see src/app-worker.ts)
        compspy vapid                            (makes the key pair for push alerts; see docs/app-setup.md)
@@ -58,17 +61,82 @@ async function saveEnv(values: Record<string, string>) {
   await writeFile(".env", text);
 }
 
-async function metaToken(shortToken?: string) {
+/** Read one line without showing it on screen, so a token never lands in the terminal or shell history. */
+async function askHidden(question: string): Promise<string> {
+  const stdin = process.stdin;
+  if (!stdin.isTTY) {
+    let text = "";
+    for await (const chunk of stdin) text += chunk;
+    return text.trim();
+  }
+  process.stdout.write(question);
+  stdin.setRawMode(true);
+  stdin.resume();
+  stdin.setEncoding("utf8");
+  return new Promise((resolve) => {
+    let text = "";
+    const onData = (chunk: string) => {
+      for (const ch of chunk) {
+        if (ch === "\r" || ch === "\n") {
+          stdin.setRawMode(false);
+          stdin.pause();
+          stdin.off("data", onData);
+          process.stdout.write("\n");
+          return resolve(text.trim());
+        }
+        if (ch === "\u0003") process.exit(130); // Ctrl+C
+        if (ch === "\u007f" || ch === "\b") text = text.slice(0, -1);
+        else text += ch;
+      }
+    };
+    stdin.on("data", onData);
+  });
+}
+
+async function metaToken(github: boolean, shortToken?: string) {
   const appId = process.env.META_APP_ID;
   const secret = process.env.META_APP_SECRET;
-  if (!shortToken || !appId || !secret) {
-    console.log("Put META_APP_ID and META_APP_SECRET in .env, then run: npm run meta-token -- <token from the Graph API Explorer>");
+  if (!appId || !secret) {
+    console.log("Put META_APP_ID and META_APP_SECRET in .env first (developers.facebook.com > your app > App settings > Basic).");
     process.exit(1);
   }
+  shortToken ||= await askHidden("Paste the token from the Graph API Explorer (it stays hidden), then press Enter: ");
+  if (!shortToken) process.exit(1);
   const { token, expiresInDays } = await exchangeToken(appId, secret, shortToken);
   const expires = expiresInDays ? new Date(Date.now() + expiresInDays * 86_400_000).toISOString().slice(0, 10) : "";
   await saveEnv({ META_ACCESS_TOKEN: token, META_TOKEN_EXPIRES: expires });
   console.log(`Saved a Meta token to .env${expires ? `, valid until ${expires}` : ""}.`);
+  if (!github) {
+    console.log("For the daily GitHub runs, run again with --github (needs the gh tool), or paste META_ACCESS_TOKEN from .env into the repo's Actions secrets.");
+    return;
+  }
+  // gh reads the secret from stdin, so it never appears in a command line.
+  const r = spawnSync("gh", ["secret", "set", "META_ACCESS_TOKEN"], { input: token, stdio: ["pipe", "inherit", "inherit"], shell: process.platform === "win32" });
+  if (r.status === 0) console.log("Also saved as the GitHub secret META_ACCESS_TOKEN.");
+  else console.log("Could not run gh. Paste META_ACCESS_TOKEN from .env into GitHub: repo Settings > Secrets and variables > Actions.");
+}
+
+/** Check the Meta token's expiry. Emails a reminder and fails when 10 days or fewer are left. */
+async function metaCheck() {
+  const token = process.env.META_ACCESS_TOKEN;
+  if (!token) return console.log("No META_ACCESS_TOKEN set, so ads are skipped. Nothing to check.");
+  const s = await checkToken(token);
+  const ok = s.valid && (s.expires === null || (s.daysLeft ?? 0) > 10);
+  const line = !s.valid ? `The Meta token does not work: ${s.error}` : s.expires === null ? "The Meta token does not expire." : `The Meta token expires on ${s.expires} (${s.daysLeft} days left).`;
+  console.log(line);
+  if (ok) return;
+  const mail = mailConfigFromEnv();
+  const to = process.env.META_ALERT_EMAIL || process.env.MAIL_REPLY_TO;
+  if (mail && to) {
+    await sendNotice(
+      mail,
+      to,
+      "CompSpy: renew the Meta ads token",
+      `${line}\n\nWithout it, reports and alerts leave out Facebook and Instagram ads.\n\nTo renew (5 minutes, on your computer in the compspy folder):\n1. Open https://developers.facebook.com/tools/explorer, choose the CompSpy app and press Generate Access Token.\n2. Run: npm run meta-token -- --github\n3. Paste the token when asked.\n\nCompSpy`,
+    );
+    console.log(`Emailed a reminder to ${to}.`);
+  }
+  process.exit(1);
 }
 
 async function main() {
@@ -85,10 +153,12 @@ async function main() {
       city: { type: "string" },
       pdf: { type: "boolean" },
       email: { type: "string" },
+      github: { type: "boolean" },
       help: { type: "boolean", short: "h" },
     },
   });
-  if (positionals[0] === "meta-token") return metaToken(positionals[1]);
+  if (positionals[0] === "meta-token") return metaToken(!!values.github, positionals[1]);
+  if (positionals[0] === "meta-check") return metaCheck();
   if (positionals[0] === "free-checks") return freeChecks(Number(values["max-pages"]));
   if (positionals[0] === "app") return app(Number(values["max-pages"]));
   if (positionals[0] === "vapid") return vapid();
@@ -118,7 +188,7 @@ async function main() {
   });
   const expires = process.env.META_TOKEN_EXPIRES;
   if (expires && Date.parse(expires) - Date.now() < 7 * 86_400_000) {
-    console.warn(`Meta token expires on ${expires}. Get a new one with: npm run meta-token -- <token>`);
+    console.warn(`Meta token expires on ${expires}. Get a new one with: npm run meta-token -- --github`);
   }
 
   await mkdir(values.out!, { recursive: true });
