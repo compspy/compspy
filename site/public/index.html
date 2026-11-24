@@ -32,6 +32,8 @@
       "name": "compspy",
       "url": "https://compspy.com/",
       "logo": "https://compspy.com/logo.png",
+      "email": "hello@compspy.com",
+      "address": { "@type": "PostalAddress", "addressLocality": "Бургас", "addressCountry": "BG" },
       "areaServed": "BG"
     },
     {
@@ -118,7 +120,7 @@
     </div>
 
     <article class="report" aria-label="Example alerts">
-      <div class="sample-flag"><span class="bg">Пример · примерни магазини</span><span class="en">Example · sample shops</span></div>
+      <div class="sample-flag"><span class="bg">Пример · измислени магазини и данни</span><span class="en">Example · made-up shops and data</span></div>
       <header>
         <div class="agency-badge"><i></i><span class="bg">Вашият бизнес</span><span class="en">Your business</span></div>
         <span class="week"><span class="bg">Днес, 09:12</span><span class="en">Today, 09:12</span></span>
@@ -138,9 +140,9 @@
         <span class="what"><span class="bg">Оплаквания за бавна доставка</span><span class="en">Complaints about slow delivery</span><span class="who">velomarket.bg</span></span>
         <span class="val"><s>4.6</s><b class="bad">4.3</b></span>
       </div>
-      <p class="action"><strong><span class="bg">Препоръка</span><span class="en">Suggested action</span></strong>
-        <span class="bg">Не сваляйте цената. Добавете „доставка до 24 ч.“ в сайта, защото там VeloMarket е слаб.</span>
-        <span class="en">Don’t cut your price. Add “delivery within 24 h” to your site, because that is where VeloMarket is weak.</span>
+      <p class="action"><strong><span class="bg">Предложение</span><span class="en">Suggestion</span></strong>
+        <span class="bg">Вместо да сваляте цената, добавете „доставка до 24 ч.“ в сайта. Новите отзиви за VeloMarket се оплакват от бавна доставка.</span>
+        <span class="en">Instead of cutting your price, add “delivery within 24 h” to your site. VeloMarket’s new reviews complain about slow delivery.</span>
       </p>
     </article>
   </div></header>
@@ -161,7 +163,7 @@
       </div>
       <div class="step">
         <h3><span class="bg">Получавате сигнали</span><span class="en">Get alerts</span></h3>
-        <p><span class="bg">Имейл при важна промяна и седмичен доклад с препоръки всеки понеделник.</span><span class="en">An email when something important changes, and a weekly report with suggestions every Monday.</span></p>
+        <p><span class="bg">Табло, което се обновява всеки ден, и седмичен доклад с предложения. Със Spy Plus и имейл още същия ден при важна промяна.</span><span class="en">A dashboard updated every day and a weekly report with suggestions. With Spy Plus, also a same-day email when something important changes.</span></p>
       </div>
     </div>
   </div></section>
@@ -179,14 +181,45 @@
       </div>
       <div class="source">
         <span class="tag" style="justify-self:start">Meta</span>
-        <h3><span class="bg">Реклами</span><span class="en">Ads</span></h3>
+        <h3><span class="bg">Реклами</span><span class="en">Ads</span> <span class="soon"><span class="bg">включва се скоро</span><span class="en">switching on soon</span></span></h3>
         <p><span class="bg">Кои реклами са пуснати или спрени и какво обещават.</span><span class="en">Which ads started or stopped and what they promise.</span></p>
       </div>
       <div class="source">
         <span class="tag" style="justify-self:start">Google</span>
-        <h3><span class="bg">Отзиви</span><span class="en">Reviews</span></h3>
+        <h3><span class="bg">Отзиви</span><span class="en">Reviews</span> <span class="soon"><span class="bg">включва се скоро</span><span class="en">switching on soon</span></span></h3>
         <p><span class="bg">Рейтинг, нови отзиви и за какво се оплакват клиентите им.</span><span class="en">Rating, new reviews and what their customers complain about.</span></p>
       </div>
+    </div>
+    <p class="sources-note"><span class="bg">Рекламите в Meta и отзивите в Google са готови в системата и се включват, щом получим достъп до източниците. Дотогава докладите показват цените и наличността и казват ясно кои източници не са проверени.</span><span class="en">Meta ads and Google reviews are built and switch on as soon as our access to those sources is approved. Until then reports cover prices and stock and say clearly which sources weren’t checked.</span></p>
+  </div></section>
+
+  <section class="block" id="data"><div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow"><span class="bg">Откъде са данните</span><span class="en">Where the data comes from</span></p>
+      <h2><span class="bg">Само публични данни. Ясно казваме какво не виждаме.</span><span class="en">Public data only. We say plainly what we can’t see.</span></h2>
+    </div>
+    <div class="table-scroll" role="region" aria-label="Data sources" tabindex="0">
+    <table class="data-table">
+      <thead><tr><th scope="col"><span class="bg">Източник</span><span class="en">Source</span></th><th scope="col"><span class="bg">Какво взимаме</span><span class="en">What we take</span></th><th scope="col"><span class="bg">Колко често</span><span class="en">How often</span></th><th scope="col"><span class="bg">Ограничения</span><span class="en">Limits</span></th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><span class="bg">Сайтовете на конкурентите</span><span class="en">Competitors’ websites</span></th>
+          <td data-label-bg="Какво взимаме" data-label-en="What we take"><span class="bg">Продукти, цени, промоции и наличност. Първо от публичните продуктови списъци (Shopify, WooCommerce) и картата на сайта, иначе от продуктовите страници.</span><span class="en">Products, prices, promotions and stock. First from public product feeds (Shopify, WooCommerce) and the sitemap, otherwise from product pages.</span></td>
+          <td data-label-bg="Колко често" data-label-en="How often"><span class="bg">Веднъж дневно (Spy, Agency) или два пъти (Spy Plus)</span><span class="en">Once a day (Spy, Agency) or twice (Spy Plus)</span></td>
+          <td data-label-bg="Ограничения" data-label-en="Limits"><span class="bg">Спазваме robots.txt, затова някои страници може да липсват. Сайт, който блокира проверките, се отбелязва в доклада. Вашите и техните продукти се сдвояват автоматично по име, затова съвпаденията са приблизителни.</span><span class="en">We follow robots.txt, so some pages may be missing. A site that blocks the checks is marked in the report. Your products and theirs are paired automatically by name, so matches are approximate.</span></td></tr>
+        <tr><th scope="row">Meta Ad Library</th>
+          <td data-label-bg="Какво взимаме" data-label-en="What we take"><span class="bg">Активните реклами във Facebook и Instagram: текст, от кога вървят, линк към регистъра.</span><span class="en">Active ads on Facebook and Instagram: text, start date, link to the library.</span></td>
+          <td data-label-bg="Колко често" data-label-en="How often"><span class="bg">При всяка проверка на сайта</span><span class="en">With every website check</span></td>
+          <td data-label-bg="Ограничения" data-label-en="Limits"><span class="bg">Meta не показва бюджета, кликовете и продажбите от тези реклами. Търсим страницата по име и сайт, затова понякога може да не я открием.</span><span class="en">Meta doesn’t show the budget, clicks or sales of these ads. We find the page by name and website, so now and then we may miss it.</span></td></tr>
+        <tr><th scope="row">Google Maps</th>
+          <td data-label-bg="Какво взимаме" data-label-en="What we take"><span class="bg">Рейтинг, брой отзиви и последните отзиви.</span><span class="en">Rating, review count and the latest reviews.</span></td>
+          <td data-label-bg="Колко често" data-label-en="How often"><span class="bg">Веднъж седмично</span><span class="en">Once a week</span></td>
+          <td data-label-bg="Ограничения" data-label-en="Limits"><span class="bg">Google дава до 5 последни отзива на профил. Фирма без профил в Google Maps няма данни за отзиви.</span><span class="en">Google returns up to 5 latest reviews per profile. A business without a Google Maps profile has no review data.</span></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="facts">
+      <p><b><span class="bg">Предложенията</span><span class="en">Suggestions</span></b> <span class="bg">се правят автоматично по прости правила, без изкуствен интелект. Под всяко пише откъде е фактът и кога е проверен, а това, което не можем да проверим, е отбелязано като предположение.</span><span class="en">are made automatically by simple rules, without artificial intelligence. Each one says where its fact comes from and when it was checked, and anything we can’t check is marked as an assumption.</span></p>
+      <p><b><span class="bg">Не влизаме</span><span class="en">We never log in</span></b> <span class="bg">в акаунти, не купуваме данни и не следим посетителите на конкурентите.</span><span class="en">to accounts, buy data or track competitors’ visitors.</span></p>
     </div>
   </div></section>
 
@@ -194,7 +227,7 @@
     <div class="sec-head">
       <p class="eyebrow"><span class="bg">Примерен седмичен доклад</span><span class="en">Sample weekly report</span></p>
       <h2><span class="bg">Какво открива compspy.</span><span class="en">What compspy finds.</span></h2>
-      <p><span class="bg">Магазин за велосипеди и спортни стоки. Магазините са примерни.</span><span class="en">A bike and sporting goods shop. The shops are examples.</span></p>
+      <p><span class="bg">Магазин за велосипеди и спортни стоки. Магазините и данните са измислени, за да покажем как изглежда докладът.</span><span class="en">A bike and sporting goods shop. The shops and data are made up, to show what the report looks like.</span></p>
     </div>
     <div class="sample-grid">
       <div class="tabs" role="tablist" aria-label="Report sections">
@@ -208,23 +241,24 @@
         <div class="diff"><span class="tag">VeloMarket</span><span class="what"><span class="bg">Планински велосипед 29″</span><span class="en">Mountain bike 29″</span></span><span class="val"><s>€549</s><b class="bad">€499</b></span></div>
         <div class="diff"><span class="tag">SportZona</span><span class="what"><span class="bg">Каска за колоездене</span><span class="en">Cycling helmet</span></span><span class="val"><s>€39</s><b>€45</b></span></div>
         <div class="diff"><span class="tag">SportZona</span><span class="what"><span class="bg">Електрическа тротинетка</span><span class="en">E-scooter</span><span class="who"><span class="bg">изчерпана от 19.11</span><span class="en">sold out since 19 Nov</span></span></span><span class="val"><span class="bg">няма</span><span class="en">out</span></span></div>
-        <p class="action"><strong><span class="bg">Препоръка</span><span class="en">Suggested action</span></strong><span class="bg">SportZona няма тротинетки. Пуснете реклама за вашите в Бургас и Варна тази седмица.</span><span class="en">SportZona is out of e-scooters. Advertise yours in Burgas and Varna this week.</span></p>
+        <p class="action"><strong><span class="bg">Предложение</span><span class="en">Suggestion</span></strong><span class="bg">SportZona няма тротинетки. Пуснете реклама за вашите в Бургас и Варна тази седмица.</span><span class="en">SportZona is out of e-scooters. Advertise yours in Burgas and Varna this week.</span></p>
       </article>
 
       <article class="report" id="p-ads" role="tabpanel" aria-labelledby="t-ads" hidden>
         <header><div class="agency-badge"><i></i><span class="bg">Реклами в Meta</span><span class="en">Meta ads</span></div><span class="week">16–22.11.2026</span></header>
         <div class="diff"><span class="tag">SportZona</span><span class="what"><span class="bg">3 нови реклами „Безплатна доставка“</span><span class="en">3 new ads “Free delivery”</span><span class="who"><span class="bg">от 18.11, видео + карусел</span><span class="en">since 18 Nov, video + carousel</span></span></span><span class="val">+3</span></div>
         <div class="diff"><span class="tag">VeloMarket</span><span class="what"><span class="bg">Спряна кампания „Черен петък“</span><span class="en">“Black Friday” campaign stopped</span><span class="who"><span class="bg">вървя 12 дни</span><span class="en">ran for 12 days</span></span></span><span class="val">−1</span></div>
-        <p class="action"><strong><span class="bg">Препоръка</span><span class="en">Suggested action</span></strong><span class="bg">VeloMarket спря рекламите си. Сега кликовете за „велосипед“ са по-евтини.</span><span class="en">VeloMarket paused its ads. Clicks for “bike” are cheaper right now.</span></p>
+        <p class="action"><strong><span class="bg">Предложение</span><span class="en">Suggestion</span></strong><span class="bg">VeloMarket спря рекламите си. Може да е добър момент за ваша реклама за велосипеди. Дали кликовете са по-евтини, ще видите в рекламния си акаунт.</span><span class="en">VeloMarket paused its ads. It may be a good moment for your own bike ad. Your ad account will show whether clicks got cheaper.</span></p>
       </article>
 
       <article class="report" id="p-rev" role="tabpanel" aria-labelledby="t-rev" hidden>
         <header><div class="agency-badge"><i></i><span class="bg">Отзиви в Google</span><span class="en">Google reviews</span></div><span class="week">16–22.11.2026</span></header>
         <div class="diff"><span class="tag">VeloMarket</span><span class="what"><span class="bg">2 отзива с 1 звезда</span><span class="en">2 one-star reviews</span><span class="who"><span class="bg">и двата за доставка над 5 дни</span><span class="en">both about delivery over 5 days</span></span></span><span class="val"><s>4.6</s><b class="bad">4.3</b></span></div>
         <div class="diff"><span class="tag">SportZona</span><span class="what"><span class="bg">9 нови отзива</span><span class="en">9 new reviews</span></span><span class="val"><s>4.5</s><b>4.6</b></span></div>
-        <p class="action"><strong><span class="bg">Препоръка</span><span class="en">Suggested action</span></strong><span class="bg">Подчертайте бързата доставка навсякъде. Помолете последните 20 клиенти за отзив.</span><span class="en">Lead with fast delivery everywhere. Ask your last 20 customers for a review.</span></p>
+        <p class="action"><strong><span class="bg">Предложение</span><span class="en">Suggestion</span></strong><span class="bg">Подчертайте бързата доставка навсякъде. Помолете последните 20 клиенти за отзив.</span><span class="en">Lead with fast delivery everywhere. Ask your last 20 customers for a review.</span></p>
       </article>
     </div>
+    <p class="sample-more"><a class="btn ghost" href="/sample-report.html"><span class="bg">Вижте пълен примерен доклад</span><span class="en">See a full sample report</span></a> <a href="/sample-report.pdf" download><span class="bg">Изтеглете като PDF</span><span class="en">Download as PDF</span></a> <span class="fine"><span class="bg">Измислени фирми и данни. Самият доклад е на български.</span><span class="en">Made-up businesses and data. The report itself is in Bulgarian.</span></span></p>
   </div></section>
 
   <section class="block" id="savings"><div class="wrap">
@@ -280,11 +314,12 @@
         <div class="amount" data-month="€49" data-year="€490">€49<small class="per"><span class="bg"> / месец</span><span class="en"> / month</span></small></div>
         <p class="for"><span class="bg">За бизнес с няколко основни конкурента.</span><span class="en">For a business with a few main rivals.</span></p>
         <ul class="checks">
-          <li><span class="bg">До 5 конкурента</span><span class="en">Up to 5 competitors</span></li>
-          <li><span class="bg">До 200 продукта</span><span class="en">Up to 200 products</span></li>
-          <li><span class="bg">Цени веднъж дневно</span><span class="en">Prices checked daily</span></li>
-          <li><span class="bg">Meta реклами и Google отзиви</span><span class="en">Meta ads and Google reviews</span></li>
-          <li><span class="bg">Седмичен доклад с препоръки</span><span class="en">Weekly report with suggestions</span></li>
+          <li><span class="bg">1 ваш сайт и до 5 конкурента</span><span class="en">1 site of yours and up to 5 competitors</span></li>
+          <li><span class="bg">До 200 продукта на сайт</span><span class="en">Up to 200 products per site</span></li>
+          <li><span class="bg">Сайтовете се проверяват веднъж дневно, сутрин</span><span class="en">Sites checked once a day, in the morning</span></li>
+          <li><span class="bg">Meta реклами при всяка проверка, Google отзиви веднъж седмично</span><span class="en">Meta ads with every check, Google reviews weekly</span></li>
+          <li><span class="bg">Табло в приложението и седмичен доклад с предложения</span><span class="en">App dashboard and a weekly report with suggestions</span></li>
+          <li><span class="bg">Без сигнали в същия ден (те са в Spy Plus)</span><span class="en">No same-day alerts (those are in Spy Plus)</span></li>
         </ul>
         <a class="btn ghost" href="#start"><span class="bg">Започнете с безплатна проверка</span><span class="en">Start with a free check</span></a>
       </div>
@@ -294,10 +329,10 @@
         <div class="amount" data-month="€99" data-year="€990">€99<small class="per"><span class="bg"> / месец</span><span class="en"> / month</span></small></div>
         <p class="for"><span class="bg">За бизнес с по-голяма конкуренция.</span><span class="en">For a business with more competition.</span></p>
         <ul class="checks">
-          <li><span class="bg">До 15 конкурента</span><span class="en">Up to 15 competitors</span></li>
-          <li><span class="bg">До 2000 продукта</span><span class="en">Up to 2,000 products</span></li>
-          <li><span class="bg">Цени два пъти дневно</span><span class="en">Prices checked twice daily</span></li>
-          <li><span class="bg">Сигнали по имейл още същия ден при промяна в цени, наличност и реклами</span><span class="en">Same-day email alerts for changes in prices, stock and ads</span></li>
+          <li><span class="bg">1 ваш сайт и до 15 конкурента</span><span class="en">1 site of yours and up to 15 competitors</span></li>
+          <li><span class="bg">До 2000 продукта на сайт</span><span class="en">Up to 2,000 products per site</span></li>
+          <li><span class="bg">Сайтовете се проверяват два пъти дневно, сутрин и следобед</span><span class="en">Sites checked twice a day, morning and afternoon</span></li>
+          <li><span class="bg">Сигнали по имейл и в телефона още същия ден при промяна в цени, наличност и реклами (отзивите остават седмично)</span><span class="en">Same-day email and phone alerts for changes in prices, stock and ads (reviews stay weekly)</span></li>
           <li><span class="bg">Нови продукти, промоции и изчерпани стоки при конкурентите</span><span class="en">Rivals’ new products, promotions and sold-out items</span></li>
           <li><span class="bg">Сравнение на вашите цени с техните, продукт по продукт</span><span class="en">Your prices against theirs, product by product</span></li>
           <li><span class="bg">Предложения за нови конкуренти около вас от Google Maps</span><span class="en">Suggested new rivals near you from Google Maps</span></li>
@@ -311,7 +346,8 @@
         <div class="amount" data-month="€299" data-year="€2,990">€299<small class="per"><span class="bg"> / месец</span><span class="en"> / month</span></small></div>
         <p class="for"><span class="bg">За маркетинг агенции с клиенти в България.</span><span class="en">For marketing agencies with clients in Bulgaria.</span></p>
         <ul class="checks">
-          <li><span class="bg">До 10 клиента</span><span class="en">Up to 10 clients</span></li>
+          <li><span class="bg">До 10 клиента, всеки с до 5 конкурента</span><span class="en">Up to 10 clients, each with up to 5 competitors</span></li>
+          <li><span class="bg">До 2000 продукта на сайт, проверка веднъж дневно</span><span class="en">Up to 2,000 products per site, checked once a day</span></li>
           <li><span class="bg">Отделен седмичен доклад за всеки клиент</span><span class="en">A separate weekly report for each client</span></li>
           <li><span class="bg">Доклади с вашето лого и цветове</span><span class="en">Reports in your logo and colors</span></li>
           <li><span class="bg">Имейлите тръгват с името на агенцията</span><span class="en">Emails go out under your agency’s name</span></li>
@@ -336,7 +372,7 @@
         <a class="btn ghost" href="#custom"><span class="bg">Свържете се с нас</span><span class="en">Contact us</span></a>
       </div>
     </div>
-    <p class="plans-note"><span class="bg" data-note="month">Цените са на месец.</span><span class="en" data-note="month">Prices are per month.</span><span class="bg" data-note="year" hidden>Годишно плащане: 12 месеца на цената на 10.</span><span class="en" data-note="year" hidden>Paid yearly: 12 months for the price of 10.</span></p>
+    <p class="plans-note"><span class="bg">Всички планове: без договор за срок, спирате когато искате. Пълният доклад е на български.</span><span class="en">All plans: no fixed-term contract, cancel any time. The full report is in Bulgarian.</span> <span class="bg" data-note="month">Цените са на месец.</span><span class="en" data-note="month">Prices are per month.</span><span class="bg" data-note="year" hidden>Годишно плащане: 12 месеца на цената на 10.</span><span class="en" data-note="year" hidden>Paid yearly: 12 months for the price of 10.</span></p>
   </div></section>
 
   <section class="block" id="agencies"><div class="wrap agency">
@@ -351,12 +387,14 @@
       <a class="btn" href="#start" style="margin-top:22px"><span class="bg">Безплатен доклад за ваш клиент</span><span class="en">Free report for one client</span></a>
     </div>
     <div class="math">
+      <label for="clients"><span class="bg">Колко клиента ще получават доклада?</span><span class="en">How many clients will get the report?</span> <b class="mono" id="clients-out">10</b></label>
+      <input type="range" id="clients" min="1" max="10" step="1" value="10">
       <label for="resell"><span class="bg">Колко взимате от клиент на месец за доклада?</span><span class="en">What do you charge each client per month for it?</span> <b class="mono" id="resell-out">€80</b></label>
       <input type="range" id="resell" min="30" max="200" step="10" value="80">
-      <div class="row"><span><span class="bg">10 клиента × цена</span><span class="en">10 clients × price</span></span><span class="mono" id="m-rev">€800</span></div>
-      <div class="row"><span>compspy Agency</span><span class="mono">−€299</span></div>
-      <div class="row"><span><span class="bg">Вашата печалба на месец</span><span class="en">Your monthly margin</span></span><span class="mono" id="m-net">€501</span></div>
-      <p class="note"><span class="bg">Цената за препродажба е ваше решение. €80 е наше предположение.</span><span class="en">The resale price is yours to set. €80 is our guess.</span></p>
+      <div class="row"><span><span class="bg">Приход: клиенти × цена</span><span class="en">Revenue: clients × price</span></span><span class="mono" id="m-rev">€800</span></div>
+      <div class="row"><span><span class="bg">Абонамент compspy Agency</span><span class="en">compspy Agency subscription</span></span><span class="mono">−€299</span></div>
+      <div class="row"><span><span class="bg">Брутен марж на месец</span><span class="en">Gross margin per month</span></span><span class="mono" id="m-net">€501</span></div>
+      <p class="note" id="m-note"><span class="bg">Брутният марж е преди вашето време за изпращане и обсъждане на докладите, ДДС и данъците, така че нетната ви печалба ще е по-малка. Цената за препродажба е ваше решение; €80 е само пример.</span><span class="en">Gross margin is before your time spent sending and discussing the reports, VAT and taxes, so your net profit will be lower. The resale price is yours to set; €80 is only an example.</span></p>
     </div>
   </div></section>
 
@@ -373,7 +411,7 @@
       </div>
       <div class="frow">
         <label for="c-email"><span class="bg">Имейл</span><span class="en">Email</span><input id="c-email" name="email" type="email" autocomplete="email" required maxlength="200"></label>
-        <label for="c-phone"><span class="bg">Телефон (по желание)</span><span class="en">Phone (optional)</span><input id="c-phone" name="phone" type="tel" autocomplete="tel"></label>
+        <label for="c-phone"><span class="bg">Телефон (по желание)</span><span class="en">Phone (optional)</span><input id="c-phone" name="phone" type="tel" autocomplete="tel" maxlength="30"></label>
       </div>
       <label for="c-clients"><span class="bg">Колко клиента искате да следите?</span><span class="en">How many clients do you want to track?</span>
         <select id="c-clients" name="clients" required>
@@ -390,8 +428,7 @@
       <div aria-live="polite">
         <p class="err" data-msg="invalid" hidden><span class="bg">Проверете полетата в червено.</span><span class="en">Check the fields in red.</span></p>
         <p class="err" data-msg="turnstile" hidden><span class="bg">Не успяхме да потвърдим, че сте човек. Опитайте отново.</span><span class="en">We couldn’t confirm you’re human. Please try again.</span></p>
-        <p class="err" data-msg="error" hidden><span class="bg">Нещо се обърка. Опитайте отново след малко.</span><span class="en">Something went wrong. Please try again shortly.</span></p>
-        <p class="note" data-msg="not_live" hidden><span class="bg">Формата още не е включена, затова нищо не е изпратено.</span><span class="en">The form isn’t switched on yet, so nothing was sent.</span></p>
+        <p class="err" data-msg="error" hidden><span class="bg">Запитването не е изпратено. Опитайте отново след малко или ни пишете на <a href="mailto:hello@compspy.com">hello@compspy.com</a>.</span><span class="en">Your request wasn’t sent. Please try again shortly or write to <a href="mailto:hello@compspy.com">hello@compspy.com</a>.</span></p>
         <p class="ok" data-msg="ok" hidden><span class="bg">Благодарим! Получихме запитването и ще ви пишем до 2 работни дни.</span><span class="en">Thank you! We got your request and will write to you within 2 working days.</span></p>
       </div>
     </form>
@@ -424,9 +461,11 @@
       <h2><span class="bg">Честите въпроси</span><span class="en">Common questions</span></h2>
     </div>
     <div class="faq">
-      <details><summary><span class="bg">Законно ли е?</span><span class="en">Is it legal?</span></summary><p><span class="bg">Да. Гледаме само публична информация: сайтове, Meta Ad Library и публични Google профили. Не влизаме в акаунти и не събираме лични данни.</span><span class="en">Yes. We only look at public information: websites, the Meta Ad Library and public Google profiles. We never log into accounts or collect personal data.</span></p></details>
+      <details><summary><span class="bg">Законно ли е?</span><span class="en">Is it legal?</span></summary><p><span class="bg">Да. Гледаме само публична информация за фирми: сайтове, Meta Ad Library и публични Google профили. Не влизаме в акаунти и спазваме robots.txt. Отзивите в Google показваме така, както ги показва Google, и не пазим имената на авторите. Повече има в <a href="/privacy.html">политиката за поверителност</a>.</span><span class="en">Yes. We only look at public information about businesses: websites, the Meta Ad Library and public Google profiles. We never log into accounts and we follow robots.txt. Google reviews are shown as Google shows them, and we don’t keep authors’ names. More in the <a href="/privacy.html">privacy policy</a>.</span></p></details>
       <details><summary><span class="bg">Работи ли с моята платформа?</span><span class="en">Does it work with my platform?</span></summary><p><span class="bg">Да. Не се свързваме с вашия магазин, а анализираме публичните страници на конкурентите. WooCommerce, Shopify, CloudCart или собствен сайт, няма значение.</span><span class="en">Yes. We don’t connect to your shop; we analyse competitors’ public pages. WooCommerce, Shopify, CloudCart or a custom site, it doesn’t matter.</span></p></details>
-      <details><summary><span class="bg">Какво ако конкурентът блокира проверките?</span><span class="en">What if a competitor blocks the checks?</span></summary><p><span class="bg">Рядко се случва. Ако стане, ще го видите в доклада, за да знаете кои данни липсват.</span><span class="en">It’s rare. If it happens, the report says so, so you know which data is missing.</span></p></details>
+      <details><summary><span class="bg">Какво ако конкурентът блокира проверките?</span><span class="en">What if a competitor blocks the checks?</span></summary><p><span class="bg">Тогава докладът казва, че сайтът не е отговорил или не сме открили продукти, за да знаете кои данни липсват. Не заобикаляме блокировки.</span><span class="en">Then the report says the site didn’t respond or that we found no products, so you know which data is missing. We don’t get around blocks.</span></p></details>
+      <details><summary><span class="bg">Използвате ли изкуствен интелект?</span><span class="en">Do you use artificial intelligence?</span></summary><p><span class="bg">Не. Предложенията са прости правила върху проверени данни, например „конкурентът намали цената с 15%“. Към всяко пише откъде е фактът, а догадките са отбелязани като предположения. Решението остава ваше.</span><span class="en">No. Suggestions are simple rules on checked data, such as “the rival cut the price by 15%”. Each says where its fact comes from, and guesses are marked as assumptions. The decision stays yours.</span></p></details>
+      <details><summary><span class="bg">Колко бързо идва безплатната проверка?</span><span class="en">How fast does the free check arrive?</span></summary><p><span class="bg">Обикновено до 2 часа след като потвърдите имейла си. Ако някой сайт не отговаря и не успеем след няколко опита, ще ви пишем до 2 работни дни.</span><span class="en">Usually within 2 hours of confirming your email. If a site doesn’t respond and we fail after several tries, we’ll write to you within 2 working days.</span></p></details>
       <details><summary><span class="bg">Мога ли да спра?</span><span class="en">Can I cancel?</span></summary><p><span class="bg">Да, по всяко време, без договор за срок.</span><span class="en">Yes, any time, with no fixed-term contract.</span></p></details>
     </div>
   </div></section>
@@ -434,8 +473,8 @@
   <section class="cta-band" id="start"><div class="wrap">
     <div>
       <h2><span class="bg">Безплатна проверка на конкурентите ви.</span><span class="en">A free check of your competitors.</span></h2>
-      <p><span class="bg">Въведете сайта си и до 3 конкурента, и до час ще получите доклад по имейл: цени, реклами и отзиви.</span><span class="en">Enter your website and up to 3 competitors, and within an hour we email you a report: prices, ads and reviews.</span></p>
-      <p style="font-size:.85rem"><span class="bg">Една безплатна проверка на фирма и на сайт. Потвърждаваме имейла ви, преди да започнем.</span><span class="en">One free check per company and per website. We confirm your email before we start.</span></p>
+      <p><span class="bg">Въведете сайта си и до 3 конкурента и ще получите доклад по имейл, обикновено до 2 часа след като потвърдите имейла си: техните цени, промоции и наличност и как се сравняват с вашите. Докладът казва точно кои източници е проверил.</span><span class="en">Enter your website and up to 3 competitors and we email you a report, usually within 2 hours of confirming your email: their prices, promotions and stock and how they compare with yours. The report says exactly which sources it checked. It is in Bulgarian.</span></p>
+      <p style="font-size:.85rem"><span class="bg">Една безплатна проверка на фирма и на сайт. Потвърждаваме имейла ви, преди да започнем. Без карта и без ангажимент.</span><span class="en">One free check per company and per website. We confirm your email before we start. No card, no commitment.</span></p>
     </div>
     <form id="lead" action="/api/free-check" method="post" novalidate>
       <fieldset style="border:0;padding:0;margin:0;display:flex;gap:16px;flex-wrap:wrap">
@@ -448,14 +487,14 @@
         <label for="f-company"><span class="bg">Фирма</span><span class="en">Company</span><input id="f-company" name="company" autocomplete="organization" required minlength="2" maxlength="160" placeholder="Пример ЕООД" data-ph-en="Example Ltd"></label>
       </div>
       <div class="frow">
-        <label for="f-eik"><span class="bg">ЕИК / Булстат</span><span class="en">Company ID (EIK)</span><input id="f-eik" name="eik" inputmode="numeric" required placeholder="123456789" pattern="[0-9]{9}([0-9]{4})?" maxlength="13"></label>
-        <label for="f-site"><span class="bg">Вашият сайт</span><span class="en">Your website</span><input id="f-site" name="site" autocomplete="url" required placeholder="moiat-biznes.bg" data-ph-en="mybusiness.bg"></label>
+        <label for="f-eik"><span class="bg">ЕИК / Булстат</span><span class="en">Company ID (EIK)</span><input id="f-eik" name="eik" inputmode="numeric" required placeholder="123456789" pattern="[0-9]{9}([0-9]{4})?" maxlength="13" aria-describedby="f-eik-why"><small class="hint" id="f-eik-why"><span class="bg">Само за да има по една безплатна проверка на фирма. Не го показваме никъде.</span><span class="en">Only so each company gets one free check. We never show it anywhere.</span></small></label>
+        <label for="f-site"><span class="bg">Вашият сайт</span><span class="en">Your website</span><input id="f-site" name="site" autocomplete="url" required maxlength="200" placeholder="moiat-biznes.bg" data-ph-en="mybusiness.bg"></label>
       </div>
-      <label for="f-rivals"><span class="bg">Сайтове на конкуренти (1 до 3, разделени със запетая)</span><span class="en">Competitors’ websites (1 to 3, separated by commas)</span><input id="f-rivals" name="rivals" required placeholder="konkurent1.bg, konkurent2.bg" data-ph-en="rival1.bg, rival2.bg"></label>
-      <label for="f-ref"><span class="bg">Кой ви препоръча? (сайт на фирмата, по желание)</span><span class="en">Who referred you? (their website, optional)</span><input id="f-ref" name="referrer" placeholder="priatel.bg" data-ph-en="friend.bg"></label>
+      <label for="f-rivals"><span class="bg">Сайтове на конкуренти (1 до 3, разделени със запетая)</span><span class="en">Competitors’ websites (1 to 3, separated by commas)</span><input id="f-rivals" name="rivals" required maxlength="400" placeholder="konkurent1.bg, konkurent2.bg" data-ph-en="rival1.bg, rival2.bg"></label>
+      <label for="f-ref"><span class="bg">Кой ви препоръча? (сайт на фирмата, по желание)</span><span class="en">Who referred you? (their website, optional)</span><input id="f-ref" name="referrer" maxlength="200" placeholder="priatel.bg" data-ph-en="friend.bg"></label>
       <div class="frow">
         <label for="f-email"><span class="bg">Имейл</span><span class="en">Email</span><input id="f-email" name="email" type="email" autocomplete="email" required maxlength="200" placeholder="ivan@moiat-biznes.bg" data-ph-en="ivan@mybusiness.bg"></label>
-        <label for="f-phone"><span class="bg">Телефон</span><span class="en">Phone</span><input id="f-phone" name="phone" type="tel" autocomplete="tel" required placeholder="+359 88 123 4567"></label>
+        <label for="f-phone"><span class="bg">Телефон (по желание)</span><span class="en">Phone (optional)</span><input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="+359 88 123 4567" maxlength="30"></label>
       </div>
       <div class="hp" aria-hidden="true"><label for="f-hp">Leave empty<input id="f-hp" name="hp" tabindex="-1" autocomplete="off"></label></div>
       <label for="f-consent" class="consent"><input type="checkbox" id="f-consent" name="consent" required><span><span class="bg">Съгласен съм compspy да използва данните ми, за да изготви проверката и да се свърже с мен за нея. Прочетох <a href="/privacy.html">политиката за поверителност</a>.</span><span class="en">I agree that compspy may use my details to prepare the check and contact me about it. I have read the <a href="/privacy.html">privacy policy</a>.</span></span></label>
@@ -463,11 +502,11 @@
       <div class="cf-turnstile" id="turnstile"></div>
       <button class="btn" type="submit"><span class="bg">Искам безплатна проверка</span><span class="en">Send me a free check</span></button>
       <div aria-live="polite">
-        <p class="err" data-msg="invalid" hidden><span class="bg">Проверете полетата в червено. ЕИК е 9 или 13 цифри, а сайтовете са адреси като moiat-biznes.bg (от 1 до 3 конкурента).</span><span class="en">Check the fields in red. The EIK is 9 or 13 digits, and websites are addresses like mybusiness.bg (1 to 3 competitors).</span></p>
-        <p class="err" data-msg="duplicate" hidden><span class="bg">За тази фирма или този сайт вече има заявена безплатна проверка. Пишете ни, ако е грешка.</span><span class="en">A free check was already requested for this company or website. Write to us if that’s a mistake.</span></p>
+        <p class="err" data-msg="invalid" hidden><span class="bg">Проверете полетата в червено. ЕИК е 9 или 13 цифри, сайтовете са адреси като moiat-biznes.bg (от 1 до 3 конкурента), а телефонът, ако го въведете, е като +359 88 123 4567.</span><span class="en">Check the fields in red. The EIK is 9 or 13 digits, websites are addresses like mybusiness.bg (1 to 3 competitors), and the phone, if you give one, looks like +359 88 123 4567.</span></p>
+        <p class="err" data-msg="duplicate" hidden><span class="bg">За тази фирма или този сайт вече има заявена безплатна проверка. Пишете ни на <a href="mailto:hello@compspy.com">hello@compspy.com</a>, ако е грешка.</span><span class="en">A free check was already requested for this company or website. Write to <a href="mailto:hello@compspy.com">hello@compspy.com</a> if that’s a mistake.</span></p>
         <p class="err" data-msg="turnstile" hidden><span class="bg">Не успяхме да потвърдим, че сте човек. Опитайте отново.</span><span class="en">We couldn’t confirm you’re human. Please try again.</span></p>
-        <p class="err" data-msg="error" hidden><span class="bg">Нещо се обърка. Опитайте отново след малко.</span><span class="en">Something went wrong. Please try again shortly.</span></p>
-        <p class="note" data-msg="not_live" hidden><span class="bg">Формата още не е включена, затова нищо не е изпратено. Скоро ще работи.</span><span class="en">The form isn’t switched on yet, so nothing was sent. It will be soon.</span></p>
+        <p class="err" data-msg="email" hidden><span class="bg">Не успяхме да изпратим имейла за потвърждение, затова заявката не е запазена. Проверете имейл адреса и опитайте пак.</span><span class="en">We couldn’t send the confirmation email, so the request wasn’t saved. Check the email address and try again.</span></p>
+        <p class="err" data-msg="error" hidden><span class="bg">Заявката не е изпратена. Опитайте отново след малко или ни пишете на <a href="mailto:hello@compspy.com">hello@compspy.com</a>.</span><span class="en">Your request wasn’t sent. Please try again shortly or write to <a href="mailto:hello@compspy.com">hello@compspy.com</a>.</span></p>
         <p class="ok" data-msg="ok" hidden><span class="bg">Почти готово! Изпратихме ви имейл с линк за потвърждение. Линкът важи 48 часа. Ако не го виждате, проверете папка „Спам“.</span><span class="en">Almost done! We emailed you a confirmation link. It works for 48 hours. If you can’t see it, check your spam folder.</span></p>
       </div>
     </form>
@@ -476,8 +515,8 @@
 
 <footer class="site"><div class="wrap">
   <a class="logo" href="#top"><svg width="22" height="22" aria-hidden="true"><use href="#mark"/></svg><span class="word" style="font-size:.95rem">comp<span>spy</span></span></a>
-  <span><span class="bg">Бургас, България · Само публични данни</span><span class="en">Burgas, Bulgaria · Public data only</span></span>
-  <nav aria-label="Legal"><a href="/privacy.html"><span class="bg">Поверителност</span><span class="en">Privacy</span></a></nav>
+  <span><span class="bg">compspy е марка на Apptonom · Бургас, България · Само публични данни</span><span class="en">compspy is a brand of Apptonom · Burgas, Bulgaria · Public data only</span> · <a href="mailto:hello@compspy.com">hello@compspy.com</a></span>
+  <nav aria-label="Legal"><a href="#data"><span class="bg">Откъде са данните</span><span class="en">Data sources</span></a><a href="/sample-report.html"><span class="bg">Примерен доклад</span><span class="en">Sample report</span></a><a href="/privacy.html"><span class="bg">Поверителност</span><span class="en">Privacy</span></a></nav>
 </div></footer>
 
 <script type="module" src="/app.js"></script>

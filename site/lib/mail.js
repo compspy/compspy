@@ -68,7 +68,7 @@ export function newLeadEmail(lead, to) {
     ['Rivals', (lead.rivals ?? []).join(', ')],
     ['Referred by', lead.referrer || '-'],
     ['Email', lead.email],
-    ['Phone', lead.phone],
+    ['Phone', lead.phone || '-'],
     ['Marketing emails', lead.optin ? 'yes' : 'no'],
     ['Language', lead.lang],
     ['Confirmed', lead.confirmedAt],

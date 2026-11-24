@@ -90,3 +90,36 @@ describe("shortName", () => {
     expect(shortName(undefined)).toBeUndefined();
   });
 });
+
+describe("evidence in suggestions", () => {
+  const self = company("me.bg", [{ id: "1", name: "Ботуши Nord 42 черни", price: 120 }], {}, "self");
+  const rival = company("rival.bg", [{ id: "x", name: "Nord ботуши 42 черни", price: 100, url: "https://rival.bg/p/x" }]);
+  const actions = suggestActions({
+    self, rivals: [rival], matches: matchPrices(self, [rival]), firstRun: false,
+    changes: [{ kind: "price_down", host: "rival.bg", productName: "Тениска", before: 12, after: 10, pct: -1 / 6 }],
+  });
+
+  it("says where each fact comes from and when it was checked", () => {
+    expect(actions[0].source).toBe("сайтът на rival.bg, проверено на 01.11.2026");
+  });
+  it("labels automatic product matches as an assumption, not a fact", () => {
+    const pricier = actions.find((a) => /по-скъпи/.test(a.text))!;
+    expect(pricier.assumption).toMatch(/сдвоени автоматично/);
+    expect(pricier.url).toBe("https://rival.bg/p/x");
+  });
+  it("never states a guess as a fact in the suggestion text", () => {
+    const all = actions.map((a) => a.text).join(" ");
+    expect(all).not.toMatch(/значи вероятно|търсят алтернатива|ще ви държи/);
+  });
+  it("shows sources, assumptions and what was checked in the report", () => {
+    const html = renderReport({
+      branding: DEFAULT_BRANDING, generatedAt: new Date("2026-11-23"), actions, changes: [], matches: [],
+      self: facts(self), rivals: [facts(rival)], demo: true,
+    });
+    expect(html).toContain("Източник: сайтът на rival.bg");
+    expect(html).toContain('<span class="assume-tag">Предположение</span> Продуктите са сдвоени');
+    expect(html).toContain("Какво проверихме");
+    expect(html).toMatch(/Реклами в Meta<\/th>.*не е проверено/s);
+    expect(html).toContain("Примерен доклад");
+  });
+});

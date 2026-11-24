@@ -349,3 +349,38 @@ describe('Agency Custom contact form', () => {
     expect((await handleContact(req(ok, ORIGIN, '/api/contact'), { ...env, NOTIFY_EMAIL: '' }, n.fetchImpl)).status).toBe(503);
   });
 });
+
+describe('production fixes', () => {
+  it('takes the free check without a phone number, but checks one when given', () => {
+    const r = validateLead({ ...good, phone: '' });
+    expect(r.ok).toBe(true);
+    expect(r.lead.phone).toBe('');
+    expect(validateLead({ ...good, phone: 'abc' }).errors).toEqual(['phone']);
+  });
+
+  it('starts the free-checks job on GitHub when a request is confirmed and a token is set', async () => {
+    const env = envWith(mem(), { GITHUB_DISPATCH_TOKEN: 'github_pat_test' });
+    const n = net();
+    await handleFreeCheck(req({ ...good, phone: '', turnstile: 't' }), env, n.fetchImpl);
+    const res = await handleConfirm(req({ token: tokenFrom(n.sent[0]) }, ORIGIN, '/api/confirm'), env, n.fetchImpl);
+    expect(res.status).toBe(200);
+    const call = n.fetchImpl.mock.calls.find(([url]: any) => String(url).includes('api.github.com'));
+    expect(call[0]).toBe('https://api.github.com/repos/compspy/compspy/actions/workflows/free-checks.yml/dispatches');
+    expect(call[1].headers.authorization).toBe('Bearer github_pat_test');
+    expect(JSON.parse(call[1].body)).toEqual({ ref: 'main' });
+  });
+
+  it('still confirms when there is no token or GitHub fails', async () => {
+    const env = envWith();
+    const n = net();
+    await handleFreeCheck(req({ ...good, turnstile: 't' }), env, n.fetchImpl);
+    expect((await handleConfirm(req({ token: tokenFrom(n.sent[0]) }, ORIGIN, '/api/confirm'), env, n.fetchImpl)).status).toBe(200);
+    expect(n.fetchImpl.mock.calls.some(([url]: any) => String(url).includes('api.github.com'))).toBe(false);
+
+    const env2 = envWith(mem(), { GITHUB_DISPATCH_TOKEN: 'x' });
+    const failing = vi.fn(async (url: string, init: any) => (String(url).includes('github') ? new Response('no', { status: 401 }) : n.fetchImpl(url, init)));
+    await handleFreeCheck(req({ ...good, turnstile: 't' }), env2, failing);
+    const token = tokenFrom(n.sent.at(-1));
+    expect((await handleConfirm(req({ token }, ORIGIN, '/api/confirm'), env2, failing)).status).toBe(200);
+  });
+});

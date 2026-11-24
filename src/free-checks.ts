@@ -4,7 +4,7 @@
  * The form (site/) stores each request in Supabase. After the visitor confirms their email, this job
  * (run every 15 minutes by .github/workflows/free-checks.yml) claims waiting requests, runs a snapshot of
  * their site and rivals, emails the PDF, and marks the request as sent. A failed request is retried on
- * later runs, 3 tries in all; after the last one NOTIFY_EMAIL is told.
+ * later runs, 3 tries in all; after the last one the visitor is told it's delayed and NOTIFY_EMAIL is told.
  *
  * The repository is public, so its run logs are too. Logs name a request only by the start of its ID,
  * and every email address is masked for GitHub before anything else happens.
@@ -107,6 +107,19 @@ export async function runFreeChecks(deps: FreeCheckDeps): Promise<{ sent: number
       const message = (e as Error).message.replaceAll(lead.email, "[email]").slice(0, 300);
       log(`${tag(lead.id)}: failed (try ${lead.snapshot_attempts} of ${MAX_ATTEMPTS}): ${message}`);
       await deps.db.finish(lead.id, message).catch((err) => log(`${tag(lead.id)}: could not record the failure: ${(err as Error).message}`));
+      // After the last try, tell the visitor too, so nobody waits for a report that won't come.
+      if (lead.snapshot_attempts >= MAX_ATTEMPTS) {
+        const en = lead.lang === "en";
+        await sendNotice(
+          deps.mail,
+          lead.email,
+          en ? `Your free competitor check for ${lead.site} is delayed` : `Безплатната проверка за ${lead.site} се бави`,
+          en
+            ? `Hello,\n\nWe tried several times but couldn't prepare the free competitor check for ${lead.site}. This usually happens when a website doesn't respond or blocks automated visits.\n\nWe've been notified and will look at it by hand. We'll write to you within 2 working days, either with the report or to tell you what we couldn't check. You don't need to send the request again.\n\ncompspy`
+            : `Здравейте,\n\nОпитахме няколко пъти, но не успяхме да изготвим безплатната проверка на конкурентите за ${lead.site}. Обикновено това става, когато някой сайт не отговаря или спира автоматичните посещения.\n\nУведомени сме и ще я прегледаме ръчно. Ще ви пишем до 2 работни дни, с доклада или с обяснение какво не успяхме да проверим. Не е нужно да пращате заявката отново.\n\ncompspy`,
+          deps.fetchImpl,
+        ).catch((err) => log(`${tag(lead.id)}: could not tell the visitor: ${(err as Error).message.replaceAll(lead.email, "[email]")}`));
+      }
       if (lead.snapshot_attempts >= MAX_ATTEMPTS && deps.notifyEmail) {
         await sendNotice(
           deps.mail,

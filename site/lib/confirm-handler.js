@@ -3,6 +3,10 @@
 // scanners that open links can't confirm on someone's behalf).
 // Makes the request permanent (it keeps blocking a second free check for the company), and
 // emails NOTIFY_EMAIL (if set) so the free snapshot can be queued.
+//
+// With GITHUB_DISPATCH_TOKEN set (a fine-grained token for compspy/compspy with "Actions: Read and write"
+// only), it also starts the free-checks job straight away. Without it the report waits for GitHub's own
+// schedule, which on the free plan often runs only about once an hour. See docs/domain-setup.md.
 
 import { sendEmail, newLeadEmail } from './mail.js';
 import { hashToken } from './store.js';
@@ -35,5 +39,31 @@ export async function handleConfirm(request, env, fetchImpl = fetch) {
       console.error('notify email failed', e.message);
     }
   }
+  await startFreeChecks(env, fetchImpl);
   return json(200, { status: 'confirmed', site: lead.site });
+}
+
+export const FREE_CHECKS_DISPATCH = 'https://api.github.com/repos/compspy/compspy/actions/workflows/free-checks.yml/dispatches';
+
+// Asks GitHub to run .github/workflows/free-checks.yml now. A failure only means the report waits for the schedule.
+export async function startFreeChecks(env, fetchImpl = fetch) {
+  if (!env.GITHUB_DISPATCH_TOKEN) return false;
+  try {
+    const res = await fetchImpl(FREE_CHECKS_DISPATCH, {
+      method: 'POST',
+      headers: {
+        authorization: `Bearer ${env.GITHUB_DISPATCH_TOKEN}`,
+        accept: 'application/vnd.github+json',
+        'x-github-api-version': '2022-11-28',
+        'user-agent': 'compspy-site',
+        'content-type': 'application/json',
+      },
+      body: JSON.stringify({ ref: 'main' }),
+    });
+    if (!res.ok) console.error('free-checks dispatch failed', res.status);
+    return res.ok;
+  } catch (e) {
+    console.error('free-checks dispatch failed', e.message);
+    return false;
+  }
 }

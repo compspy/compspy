@@ -71,7 +71,9 @@ export function validateLead(input) {
   const eik = String(input?.eik ?? '').replace(/\s+/g, '');
   const site = normalizeSite(input?.site);
   const email = clean(input?.email, 200).toLowerCase();
-  const phone = normalizePhone(input?.phone);
+  // Phone is optional: we write by email. When given, it must look like a phone number.
+  const phoneRaw = String(input?.phone ?? '').trim();
+  const phone = phoneRaw ? normalizePhone(phoneRaw) : '';
   const consent = input?.consent === true || input?.consent === 'on' || input?.consent === 'true';
   const optin = input?.optin === true || input?.optin === 'on' || input?.optin === 'true';
   const rivals = parseRivals(input?.rivals, site);
@@ -83,7 +85,7 @@ export function validateLead(input) {
   if (!isValidEik(eik)) errors.push('eik');
   if (!site) errors.push('site');
   if (!EMAIL.test(email)) errors.push('email');
-  if (!phone) errors.push('phone');
+  if (phoneRaw && !phone) errors.push('phone');
   if (!rivals || rivals.length < 1 || rivals.length > MAX_RIVALS) errors.push('rivals');
   if (refRaw && (!referrer || referrer === site)) errors.push('referrer');
   if (!consent) errors.push('consent');

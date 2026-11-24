@@ -134,7 +134,14 @@ export interface Change {
 export interface Action {
   /** Higher first. */
   priority: number;
+  /** What we saw (checked) and what to do about it. Never a guess presented as a fact. */
   text: string;
+  /** Where the fact comes from and when it was checked, e.g. "сайтът на shop.bg, проверено на 23.11.2026". */
+  source?: string;
+  /** A public link to the evidence (product page, Ad Library, Google Maps). */
+  url?: string;
+  /** Something inferred that we can't check, shown labelled as an assumption. */
+  assumption?: string;
 }
 
 /** White-label settings for agencies. */
