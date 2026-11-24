@@ -11,7 +11,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { ORIGIN, PAGES, LANGS, ORG } from '../site/src/pages.mjs';
+import { ORIGIN, PAGES, LANGS, ORG, CLOUDFLARE_ANALYTICS_TOKEN } from '../site/src/pages.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const SRC = join(here, '..', 'site', 'src');
@@ -183,6 +183,9 @@ export function buildPage(page, lang, read = (p) => readFileSync(join(SRC, p), '
   html = html.replace(/\sdata-label-bg="([^"]*)"\s+data-label-en="([^"]*)"/g, (_, bg, en) => ` data-label="${lang === 'en' ? en : bg}"`);
   const body = html.slice(html.indexOf('<body'));
   html = html.replace('<!--seo-->', seoHead(page, lang, body));
+  // Cookieless visit counts (Cloudflare Web Analytics), when a token is set in site/src/pages.mjs.
+  if (CLOUDFLARE_ANALYTICS_TOKEN && !page.noindex)
+    html = html.replace('</body>', `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"${CLOUDFLARE_ANALYTICS_TOKEN.replace(/[^a-f0-9]/gi, '')}"}'></script>\n</body>`);
   // Structured data at the end of <body>, so it doesn't delay the stylesheets in <head>.
   if (!page.noindex) html = html.replace('</body>', `<script type="application/ld+json">${jsonLd(page, lang, body)}</script>\n</body>`);
   const left = html.match(/\{\{[^}]*\}\}|<!--(seo|include:[^>]*)-->/);
