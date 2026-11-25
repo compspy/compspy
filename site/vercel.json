@@ -171,7 +171,7 @@
       ]
     },
     {
-      "source": "/(og-bg.png|og-en.png|logo.png|favicon.svg)",
+      "source": "/(og-bg.png|og-en.png|logo.png|favicon.svg|favicon.ico|favicon-48x48.png|favicon-96x96.png|favicon-192x192.png)",
       "headers": [
         {
           "key": "Cache-Control",
