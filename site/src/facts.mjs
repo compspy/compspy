@@ -29,8 +29,8 @@ export const BRAND = {
 };
 
 export const DEFINITION = {
-  bg: 'compspy е онлайн услуга за следене на конкурентите за онлайн магазини, бизнеси със сайт и маркетинг агенции в България. Проверява всеки ден публичните сайтове на конкурентите за промени в цените, промоции, наличност и нови или премахнати продукти, следи рекламите им във Facebook и Instagram, сигнализира при промяна и изпраща седмичен доклад на български с предложения по прости правила.',
-  en: 'compspy is an online competitor monitoring service for online shops, businesses with a website and marketing agencies in Bulgaria. Every day it checks competitors’ public websites for price changes, promotions, stock and new or removed products, tracks their Facebook and Instagram ads, alerts you to changes and sends a weekly report in Bulgarian with rule-based suggestions.',
+  bg: 'compspy е онлайн услуга за следене на конкурентите за онлайн бизнеси и маркетинг агенции в България. Проверява всеки ден публичните сайтове на конкурентите за промени в цените, промоции, наличност и нови или премахнати продукти, следи рекламите им във Facebook и Instagram, сигнализира при промяна и изпраща седмичен доклад на български с предложения по прости правила.',
+  en: 'compspy is an online competitor monitoring service for online businesses and marketing agencies in Bulgaria. Every day it checks competitors’ public websites for price changes, promotions, stock and new or removed products, tracks their Facebook and Instagram ads, alerts you to changes and sends a weekly report in Bulgarian with rule-based suggestions.',
 };
 
 export const CATEGORY = {
@@ -39,8 +39,8 @@ export const CATEGORY = {
 };
 
 export const AUDIENCE = {
-  bg: ['Онлайн магазини в България (Shopify, WooCommerce, CloudCart, OpenCart или собствен сайт)', 'Бизнеси със сайт и конкуренти онлайн', 'Маркетинг и дигитални агенции с клиенти в България'],
-  en: ['Online shops in Bulgaria (Shopify, WooCommerce, CloudCart, OpenCart or a custom site)', 'Businesses with a website and competitors online', 'Marketing and digital agencies with clients in Bulgaria'],
+  bg: ['Онлайн бизнеси в България (Shopify, WooCommerce, CloudCart, OpenCart или собствен сайт)', 'Бизнеси със сайт и конкуренти онлайн', 'Маркетинг и дигитални агенции с клиенти в България'],
+  en: ['Online businesses in Bulgaria (Shopify, WooCommerce, CloudCart, OpenCart or a custom site)', 'Businesses with a website and competitors online', 'Marketing and digital agencies with clients in Bulgaria'],
 };
 
 export const MARKETS = {
@@ -60,6 +60,7 @@ export const FEATURES = {
       'Промени на началната страница: заглавия, промоции и послания като „-20%“ или „безплатна доставка“',
       'Реклами във Facebook и Instagram от публичната библиотека с реклами на Meta: нови и спрени реклами и какво обещават',
       'Седмичен доклад на български с предложения по прости правила, с източник за всеки факт',
+      'AI оценка от 0 до 100: колко лесно ChatGPT, Gemini, Claude и Perplexity могат да прочетат вашия сайт и тези на конкурентите, с първите 3 поправки (безплатно, в проверката и в седмичния доклад)',
       'Табло в уеб приложение, което се инсталира на телефона',
       'Spy Plus: проверка два пъти дневно и сигнал по имейл и в телефона още същия ден',
       'Spy Plus: сравнение на вашите цени с техните, продукт по продукт (сдвояване по име, което вие потвърждавате)',
@@ -72,6 +73,7 @@ export const FEATURES = {
       'Homepage changes: headlines, promotions and offer messages such as “-20%” or “free delivery”',
       'Facebook and Instagram ads from Meta’s public Ad Library: new and stopped ads and what they promise',
       'Weekly report in Bulgarian with rule-based suggestions, each fact with its source',
+      'AI score from 0 to 100: how easily ChatGPT, Gemini, Claude and Perplexity can read your website and your competitors’, with the first 3 fixes (free, in the check and the weekly report)',
       'Dashboard in a web app that installs on your phone',
       'Spy Plus: checks twice a day and same-day email and phone alerts',
       'Spy Plus: your prices against theirs, product by product (paired by name, which you confirm)',
@@ -79,12 +81,12 @@ export const FEATURES = {
     ],
   },
   planned: {
-    bg: ['Отзиви в Google веднъж седмично (готово в системата, включва се скоро)', 'Предложения за нови конкуренти около вас от Google Maps (Spy Plus, с отзивите)', 'Плащане с карта в приложението'],
-    en: ['Google reviews, weekly (built, switching on soon)', 'Suggested new rivals near you from Google Maps (Spy Plus, with reviews)', 'Card payments in the app'],
+    bg: ['Отзиви в Google веднъж седмично (готово в системата, включва се скоро)', 'Предложения за нови конкуренти около вас от Google Maps (Spy Plus, с отзивите)', 'Плащане с карта в приложението', 'AI поправки с един клик: llms.txt, структурирани данни и robots.txt от фактите, които потвърдите (добавка за WordPress и WooCommerce, приложение за Shopify, код за останалите сайтове)', 'Всяка седмица: какво отговарят ChatGPT, Gemini, Claude и Perplexity на въпросите на клиентите ви и кого препоръчват (Spy Plus, Agency и отделен план само за AI видимост)'],
+    en: ['Google reviews, weekly (built, switching on soon)', 'Suggested new rivals near you from Google Maps (Spy Plus, with reviews)', 'Card payments in the app', 'One-click AI fixes: llms.txt, structured data and robots.txt lines from the facts you confirm (WordPress and WooCommerce plugin, Shopify app, code block for other sites)', 'Weekly: what ChatGPT, Gemini, Claude and Perplexity answer to your customers’ questions and whom they recommend (Spy Plus, Agency and a separate AI-visibility-only plan)'],
   },
   not: {
-    bg: ['Не променя цените ви автоматично и не се свързва с вашия магазин', 'Не оценява трафика или продажбите на конкурентите', 'Не използва изкуствен интелект за предложенията', 'Не влиза в акаунти и не заобикаля блокировки'],
-    en: ['Does not change your prices automatically and does not connect to your shop', 'Does not estimate competitors’ traffic or sales', 'Does not use artificial intelligence for its suggestions', 'Does not log into accounts or get around blocks'],
+    bg: ['Не променя цените ви автоматично и не се свързва с вашия сайт', 'Не оценява трафика или продажбите на конкурентите', 'Не използва изкуствен интелект за предложенията', 'Не влиза в акаунти и не заобикаля блокировки'],
+    en: ['Does not change your prices automatically and does not connect to your website', 'Does not estimate competitors’ traffic or sales', 'Does not use artificial intelligence for its suggestions', 'Does not log into accounts or get around blocks'],
   },
 };
 
@@ -133,8 +135,8 @@ export const PLANS = [
 ];
 
 export const BILLING = {
-  bg: ['Цените са в евро на месец и включват ДДС', 'Без договор за срок, спирате когато искате', 'Годишно плащане: 12 месеца на цената на 10', '14 дни безплатно след регистрация в приложението', 'Безплатна проверка: до 3 конкурента, доклад по имейл обикновено до 2 часа след потвърждение на имейла, по една на фирма и на сайт, без карта'],
-  en: ['Prices are in euro per month and include VAT', 'No fixed-term contract, cancel any time', 'Paid yearly: 12 months for the price of 10', '14 days free after signing up in the app', 'Free check: up to 3 competitors, report by email usually within 2 hours of confirming your email, one per company and per website, no card'],
+  bg: ['Цените са в евро на месец и включват ДДС', 'Без договор за срок, спирате когато искате', 'Годишно плащане: 12 месеца на цената на 10', '14 дни безплатно след регистрация в приложението', 'Безплатна проверка: до 3 конкурента и AI оценка, доклад по имейл обикновено до 2 часа след потвърждение на имейла, по една на фирма и на сайт, без карта'],
+  en: ['Prices are in euro per month and include VAT', 'No fixed-term contract, cancel any time', 'Paid yearly: 12 months for the price of 10', '14 days free after signing up in the app', 'Free check: up to 3 competitors and an AI score, report by email usually within 2 hours of confirming your email, one per company and per website, no card'],
 };
 
 /** Euro amounts as the pages print them: €39, €2,990. */

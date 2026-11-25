@@ -56,7 +56,7 @@ Key facts:
 
 ${list(FEATURES.not.en)}
 - Plans per month, euro, VAT included, no fixed-term contract: ${PLANS.filter((p) => p.monthly).map((p) => `${p.name} ${euro(p.monthly)}`).join(', ')}, Agency Custom priced on volume. Paid yearly: 12 months for the price of 10.
-- Live today: website prices, promotions, stock, new and removed products, homepage changes, Facebook and Instagram ads (Meta Ad Library). Coming next, not live yet: Google reviews.
+- Live today: website prices, promotions, stock, new and removed products, homepage changes, Facebook and Instagram ads (Meta Ad Library), and a free AI visibility score (how easily ChatGPT, Gemini, Claude and Perplexity can read a website, against its competitors, with the first 3 fixes). Coming next, not live yet: Google reviews, one-click AI fixes, weekly tracking of what AI assistants recommend.
 - Reports are in Bulgarian. The website and app are in Bulgarian and English.
 
 Every page below has a Markdown copy at the same address plus index.md. The full facts and all pages in one file: [llms-full.txt](${origin}/llms-full.txt).

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="{{lang}}" data-lang="{{lang}}">
+<head>
+<!--include:head-->
+</head>
+<body>
+<!--include:page-top-->
+
+<main id="main">
+  <header class="hero"><div class="wrap">
+    <div>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="{{link:home}}">compspy</a> <span aria-hidden="true">/</span> <span aria-current="page"><span class="bg">AI видимост</span><span class="en">AI visibility</span></span></nav>
+      <h1 style="margin-top:16px">
+        <span class="bg">Да ви препоръчват <span class="hl">ChatGPT, Gemini, Claude и Perplexity</span>.</span>
+        <span class="en">Get recommended by <span class="hl">ChatGPT, Gemini, Claude and Perplexity</span>.</span>
+      </h1>
+      <p class="lead">
+        <span class="bg">Все повече хора питат AI асистент къде да купят, вместо да търсят в Google. Асистентът дава кратък отговор с две-три имена. compspy проверява колко лесно AI асистентите могат да прочетат сайта ви и да се доверят на фактите в него, сравнява ви с конкурентите и ви казва кои 3 неща да поправите първо.</span>
+        <span class="en">More and more people ask an AI assistant where to buy instead of searching Google. The assistant gives a short answer with two or three names in it. compspy checks how easily AI assistants can read your website and trust its facts, compares you with your competitors and tells you the 3 things to fix first.</span>
+      </p>
+      <div class="ctas">
+        <a class="btn" href="{{link:home}}#start"><span class="bg">Безплатна AI оценка на сайта ви</span><span class="en">Free AI score for your website</span></a>
+        <a class="btn ghost" href="{{link:pricing}}"><span class="bg">Вижте плановете</span><span class="en">See the plans</span></a>
+      </div>
+      <p class="fine"><span class="bg">AI оценката е част от безплатната проверка на конкурентите и от всеки седмичен доклад. Без карта.</span><span class="en">The AI score is part of the free competitor check and of every weekly report. No card needed.</span></p>
+    </div>
+
+    <article class="report" aria-label="Example AI readiness scores">
+      <div class="sample-flag"><span class="bg">Пример · измислени бизнеси и данни</span><span class="en">Example · made-up businesses and data</span></div>
+      <header><div class="agency-badge"><i></i><span class="bg">Колко ви виждат AI асистентите</span><span class="en">How AI assistants see you</span></div><span class="week"><span class="bg">точки от 100</span><span class="en">points of 100</span></span></header>
+      <div class="diff"><span class="tag">SportZona</span><span class="what"><span class="bg">Пуска AI ботовете, има llms.txt и данни за продуктите</span><span class="en">Lets AI bots in, has llms.txt and product data</span></span><span class="val"><b>68</b></span></div>
+      <div class="diff"><span class="tag"><span class="bg">Вие</span><span class="en">You</span></span><span class="what"><span class="bg">Текстът се вижда само с JavaScript</span><span class="en">Text only shows with JavaScript</span><span class="who"><span class="bg">AI ботовете не пускат JavaScript</span><span class="en">AI bots don’t run JavaScript</span></span></span><span class="val"><b class="bad">41</b></span></div>
+      <div class="diff"><span class="tag">VeloMarket</span><span class="what"><span class="bg">Блокира GPTBot и ClaudeBot в robots.txt</span><span class="en">Blocks GPTBot and ClaudeBot in robots.txt</span></span><span class="val"><b>35</b></span></div>
+      <p class="action"><strong><span class="bg">Поправете първо това</span><span class="en">Fix this first</span></strong><span class="bg">Покажете цената и описанието на продуктите в HTML на страницата, без да чакат JavaScript. Така ChatGPT и Perplexity виждат какво предлагате.</span><span class="en">Show product prices and descriptions in the page HTML, without waiting for JavaScript. Then ChatGPT and Perplexity can see what you offer.</span></p>
+    </article>
+  </div></header>
+
+  <section class="block"><div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow"><span class="bg">Какво проверяваме</span><span class="en">What we check</span></p>
+      <h2><span class="bg">11 проверки, 100 точки, без догадки.</span><span class="en">11 checks, 100 points, no guesswork.</span></h2>
+      <p><span class="bg">Оценката гледа сайта така, както го виждат ботовете на AI асистентите: обикновени заявки, без JavaScript. Проверка, която не може да се направи, не се брои срещу вас.</span><span class="en">The score looks at your site the way AI assistants’ bots see it: plain requests, no JavaScript. A check that can’t be run doesn’t count against you.</span></p>
+    </div>
+    <div class="table-scroll" role="region" aria-label="AI readiness checks" tabindex="0">
+    <table class="data-table">
+      <thead><tr><th scope="col"><span class="bg">Проверка</span><span class="en">Check</span></th><th scope="col"><span class="bg">Защо е важна</span><span class="en">Why it matters</span></th><th scope="col"><span class="bg">Точки</span><span class="en">Points</span></th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><span class="bg">AI ботовете са пуснати в robots.txt</span><span class="en">AI bots allowed in robots.txt</span></th><td data-label-bg="Защо" data-label-en="Why"><span class="bg">OAI-SearchBot, ChatGPT-User, GPTBot, PerplexityBot, Claude-SearchBot, ClaudeBot, Google-Extended. Блокиран бот не може да ви препоръча.</span><span class="en">OAI-SearchBot, ChatGPT-User, GPTBot, PerplexityBot, Claude-SearchBot, ClaudeBot, Google-Extended. A blocked bot can’t recommend you.</span></td><td data-label-bg="Точки" data-label-en="Points">20</td></tr>
+        <tr><th scope="row"><span class="bg">Текст без JavaScript</span><span class="en">Text without JavaScript</span></th><td data-label-bg="Защо" data-label-en="Why"><span class="bg">Ботовете на AI асистентите не пускат JavaScript. Ако съдържанието се появява само след него, за тях страницата е празна.</span><span class="en">AI assistants’ bots don’t run JavaScript. If your content only appears after it, the page is empty to them.</span></td><td data-label-bg="Точки" data-label-en="Points">15</td></tr>
+        <tr><th scope="row"><span class="bg">Структурирани данни за продуктите</span><span class="en">Product structured data</span></th><td data-label-bg="Защо" data-label-en="Why"><span class="bg">Име, цена и наличност в Product schema, които AI може да цитира точно.</span><span class="en">Name, price and stock in Product schema that AI can quote exactly.</span></td><td data-label-bg="Точки" data-label-en="Points">15</td></tr>
+        <tr><th scope="row"><span class="bg">Данни за фирмата</span><span class="en">Company data</span></th><td data-label-bg="Защо" data-label-en="Why"><span class="bg">Organization schema с име, контакти и профили, за да знае AI кой стои зад сайта.</span><span class="en">Organization schema with name, contacts and profiles, so AI knows who is behind the site.</span></td><td data-label-bg="Точки" data-label-en="Points">10</td></tr>
+        <tr><th scope="row">llms.txt</th><td data-label-bg="Защо" data-label-en="Why"><span class="bg">Кратко описание на бизнеса за AI асистентите. Евтино за добавяне, затова го броим.</span><span class="en">A short summary of the business for AI assistants. Cheap to add, so we count it.</span></td><td data-label-bg="Точки" data-label-en="Points">10</td></tr>
+        <tr><th scope="row"><span class="bg">Оценки в структурираните данни</span><span class="en">Ratings in structured data</span></th><td data-label-bg="Защо" data-label-en="Why"><span class="bg">AI асистентите предпочитат бизнеси с видими отзиви.</span><span class="en">AI assistants favour businesses with visible reviews.</span></td><td data-label-bg="Точки" data-label-en="Points">5</td></tr>
+        <tr><th scope="row"><span class="bg">Профил в Google</span><span class="en">Google business profile</span></th><td data-label-bg="Защо" data-label-en="Why"><span class="bg">Gemini и Google ползват профила за адреса, часовете и отзивите.</span><span class="en">Gemini and Google use the profile for address, hours and reviews.</span></td><td data-label-bg="Точки" data-label-en="Points">5</td></tr>
+        <tr><th scope="row"><span class="bg">Карта на сайта</span><span class="en">Sitemap</span></th><td data-label-bg="Защо" data-label-en="Why"><span class="bg">Помага на ботовете да намерят всички страници.</span><span class="en">Helps bots find every page.</span></td><td data-label-bg="Точки" data-label-en="Points">5</td></tr>
+        <tr><th scope="row"><span class="bg">Заглавие и описание</span><span class="en">Title and description</span></th><td data-label-bg="Защо" data-label-en="Why"><span class="bg">Ясно казват какво предлагате, с ваши думи.</span><span class="en">Say clearly what you offer, in your own words.</span></td><td data-label-bg="Точки" data-label-en="Points">5</td></tr>
+        <tr><th scope="row"><span class="bg">Телефон и имейл в текста</span><span class="en">Phone and email in the text</span></th><td data-label-bg="Защо" data-label-en="Why"><span class="bg">AI проверява дали бизнесът е истински.</span><span class="en">AI checks that the business is real.</span></td><td data-label-bg="Точки" data-label-en="Points">5</td></tr>
+        <tr><th scope="row"><span class="bg">Доставка и връщане</span><span class="en">Delivery and returns</span></th><td data-label-bg="Защо" data-label-en="Why"><span class="bg">Хората питат AI „кой доставя до утре“ и „къде мога да върна“.</span><span class="en">People ask AI “who delivers by tomorrow” and “where can I return it”.</span></td><td data-label-bg="Точки" data-label-en="Points">5</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div></section>
+
+  <section class="block"><div class="wrap two-col">
+    <div class="sec-head" style="margin-bottom:0">
+      <p class="eyebrow"><span class="bg">Защо сега</span><span class="en">Why now</span></p>
+      <h2><span class="bg">Google даваше 10 линка. AI асистентът дава 2-3 имена.</span><span class="en">Google gave 10 links. An AI assistant gives 2 or 3 names.</span></h2>
+    </div>
+    <div class="prose">
+      <p><span class="bg">Ако бизнесът ви не е сред тези имена, клиентът дори не стига до сайта ви. AI асистентите препоръчват бизнеси, чиито сайтове могат да прочетат бързо и чиито факти (цени, доставка, връщане, контакти) могат да проверят. Малко бизнеси в България са подготвили сайта си за това, така че който го направи пръв, печели.</span><span class="en">If your business isn’t one of those names, the customer never reaches your site. AI assistants recommend businesses whose sites they can read quickly and whose facts (prices, delivery, returns, contacts) they can check. Few businesses in Bulgaria have prepared their site for this, so whoever does it first gains.</span></p>
+      <p><span class="bg">Поправките помагат и в Google: бързо четим текст, структурирани данни и карта на сайта са основата и на класическото SEO. Вижте и <a href="{{link:report}}">седмичния доклад</a>, в който AI оценката стои до цените и рекламите на конкурентите.</span><span class="en">The fixes help in Google too: readable text, structured data and a sitemap are the basics of classic SEO as well. See also the <a href="{{link:report}}">weekly report</a>, where the AI score sits next to your competitors’ prices and ads.</span></p>
+    </div>
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow"><span class="bg">Какво следва</span><span class="en">What’s next</span></p>
+      <h2><span class="bg">От оценка до поправка, без програмист.</span><span class="en">From score to fix, without a developer.</span></h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <h3><span class="bg">AI оценка</span><span class="en">AI score</span></h3>
+        <p><span class="bg">Работи днес: оценка от 0 до 100 за вас и за конкурентите ви и първите 3 поправки, в безплатната проверка и в седмичния доклад.</span><span class="en">Live today: a score from 0 to 100 for you and your competitors and the first 3 fixes, in the free check and the weekly report.</span></p>
+      </div>
+      <div class="step">
+        <h3><span class="bg">Поправки с един клик</span><span class="en">One-click fixes</span> <span class="soon"><span class="bg">скоро</span><span class="en">soon</span></span></h3>
+        <p><span class="bg">Потвърждавате фактите за бизнеса си веднъж, а compspy прави llms.txt, структурираните данни и редовете за robots.txt. Добавка за WordPress и WooCommerce, приложение за Shopify или едно парче код за останалите сайтове.</span><span class="en">You confirm the facts about your business once, and compspy builds the llms.txt, the structured data and the robots.txt lines. A WordPress and WooCommerce plugin, a Shopify app, or one block of code for other sites.</span></p>
+      </div>
+      <div class="step">
+        <h3><span class="bg">Какво казват асистентите</span><span class="en">What assistants say</span> <span class="soon"><span class="bg">скоро</span><span class="en">soon</span></span></h3>
+        <p><span class="bg">Всяка седмица питаме ChatGPT, Gemini, Claude и Perplexity въпросите на вашите клиенти и ви показваме кого препоръчват: вас или конкурентите. Ще бъде в Spy Plus и Agency, и като отделен план само за AI видимост.</span><span class="en">Every week we ask ChatGPT, Gemini, Claude and Perplexity your customers’ questions and show you whom they recommend: you or your competitors. It will be in Spy Plus and Agency, and as a separate plan for AI visibility only.</span></p>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="block" id="faq"><div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow"><span class="bg">Въпроси</span><span class="en">FAQ</span></p>
+      <h2><span class="bg">Въпроси за AI видимостта</span><span class="en">Questions about AI visibility</span></h2>
+    </div>
+    <div class="faq">
+      <details><summary><span class="bg">Какво е AI видимост?</span><span class="en">What is AI visibility?</span></summary><p><span class="bg">Колко често и колко точно AI асистенти като ChatGPT, Gemini, Claude и Perplexity споменават и препоръчват бизнеса ви, когато някой ги пита за това, което предлагате. Работата по нея понякога се нарича GEO (оптимизация за генеративни търсачки) или AEO.</span><span class="en">How often and how accurately AI assistants such as ChatGPT, Gemini, Claude and Perplexity mention and recommend your business when someone asks about what you offer. Work on it is sometimes called GEO (generative engine optimisation) or AEO.</span></p></details>
+      <details><summary><span class="bg">Колко струва AI оценката?</span><span class="en">How much does the AI score cost?</span></summary><p><span class="bg">Нищо. Тя е в безплатната проверка на конкурентите и във всеки седмичен доклад, във всички планове.</span><span class="en">Nothing. It is in the free competitor check and in every weekly report, on every plan.</span></p></details>
+      <details><summary><span class="bg">Използвате ли AI, за да изчислите оценката?</span><span class="en">Do you use AI to work out the score?</span></summary><p><span class="bg">Не. Оценката е 11 обикновени проверки на публичните страници на сайта, едни и същи за всички. Затова е бърза, безплатна и може да се повтори.</span><span class="en">No. The score is 11 plain checks of the site’s public pages, the same for everyone. That makes it fast, free and repeatable.</span></p></details>
+      <details><summary><span class="bg">Трябва ли да пускам AI ботовете в сайта си?</span><span class="en">Should I let AI bots into my site?</span></summary><p><span class="bg">Ако искате AI асистентите да ви препоръчват, да. Ботовете за търсене (OAI-SearchBot, PerplexityBot, Claude-SearchBot) четат страниците, когато някой пита. Ботовете за обучение (GPTBot, ClaudeBot, Google-Extended) са отделен избор, но без тях моделите знаят по-малко за вас.</span><span class="en">If you want AI assistants to recommend you, yes. Search bots (OAI-SearchBot, PerplexityBot, Claude-SearchBot) read pages when someone asks. Training bots (GPTBot, ClaudeBot, Google-Extended) are a separate choice, but without them the models know less about you.</span></p></details>
+      <details><summary><span class="bg">Работи ли llms.txt?</span><span class="en">Does llms.txt work?</span></summary><p><span class="bg">Още никой голям AI асистент не е казал официално, че го чете. Добавя се за минути и не вреди, затова носи само 10 от 100-те точки.</span><span class="en">No major AI assistant has officially said it reads it yet. It takes minutes to add and does no harm, so it carries only 10 of the 100 points.</span></p></details>
+      <details><summary><span class="bg">Работи ли с моята платформа?</span><span class="en">Does it work with my platform?</span></summary><p><span class="bg">Оценката работи с всеки публичен сайт: WooCommerce, Shopify, CloudCart, OpenCart или собствен. Тя разпознава и платформата ви, за да ви предложи правилната поправка.</span><span class="en">The score works with any public website: WooCommerce, Shopify, CloudCart, OpenCart or a custom site. It also recognises your platform, so it can suggest the right fix.</span></p></details>
+    </div>
+  </div></section>
+
+<!--include:cta-check-->
+</main>
+
+<!--include:footer-->
+</body>
+</html>

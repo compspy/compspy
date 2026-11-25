@@ -73,6 +73,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://compspy.com/en/competitor-ad-monitoring/"/>
   </url>
   <url>
+    <loc>https://compspy.com/bg/ai-vidimost/</loc>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://compspy.com/bg/ai-vidimost/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://compspy.com/en/ai-visibility/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://compspy.com/en/ai-visibility/"/>
+  </url>
+  <url>
+    <loc>https://compspy.com/en/ai-visibility/</loc>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://compspy.com/bg/ai-vidimost/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://compspy.com/en/ai-visibility/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://compspy.com/en/ai-visibility/"/>
+  </url>
+  <url>
     <loc>https://compspy.com/bg/ceni/</loc>
     <xhtml:link rel="alternate" hreflang="bg" href="https://compspy.com/bg/ceni/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://compspy.com/en/pricing/"/>

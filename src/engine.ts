@@ -1,5 +1,6 @@
 import { suggestActions } from "./actions.js";
 import { collectReviews, forStorage, suggestRivals, type FoundPlace } from "./collect/google-places.js";
+import { collectAiReadiness } from "./collect/ai-readiness.js";
 import { brandTerms, collectMetaAds } from "./collect/meta-ads.js";
 import { collectWebsite, type WebsiteOptions } from "./collect/website.js";
 import { facts, matchPrices, type CompanyFacts, type PriceMatch } from "./compare.js";
@@ -27,6 +28,8 @@ export interface CrawlOptions extends WebsiteOptions {
   maxAgeHours?: number;
   /** Google reviews are refreshed this often. Default 7 days. */
   reviewsMaxAgeDays?: number;
+  /** AI readiness is rechecked this often. Default 7 days. Set to 0 to skip it. */
+  aiMaxAgeDays?: number;
   /** Reuse a fresh crawl even when it failed (the app retries failed sites in its next crawl round instead). */
   reuseFailed?: boolean;
 }
@@ -78,6 +81,14 @@ export async function refreshCompany(input: string, role: CompanySnapshot["role"
   // Reviews change slowly and cost money: weekly, cached in between.
   const reviewsFresh = prev?.reviews?.status === "ok" && age(prev.reviews.fetchedAt) < (opts.reviewsMaxAgeDays ?? 7) * 24 * HOUR;
   company.reviews = reviewsFresh ? prev!.reviews : await collectReviews({ key: opts.googleKey, name: company.name, host, city: opts.city });
+
+  // AI readiness: a few plain fetches, no AI calls. Weekly is enough, the checks change slowly.
+  const aiDays = opts.aiMaxAgeDays ?? 7;
+  if (aiDays > 0 && website.ok) {
+    company.ai = prev?.ai && age(prev.ai.checkedAt) < aiDays * 24 * HOUR
+      ? prev.ai
+      : (await collectAiReadiness({ url: website.url, productSource: website.productSource, productUrl: website.products.find((p) => p.url)?.url, reviews: company.reviews }).catch(() => undefined)) ?? prev?.ai;
+  }
 
   const changes = diffCompany(prev, company);
   await store.save({ ...company, reviews: forStorage(company.reviews) }, changes);
