@@ -1,4 +1,51 @@
-# compspy.com: the public pages are open to all search engines and AI crawlers.
+# robots.txt for compspy.com
+#
+# The public pages (/bg/, /en/, /llms.txt, the Markdown copies) are open to search engines and AI assistants.
+# The customer app, the API and the email confirmation page are closed to every crawler. They also send
+# "X-Robots-Tag: noindex", and the app needs a login, so closing them here is not what keeps them private.
+#
+# A crawler that has its own group below reads only that group, so each group repeats the closed paths.
+# Last reviewed: 2026-11-25. Decision record: docs/ai-visibility.md.
+
+# Search engines and AI search (they show and link compspy pages in answers)
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: Applebot
+User-agent: DuckDuckBot
+User-agent: YandexBot
+User-agent: OAI-SearchBot
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+User-agent: DuckAssistBot
+Allow: /
+Disallow: /api/
+Disallow: /app/
+Disallow: /confirm.html
+
+# Fetches a person asked an AI assistant to make (some of these don't read robots.txt at all)
+User-agent: ChatGPT-User
+User-agent: Claude-User
+User-agent: Perplexity-User
+User-agent: MistralAI-User
+Allow: /
+Disallow: /api/
+Disallow: /app/
+Disallow: /confirm.html
+
+# Model training. Allowed for the public marketing pages, so models learn what compspy is and costs.
+# To opt out of training, change "Allow: /" to "Disallow: /" in this group only; search and answers keep working.
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: meta-externalagent
+Allow: /
+Disallow: /api/
+Disallow: /app/
+Disallow: /confirm.html
+
+# Everyone else
 User-agent: *
 Allow: /
 Disallow: /api/
