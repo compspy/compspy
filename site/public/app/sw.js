@@ -1,13 +1,13 @@
 // CompSpy app service worker: lets the app open offline (last loaded version) and shows push notices.
 // Files are fetched from the network first, so a new version is used as soon as it's online.
-const CACHE = 'compspy-app-v1';
+const CACHE = 'compspy-app-v2';
 const SHELL = [
   '/app/', '/app/app.css', '/app/manifest.webmanifest', '/app/vendor/supabase-2.118.0.js',
   '/app/js/main.js', '/app/js/api.js', '/app/js/state.js', '/app/js/dom.js', '/app/js/i18n.js', '/app/js/push.js',
   '/app/js/guide.js', '/app/js/changes.js', '/shared/free-check.js', '/fonts/fonts.css',
   '/app/js/views/auth.js', '/app/js/views/setup.js', '/app/js/views/dashboard.js', '/app/js/views/changes.js',
   '/app/js/views/rivals.js', '/app/js/views/reports.js', '/app/js/views/plans.js', '/app/js/views/settings.js',
-  '/app/js/views/clients.js', '/app/icons/icon-192.png',
+  '/app/js/views/clients.js', '/app/js/views/ai.js', '/app/js/ai-facts.js', '/app/icons/icon-192.png',
 ];
 
 self.addEventListener('install', (e) => {

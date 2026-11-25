@@ -9,7 +9,7 @@
  */
 import * as cheerio from "cheerio";
 import { get } from "../http.js";
-import type { AiCheck, AiCheckId, AiReadiness, ProductSource, ReviewsSnapshot, ShopPlatform } from "../types.js";
+import type { AiCheck, AiCheckId, AiFound, AiReadiness, ProductSource, ReviewsSnapshot, ShopPlatform } from "../types.js";
 
 /** The AI crawlers that matter for being found and recommended (search and live-answer bots first). */
 export const AI_AGENTS = ["OAI-SearchBot", "ChatGPT-User", "GPTBot", "PerplexityBot", "Claude-SearchBot", "ClaudeBot", "Google-Extended", "Applebot-Extended"];
@@ -79,6 +79,8 @@ export const AI_FIXES: Record<AiCheckId, { bg: string; en: string }> = {
 
 export interface AiReadinessInput {
   homepageHtml: string;
+  /** Address of the homepage, to turn links into absolute URLs. */
+  url?: string;
   /** robots.txt text, or undefined when there is none (everything allowed). */
   robotsTxt?: string;
   /** Body of /llms.txt when it answered 200 with a non-HTML body. */
@@ -129,7 +131,7 @@ export function scoreAiReadiness(input: AiReadinessInput, checkedAt = new Date()
   const counted = checks.filter((c) => c.ok !== undefined);
   const max = counted.reduce((s, c) => s + c.max, 0);
   const score = max ? Math.round((100 * counted.reduce((s, c) => s + c.points, 0)) / max) : 0;
-  return { checkedAt, score, platform: detectPlatform(input.homepageHtml, input.productSource), checks };
+  return { checkedAt, score, platform: detectPlatform(input.homepageHtml, input.productSource), checks, found: findFacts(home, visible, input.url) };
 }
 
 /** The failing checks worth the most points, best first. */
@@ -162,7 +164,7 @@ export async function collectAiReadiness(opts: {
   const sitemapFound =
     /^\s*sitemap\s*:/im.test(robotsTxt ?? "") || !!(await text("/sitemap.xml").then((r) => r && /<(urlset|sitemapindex)/i.test(r.body)));
   const product = opts.productUrl ? await text(opts.productUrl) : undefined;
-  return scoreAiReadiness({ homepageHtml: home.body, robotsTxt, llmsTxt, productHtml: product?.body, sitemapFound, productSource: opts.productSource, reviews: opts.reviews });
+  return scoreAiReadiness({ homepageHtml: home.body, url: home.url, robotsTxt, llmsTxt, productHtml: product?.body, sitemapFound, productSource: opts.productSource, reviews: opts.reviews });
 }
 
 /** Which platform the site runs on, so the app can offer the right one-click install. */
@@ -210,6 +212,54 @@ export function robotsAllows(txt: string, agent: string, path: string): boolean 
     if (!best || r.path.length > best.path.length || (r.path.length === best.path.length && r.allow)) best = r;
   }
   return best ? best.allow : true;
+}
+
+const LINK_RE: [keyof AiFound["links"], RegExp][] = [
+  ["delivery", /достав|delivery|shipping/i],
+  ["returns", /връщан|рекламаци|return|refund/i],
+  ["about", /за нас|about/i],
+  ["contact", /контакт|contact/i],
+  ["terms", /общи условия|условия за ползване|terms/i],
+];
+const SOCIAL_RE = /^https?:\/\/(www\.|m\.)?(facebook\.com|instagram\.com|tiktok\.com|youtube\.com|linkedin\.com)\/[^?#]+/i;
+
+/** Name, description, contacts and key pages from the homepage, to pre-fill the AI profile. Never a guess: only what is on the page. */
+export function findFacts($: cheerio.CheerioAPI, visible: string, url?: string): AiFound {
+  const abs = (href: string) => {
+    try {
+      return new URL(href, url ?? "https://invalid.invalid/").href;
+    } catch {
+      return undefined;
+    }
+  };
+  const origin = url ? new URL(url).origin : undefined;
+  const links: AiFound["links"] = {};
+  const socials = new Set<string>();
+  const phones = new Set<string>();
+  const emails = new Set<string>();
+  $("a[href]").each((_, a) => {
+    const href = $(a).attr("href") ?? "";
+    const text = `${$(a).text()} ${href}`;
+    if (/^tel:/i.test(href)) phones.add(href.replace(/^tel:/i, "").trim());
+    else if (/^mailto:/i.test(href)) emails.add(href.replace(/^mailto:/i, "").split("?")[0].trim().toLowerCase());
+    else if (SOCIAL_RE.test(href)) socials.add(href.match(SOCIAL_RE)![0].replace(/\/$/, ""));
+    else {
+      const u = abs(href);
+      if (!u || (origin && !u.startsWith(origin))) return;
+      for (const [key, re] of LINK_RE) if (!links[key] && re.test(text)) links[key] = u;
+    }
+  });
+  for (const m of visible.matchAll(/(?:\+359|\b0)[\s-]?[2-9](?:\d[\s-]?){6,8}\d?\b/g)) phones.add(m[0].trim());
+  for (const m of visible.matchAll(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g)) emails.add(m[0].toLowerCase());
+  const meta = (sel: string) => clean($(sel).attr("content") ?? "") || undefined;
+  return {
+    name: meta('meta[property="og:site_name"]'),
+    description: meta('meta[name="description"]') ?? meta('meta[property="og:description"]'),
+    phones: [...phones].slice(0, 3),
+    emails: [...emails].filter((e) => !/\.(png|jpe?g|webp|gif|svg)$/.test(e)).slice(0, 3),
+    links,
+    socials: [...socials].slice(0, 6),
+  };
 }
 
 const ORG_TYPES = ["Organization", "OnlineStore", "Store", "LocalBusiness", "Corporation", "WebSite"];

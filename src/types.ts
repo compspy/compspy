@@ -77,6 +77,19 @@ export interface AiReadiness {
   score: number;
   platform: ShopPlatform;
   checks: AiCheck[];
+  /** Facts read from the homepage, used to pre-fill the shop's AI profile in the app. */
+  found?: AiFound;
+}
+
+export interface AiFound {
+  name?: string;
+  description?: string;
+  phones: string[];
+  emails: string[];
+  /** Same-site pages, as absolute URLs. */
+  links: { delivery?: string; returns?: string; about?: string; contact?: string; terms?: string };
+  /** Facebook, Instagram, TikTok, YouTube, LinkedIn profiles linked from the homepage. */
+  socials: string[];
 }
 
 export interface Review {

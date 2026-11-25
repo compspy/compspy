@@ -118,6 +118,16 @@ export function changes(hosts, sinceIso, limit = 300) {
     .order('at', { ascending: false }).limit(limit).then(check);
 }
 
+// ---------- CompSpy AI ----------
+export const aiProfile = (projectId) => sb.from('ai_profiles').select('*').eq('project_id', projectId).maybeSingle().then(check);
+export const saveAiProfile = (projectId, facts) => sb.rpc('save_ai_profile', { project: projectId, new_facts: facts }).then(check);
+/** One of the business's published AI files. `v` changes on every save, so the edge cache never serves an old copy here. */
+export async function aiFileText(key, file, v) {
+  const res = await fetch(`/api/ai?key=${encodeURIComponent(key)}&file=${encodeURIComponent(file)}&v=${encodeURIComponent(v)}`);
+  if (!res.ok) throw new Error(`ai file ${res.status}`);
+  return res.text();
+}
+
 export const reportList = (projectId) =>
   sb.from('reports').select('id, created_at, changes').eq('project_id', projectId).order('created_at', { ascending: false }).then(check);
 export const reportHtml = (id) => sb.from('reports').select('html').eq('id', id).single().then(check).then((r) => r.html);

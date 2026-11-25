@@ -203,6 +203,35 @@ exception when insufficient_privilege then null;
 end $$;
 reset role;
 
+-- CompSpy AI profiles (20261126000000_ai_profile.sql).
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000a');
+select (public.save_ai_profile(:'ana_project', '{"name": "Shop", "summary": "Bikes"}'::jsonb)).site_key as ana_key \gset
+select pg_temp.expect(:'ana_key' ~ '^[a-f0-9]{64}$', 'a business gets a 64-character site key');
+select pg_temp.expect((select facts->>'name' = 'Shop' and confirmed_at is not null from ai_profiles), 'members see their confirmed facts');
+select pg_temp.expect((public.save_ai_profile(:'ana_project', '{"name": "Shop 2"}'::jsonb)).site_key = :'ana_key', 'saving again keeps the same key');
+do $$ begin
+  perform public.save_ai_profile((select id from projects limit 1), '[1]'::jsonb);
+  raise exception 'facts must be an object';
+exception when raise_exception then if sqlerrm <> 'bad_facts' then raise; end if;
+end $$;
+do $$ begin
+  perform public.ai_profile_by_key('x');
+  raise exception 'customers must not read profiles by key';
+exception when insufficient_privilege then null;
+end $$;
+reset role;
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000b');
+select pg_temp.expect((select count(*) = 0 from ai_profiles), 'other accounts see no AI profile');
+do $$ begin
+  perform public.save_ai_profile((select id from projects where site = 'shop.bg'), '{}'::jsonb);
+  raise exception 'other accounts must not save';
+exception when raise_exception then if sqlerrm <> 'not_member' then raise; end if;
+end $$;
+reset role;
+select pg_temp.expect((public.ai_profile_by_key(:'ana_key'))->>'site' = 'shop.bg', 'the file endpoint finds the business by key');
+select pg_temp.expect((public.ai_profile_by_key(:'ana_key'))->'facts'->>'name' = 'Shop 2', 'with its latest facts');
+select pg_temp.expect(public.ai_profile_by_key(repeat('0', 64)) is null, 'an unknown key finds nothing');
+
 -- Deleting an account removes everything in it and the login.
 select pg_temp.as_user('00000000-0000-0000-0000-00000000000a');
 select public.delete_my_account();
