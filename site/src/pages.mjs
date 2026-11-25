@@ -40,7 +40,7 @@ export const PAGES = [
     },
     en: {
       path: '/en/',
-      title: 'Competitor monitoring for online shops | compspy',
+      title: 'Competitor monitoring for online businesses | compspy',
       description: 'compspy checks your competitors’ websites every day for price changes, promotions and sold-out products, and suggests what to do next. Free check.',
       og: {
         title: 'Don’t lose sales, react in time. | compspy',
@@ -61,7 +61,7 @@ export const PAGES = [
       path: '/en/competitor-price-tracking/',
       crumb: 'Competitor price tracking',
       title: 'Competitor price tracking, checked daily | compspy',
-      description: 'Track competitor prices automatically: price cuts, rises, sales and sold-out products, compared with your own prices. Built for online shops in Bulgaria.',
+      description: 'Track competitor prices automatically: price cuts, rises, sales and sold-out products, compared with your own prices. Built for online businesses in Bulgaria.',
     },
   },
   {
@@ -126,6 +126,22 @@ export const PAGES = [
       crumb: 'Competitor ad monitoring',
       title: 'Competitor Facebook and Instagram ad monitoring | compspy',
       description: 'See which Facebook and Instagram ads your competitors start and stop, how long each has run and what it promises. From the Meta Ad Library, every day.',
+    },
+  },
+  {
+    id: 'ai',
+    src: 'ai-visibility.html',
+    bg: {
+      path: '/bg/ai-vidimost/',
+      crumb: 'AI видимост',
+      title: 'AI видимост: да ви препоръчват ChatGPT и Gemini | compspy',
+      description: 'Безплатна AI оценка на сайта ви: колко лесно ChatGPT, Gemini, Claude и Perplexity го четат, сравнено с конкурентите, и кои 3 неща да поправите първо.',
+    },
+    en: {
+      path: '/en/ai-visibility/',
+      crumb: 'AI visibility',
+      title: 'AI visibility check: get recommended by ChatGPT | compspy',
+      description: 'A free AI score for your website: how easily ChatGPT, Gemini, Claude and Perplexity can read it, compared with your competitors, and the 3 fixes to make first.',
     },
   },
   {

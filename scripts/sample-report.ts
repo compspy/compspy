@@ -6,12 +6,13 @@
  *   npx tsx scripts/sample-report.ts --pdf    (also the PDF; needs Chrome/Edge or COMPSPY_BROWSER)
  *
  * Every business, product, price, ad and review here is invented, the domains use the reserved
- * ".example" ending so they can't belong to a real shop, and the report carries a "sample" banner.
+ * ".example" ending so they can't belong to a real business, and the report carries a "sample" banner.
  */
 import { writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { suggestActions } from "../src/actions.js";
+import { scoreAiReadiness } from "../src/collect/ai-readiness.js";
 import { facts, matchPrices } from "../src/compare.js";
 import { DEFAULT_BRANDING, renderReport } from "../src/report/render.js";
 import type { Ad, Change, CompanySnapshot, Product, ReviewsSnapshot } from "../src/types.js";
@@ -26,6 +27,19 @@ const ad = (host: string, id: string, startedAt: string, text: string): Ad => ({
 const reviews = (rating: number, count: number, recent: ReviewsSnapshot["recent"] = []): ReviewsSnapshot => ({
   status: "ok", fetchedAt: NOW, rating, count, recent, mapsUrl: "https://maps.google.com/",
 });
+
+// Made-up homepages for the AI readiness section, scored by the same code as real sites.
+const text = "Велосипеди, тротинетки, каски и аксесоари с доставка до 24 часа в цялата страна. ".repeat(8);
+const aiReady = (o: { name: string; host: string; schema?: boolean; llms?: boolean; robots?: string; contacts?: boolean; spa?: boolean; reviewsSnap?: ReviewsSnapshot }) => {
+  const ld = o.schema ? `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "Organization", name: o.name, url: `https://${o.host}/` })}</script>` : "";
+  const body = o.spa ? `<div id="root"></div><script src="/app.js"></script>` : `<h1>${o.name}</h1><p>${text}</p>${o.contacts ? `<a href="tel:+359888000000">+359 888 000 000</a> <a href="mailto:info@${o.host}">info@${o.host}</a>` : ""} <a href="/dostavka">Доставка</a> <a href="/vrashtane">Връщане</a>`;
+  return scoreAiReadiness({
+    homepageHtml: `<html><head><title>${o.name}: велосипеди и аксесоари</title><meta name="description" content="Велосипеди и аксесоари с доставка до 24 часа.">${ld}</head><body>${body}</body></html>`,
+    robotsTxt: o.robots, llmsTxt: o.llms ? `# ${o.name}\n\n> Велосипеди и аксесоари.` : undefined,
+    productHtml: o.schema ? `<html><head><script type="application/ld+json">${JSON.stringify({ "@type": "Product", name: "Велосипед", offers: { "@type": "Offer", price: "499", priceCurrency: "EUR" } })}</script></head><body></body></html>` : undefined,
+    sitemapFound: true, productSource: "woocommerce", reviews: o.reviewsSnap,
+  }, NOW);
+};
 
 function company(host: string, name: string, role: "self" | "rival", products: Product[], more: Partial<CompanySnapshot> = {}, promos: string[] = []): CompanySnapshot {
   return {
@@ -43,6 +57,7 @@ const self = company("velosport-burgas.example", "ВелоСпорт Бурга�
   p("velosport-burgas.example/lock", "Заключалка U-lock 18 мм", 24),
   p("velosport-burgas.example/lights", "Комплект светлини USB", 19),
 ], { reviews: reviews(4.5, 212) });
+self.ai = aiReady({ name: "ВелоСпорт Бургас", host: self.host, spa: true, reviewsSnap: self.reviews });
 
 const velomarket = company("velomarket.example", "VeloMarket", "rival", [
   p("velomarket.example/p/trail-29", "Trail 29″ планински велосипед 18 скорости", 499, { regularPrice: 549 }),
@@ -73,6 +88,8 @@ const sportzona = company("sportzona.example", "SportZona", "rival", [
   reviews: reviews(4.6, 341),
 });
 
+velomarket.ai = aiReady({ name: "VeloMarket", host: velomarket.host, contacts: true, robots: "User-agent: GPTBot\nDisallow: /\n\nUser-agent: ClaudeBot\nDisallow: /\n", reviewsSnap: velomarket.reviews });
+sportzona.ai = aiReady({ name: "SportZona", host: sportzona.host, schema: true, llms: true, contacts: true, reviewsSnap: sportzona.reviews });
 const rivals = [velomarket, sportzona];
 const changes: Change[] = [
   { kind: "price_down", host: "velomarket.example", productName: "Trail 29″ планински велосипед 18 скорости", url: "https://velomarket.example/p/trail-29", before: 549, after: 499, pct: -50 / 549 },

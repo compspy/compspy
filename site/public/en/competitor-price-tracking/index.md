@@ -1,6 +1,6 @@
 # Competitor price tracking, every day, without the manual work.
 
-> Track competitor prices automatically: price cuts, rises, sales and sold-out products, compared with your own prices. Built for online shops in Bulgaria.
+> Track competitor prices automatically: price cuts, rises, sales and sold-out products, compared with your own prices. Built for online businesses in Bulgaria.
 
 Source: https://compspy.com/en/competitor-price-tracking/ · Last updated: 2026-11-25
 
@@ -55,7 +55,7 @@ For agencies: [competitor reports for every client](https://compspy.com/en/for-a
 
 ## Checking by hand stops exactly when it matters most.
 
-Most shops check competitors when they have time: once a week, a few products at a time. Yet promotions come in the busiest weeks, like Black Friday and the holidays, exactly when there’s no time to open other people’s sites.
+Most businesses check competitors when they have time: once a week, a few products at a time. Yet promotions come in the busiest weeks, like Black Friday and the holidays, exactly when there’s no time to open other people’s sites.
 
 compspy checks every product of every competitor the same way each day and shows you only the differences. You decide what to do. compspy never changes your prices automatically.
 
@@ -65,7 +65,7 @@ Work out what it costs you now: [the manual checking calculator](https://compspy
 
 ### Is it legal to track competitors’ prices?
 
-Yes. Prices in an online shop are public and every shopper sees them. compspy reads only public pages, follows robots.txt, never logs into accounts and never gets around blocks.
+Yes. Prices on a business’s website are public and every buyer sees them. compspy reads only public pages, follows robots.txt, never logs into accounts and never gets around blocks.
 
 ### Does it work if the competitor isn’t on Shopify or WooCommerce?
 
@@ -77,7 +77,7 @@ Prices are exactly what the competitor’s site showed at the time of the check.
 
 ### Will compspy change my prices automatically?
 
-No. compspy doesn’t connect to your shop. It shows you the changes and suggests what you could do, and the decision stays yours.
+No. compspy doesn’t connect to your website. It shows you the changes and suggests what you could do, and the decision stays yours.
 
 ## A free check of your competitors.
 

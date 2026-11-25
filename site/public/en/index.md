@@ -38,9 +38,15 @@ Rating, new reviews and what their customers complain about.
 
 Ads come from Meta’s public Ad Library. Google reviews are built and switching on soon. Until then reports say clearly that reviews weren’t checked.
 
+## Do ChatGPT and Gemini recommend you, or your competitors?
+
+More and more customers ask an AI assistant where to buy. compspy gives your website and your competitors’ a score from 0 to 100 for how easily ChatGPT, Gemini, Claude and Perplexity can read them, and tells you the 3 things to fix first. Free, in the check and in the weekly report.
+
+[How the AI score works](https://compspy.com/en/ai-visibility/)
+
 ## What compspy finds.
 
-A bike and sporting goods shop. The shops and data are made up, to show what the report looks like.
+A bike and sporting goods business. The businesses and data are made up, to show what the report looks like.
 
 **Website prices 16–22.11.2026**
 
@@ -153,7 +159,7 @@ Yes. We only look at public information about businesses: websites, the Meta Ad 
 
 ### Does it work with my platform?
 
-Yes. We don’t connect to your shop; we analyse competitors’ public pages. WooCommerce, Shopify, CloudCart or a custom site, it doesn’t matter.
+Yes. We don’t connect to your website; we analyse competitors’ public pages. WooCommerce, Shopify, CloudCart or a custom site, it doesn’t matter.
 
 ### What if a competitor blocks the checks?
 
@@ -161,7 +167,7 @@ Then the report says the site didn’t respond or that we found no products, so 
 
 ### Do you use artificial intelligence?
 
-No. Suggestions are simple rules on checked data, such as “the rival cut the price by 15%”. Each says where its fact comes from, and guesses are marked as assumptions. The decision stays yours.
+No. Suggestions are simple rules on checked data, such as “the rival cut the price by 15%”. Each says where its fact comes from, and guesses are marked as assumptions. The decision stays yours. Separately we check how easily AI assistants can read your website, but those are plain checks too, not AI.
 
 ### How often are competitors’ websites checked?
 
@@ -181,6 +187,6 @@ Yes, any time, with no fixed-term contract.
 
 ## A free check of your competitors.
 
-Enter your website and up to 3 competitors and we email you a report, usually within 2 hours of confirming your email: their prices, promotions and stock and how they compare with yours. The report says exactly which sources it checked. It is in Bulgarian.
+Enter your website and up to 3 competitors and we email you a report, usually within 2 hours of confirming your email: their prices, promotions and stock, how they compare with yours and how well AI assistants can see you. The report says exactly which sources it checked. It is in Bulgarian.
 
 One free check per company and per website. We confirm your email before we start. No card, no commitment.

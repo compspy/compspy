@@ -14,7 +14,7 @@ compspy is a Bulgarian online competitor monitoring service. Every day it checks
 | Company | MJ Finance EOOD, EIK (company ID) 209018603 |
 | Address | 5 Adam Mitskevich St, apt 12, Burgas, Bulgaria |
 | Category | Competitor monitoring software (prices, promotions, ads) |
-| For | Online shops, businesses with a website and marketing agencies |
+| For | Online businesses and marketing agencies |
 | Market | Bulgaria |
 | Languages | Website and app in Bulgarian and English, reports in Bulgarian |
 | Prices | From €39 a month, VAT included. See [pricing](https://compspy.com/en/pricing/) |
@@ -23,7 +23,7 @@ compspy is a Bulgarian online competitor monitoring service. Every day it checks
 
 ## Why we built compspy
 
-Small online shops in Bulgaria check their competitors by hand, when they have time. Yet promotions come in the busiest weeks. The large international price tracking tools are in English, priced in dollars, and don’t track competitors’ ads. compspy puts prices, promotions and ads in one place, in Bulgarian, at a price that suits a small business.
+Small online businesses in Bulgaria check their competitors by hand, when they have time. Yet promotions come in the busiest weeks. The large international price tracking tools are in English, priced in dollars, and don’t track competitors’ ads. compspy puts prices, promotions and ads in one place, in Bulgarian, at a price that suits a small business.
 
 ## Public data only.
 

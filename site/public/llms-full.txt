@@ -4,7 +4,7 @@ This file holds the same information as the pages of https://compspy.com/, in Ma
 
 ## What compspy is
 
-compspy is an online competitor monitoring service for online shops, businesses with a website and marketing agencies in Bulgaria. Every day it checks competitors’ public websites for price changes, promotions, stock and new or removed products, tracks their Facebook and Instagram ads, alerts you to changes and sends a weekly report in Bulgarian with rule-based suggestions.
+compspy is an online competitor monitoring service for online businesses and marketing agencies in Bulgaria. Every day it checks competitors’ public websites for price changes, promotions, stock and new or removed products, tracks their Facebook and Instagram ads, alerts you to changes and sends a weekly report in Bulgarian with rule-based suggestions.
 
 ## Category
 
@@ -12,7 +12,7 @@ Competitor monitoring software (competitor price, promotion and ad tracking)
 
 ## Who it is for
 
-- Online shops in Bulgaria (Shopify, WooCommerce, CloudCart, OpenCart or a custom site)
+- Online businesses in Bulgaria (Shopify, WooCommerce, CloudCart, OpenCart or a custom site)
 - Businesses with a website and competitors online
 - Marketing and digital agencies with clients in Bulgaria
 
@@ -31,6 +31,7 @@ Competitor monitoring software (competitor price, promotion and ad tracking)
 - Homepage changes: headlines, promotions and offer messages such as “-20%” or “free delivery”
 - Facebook and Instagram ads from Meta’s public Ad Library: new and stopped ads and what they promise
 - Weekly report in Bulgarian with rule-based suggestions, each fact with its source
+- AI score from 0 to 100: how easily ChatGPT, Gemini, Claude and Perplexity can read your website and your competitors’, with the first 3 fixes (free, in the check and the weekly report)
 - Dashboard in a web app that installs on your phone
 - Spy Plus: checks twice a day and same-day email and phone alerts
 - Spy Plus: your prices against theirs, product by product (paired by name, which you confirm)
@@ -41,10 +42,12 @@ Competitor monitoring software (competitor price, promotion and ad tracking)
 - Google reviews, weekly (built, switching on soon)
 - Suggested new rivals near you from Google Maps (Spy Plus, with reviews)
 - Card payments in the app
+- One-click AI fixes: llms.txt, structured data and robots.txt lines from the facts you confirm (WordPress and WooCommerce plugin, Shopify app, code block for other sites)
+- Weekly: what ChatGPT, Gemini, Claude and Perplexity answer to your customers’ questions and whom they recommend (Spy Plus, Agency and a separate AI-visibility-only plan)
 
 ## What compspy does not do
 
-- Does not change your prices automatically and does not connect to your shop
+- Does not change your prices automatically and does not connect to your website
 - Does not estimate competitors’ traffic or sales
 - Does not use artificial intelligence for its suggestions
 - Does not log into accounts or get around blocks
@@ -69,7 +72,7 @@ Competitor monitoring software (competitor price, promotion and ad tracking)
 - No fixed-term contract, cancel any time
 - Paid yearly: 12 months for the price of 10
 - 14 days free after signing up in the app
-- Free check: up to 3 competitors, report by email usually within 2 hours of confirming your email, one per company and per website, no card
+- Free check: up to 3 competitors and an AI score, report by email usually within 2 hours of confirming your email, one per company and per website, no card
 
 ## Company and contact
 
@@ -129,9 +132,15 @@ Rating, new reviews and what their customers complain about.
 
 Ads come from Meta’s public Ad Library. Google reviews are built and switching on soon. Until then reports say clearly that reviews weren’t checked.
 
+## Do ChatGPT and Gemini recommend you, or your competitors?
+
+More and more customers ask an AI assistant where to buy. compspy gives your website and your competitors’ a score from 0 to 100 for how easily ChatGPT, Gemini, Claude and Perplexity can read them, and tells you the 3 things to fix first. Free, in the check and in the weekly report.
+
+[How the AI score works](https://compspy.com/en/ai-visibility/)
+
 ## What compspy finds.
 
-A bike and sporting goods shop. The shops and data are made up, to show what the report looks like.
+A bike and sporting goods business. The businesses and data are made up, to show what the report looks like.
 
 **Website prices 16–22.11.2026**
 
@@ -244,7 +253,7 @@ Yes. We only look at public information about businesses: websites, the Meta Ad 
 
 ### Does it work with my platform?
 
-Yes. We don’t connect to your shop; we analyse competitors’ public pages. WooCommerce, Shopify, CloudCart or a custom site, it doesn’t matter.
+Yes. We don’t connect to your website; we analyse competitors’ public pages. WooCommerce, Shopify, CloudCart or a custom site, it doesn’t matter.
 
 ### What if a competitor blocks the checks?
 
@@ -252,7 +261,7 @@ Then the report says the site didn’t respond or that we found no products, so 
 
 ### Do you use artificial intelligence?
 
-No. Suggestions are simple rules on checked data, such as “the rival cut the price by 15%”. Each says where its fact comes from, and guesses are marked as assumptions. The decision stays yours.
+No. Suggestions are simple rules on checked data, such as “the rival cut the price by 15%”. Each says where its fact comes from, and guesses are marked as assumptions. The decision stays yours. Separately we check how easily AI assistants can read your website, but those are plain checks too, not AI.
 
 ### How often are competitors’ websites checked?
 
@@ -272,7 +281,7 @@ Yes, any time, with no fixed-term contract.
 
 ## A free check of your competitors.
 
-Enter your website and up to 3 competitors and we email you a report, usually within 2 hours of confirming your email: their prices, promotions and stock and how they compare with yours. The report says exactly which sources it checked. It is in Bulgarian.
+Enter your website and up to 3 competitors and we email you a report, usually within 2 hours of confirming your email: their prices, promotions and stock, how they compare with yours and how well AI assistants can see you. The report says exactly which sources it checked. It is in Bulgarian.
 
 One free check per company and per website. We confirm your email before we start. No card, no commitment.
 
@@ -282,7 +291,7 @@ Source: https://compspy.com/en/competitor-price-tracking/
 
 # Competitor price tracking, every day, without the manual work.
 
-> Track competitor prices automatically: price cuts, rises, sales and sold-out products, compared with your own prices. Built for online shops in Bulgaria.
+> Track competitor prices automatically: price cuts, rises, sales and sold-out products, compared with your own prices. Built for online businesses in Bulgaria.
 
 Source: https://compspy.com/en/competitor-price-tracking/ · Last updated: 2026-11-25
 
@@ -337,7 +346,7 @@ For agencies: [competitor reports for every client](https://compspy.com/en/for-a
 
 ## Checking by hand stops exactly when it matters most.
 
-Most shops check competitors when they have time: once a week, a few products at a time. Yet promotions come in the busiest weeks, like Black Friday and the holidays, exactly when there’s no time to open other people’s sites.
+Most businesses check competitors when they have time: once a week, a few products at a time. Yet promotions come in the busiest weeks, like Black Friday and the holidays, exactly when there’s no time to open other people’s sites.
 
 compspy checks every product of every competitor the same way each day and shows you only the differences. You decide what to do. compspy never changes your prices automatically.
 
@@ -347,7 +356,7 @@ Work out what it costs you now: [the manual checking calculator](https://compspy
 
 ### Is it legal to track competitors’ prices?
 
-Yes. Prices in an online shop are public and every shopper sees them. compspy reads only public pages, follows robots.txt, never logs into accounts and never gets around blocks.
+Yes. Prices on a business’s website are public and every buyer sees them. compspy reads only public pages, follows robots.txt, never logs into accounts and never gets around blocks.
 
 ### Does it work if the competitor isn’t on Shopify or WooCommerce?
 
@@ -359,7 +368,7 @@ Prices are exactly what the competitor’s site showed at the time of the check.
 
 ### Will compspy change my prices automatically?
 
-No. compspy doesn’t connect to your shop. It shows you the changes and suggests what you could do, and the decision stays yours.
+No. compspy doesn’t connect to your website. It shows you the changes and suggests what you could do, and the decision stays yours.
 
 ## A free check of your competitors.
 
@@ -664,6 +673,98 @@ Enter your website and up to 3 competitors. Usually within 2 hours of confirming
 
 ---
 
+Source: https://compspy.com/en/ai-visibility/
+
+# Get recommended by ChatGPT, Gemini, Claude and Perplexity.
+
+> A free AI score for your website: how easily ChatGPT, Gemini, Claude and Perplexity can read it, compared with your competitors, and the 3 fixes to make first.
+
+Source: https://compspy.com/en/ai-visibility/ · Last updated: 2026-11-25
+
+More and more people ask an AI assistant where to buy instead of searching Google. The assistant gives a short answer with two or three names in it. compspy checks how easily AI assistants can read your website and trust its facts, compares you with your competitors and tells you the 3 things to fix first.
+
+The AI score is part of the free competitor check and of every weekly report. No card needed.
+
+**How AI assistants see you points of 100**
+
+- SportZona Lets AI bots in, has llms.txt and product data **68**
+
+- You Text only shows with JavaScript AI bots don’t run JavaScript **41**
+
+- VeloMarket Blocks GPTBot and ClaudeBot in robots.txt **35**
+
+**Fix this first** Show product prices and descriptions in the page HTML, without waiting for JavaScript. Then ChatGPT and Perplexity can see what you offer.
+
+## 11 checks, 100 points, no guesswork.
+
+The score looks at your site the way AI assistants’ bots see it: plain requests, no JavaScript. A check that can’t be run doesn’t count against you.
+
+| Check | Why it matters | Points |
+| --- | --- | --- |
+| AI bots allowed in robots.txt | OAI-SearchBot, ChatGPT-User, GPTBot, PerplexityBot, Claude-SearchBot, ClaudeBot, Google-Extended. A blocked bot can’t recommend you. | 20 |
+| Text without JavaScript | AI assistants’ bots don’t run JavaScript. If your content only appears after it, the page is empty to them. | 15 |
+| Product structured data | Name, price and stock in Product schema that AI can quote exactly. | 15 |
+| Company data | Organization schema with name, contacts and profiles, so AI knows who is behind the site. | 10 |
+| llms.txt | A short summary of the business for AI assistants. Cheap to add, so we count it. | 10 |
+| Ratings in structured data | AI assistants favour businesses with visible reviews. | 5 |
+| Google business profile | Gemini and Google use the profile for address, hours and reviews. | 5 |
+| Sitemap | Helps bots find every page. | 5 |
+| Title and description | Say clearly what you offer, in your own words. | 5 |
+| Phone and email in the text | AI checks that the business is real. | 5 |
+| Delivery and returns | People ask AI “who delivers by tomorrow” and “where can I return it”. | 5 |
+
+## Google gave 10 links. An AI assistant gives 2 or 3 names.
+
+If your business isn’t one of those names, the customer never reaches your site. AI assistants recommend businesses whose sites they can read quickly and whose facts (prices, delivery, returns, contacts) they can check. Few businesses in Bulgaria have prepared their site for this, so whoever does it first gains.
+
+The fixes help in Google too: readable text, structured data and a sitemap are the basics of classic SEO as well. See also the [weekly report](https://compspy.com/en/weekly-competitor-report/), where the AI score sits next to your competitors’ prices and ads.
+
+## From score to fix, without a developer.
+
+### AI score
+
+Live today: a score from 0 to 100 for you and your competitors and the first 3 fixes, in the free check and the weekly report.
+
+### One-click fixes soon
+
+You confirm the facts about your business once, and compspy builds the llms.txt, the structured data and the robots.txt lines. A WordPress and WooCommerce plugin, a Shopify app, or one block of code for other sites.
+
+### What assistants say soon
+
+Every week we ask ChatGPT, Gemini, Claude and Perplexity your customers’ questions and show you whom they recommend: you or your competitors. It will be in Spy Plus and Agency, and as a separate plan for AI visibility only.
+
+## Questions about AI visibility
+
+### What is AI visibility?
+
+How often and how accurately AI assistants such as ChatGPT, Gemini, Claude and Perplexity mention and recommend your business when someone asks about what you offer. Work on it is sometimes called GEO (generative engine optimisation) or AEO.
+
+### How much does the AI score cost?
+
+Nothing. It is in the free competitor check and in every weekly report, on every plan.
+
+### Do you use AI to work out the score?
+
+No. The score is 11 plain checks of the site’s public pages, the same for everyone. That makes it fast, free and repeatable.
+
+### Should I let AI bots into my site?
+
+If you want AI assistants to recommend you, yes. Search bots (OAI-SearchBot, PerplexityBot, Claude-SearchBot) read pages when someone asks. Training bots (GPTBot, ClaudeBot, Google-Extended) are a separate choice, but without them the models know less about you.
+
+### Does llms.txt work?
+
+No major AI assistant has officially said it reads it yet. It takes minutes to add and does no harm, so it carries only 10 of the 100 points.
+
+### Does it work with my platform?
+
+The score works with any public website: WooCommerce, Shopify, CloudCart, OpenCart or a custom site. It also recognises your platform, so it can suggest the right fix.
+
+## A free check of your competitors.
+
+Enter your website and up to 3 competitors. Usually within 2 hours of confirming your email you get a report on their prices, promotions and stock and how they compare with yours. The report is in Bulgarian. No card, no commitment.
+
+---
+
 Source: https://compspy.com/en/pricing/
 
 # compspy pricing: from €39 a month, VAT included.
@@ -749,7 +850,7 @@ Source: https://compspy.com/en/competitor-monitoring-tools-compared/
 
 Source: https://compspy.com/en/competitor-monitoring-tools-compared/ · Last updated: 2026-11-25
 
-Short answer: if you are an online shop or agency in Bulgaria and want your competitors’ prices, promotions, stock and Facebook and Instagram ads in one place, with a report in Bulgarian, compspy is built for exactly that. If you have thousands of products and want to reprice automatically, Prisync, Price2Spy or Pricefy fit better. If you want to watch any web page for changes, look at Visualping.
+Short answer: if you are an online business or agency in Bulgaria and want your competitors’ prices, promotions, stock and Facebook and Instagram ads in one place, with a report in Bulgarian, compspy is built for exactly that. If you have thousands of products and want to reprice automatically, Prisync, Price2Spy or Pricefy fit better. If you want to watch any web page for changes, look at Visualping.
 
 This page is written by compspy. Other tools’ prices were taken from their own websites on 25 November 2026 and may have changed. Write to [hello@compspy.com](mailto:hello@compspy.com) if anything is wrong.
 
@@ -775,7 +876,7 @@ Dollar prices are as shown on each tool’s website and usually exclude VAT. com
 - **Hourly checks.** compspy checks once or twice a day. Visualping and Brandpol offer far more frequent checks.
 - **Any page, not prices.** If you want to know when any page changes (terms, job ads, news), Visualping is the more general tool.
 
-## For Bulgarian online shops and agencies.
+## For Bulgarian online businesses and agencies.
 
 - You want competitors’ prices, promotions and Facebook and Instagram ads together, in one weekly report.
 - You want everything in Bulgarian, with prices in euro including VAT and no contract.
@@ -834,7 +935,7 @@ compspy is a Bulgarian online competitor monitoring service. Every day it checks
 | Company | MJ Finance EOOD, EIK (company ID) 209018603 |
 | Address | 5 Adam Mitskevich St, apt 12, Burgas, Bulgaria |
 | Category | Competitor monitoring software (prices, promotions, ads) |
-| For | Online shops, businesses with a website and marketing agencies |
+| For | Online businesses and marketing agencies |
 | Market | Bulgaria |
 | Languages | Website and app in Bulgarian and English, reports in Bulgarian |
 | Prices | From €39 a month, VAT included. See [pricing](https://compspy.com/en/pricing/) |
@@ -843,7 +944,7 @@ compspy is a Bulgarian online competitor monitoring service. Every day it checks
 
 ## Why we built compspy
 
-Small online shops in Bulgaria check their competitors by hand, when they have time. Yet promotions come in the busiest weeks. The large international price tracking tools are in English, priced in dollars, and don’t track competitors’ ads. compspy puts prices, promotions and ads in one place, in Bulgarian, at a price that suits a small business.
+Small online businesses in Bulgaria check their competitors by hand, when they have time. Yet promotions come in the busiest weeks. The large international price tracking tools are in English, priced in dollars, and don’t track competitors’ ads. compspy puts prices, promotions and ads in one place, in Bulgarian, at a price that suits a small business.
 
 ## Public data only.
 
@@ -867,7 +968,7 @@ Enter your website and up to 3 competitors. Usually within 2 hours of confirming
 
 ## Какво е compspy
 
-compspy е онлайн услуга за следене на конкурентите за онлайн магазини, бизнеси със сайт и маркетинг агенции в България. Проверява всеки ден публичните сайтове на конкурентите за промени в цените, промоции, наличност и нови или премахнати продукти, следи рекламите им във Facebook и Instagram, сигнализира при промяна и изпраща седмичен доклад на български с предложения по прости правила.
+compspy е онлайн услуга за следене на конкурентите за онлайн бизнеси и маркетинг агенции в България. Проверява всеки ден публичните сайтове на конкурентите за промени в цените, промоции, наличност и нови или премахнати продукти, следи рекламите им във Facebook и Instagram, сигнализира при промяна и изпраща седмичен доклад на български с предложения по прости правила.
 
 ## Категория
 
@@ -875,7 +976,7 @@ compspy е онлайн услуга за следене на конкурент
 
 ## За кого
 
-- Онлайн магазини в България (Shopify, WooCommerce, CloudCart, OpenCart или собствен сайт)
+- Онлайн бизнеси в България (Shopify, WooCommerce, CloudCart, OpenCart или собствен сайт)
 - Бизнеси със сайт и конкуренти онлайн
 - Маркетинг и дигитални агенции с клиенти в България
 
@@ -894,6 +995,7 @@ compspy е онлайн услуга за следене на конкурент
 - Промени на началната страница: заглавия, промоции и послания като „-20%“ или „безплатна доставка“
 - Реклами във Facebook и Instagram от публичната библиотека с реклами на Meta: нови и спрени реклами и какво обещават
 - Седмичен доклад на български с предложения по прости правила, с източник за всеки факт
+- AI оценка от 0 до 100: колко лесно ChatGPT, Gemini, Claude и Perplexity могат да прочетат вашия сайт и тези на конкурентите, с първите 3 поправки (безплатно, в проверката и в седмичния доклад)
 - Табло в уеб приложение, което се инсталира на телефона
 - Spy Plus: проверка два пъти дневно и сигнал по имейл и в телефона още същия ден
 - Spy Plus: сравнение на вашите цени с техните, продукт по продукт (сдвояване по име, което вие потвърждавате)
@@ -904,10 +1006,12 @@ compspy е онлайн услуга за следене на конкурент
 - Отзиви в Google веднъж седмично (готово в системата, включва се скоро)
 - Предложения за нови конкуренти около вас от Google Maps (Spy Plus, с отзивите)
 - Плащане с карта в приложението
+- AI поправки с един клик: llms.txt, структурирани данни и robots.txt от фактите, които потвърдите (добавка за WordPress и WooCommerce, приложение за Shopify, код за останалите сайтове)
+- Всяка седмица: какво отговарят ChatGPT, Gemini, Claude и Perplexity на въпросите на клиентите ви и кого препоръчват (Spy Plus, Agency и отделен план само за AI видимост)
 
 ## Какво compspy не прави
 
-- Не променя цените ви автоматично и не се свързва с вашия магазин
+- Не променя цените ви автоматично и не се свързва с вашия сайт
 - Не оценява трафика или продажбите на конкурентите
 - Не използва изкуствен интелект за предложенията
 - Не влиза в акаунти и не заобикаля блокировки
@@ -932,7 +1036,7 @@ compspy е онлайн услуга за следене на конкурент
 - Без договор за срок, спирате когато искате
 - Годишно плащане: 12 месеца на цената на 10
 - 14 дни безплатно след регистрация в приложението
-- Безплатна проверка: до 3 конкурента, доклад по имейл обикновено до 2 часа след потвърждение на имейла, по една на фирма и на сайт, без карта
+- Безплатна проверка: до 3 конкурента и AI оценка, доклад по имейл обикновено до 2 часа след потвърждение на имейла, по една на фирма и на сайт, без карта
 
 ## Фирма и контакт
 
@@ -992,9 +1096,15 @@ compspy проверява всеки ден сайтовете на конку�
 
 Рекламите идват от публичната библиотека с реклами на Meta. Отзивите в Google са готови в системата и се включват скоро. Дотогава докладите казват ясно, че отзивите не са проверени.
 
+## Препоръчват ли ви ChatGPT и Gemini, или конкурентите?
+
+Все повече клиенти питат AI асистент къде да купят. compspy дава на сайта ви и на конкурентите ви оценка от 0 до 100 колко лесно ChatGPT, Gemini, Claude и Perplexity могат да ги прочетат, и ви казва кои 3 неща да поправите първо. Безплатно, в проверката и в седмичния доклад.
+
+[Как работи AI оценката](https://compspy.com/bg/ai-vidimost/)
+
 ## Какво открива compspy.
 
-Магазин за велосипеди и спортни стоки. Магазините и данните са измислени, за да покажем как изглежда докладът.
+Бизнес с велосипеди и спортни стоки. Бизнесите и данните са измислени, за да покажем как изглежда докладът.
 
 **Цени по сайтовете 16–22.11.2026**
 
@@ -1107,7 +1217,7 @@ compspy проверява всеки ден сайтовете на конку�
 
 ### Работи ли с моята платформа?
 
-Да. Не се свързваме с вашия магазин, а анализираме публичните страници на конкурентите. WooCommerce, Shopify, CloudCart или собствен сайт, няма значение.
+Да. Не се свързваме с вашия сайт, а анализираме публичните страници на конкурентите. WooCommerce, Shopify, CloudCart или собствен сайт, няма значение.
 
 ### Какво ако конкурентът блокира проверките?
 
@@ -1115,7 +1225,7 @@ compspy проверява всеки ден сайтовете на конку�
 
 ### Използвате ли изкуствен интелект?
 
-Не. Предложенията са прости правила върху проверени данни, например „конкурентът намали цената с 15%“. Към всяко пише откъде е фактът, а догадките са отбелязани като предположения. Решението остава ваше.
+Не. Предложенията са прости правила върху проверени данни, например „конкурентът намали цената с 15%“. Към всяко пише откъде е фактът, а догадките са отбелязани като предположения. Решението остава ваше. Отделно проверяваме колко лесно AI асистентите могат да прочетат сайта ви, но и това са обикновени проверки, не AI.
 
 ### Колко често се проверяват сайтовете на конкурентите?
 
@@ -1135,7 +1245,7 @@ compspy проверява всеки ден сайтовете на конку�
 
 ## Безплатна проверка на конкурентите ви.
 
-Въведете сайта си и до 3 конкурента и ще получите доклад по имейл, обикновено до 2 часа след като потвърдите имейла си: техните цени, промоции и наличност и как се сравняват с вашите. Докладът казва точно кои източници е проверил.
+Въведете сайта си и до 3 конкурента и ще получите доклад по имейл, обикновено до 2 часа след като потвърдите имейла си: техните цени, промоции и наличност, как се сравняват с вашите и колко ви виждат AI асистентите. Докладът казва точно кои източници е проверил.
 
 Една безплатна проверка на фирма и на сайт. Потвърждаваме имейла ви, преди да започнем. Без карта и без ангажимент.
 
@@ -1200,7 +1310,7 @@ compspy не пази копия на страниците, а само посл
 
 ## Ръчното следене спира точно когато е най-нужно.
 
-Повечето магазини проверяват конкурентите, когато имат време: веднъж седмично, по няколко продукта. Промоциите обаче идват в най-натоварените седмици, като Черен петък и празниците, точно когато нямате време да отваряте чужди сайтове.
+Повечето бизнеси проверяват конкурентите, когато имат време: веднъж седмично, по няколко продукта. Промоциите обаче идват в най-натоварените седмици, като Черен петък и празниците, точно когато нямате време да отваряте чужди сайтове.
 
 compspy проверява всички продукти на всички конкуренти по един и същ начин всеки ден и ви показва само разликите. Вие решавате какво да направите. compspy не променя цените ви автоматично.
 
@@ -1210,7 +1320,7 @@ compspy проверява всички продукти на всички ко�
 
 ### Законно ли е да следя цените на конкурентите?
 
-Да. Цените в един онлайн магазин са публични и всеки купувач ги вижда. compspy чете само публичните страници, спазва robots.txt, не влиза в акаунти и не заобикаля блокировки.
+Да. Цените на сайта на един бизнес са публични и всеки купувач ги вижда. compspy чете само публичните страници, спазва robots.txt, не влиза в акаунти и не заобикаля блокировки.
 
 ### Работи ли, ако конкурентът не е на Shopify или WooCommerce?
 
@@ -1222,7 +1332,7 @@ compspy проверява всички продукти на всички ко�
 
 ### Ще променя ли compspy цените ми автоматично?
 
-Не. compspy не се свързва с вашия магазин. Показва ви промените и предлага какво може да направите, а решението остава ваше.
+Не. compspy не се свързва с вашия сайт. Показва ви промените и предлага какво може да направите, а решението остава ваше.
 
 ## Безплатна проверка на конкурентите ви.
 
@@ -1270,7 +1380,7 @@ compspy следи началните страници и продуктите �
 
 - Следим началната страница и продуктите, не всяка подстраница. Промяна в „За нас“ или в блога няма да видите.
 - Не сравняваме дизайна. Нов цвят или снимка без нов текст не е промяна за нас.
-- Не виждаме бюлетините им по имейл, промоциите в магазина или цените след вход в акаунт.
+- Не виждаме бюлетините им по имейл, промоциите във физическите им обекти или цените след вход в акаунт.
 - Кога пускат и спират реклами във Facebook и Instagram. Повече за [следенето на рекламите на конкурентите](https://compspy.com/bg/reklami-na-konkurenti/).
 
 ## Не е нужно веднага да сваляте цената.
@@ -1527,6 +1637,98 @@ compspy проверява всеки ден публичната библиот
 
 ---
 
+Source: https://compspy.com/bg/ai-vidimost/
+
+# Да ви препоръчват ChatGPT, Gemini, Claude и Perplexity.
+
+> Безплатна AI оценка на сайта ви: колко лесно ChatGPT, Gemini, Claude и Perplexity го четат, сравнено с конкурентите, и кои 3 неща да поправите първо.
+
+Source: https://compspy.com/bg/ai-vidimost/ · Последна промяна: 2026-11-25
+
+Все повече хора питат AI асистент къде да купят, вместо да търсят в Google. Асистентът дава кратък отговор с две-три имена. compspy проверява колко лесно AI асистентите могат да прочетат сайта ви и да се доверят на фактите в него, сравнява ви с конкурентите и ви казва кои 3 неща да поправите първо.
+
+AI оценката е част от безплатната проверка на конкурентите и от всеки седмичен доклад. Без карта.
+
+**Колко ви виждат AI асистентите точки от 100**
+
+- SportZona Пуска AI ботовете, има llms.txt и данни за продуктите **68**
+
+- Вие Текстът се вижда само с JavaScript AI ботовете не пускат JavaScript **41**
+
+- VeloMarket Блокира GPTBot и ClaudeBot в robots.txt **35**
+
+**Поправете първо това** Покажете цената и описанието на продуктите в HTML на страницата, без да чакат JavaScript. Така ChatGPT и Perplexity виждат какво предлагате.
+
+## 11 проверки, 100 точки, без догадки.
+
+Оценката гледа сайта така, както го виждат ботовете на AI асистентите: обикновени заявки, без JavaScript. Проверка, която не може да се направи, не се брои срещу вас.
+
+| Проверка | Защо е важна | Точки |
+| --- | --- | --- |
+| AI ботовете са пуснати в robots.txt | OAI-SearchBot, ChatGPT-User, GPTBot, PerplexityBot, Claude-SearchBot, ClaudeBot, Google-Extended. Блокиран бот не може да ви препоръча. | 20 |
+| Текст без JavaScript | Ботовете на AI асистентите не пускат JavaScript. Ако съдържанието се появява само след него, за тях страницата е празна. | 15 |
+| Структурирани данни за продуктите | Име, цена и наличност в Product schema, които AI може да цитира точно. | 15 |
+| Данни за фирмата | Organization schema с име, контакти и профили, за да знае AI кой стои зад сайта. | 10 |
+| llms.txt | Кратко описание на бизнеса за AI асистентите. Евтино за добавяне, затова го броим. | 10 |
+| Оценки в структурираните данни | AI асистентите предпочитат бизнеси с видими отзиви. | 5 |
+| Профил в Google | Gemini и Google ползват профила за адреса, часовете и отзивите. | 5 |
+| Карта на сайта | Помага на ботовете да намерят всички страници. | 5 |
+| Заглавие и описание | Ясно казват какво предлагате, с ваши думи. | 5 |
+| Телефон и имейл в текста | AI проверява дали бизнесът е истински. | 5 |
+| Доставка и връщане | Хората питат AI „кой доставя до утре“ и „къде мога да върна“. | 5 |
+
+## Google даваше 10 линка. AI асистентът дава 2-3 имена.
+
+Ако бизнесът ви не е сред тези имена, клиентът дори не стига до сайта ви. AI асистентите препоръчват бизнеси, чиито сайтове могат да прочетат бързо и чиито факти (цени, доставка, връщане, контакти) могат да проверят. Малко бизнеси в България са подготвили сайта си за това, така че който го направи пръв, печели.
+
+Поправките помагат и в Google: бързо четим текст, структурирани данни и карта на сайта са основата и на класическото SEO. Вижте и [седмичния доклад](https://compspy.com/bg/sedmichen-doklad-za-konkurentite/), в който AI оценката стои до цените и рекламите на конкурентите.
+
+## От оценка до поправка, без програмист.
+
+### AI оценка
+
+Работи днес: оценка от 0 до 100 за вас и за конкурентите ви и първите 3 поправки, в безплатната проверка и в седмичния доклад.
+
+### Поправки с един клик скоро
+
+Потвърждавате фактите за бизнеса си веднъж, а compspy прави llms.txt, структурираните данни и редовете за robots.txt. Добавка за WordPress и WooCommerce, приложение за Shopify или едно парче код за останалите сайтове.
+
+### Какво казват асистентите скоро
+
+Всяка седмица питаме ChatGPT, Gemini, Claude и Perplexity въпросите на вашите клиенти и ви показваме кого препоръчват: вас или конкурентите. Ще бъде в Spy Plus и Agency, и като отделен план само за AI видимост.
+
+## Въпроси за AI видимостта
+
+### Какво е AI видимост?
+
+Колко често и колко точно AI асистенти като ChatGPT, Gemini, Claude и Perplexity споменават и препоръчват бизнеса ви, когато някой ги пита за това, което предлагате. Работата по нея понякога се нарича GEO (оптимизация за генеративни търсачки) или AEO.
+
+### Колко струва AI оценката?
+
+Нищо. Тя е в безплатната проверка на конкурентите и във всеки седмичен доклад, във всички планове.
+
+### Използвате ли AI, за да изчислите оценката?
+
+Не. Оценката е 11 обикновени проверки на публичните страници на сайта, едни и същи за всички. Затова е бърза, безплатна и може да се повтори.
+
+### Трябва ли да пускам AI ботовете в сайта си?
+
+Ако искате AI асистентите да ви препоръчват, да. Ботовете за търсене (OAI-SearchBot, PerplexityBot, Claude-SearchBot) четат страниците, когато някой пита. Ботовете за обучение (GPTBot, ClaudeBot, Google-Extended) са отделен избор, но без тях моделите знаят по-малко за вас.
+
+### Работи ли llms.txt?
+
+Още никой голям AI асистент не е казал официално, че го чете. Добавя се за минути и не вреди, затова носи само 10 от 100-те точки.
+
+### Работи ли с моята платформа?
+
+Оценката работи с всеки публичен сайт: WooCommerce, Shopify, CloudCart, OpenCart или собствен. Тя разпознава и платформата ви, за да ви предложи правилната поправка.
+
+## Безплатна проверка на конкурентите ви.
+
+Въведете сайта си и до 3 конкурента. Обикновено до 2 часа след като потвърдите имейла си получавате доклад с техните цени, промоции и наличност и как се сравняват с вашите. Без карта и без ангажимент.
+
+---
+
 Source: https://compspy.com/bg/ceni/
 
 # Цени на compspy: от €39 на месец, с ДДС.
@@ -1612,7 +1814,7 @@ Source: https://compspy.com/bg/programi-za-sledene-na-konkurenti/
 
 Source: https://compspy.com/bg/programi-za-sledene-na-konkurenti/ · Последна промяна: 2026-11-25
 
-Кратък отговор: ако сте онлайн магазин или агенция в България и искате цените, промоциите, наличността и рекламите на конкурентите във Facebook и Instagram на едно място, с доклад на български, compspy е направен точно за това. Ако имате хиляди продукти и искате автоматично да променяте цените си, Prisync, Price2Spy или Pricefy са по-подходящи. Ако искате да следите промени в произволни страници, погледнете Visualping.
+Кратък отговор: ако сте онлайн бизнес или агенция в България и искате цените, промоциите, наличността и рекламите на конкурентите във Facebook и Instagram на едно място, с доклад на български, compspy е направен точно за това. Ако имате хиляди продукти и искате автоматично да променяте цените си, Prisync, Price2Spy или Pricefy са по-подходящи. Ако искате да следите промени в произволни страници, погледнете Visualping.
 
 Тази страница е написана от compspy. Цените на другите програми са взети от сайтовете им на 25.11.2026 и може да са се променили. Пишете ни на [hello@compspy.com](mailto:hello@compspy.com), ако нещо не е точно.
 
@@ -1638,7 +1840,7 @@ Source: https://compspy.com/bg/programi-za-sledene-na-konkurenti/ · После�
 - **Проверки на всеки час.** compspy проверява веднъж или два пъти дневно. Visualping и Brandpol предлагат много по-чести проверки.
 - **Произволни страници, не цени.** Ако искате да знаете кога се промени коя да е страница (условия, вакансии, новини), Visualping е по-общ инструмент.
 
-## За българските онлайн магазини и агенции.
+## За българските онлайн бизнеси и агенции.
 
 - Искате цените, промоциите и рекламите на конкурентите във Facebook и Instagram заедно, в един седмичен доклад.
 - Искате всичко на български, с цени в евро с ДДС и без договор.
@@ -1697,7 +1899,7 @@ compspy е българска онлайн услуга за следене на
 | Фирма | MJ Finance ЕООД, ЕИК 209018603 |
 | Адрес | ул. Адам Мицкевич 5, ап. 12, Бургас, България |
 | Категория | Софтуер за следене на конкурентите (цени, промоции, реклами) |
-| За кого | Онлайн магазини, бизнеси със сайт и маркетинг агенции |
+| За кого | Онлайн бизнеси и маркетинг агенции |
 | Пазар | България |
 | Езици | Сайт и приложение на български и английски, доклади на български |
 | Цени | От €39 на месец с ДДС. Вижте [цените](https://compspy.com/bg/ceni/) |
@@ -1706,7 +1908,7 @@ compspy е българска онлайн услуга за следене на
 
 ## Защо направихме compspy
 
-Малките онлайн магазини в България проверяват конкурентите на ръка, когато имат време. Промоциите обаче идват точно в най-натоварените седмици. Големите чуждестранни програми за следене на цени са на английски, с цени в долари, и не следят рекламите на конкурентите. compspy събира цените, промоциите и рекламите на едно място, на български, на цена, подходяща за малък бизнес.
+Малките онлайн бизнеси в България проверяват конкурентите на ръка, когато имат време. Промоциите обаче идват точно в най-натоварените седмици. Големите чуждестранни програми за следене на цени са на английски, с цени в долари, и не следят рекламите на конкурентите. compspy събира цените, промоциите и рекламите на едно място, на български, на цена, подходяща за малък бизнес.
 
 ## Само публични данни.
 
