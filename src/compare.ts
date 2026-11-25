@@ -1,4 +1,4 @@
-import type { Ad, CompanySnapshot, Product, ReviewsSnapshot } from "./types.js";
+import type { Ad, AiReadiness, CompanySnapshot, Product, ReviewsSnapshot } from "./types.js";
 
 export interface PriceMatch {
   name: string;
@@ -130,6 +130,7 @@ export interface CompanyFacts {
   firstSeen?: boolean;
   ads: { status: "ok" | "skipped" | "error" | "none"; count: number; latest: Ad[] };
   reviews?: ReviewsSnapshot;
+  ai?: AiReadiness;
 }
 
 export function facts(c: CompanySnapshot): CompanyFacts {
@@ -148,6 +149,7 @@ export function facts(c: CompanySnapshot): CompanyFacts {
     promos: c.website.promos,
     ads: { status: c.ads?.status ?? "none", count: c.ads?.active.length ?? 0, latest: c.ads?.active.slice(0, 3) ?? [] },
     reviews: c.reviews,
+    ai: c.ai,
   };
 }
 

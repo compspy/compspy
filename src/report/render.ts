@@ -1,3 +1,4 @@
+import { AI_FIXES, topFixes } from "../collect/ai-readiness.js";
 import type { CompanyFacts, PriceMatch } from "../compare.js";
 import type { Action, Branding, Change } from "../types.js";
 
@@ -197,6 +198,8 @@ ${r.demo ? `<div class="demo">Примерен доклад · фирмите, �
 <p class="muted legend-note">Всяко предложение е автоматично правило върху публични данни, без изкуствен интелект. Под него пише откъде е фактът и кога е проверен. Това, което не можем да проверим, е отбелязано като <span class="assume-tag">Предположение</span>. Решението е ваше.</p>
 <ol class="actions">${r.actions.map(actionHtml).join("")}</ol>
 
+${aiSection(r)}
+
 ${changesHtml ? `<h2>Какво се промени</h2>${changesHtml}` : ""}
 
 ${!matchRows && r.self.productCount === 0 ? `<h2>Вашите цени срещу техните</h2><p class="muted">Не успяхме да прочетем продуктите и цените от вашия сайт, затова тук няма сравнение.</p>` : ""}
@@ -279,6 +282,31 @@ function reviewsSection(r: ReportInput): string {
           .join("")}</ul>`
       : ""
   }<p class="muted">Отзиви и рейтинги от Google.</p>`;
+}
+
+/** How ready each site is for ChatGPT, Gemini, Perplexity and Claude, and the shop's own top 3 fixes. */
+export function aiSection(r: ReportInput): string {
+  const all = [r.self, ...r.rivals].filter((f) => f.ai);
+  if (!r.self.ai || all.length === 0) return "";
+  const best = Math.max(...all.map((f) => f.ai!.score));
+  const rows = [...all]
+    .sort((a, b) => b.ai!.score - a.ai!.score)
+    .map((f) => {
+      const s = f.ai!.score;
+      return `<tr><td>${esc(f.name)}${f === r.self ? " (вие)" : ""}</td><td class="num"><b>${s}</b>/100</td><td><span class="bar"><span style="width:${s}%"></span></span></td></tr>`;
+    })
+    .join("");
+  const fixes = topFixes(r.self.ai);
+  const ahead = all.filter((f) => f !== r.self && f.ai!.score > r.self.ai!.score).length;
+  const lead =
+    ahead === 0
+      ? `Вашият сайт е най-добре подготвен за AI асистентите от проверените: <b>${r.self.ai.score}/100</b>.`
+      : `Вашият сайт: <b>${r.self.ai.score}/100</b>. ${ahead === 1 ? "Един конкурент е" : `${ahead} конкурента са`} по-добре подготвени, най-добрият е с ${best}/100.`;
+  return `<h2>Колко ви виждат AI асистентите</h2>
+<p>${lead} Резултатът показва колко лесно ChatGPT, Gemini, Perplexity и Claude могат да прочетат магазина, да проверят фактите и да го препоръчат.</p>
+<div class="table-wrap"><table class="ai"><thead><tr><th>Фирма</th><th class="num">AI готовност</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
+${fixes.length ? `<h3 style="margin-top:14px">Поправете първо това</h3><ol class="actions">${fixes.map((c) => `<li>${esc(AI_FIXES[c.id].bg)}</li>`).join("")}</ol>` : `<p>Не открихме нищо важно за поправяне.</p>`}
+<p class="muted" style="font-size:13px">Проверка на публичния сайт, без изкуствен интелект: достъп за AI роботите, текст без JavaScript, структурирани данни, llms.txt, sitemap, контакти, доставка и връщане, профил в Google. Повечето AI роботи не изпълняват JavaScript, затова гледаме страницата така, както я изпраща сървърът. Проверката не показва дали AI асистентите вече ви препоръчват.</p>`;
 }
 
 function adsSection(r: ReportInput): string {

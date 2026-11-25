@@ -42,6 +42,41 @@ export interface CompanySnapshot {
   website: WebsiteSnapshot;
   ads?: AdsSnapshot;
   reviews?: ReviewsSnapshot;
+  /** How ready the site is to be read and recommended by AI assistants. Rechecked weekly. */
+  ai?: AiReadiness;
+}
+
+export type ShopPlatform = "woocommerce" | "wordpress" | "shopify" | "cloudcart" | "opencart" | "magento" | "prestashop" | "other";
+
+export type AiCheckId =
+  | "crawlers"
+  | "no_js"
+  | "product_schema"
+  | "org_schema"
+  | "llms_txt"
+  | "ratings_schema"
+  | "google_profile"
+  | "sitemap"
+  | "title_description"
+  | "contacts"
+  | "delivery_returns";
+
+export interface AiCheck {
+  id: AiCheckId;
+  /** undefined: could not be checked this time, left out of the score. */
+  ok: boolean | undefined;
+  points: number;
+  max: number;
+  /** Short technical note, e.g. which bots robots.txt blocks. */
+  detail?: string;
+}
+
+export interface AiReadiness {
+  checkedAt: string;
+  /** 0 to 100, over the checks that could be run. */
+  score: number;
+  platform: ShopPlatform;
+  checks: AiCheck[];
 }
 
 export interface Review {
