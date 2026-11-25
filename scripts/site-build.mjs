@@ -12,6 +12,9 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ORIGIN, PAGES, LANGS, ORG, CLOUDFLARE_ANALYTICS_TOKEN } from '../site/src/pages.mjs';
+import { BRAND, MARKETS, UPDATED } from '../site/src/facts.mjs';
+import { htmlToMarkdown } from './site-markdown.mjs';
+import { buildLlmsTxt, buildLlmsFull } from './site-llms.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const SRC = join(here, '..', 'site', 'src');
@@ -68,11 +71,16 @@ function jsonLd(page, lang, body) {
       '@type': 'Organization',
       '@id': `${ORIGIN}/#org`,
       name: ORG.name,
+      alternateName: BRAND.alternateName,
+      legalName: BRAND.legalName[lang],
       url: `${ORIGIN}/`,
       logo: { '@type': 'ImageObject', url: `${ORIGIN}/logo.png`, width: 512, height: 512 },
       email: ORG.email,
-      address: { '@type': 'PostalAddress', addressLocality: ORG.locality[lang], addressCountry: 'BG' },
+      identifier: { '@type': 'PropertyValue', propertyID: 'EIK', value: BRAND.eik },
+      address: { '@type': 'PostalAddress', streetAddress: BRAND.address.street[lang], addressLocality: ORG.locality[lang], addressCountry: 'BG' },
       areaServed: { '@type': 'Country', name: lang === 'bg' ? 'България' : 'Bulgaria' },
+      contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: ORG.email, availableLanguage: ['bg', 'en'] },
+      sameAs: BRAND.sameAs,
     },
     {
       '@type': 'WebSite',
@@ -89,6 +97,7 @@ function jsonLd(page, lang, body) {
       name: m.title,
       description: m.description,
       inLanguage: lang,
+      dateModified: page.article?.modified ?? UPDATED,
       isPartOf: { '@id': `${ORIGIN}/#site` },
       ...(page.id !== 'home' ? { breadcrumb: { '@id': `${url}#breadcrumb` } } : {}),
       ...(page.software ? { about: { '@id': `${ORIGIN}/#app` } } : {}),
@@ -107,14 +116,34 @@ function jsonLd(page, lang, body) {
       description: ORG.appDescription[lang],
       featureList: ORG.features[lang],
       publisher: { '@id': `${ORIGIN}/#org` },
-      offers: ORG.offers.map((o) => ({
-        '@type': 'Offer',
-        name: o.name,
-        price: o.price,
-        priceCurrency: 'EUR',
-        url: `${abs(byId.home[lang].path)}#pricing`,
-        priceSpecification: { '@type': 'UnitPriceSpecification', price: o.price, priceCurrency: 'EUR', valueAddedTaxIncluded: true, unitCode: 'MON', referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' } },
-      })),
+      offers: ORG.offers.flatMap((o) =>
+        [
+          [o.price, 'MON', ''],
+          [o.yearly, 'ANN', lang === 'bg' ? ', годишно' : ', yearly'],
+        ].map(([price, unit, suffix]) => ({
+          '@type': 'Offer',
+          name: `${o.name}${suffix}`,
+          price,
+          priceCurrency: MARKETS.currency,
+          eligibleRegion: { '@type': 'Country', name: 'BG' },
+          url: abs(byId.pricing[lang].path),
+          priceSpecification: { '@type': 'UnitPriceSpecification', price, priceCurrency: MARKETS.currency, valueAddedTaxIncluded: true, unitCode: unit, referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: unit } },
+        })),
+      ),
+    });
+  }
+  if (page.article) {
+    graph.push({
+      '@type': 'Article',
+      '@id': `${url}#article`,
+      headline: m.title,
+      description: m.description,
+      inLanguage: lang,
+      datePublished: page.article.published,
+      dateModified: page.article.modified,
+      author: { '@id': `${ORIGIN}/#org` },
+      publisher: { '@id': `${ORIGIN}/#org` },
+      mainEntityOfPage: { '@id': `${url}#page` },
     });
   }
   if (page.id !== 'home') {
@@ -143,6 +172,7 @@ function seoHead(page, lang, body) {
   lines.push(`<link rel="canonical" href="${abs(m.path)}">`);
   for (const l of LANGS) lines.push(`<link rel="alternate" hreflang="${l}" href="${abs(page[l].path)}">`);
   lines.push(`<link rel="alternate" hreflang="x-default" href="${abs(page.en.path)}">`);
+  if (!page.noindex) lines.push(`<link rel="alternate" type="text/markdown" href="${abs(m.path)}index.md" title="Markdown">`);
   const og = m.og ?? {};
   const img = og.image ?? (lang === 'bg' ? '/og-bg.png' : '/og-en.png');
   lines.push(
@@ -186,6 +216,8 @@ export function buildPage(page, lang, read = (p) => readFileSync(join(SRC, p), '
   // Cookieless visit counts (Cloudflare Web Analytics), when a token is set in site/src/pages.mjs.
   if (CLOUDFLARE_ANALYTICS_TOKEN && !page.noindex)
     html = html.replace('</body>', `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"${CLOUDFLARE_ANALYTICS_TOKEN.replace(/[^a-f0-9]/gi, '')}"}'></script>\n</body>`);
+  // Keeps an AI-assistant source on internal links and in the free-check form (site/public/ai-ref.js).
+  if (!page.noindex) html = html.replace('</body>', '<script type="module" src="/ai-ref.js"></script>\n</body>');
   // Structured data at the end of <body>, so it doesn't delay the stylesheets in <head>.
   if (!page.noindex) html = html.replace('</body>', `<script type="application/ld+json">${jsonLd(page, lang, body)}</script>\n</body>`);
   const left = html.match(/\{\{[^}]*\}\}|<!--(seo|include:[^>]*)-->/);
@@ -208,8 +240,19 @@ export function buildSitemap() {
 /** Every output file, as { path under site/public: content }. */
 export function buildAll() {
   const files = {};
-  for (const page of PAGES) for (const lang of LANGS) files[`${page[lang].path.slice(1)}index.html`] = buildPage(page, lang);
+  const byLang = { bg: [], en: [] };
+  for (const page of PAGES) for (const lang of LANGS) {
+    const html = buildPage(page, lang);
+    files[`${page[lang].path.slice(1)}index.html`] = html;
+    if (page.noindex) continue;
+    const m = page[lang];
+    const md = `> ${m.description}\n\nSource: ${abs(m.path)} · ${lang === 'bg' ? 'Последна промяна' : 'Last updated'}: ${page.article?.modified ?? UPDATED}\n\n${htmlToMarkdown(html, ORIGIN)}`.replace(/^(> [^\n]*\n\n[^\n]*\n\n)(# [^\n]*\n\n)/, '$2$1');
+    files[`${m.path.slice(1)}index.md`] = md;
+    byLang[lang].push({ id: page.id, title: m.title, description: m.description, url: abs(m.path), md });
+  }
   files['sitemap.xml'] = buildSitemap();
+  files['llms.txt'] = buildLlmsTxt(byLang, ORIGIN);
+  files['llms-full.txt'] = buildLlmsFull(byLang, ORIGIN);
   return files;
 }
 

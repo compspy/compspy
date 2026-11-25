@@ -1,0 +1,31 @@
+name: AI traffic report
+# Every Monday: AI crawler visits, visits from AI assistants and free-check requests from them, from the
+# Supabase table public.ai_traffic (written by site/middleware.js). Checks crawler IPs against the published
+# ranges, checks crawled pages still answer 200, deletes rows older than 400 days, and emails the report to
+# NOTIFY_EMAIL. The report is also on the run's summary page. Uses secrets the other workflows already have.
+on:
+  schedule:
+    - cron: "30 6 * * 1" # Monday 08:30 in Sofia (winter time)
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "How many days back"
+        default: "7"
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/ai-traffic-report.mjs
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          MAIL_FROM: ${{ vars.MAIL_FROM }}
+          NOTIFY_EMAIL: ${{ secrets.NOTIFY_EMAIL }}
+          DAYS: ${{ inputs.days || '7' }}

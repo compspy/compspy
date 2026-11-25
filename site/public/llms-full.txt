@@ -1,0 +1,1727 @@
+# compspy: full facts and pages
+
+This file holds the same information as the pages of https://compspy.com/, in Markdown, in English and then in Bulgarian. The privacy policy is left out here; it is at https://compspy.com/en/privacy/index.md and https://compspy.com/bg/poveritelnost/index.md. Last updated: 2026-11-25.
+
+## What compspy is
+
+compspy is an online competitor monitoring service for online shops, businesses with a website and marketing agencies in Bulgaria. Every day it checks competitors’ public websites for price changes, promotions, stock and new or removed products, tracks their Facebook and Instagram ads, alerts you to changes and sends a weekly report in Bulgarian with rule-based suggestions.
+
+## Category
+
+Competitor monitoring software (competitor price, promotion and ad tracking)
+
+## Who it is for
+
+- Online shops in Bulgaria (Shopify, WooCommerce, CloudCart, OpenCart or a custom site)
+- Businesses with a website and competitors online
+- Marketing and digital agencies with clients in Bulgaria
+
+## Market and languages
+
+- Country: Bulgaria
+- Website and app: Bulgarian and English
+- Reports: in Bulgarian
+- Currency: euro (EUR)
+
+## What works today
+
+- Competitor prices every day: price cuts, rises, sales starting and ending (moves under 1% are skipped)
+- Stock: sold-out and back-in-stock products
+- New and removed products, with their price
+- Homepage changes: headlines, promotions and offer messages such as “-20%” or “free delivery”
+- Facebook and Instagram ads from Meta’s public Ad Library: new and stopped ads and what they promise
+- Weekly report in Bulgarian with rule-based suggestions, each fact with its source
+- Dashboard in a web app that installs on your phone
+- Spy Plus: checks twice a day and same-day email and phone alerts
+- Spy Plus: your prices against theirs, product by product (paired by name, which you confirm)
+- Agency: a separate report for each client, in the agency’s logo and colours, as PDF
+
+## Coming next (not live yet)
+
+- Google reviews, weekly (built, switching on soon)
+- Suggested new rivals near you from Google Maps (Spy Plus, with reviews)
+- Card payments in the app
+
+## What compspy does not do
+
+- Does not change your prices automatically and does not connect to your shop
+- Does not estimate competitors’ traffic or sales
+- Does not use artificial intelligence for its suggestions
+- Does not log into accounts or get around blocks
+
+## Where the data comes from
+
+- Public Shopify and WooCommerce product feeds
+- Sitemaps and public product pages (CloudCart, OpenCart, custom sites)
+- Meta Ad Library (ads shown in the EU are public under the Digital Services Act)
+- Public Google business profiles (for reviews, once switched on)
+
+## Plans and prices (euro, VAT included)
+
+- **Spy**, €39 a month (€390 yearly). For a business with a few main competitors: 1 site of yours and up to 5 competitors; Up to 200 products per site; Checked once a day, in the morning; Meta ads with every check; Dashboard and weekly report with suggestions.
+- **Spy Plus**, €89 a month (€890 yearly). For a business with more competition: 1 site of yours and up to 15 competitors; Up to 2,000 products per site; Checked twice a day; Same-day email and phone alerts (prices, stock, ads); Product-by-product price comparison; PDF report; Everything in Spy.
+- **Agency**, €299 a month (€2,990 yearly). For marketing agencies with clients in Bulgaria: Up to 10 clients, each with up to 5 competitors; Up to 2,000 products per site, checked once a day; A separate weekly report for each client; In the agency’s logo and colours, emails sent under its name; PDF reports ready to send.
+- **Agency Custom**, priced on volume. For agencies with more than 10 clients: As many clients as you need; Check frequency to suit you; Priced on volume.
+
+## Billing terms
+
+- Prices are in euro per month and include VAT
+- No fixed-term contract, cancel any time
+- Paid yearly: 12 months for the price of 10
+- 14 days free after signing up in the app
+- Free check: up to 3 competitors, report by email usually within 2 hours of confirming your email, one per company and per website, no card
+
+## Company and contact
+
+- compspy is a brand of MJ Finance EOOD, EIK (company ID) 209018603
+- Address: 5 Adam Mitskevich St, apt 12, Burgas, Bulgaria
+- Email: hello@compspy.com
+- Website: https://compspy.com/
+- Profiles: https://www.instagram.com/compspy_bg/
+
+## Last updated
+
+2026-11-25
+
+# English pages
+
+---
+
+Source: https://compspy.com/en/
+
+# Don’t lose sales, react in time.
+
+> compspy checks your competitors’ websites every day for price changes, promotions and sold-out products, and suggests what to do next. Free check.
+
+Source: https://compspy.com/en/ · Last updated: 2026-11-25
+
+compspy checks your competitors’ websites every day for new prices, promotions and sold-out products. It alerts you to changes and suggests what to do, before you lose sales. It also tracks their Facebook and Instagram ads. Google reviews are coming soon.
+
+From €39 a month, VAT included. No contract, cancel any time.
+
+## 3 easy steps, no complicated software.
+
+### Add your competitors
+
+Paste their website addresses. We find their Meta and Google pages.
+
+### Pick your products
+
+We match your products to theirs. You check the list and confirm.
+
+### Get alerts
+
+A dashboard updated every day and a weekly report with suggestions. With Spy Plus, also a same-day email when something important changes.
+
+## The changes you’ll feel in your pocket.
+
+### Prices and stock
+
+New prices, promotions, sold-out items and new products. More on [competitor price tracking](https://compspy.com/en/competitor-price-tracking/) and [promotion and website change monitoring](https://compspy.com/en/competitor-website-monitoring/).
+
+### Ads
+
+Which Facebook and Instagram ads started or stopped and what they promise. More on [competitor ad monitoring](https://compspy.com/en/competitor-ad-monitoring/).
+
+### Reviews switching on soon
+
+Rating, new reviews and what their customers complain about.
+
+Ads come from Meta’s public Ad Library. Google reviews are built and switching on soon. Until then reports say clearly that reviews weren’t checked.
+
+## What compspy finds.
+
+A bike and sporting goods shop. The shops and data are made up, to show what the report looks like.
+
+**Website prices 16–22.11.2026**
+
+- VeloMarket Mountain bike 29″ ~~€549~~**€399**
+
+- SportZona Cycling helmet ~~€39~~**€45**
+
+- SportZona E-scooter sold out since 19 Nov out
+
+**Suggestion** SportZona is out of e-scooters. Advertise yours in Burgas and Varna this week.
+
+**Meta ads 16–22.11.2026**
+
+- SportZona 3 new ads “Free delivery” since 18 Nov, video + carousel +3
+
+- VeloMarket “Black Friday” campaign stopped ran for 12 days −1
+
+**Suggestion** VeloMarket paused its ads. It may be a good moment for your own bike ad. Your ad account will show whether clicks got cheaper.
+
+**Google reviews 16–22.11.2026**
+
+- VeloMarket 2 one-star reviews both about delivery over 5 days ~~4.6~~**4.3**
+
+- SportZona 9 new reviews ~~4.5~~**4.6**
+
+**Suggestion** Lead with fast delivery everywhere. Ask your last 20 customers for a review.
+
+[See a full sample report](https://compspy.com/sample-report.html) [What’s in the weekly report](https://compspy.com/en/weekly-competitor-report/) [Download as PDF](https://compspy.com/sample-report.pdf) Made-up businesses and data. The report itself is in Bulgarian.
+
+## Clear plans. No contract.
+
+### Spy
+
+**€39 / month**
+
+For a business with a few main rivals.
+
+- 1 site of yours and up to 5 competitors
+- Up to 200 products per site
+- Sites checked once a day, in the morning
+- Meta ads with every check, Google reviews weekly
+- App dashboard and a weekly report with suggestions
+- No same-day alerts (those are in Spy Plus)
+
+### Spy Plus
+
+**€89 / month**
+
+For a business with more competition.
+
+- 1 site of yours and up to 15 competitors
+- Up to 2,000 products per site
+- Sites checked twice a day, morning and afternoon
+- Same-day email and phone alerts for changes in prices, stock and ads (reviews stay weekly)
+- Rivals’ new products, promotions and sold-out items
+- Your prices against theirs, product by product
+- Suggested new rivals near you from Google Maps (soon, with reviews)
+- PDF report ready to share with your team
+- Everything in Spy
+
+### Agency
+
+**€299 / month**
+
+For marketing agencies with clients in Bulgaria.
+
+- Up to 10 clients, each with up to 5 competitors
+- Up to 2,000 products per site, checked once a day
+- A separate weekly report for each client
+- Reports in your logo and colors
+- Emails go out under your agency’s name
+- Clients never see compspy
+- Prices and ads for every client (reviews coming soon)
+- Campaign ideas from what rivals actually did
+- A rival shared by several clients counts once
+- PDF reports ready to send
+
+### Agency Custom
+
+**Let’s talk**
+
+For agencies with more than 10 clients or special needs.
+
+- As many clients as you need
+- Check frequency to suit you
+- Everything in Agency
+- Priced on volume
+
+All prices include VAT. All plans: no fixed-term contract, cancel any time. The full report is in Bulgarian. Prices are per month. Paid yearly: 12 months for the price of 10. [Full plan comparison](https://compspy.com/en/pricing/) · [compspy vs other tools](https://compspy.com/en/competitor-monitoring-tools-compared/)
+
+## Refer compspy and you both win.
+
+### Refer a business
+
+Tell a business you know to request a free check and enter your website under “Who referred you”.
+
+### A free month for you both
+
+When the new customer pays their first invoice, you and they each get 1 month free.
+
+### For Spy and Spy Plus
+
+The reward applies when both you and the new customer are on Spy or Spy Plus.
+
+## Common questions
+
+### Is it legal?
+
+Yes. We only look at public information about businesses: websites, the Meta Ad Library and public Google profiles. We never log into accounts and we follow robots.txt. Google reviews are shown as Google shows them, and we don’t keep authors’ names. More in the [privacy policy](https://compspy.com/en/privacy/).
+
+### Does it work with my platform?
+
+Yes. We don’t connect to your shop; we analyse competitors’ public pages. WooCommerce, Shopify, CloudCart or a custom site, it doesn’t matter.
+
+### What if a competitor blocks the checks?
+
+Then the report says the site didn’t respond or that we found no products, so you know which data is missing. We don’t get around blocks.
+
+### Do you use artificial intelligence?
+
+No. Suggestions are simple rules on checked data, such as “the rival cut the price by 15%”. Each says where its fact comes from, and guesses are marked as assumptions. The decision stays yours.
+
+### How often are competitors’ websites checked?
+
+On Spy and Agency once a day, in the morning. On Spy Plus twice a day, morning and afternoon, with a same-day email and phone notification when something important changes. Google reviews are checked once a week.
+
+### How many competitors can I track?
+
+Up to 5 on Spy and up to 15 on Spy Plus. On Agency you track up to 10 clients, each with up to 5 competitors. The free check covers up to 3 competitors.
+
+### How fast does the free check arrive?
+
+Usually within 2 hours of confirming your email. If a site doesn’t respond and we fail after several tries, we’ll write to you within 2 working days.
+
+### Can I cancel?
+
+Yes, any time, with no fixed-term contract.
+
+## A free check of your competitors.
+
+Enter your website and up to 3 competitors and we email you a report, usually within 2 hours of confirming your email: their prices, promotions and stock and how they compare with yours. The report says exactly which sources it checked. It is in Bulgarian.
+
+One free check per company and per website. We confirm your email before we start. No card, no commitment.
+
+---
+
+Source: https://compspy.com/en/competitor-price-tracking/
+
+# Competitor price tracking, every day, without the manual work.
+
+> Track competitor prices automatically: price cuts, rises, sales and sold-out products, compared with your own prices. Built for online shops in Bulgaria.
+
+Source: https://compspy.com/en/competitor-price-tracking/ · Last updated: 2026-11-25
+
+Add your competitors’ websites and compspy checks their products and prices every morning. You see who cut prices, who raised them, who started a sale and what sold out, and how it compares with your own prices.
+
+From €39 a month, VAT included, for up to 5 competitors. No contract.
+
+**Website prices Today, 06:40**
+
+- VeloMarket Mountain bike 29″ yours: €529 ~~€549~~**€399**
+
+- SportZona Cycling helmet up 15% ~~€39~~**€45**
+
+- SportZona E-scooter sold out out
+
+**Suggestion** VeloMarket cut the price of 1 product (by 9% on average). Check whether you sell the same products and whether your price is still competitive.
+
+## Every change in your competitors’ prices and stock.
+
+compspy keeps no copies of the pages, only the latest check and a log of changes. So the dashboard and the report show only what actually happened.
+
+| Change | What you see |
+| --- | --- |
+| Price cut or rise | The old and new price and the percentage. Moves under 1% are skipped, so rounding doesn’t flood you. |
+| Sale starts and ends | When a product gets a sale price next to its regular price, and when the sale ends. |
+| Sold out or back in stock | When a competitor’s product sells out and when it’s back. If you sell it too, the suggestion tells you to show yours. |
+| New or removed product | What they added to or dropped from their site, with the price. |
+| Your price against theirs | With Spy Plus: a product-by-product comparison. Products are paired automatically by name, and you check and confirm the list. |
+
+## Public product feeds first, product pages second.
+
+### Product feed
+
+Many Shopify and WooCommerce shops publish a list of their products and prices. When it’s there we use it: it’s fast and accurate.
+
+### Sitemap and product pages
+
+On CloudCart, OpenCart or a custom site we find the products in the sitemap and read the price from each product page.
+
+### By the site’s rules
+
+We follow robots.txt and never get around blocks. If a site doesn’t respond, the report says so rather than showing old prices as new. Prices in leva are converted to euro at the fixed rate of 1.95583.
+
+## Every morning. With Spy Plus also in the afternoon, with a same-day alert.
+
+| Plan | Competitors and products | Checks | Alerts |
+| --- | --- | --- | --- |
+| Spy · €39 | Up to 5 competitors, up to 200 products per site | Once a day, in the morning | Dashboard and weekly report |
+| Spy Plus · €89 | Up to 15 competitors, up to 2,000 products per site | Twice a day | Same-day email and phone notification, plus price comparison |
+
+For agencies: [competitor reports for every client](https://compspy.com/en/for-agencies/). Full plans are on the [pricing](https://compspy.com/en/#pricing) section.
+
+## Checking by hand stops exactly when it matters most.
+
+Most shops check competitors when they have time: once a week, a few products at a time. Yet promotions come in the busiest weeks, like Black Friday and the holidays, exactly when there’s no time to open other people’s sites.
+
+compspy checks every product of every competitor the same way each day and shows you only the differences. You decide what to do. compspy never changes your prices automatically.
+
+Work out what it costs you now: [the manual checking calculator](https://compspy.com/en/#savings). Besides prices we also watch [competitors’ promotions and homepages](https://compspy.com/en/competitor-website-monitoring/).
+
+## Questions about price tracking
+
+### Is it legal to track competitors’ prices?
+
+Yes. Prices in an online shop are public and every shopper sees them. compspy reads only public pages, follows robots.txt, never logs into accounts and never gets around blocks.
+
+### Does it work if the competitor isn’t on Shopify or WooCommerce?
+
+Yes, in most cases. We then find the products in the sitemap and read prices from the product pages. If the site blocks the checks, the report says so plainly.
+
+### How accurate is the comparison with my prices?
+
+Prices are exactly what the competitor’s site showed at the time of the check. Pairing your products with theirs is done automatically by name, so it is approximate. That’s why you review and confirm the list.
+
+### Will compspy change my prices automatically?
+
+No. compspy doesn’t connect to your shop. It shows you the changes and suggests what you could do, and the decision stays yours.
+
+## A free check of your competitors.
+
+Enter your website and up to 3 competitors. Usually within 2 hours of confirming your email you get a report on their prices, promotions and stock and how they compare with yours. The report is in Bulgarian. No card, no commitment.
+
+---
+
+Source: https://compspy.com/en/competitor-website-monitoring/
+
+# Know when a competitor launches a promotion.
+
+> Know when a competitor launches a promotion, changes its homepage, or adds and drops products. Checked daily, with same-day alerts on Spy Plus.
+
+Source: https://compspy.com/en/competitor-website-monitoring/ · Last updated: 2026-11-25
+
+compspy watches your competitors’ homepages and products. When a new message like “-20% on all boots” or “Free delivery” appears, when they change their site’s title, or add and drop products, you see it on the dashboard, and with Spy Plus you get an alert the same day.
+
+**Website changes Today, 14:10**
+
+- Promo New: “Black Friday: -25% on all helmets” sportzona.bg +1
+
+- Title “Bikes and accessories” → “E-bikes delivered within 24 h” velomarket.bg new
+
+- Products 7 new products, e.g. “E-bike 27.5″” velomarket.bg +7
+
+**Suggestion** SportZona launched a “Black Friday: -25% on all helmets” promotion. Consider a counter-offer, or stress your own advantage: delivery, warranty, service.
+
+## Their promotions, messages and range.
+
+### New and ended promotions
+
+Homepage banners and messages about discounts, free delivery, gifts, Black Friday and sales. We also note when they disappear.
+
+### Title and description
+
+A new site title or description often means a new message or a new group of customers. We show the old and the new.
+
+### New and removed products
+
+What they added and dropped, together with [price and stock changes](https://compspy.com/en/competitor-price-tracking/).
+
+If something else changes on the homepage that isn’t a promotion, title or product, we only note that the page was updated.
+
+## What we don’t watch.
+
+- We watch the homepage and the products, not every subpage. A change on an “About” page or blog won’t show.
+- We don’t compare design. A new colour or photo without new text is not a change for us.
+- We can’t see their email newsletters, in-store offers or prices behind a login.
+- When they start and stop Facebook and Instagram ads. More on [competitor ad monitoring](https://compspy.com/en/competitor-ad-monitoring/).
+
+## You don’t have to cut your price straight away.
+
+First check whether the discount is real. Under EU rules, the “was” price must be the lowest price of the previous 30 days. compspy also shows the price before the change, so you can see whether the “was” price is real.
+
+Then look at what exactly they discount. A promotion on products you don’t sell is rarely a threat. One on your best sellers is a reason to stress what you do better, such as delivery, warranty or service, or to answer with a short offer.
+
+Every week compspy gathers these changes in a [weekly competitor report](https://compspy.com/en/weekly-competitor-report/) with specific suggestions.
+
+## Questions about website monitoring
+
+### How quickly will I know about a new promotion?
+
+On Spy and Agency, sites are checked once a day in the morning, so a change is on your dashboard by the next morning. On Spy Plus, checks run twice a day and you get an email and phone notification the same day.
+
+### How do you tell a promotion from ordinary text?
+
+We look for words and patterns that mean an offer, such as a percentage off, “free delivery”, “gift”, “Black Friday” or “sale”, and skip menus, buttons and single-product badges. It isn’t perfect, so every alert shows the exact text.
+
+### Do you keep copies of the sites?
+
+No. We keep only the latest check, which the comparison needs, and a log of changes: what it was and what it became.
+
+## A free check of your competitors.
+
+Enter your website and up to 3 competitors. Usually within 2 hours of confirming your email you get a report on their prices, promotions and stock and how they compare with yours. The report is in Bulgarian. No card, no commitment.
+
+---
+
+Source: https://compspy.com/en/weekly-competitor-report/
+
+# A weekly competitor report, with facts and suggestions.
+
+> A weekly competitor analysis report: what your rivals changed, where each fact comes from and what you could do about it. See a sample report.
+
+Source: https://compspy.com/en/weekly-competitor-report/ · Last updated: 2026-11-25
+
+Competitor analysis is usually a spreadsheet made once that goes stale. compspy does it every week: what your competitors changed, how their prices compare with yours and what you could do, with a source and date for every fact.
+
+The sample report uses made-up businesses and data. Reports are written in Bulgarian.
+
+**What to do 16–22.11.2026**
+
+**1 · Sold-out product** SportZona sold out of “E-scooter”, and your site has a product with the same name. A good moment to show it in an ad or on your homepage.
+
+**2 · Price cut** VeloMarket cut prices on 4 products (by 8% on average). Check whether you sell the same products and whether your price is still competitive.
+
+**3 · New message** VeloMarket changed its site title or description. See whether it is going after new customers or a new message.
+
+## What to do first, then the evidence.
+
+| Section | What it shows |
+| --- | --- |
+| What to do | Short suggestions, each with the fact behind it, where it comes from and when it was checked. |
+| What changed | Prices, sales, stock, new and removed products, promotions and site title changes, by competitor. |
+| Your prices against theirs | Products that both you and they sell, with the price difference. |
+| Competitors at a glance | How many products we track, their price range and typical price, how many are on sale, and their current promo messages. |
+| What we checked | Which sources were checked for each business and which weren’t, so you know what’s missing. |
+| Ads and reviews | New and stopped Facebook and Instagram ads. Google reviews are switching on soon. |
+
+## Simple rules on checked data. No artificial intelligence.
+
+Every suggestion comes from a rule, such as “a competitor sold out of a product you also sell”. So each suggestion states the exact fact and when it was checked, and anything we can’t check is marked as an assumption.
+
+Suggestions are a starting point, not an order. You know your customers and decide what’s worth doing.
+
+## Every week in the app and by email.
+
+### Daily on the dashboard
+
+Changes show on the dashboard after every check. With Spy Plus the important ones also arrive as a same-day alert.
+
+### A report once a week
+
+Every 7 days we gather the week into one report. The app keeps your last 8 reports.
+
+### A PDF for your team or client
+
+With Spy Plus and Agency the report also comes as a PDF. On Agency it carries your logo and colours. See [reports for agencies](https://compspy.com/en/for-agencies/).
+
+## Questions about the report
+
+### What language is the report in?
+
+Bulgarian. The website and the app are in Bulgarian and English.
+
+### How is it different from a one-off competitor analysis?
+
+A one-off analysis shows how things stand on one day. The weekly report shows what changes: who cuts prices, who runs promotions, what sells out. The changes are what give you a reason to act.
+
+### Can I see a report on my own competitors before paying?
+
+Yes. The free check emails you a report on up to 3 competitors, usually within 2 hours of confirming your email.
+
+## A free check of your competitors.
+
+Enter your website and up to 3 competitors. Usually within 2 hours of confirming your email you get a report on their prices, promotions and stock and how they compare with yours. The report is in Bulgarian. No card, no commitment.
+
+---
+
+Source: https://compspy.com/en/for-agencies/
+
+# A competitor report for every client, in your agency’s branding.
+
+> A weekly competitor report for every client, in your agency’s logo and colours. Up to 10 clients for €299 a month. Try a free report for one client.
+
+Source: https://compspy.com/en/for-agencies/ · Last updated: 2026-11-25
+
+compspy tracks your clients’ competitors and makes a separate weekly report for each of them, in your logo and colours. The client sees your agency’s work, and you have a reason to write to them every week with something useful.
+
+Agency: €299 a month, VAT included, for up to 10 clients. No contract.
+
+**Your agency · client VeloShop 16–22.11.2026**
+
+- SportZona Promotion “Free delivery over €50” +1
+
+- VeloMarket 4 price cuts, 8% on average −8%
+
+**Campaign idea** SportZona offers free delivery over €50. If your client delivers faster, that’s the message for the next campaign.
+
+## A new service for clients, without a new hire.
+
+### Reports in your branding
+
+Reports carry your agency’s logo and colours, emails go out under your name, and clients never see compspy. There’s also a PDF ready to send.
+
+### A separate report for each
+
+Up to 10 clients, each with up to 5 competitors and up to 2,000 products per site, checked once a day. A rival shared by several clients counts once.
+
+### Ideas from real moves
+
+Suggestions build on what competitors really did: [price changes](https://compspy.com/en/competitor-price-tracking/), [new promotions](https://compspy.com/en/competitor-website-monitoring/), sold-out products.
+
+## What could your agency earn?
+
+Move the sliders: how many clients will get the report and what you charge each of them a month.
+
+Gross margin is before your time spent sending and discussing the reports, VAT on your price and taxes, so your net profit will be lower. The resale price is yours to set; €80 is only an example.
+
+## Try it with one client, no card.
+
+### Pick a client
+
+In the free check choose “Agency” and enter the client’s website and up to 3 of its competitors.
+
+### See the report
+
+Usually within 2 hours of confirming your email you get the report. It’s in Bulgarian, as it is for your clients.
+
+### Add your clients
+
+On the Agency plan you add up to 10 clients in the app. For more clients or a different check frequency there’s Agency Custom.
+
+## Questions from agencies
+
+### Does the client see the report comes from compspy?
+
+No. The report carries your logo and colours, and emails go out under your agency’s name.
+
+### What if two clients share a competitor?
+
+A shared competitor is checked once and counts once, and its changes go into the report of every client that tracks it.
+
+### Do the reports include ads and reviews?
+
+Competitors’ Facebook and Instagram ads (from the Meta Ad Library) are in the reports now. Google reviews are built and switching on soon. Until then reports say clearly that reviews weren’t checked.
+
+## More clients or special needs?
+
+Tell us what you need and we’ll send you a proposal within 2 working days.
+
+## A free check of your competitors.
+
+Enter your website and up to 3 competitors. Usually within 2 hours of confirming your email you get a report on their prices, promotions and stock and how they compare with yours. The report is in Bulgarian. No card, no commitment.
+
+---
+
+Source: https://compspy.com/en/competitor-ad-monitoring/
+
+# Track your competitors’ Facebook and Instagram ads.
+
+> See which Facebook and Instagram ads your competitors start and stop, how long each has run and what it promises. From the Meta Ad Library, every day.
+
+Source: https://compspy.com/en/competitor-ad-monitoring/ · Last updated: 2026-11-25
+
+compspy checks Meta’s public Ad Library every day and tells you which ads your competitors started, which they stopped, how long each one has been running and what it promises. No more opening the Ad Library for each competitor one by one.
+
+Ads are included in every plan, from €39 a month, VAT included.
+
+**Meta ads 16–22.11.2026**
+
+- SportZona 3 new “Free delivery” ads since 18.11, Facebook and Instagram +3
+
+- VeloMarket “Black Friday” ad stopped ran for 12 days −1
+
+**Suggestion** SportZona’s “Free delivery” ad has been running for 34 days. Keeping it that long suggests it sells. Take a look at it in the Meta Ad Library.
+
+## Every new and stopped ad, with its text and date.
+
+Since 2023 the EU Digital Services Act has made every ad shown in the European Union public. compspy reads this public data for ads shown in Bulgaria.
+
+| Data | In compspy |
+| --- | --- |
+| New ads | Yes, with the ad text, link headline and start date |
+| Stopped ads | Yes, and how many days the ad ran |
+| Longest-running ad | Yes. An ad that runs for weeks usually works |
+| Where it shows | Facebook, Instagram, Messenger, Audience Network |
+| Link to the ad | Yes, to its public page in the Meta Ad Library |
+| Budget, impressions, clicks | No. Meta doesn’t publish these for commercial ads |
+
+## With every website check.
+
+### Spy · €39
+
+Ads of up to 5 competitors every morning, in the dashboard and the weekly report.
+
+### Spy Plus · €89
+
+Up to 15 competitors, twice a day, with a same-day email and phone alert when a competitor starts or stops an ad.
+
+### Agency · €299
+
+Competitors’ ads for every client, in a separate report in the agency’s logo. Campaign ideas from what rivals actually do.
+
+## The Ad Library is free, but it doesn’t tell you what changed.
+
+Anyone can open the Meta Ad Library and see one page’s active ads. But it doesn’t remember what you saw last time, doesn’t say which ad is new and doesn’t put your competitors in one place. compspy does exactly that, and puts the ads next to the price and promotion changes on their website.
+
+So you see the whole picture: the competitor cut the price on its site and launched a “-30%” ad the same day. See also [price tracking](https://compspy.com/en/competitor-price-tracking/) and [competitor promotions](https://compspy.com/en/competitor-website-monitoring/).
+
+## Questions about competitor ads
+
+### Is it legal to look at competitors’ ads?
+
+Yes. Meta publishes ads in the Ad Library precisely so anyone can see them. compspy uses the library’s official API and never logs into anyone’s account.
+
+### Can you see how much competitors spend on ads?
+
+No. For commercial ads Meta doesn’t show budget, impressions or clicks. We see which ads run, since when, where and what they say.
+
+### Do you track Google Ads or TikTok?
+
+No, for now only Facebook and Instagram ads from the Meta Ad Library.
+
+### How do you find the competitor’s Facebook page?
+
+We search by brand name and keep only ads whose page or link matches the competitor’s website. If we pick the wrong page, write to us and we’ll set the right one.
+
+## A free check of your competitors.
+
+Enter your website and up to 3 competitors. Usually within 2 hours of confirming your email you get a report on their prices, promotions and stock and how they compare with yours. The report is in Bulgarian. No card, no commitment.
+
+---
+
+Source: https://compspy.com/en/pricing/
+
+# compspy pricing: from €39 a month, VAT included.
+
+> compspy pricing: Spy €39, Spy Plus €89 and Agency €299 a month including VAT. Yearly, 12 months for the price of 10. No contract, 14 days free.
+
+Source: https://compspy.com/en/pricing/ · Last updated: 2026-11-25
+
+Spy costs €39 a month (up to 5 competitors), Spy Plus €89 a month (up to 15 competitors and same-day alerts) and Agency €299 a month (up to 10 clients). All prices are in euro and include VAT. No fixed-term contract. Paying yearly, you pay for 10 months and get 12.
+
+Prices last changed: 25 November 2026.
+
+## Plans compared
+
+| Plan | Spy | Spy Plus | Agency |
+| --- | --- | --- | --- |
+| Monthly, VAT incl. | €39 | €89 | €299 |
+| Yearly, VAT incl. | €390 | €890 | €2,990 |
+| Competitors | Up to 5 | Up to 15 | Up to 10 clients × 5 competitors |
+| Products per site | Up to 200 | Up to 2,000 | Up to 2,000 |
+| Website checks | Once a day | Twice a day | Once a day |
+| Prices, promotions, stock, new products | Yes | Yes | Yes |
+| Facebook and Instagram ads | Yes | Yes | Yes |
+| Google reviews | Weekly on every plan, once switched on (soon) |  |  |
+| Same-day alerts | No | Yes, email and phone | No |
+| Your prices against theirs | No | Yes, product by product | Not included |
+| Weekly report | Yes | Yes, also as PDF | Per client, in the agency’s logo, PDF |
+
+More than 10 clients? [Agency Custom](https://compspy.com/en/for-agencies/#custom) is priced on volume. Agency details: [compspy for agencies](https://compspy.com/en/for-agencies/).
+
+## How billing works
+
+- Prices are in euro per month and include VAT.
+- No fixed-term contract. Cancel whenever you like.
+- Paid yearly: 12 months for the price of 10 (€390, €890, €2,990).
+- 14 days free after you sign up in the app.
+- A free check without signing up: up to 3 competitors, report by email usually within 2 hours of confirming. One per company and per website, no card.
+- Referrals: when the business you referred pays its first invoice, you both get 1 month free (Spy and Spy Plus).
+
+## Which plan to choose
+
+**Spy** if you have a few main competitors and seeing changes the next morning and in the weekly report is enough.
+
+**Spy Plus** if your competitors change prices often, you sell the same products, or you want to know about a price cut or a sold-out product the same day.
+
+**Agency** if you are an agency and want a competitor report for each client, in your logo.
+
+Not sure? Use the [calculator](https://compspy.com/en/#savings) to see what checking by hand costs you, or see [how compspy compares with other tools](https://compspy.com/en/competitor-monitoring-tools-compared/).
+
+## Pricing questions
+
+### How much does compspy cost?
+
+From €39 a month with VAT for Spy, €89 for Spy Plus and €299 for Agency. Yearly: €390, €890 and €2,990.
+
+### Is there a free trial?
+
+Yes. 14 days free after you sign up in the app. You can also first ask for a free check of up to 3 competitors, without signing up.
+
+### Is VAT included?
+
+Yes, all prices include VAT.
+
+### Is there a contract or minimum term?
+
+No. You pay monthly or yearly and stop whenever you like.
+
+### Can I change plans?
+
+Yes, in the app. If the new plan allows fewer competitors, you remove the extra ones first.
+
+## A free check of your competitors.
+
+Enter your website and up to 3 competitors. Usually within 2 hours of confirming your email you get a report on their prices, promotions and stock and how they compare with yours. The report is in Bulgarian. No card, no commitment.
+
+---
+
+Source: https://compspy.com/en/competitor-monitoring-tools-compared/
+
+# Competitor price monitoring tools: compared.
+
+> compspy, Prisync, Price2Spy, Pricefy, Visualping and Brandpol: prices, check frequency, ads and language, with sources and dates. Which tool fits whom.
+
+Source: https://compspy.com/en/competitor-monitoring-tools-compared/ · Last updated: 2026-11-25
+
+Short answer: if you are an online shop or agency in Bulgaria and want your competitors’ prices, promotions, stock and Facebook and Instagram ads in one place, with a report in Bulgarian, compspy is built for exactly that. If you have thousands of products and want to reprice automatically, Prisync, Price2Spy or Pricefy fit better. If you want to watch any web page for changes, look at Visualping.
+
+This page is written by compspy. Other tools’ prices were taken from their own websites on 25 November 2026 and may have changed. Write to [hello@compspy.com](mailto:hello@compspy.com) if anything is wrong.
+
+## Each tool’s cheapest paid plan
+
+“Not stated” means we didn’t find it on the tool’s pricing page, not that it doesn’t exist.
+
+| Tool | From (per month) | What it includes | Checks | Free | Meta ads | In Bulgarian |
+| --- | --- | --- | --- | --- | --- | --- |
+| compspy | €39 incl. VAT (Spy) | 5 competitors, 200 products per site | Once a day (twice on Spy Plus) | Free check and 14 days | Yes | Yes: site, app and reports |
+| Prisync | $99 (Professional) | Up to 100 products, unlimited competitors | 3 times a day | 14 days | Not stated | Not stated (site in English, Spanish, German, French) |
+| Price2Spy | $78.95 | 500 product URLs, 40 sites, 1 user | Once a day | 30 days | Not stated | Not stated |
+| Pricefy | $49 (Starter), $37 billed yearly | Up to 100 products, unlimited competitors | Twice a day | Free plan: 50 products, 5 competitors | Not stated | Not stated (site in English, Italian, Spanish) |
+| Visualping | $14 (Personal), $10 billed yearly | 10 pages, 1,000 checks a month. Watches page changes, not product prices | Up to every 15 minutes | Free plan: 5 pages | No | Not stated |
+| Brandpol (service) | From 500 BGN (on a 2025 page) | Done-for-you service, priced on products, sites and frequency | Up to 24 times a day | Trial period | Not stated | Yes |
+
+Dollar prices are as shown on each tool’s website and usually exclude VAT. compspy’s prices include VAT.
+
+## compspy isn’t for everyone.
+
+- **Thousands of products and automatic repricing.** compspy tracks up to 2,000 products per site and never changes your prices. Prisync, Price2Spy and Pricefy offer repricing rules and larger catalogues.
+- **Marketplaces such as Amazon, eBay or Google Shopping.** compspy watches competitors’ websites, not marketplaces. Pricefy lists Amazon, eBay and Google Shopping tracking.
+- **Hourly checks.** compspy checks once or twice a day. Visualping and Brandpol offer far more frequent checks.
+- **Any page, not prices.** If you want to know when any page changes (terms, job ads, news), Visualping is the more general tool.
+
+## For Bulgarian online shops and agencies.
+
+- You want competitors’ prices, promotions and Facebook and Instagram ads together, in one weekly report.
+- You want everything in Bulgarian, with prices in euro including VAT and no contract.
+- Your competitors run WooCommerce, Shopify, CloudCart, OpenCart or a custom site.
+- You want suggestions on what to do, with a source for every fact, not just a table of prices.
+- You are an agency and want a report for each client in your logo: [compspy for agencies](https://compspy.com/en/for-agencies/).
+
+## Questions when choosing a tool
+
+### What is the cheapest competitor price tracking tool?
+
+Pricefy and Visualping have limited free plans. Of the paid plans in the table, Visualping is cheapest ($14), but it watches pages, not product prices. For product prices: compspy from €39 including VAT and Pricefy from $49.
+
+### Is there a Bulgarian competitor monitoring tool?
+
+Yes. compspy is a brand of MJ Finance EOOD from Burgas and is built for the Bulgarian market. There are also done-for-you services in Bulgaria, such as Brandpol.
+
+### Which tool also tracks competitors’ ads?
+
+compspy tracks Facebook and Instagram ads from the Meta Ad Library alongside prices. For the other tools in the table we didn’t find this on their pricing pages.
+
+### How did you check the other tools’ prices?
+
+We read each tool’s pricing page on 25 November 2026. The sources are listed below. We recheck them at least once a month.
+
+## Where the data comes from (read on 25 November 2026)
+
+- compspy: [compspy pricing](https://compspy.com/en/pricing/)
+- Prisync: [prisync.com/compare-plans](https://prisync.com/compare-plans)
+- Price2Spy: [Price2Spy plan comparison](https://www.price2spy.com/?p=12656)
+- Pricefy: [pricefy.io/pricing](https://www.pricefy.io/pricing)
+- Visualping: [visualping.io/pricing](https://visualping.io/pricing)
+- Brandpol: [price monitoring service](https://brandpolgroup.com/bg/services/price-monitoring/)
+
+## A free check of your competitors.
+
+Enter your website and up to 3 competitors. Usually within 2 hours of confirming your email you get a report on their prices, promotions and stock and how they compare with yours. The report is in Bulgarian. No card, no commitment.
+
+---
+
+Source: https://compspy.com/en/about/
+
+# About compspy
+
+> compspy is a brand of MJ Finance EOOD in Burgas, Bulgaria: a service that tracks competitors’ prices, promotions and ads. Company facts, data sources, contact.
+
+Source: https://compspy.com/en/about/ · Last updated: 2026-11-25
+
+compspy is a Bulgarian online competitor monitoring service. Every day it checks your competitors’ public websites for prices, promotions, stock and new products, tracks their Facebook and Instagram ads and sends you a weekly report in Bulgarian with suggestions on what to do.
+
+## compspy facts
+
+|  |  |
+| --- | --- |
+| Brand | compspy (also written CompSpy) |
+| Company | MJ Finance EOOD, EIK (company ID) 209018603 |
+| Address | 5 Adam Mitskevich St, apt 12, Burgas, Bulgaria |
+| Category | Competitor monitoring software (prices, promotions, ads) |
+| For | Online shops, businesses with a website and marketing agencies |
+| Market | Bulgaria |
+| Languages | Website and app in Bulgarian and English, reports in Bulgarian |
+| Prices | From €39 a month, VAT included. See [pricing](https://compspy.com/en/pricing/) |
+| Contact | [hello@compspy.com](mailto:hello@compspy.com) |
+| Profiles | [Instagram @compspy_bg](https://www.instagram.com/compspy_bg/) |
+
+## Why we built compspy
+
+Small online shops in Bulgaria check their competitors by hand, when they have time. Yet promotions come in the busiest weeks. The large international price tracking tools are in English, priced in dollars, and don’t track competitors’ ads. compspy puts prices, promotions and ads in one place, in Bulgarian, at a price that suits a small business.
+
+## Public data only.
+
+- We read public Shopify and WooCommerce product feeds, sitemaps and public product pages.
+- Ads come from the Meta Ad Library, where ads shown in the EU are public under the Digital Services Act.
+- We follow robots.txt, never log into accounts and never get around blocks.
+- Suggestions are simple rules on checked data, without artificial intelligence. Each one says where its fact comes from.
+- We keep no copies of other sites’ pages, only the changes. How we protect personal data: [privacy policy](https://compspy.com/en/privacy/).
+
+## Live and coming next
+
+**Live today:** prices, promotions, stock, new and removed products, homepage changes, Facebook and Instagram ads, the weekly report, the app dashboard, same-day alerts (Spy Plus) and reports in the agency’s logo (Agency).
+
+**Coming next:** weekly Google reviews and suggested new rivals near you from Google Maps.
+
+## A free check of your competitors.
+
+Enter your website and up to 3 competitors. Usually within 2 hours of confirming your email you get a report on their prices, promotions and stock and how they compare with yours. The report is in Bulgarian. No card, no commitment.
+
+# compspy: факти на български
+
+## Какво е compspy
+
+compspy е онлайн услуга за следене на конкурентите за онлайн магазини, бизнеси със сайт и маркетинг агенции в България. Проверява всеки ден публичните сайтове на конкурентите за промени в цените, промоции, наличност и нови или премахнати продукти, следи рекламите им във Facebook и Instagram, сигнализира при промяна и изпраща седмичен доклад на български с предложения по прости правила.
+
+## Категория
+
+Софтуер за следене на конкурентите (следене на цени, промоции и реклами на конкурентите)
+
+## За кого
+
+- Онлайн магазини в България (Shopify, WooCommerce, CloudCart, OpenCart или собствен сайт)
+- Бизнеси със сайт и конкуренти онлайн
+- Маркетинг и дигитални агенции с клиенти в България
+
+## Пазар и езици
+
+- Държава: България
+- Сайт и приложение: български и английски
+- Доклади: на български
+- Валута: евро (EUR)
+
+## Какво работи днес
+
+- Цени на конкурентите всеки ден: намаления, поскъпвания, начало и край на разпродажби (движения под 1% се пропускат)
+- Наличност: изчерпани и отново налични продукти
+- Нови и премахнати продукти, с цената
+- Промени на началната страница: заглавия, промоции и послания като „-20%“ или „безплатна доставка“
+- Реклами във Facebook и Instagram от публичната библиотека с реклами на Meta: нови и спрени реклами и какво обещават
+- Седмичен доклад на български с предложения по прости правила, с източник за всеки факт
+- Табло в уеб приложение, което се инсталира на телефона
+- Spy Plus: проверка два пъти дневно и сигнал по имейл и в телефона още същия ден
+- Spy Plus: сравнение на вашите цени с техните, продукт по продукт (сдвояване по име, което вие потвърждавате)
+- Agency: отделен доклад за всеки клиент, с логото и цветовете на агенцията, PDF
+
+## Предстои (още не работи)
+
+- Отзиви в Google веднъж седмично (готово в системата, включва се скоро)
+- Предложения за нови конкуренти около вас от Google Maps (Spy Plus, с отзивите)
+- Плащане с карта в приложението
+
+## Какво compspy не прави
+
+- Не променя цените ви автоматично и не се свързва с вашия магазин
+- Не оценява трафика или продажбите на конкурентите
+- Не използва изкуствен интелект за предложенията
+- Не влиза в акаунти и не заобикаля блокировки
+
+## Откъде са данните
+
+- Публични продуктови списъци на Shopify и WooCommerce
+- Карта на сайта и публични продуктови страници (CloudCart, OpenCart, собствени сайтове)
+- Библиотеката с реклами на Meta (рекламите, показвани в ЕС, са публични по Закона за цифровите услуги)
+- Публични профили в Google (за отзивите, когато се включат)
+
+## Планове и цени (евро, с ДДС)
+
+- **Spy**, €39 на месец (€390 годишно). За бизнес с няколко основни конкурента: 1 ваш сайт и до 5 конкурента; До 200 продукта на сайт; Проверка веднъж дневно, сутрин; Реклами в Meta при всяка проверка; Табло и седмичен доклад с предложения.
+- **Spy Plus**, €89 на месец (€890 годишно). За бизнес с по-голяма конкуренция: 1 ваш сайт и до 15 конкурента; До 2000 продукта на сайт; Проверка два пъти дневно; Сигнали по имейл и в телефона още същия ден (цени, наличност, реклами); Сравнение на цените продукт по продукт; PDF доклад; Всичко от Spy.
+- **Agency**, €299 на месец (€2,990 годишно). За маркетинг агенции с клиенти в България: До 10 клиента, всеки с до 5 конкурента; До 2000 продукта на сайт, проверка веднъж дневно; Отделен седмичен доклад за всеки клиент; С логото и цветовете на агенцията, имейлите излизат с името ѝ; PDF доклади, готови за изпращане.
+- **Agency Custom**, цена според обема. За агенции с повече от 10 клиента: Колкото клиенти ви трябват; Честота на проверките по ваш избор; Цена според обема.
+
+## Условия
+
+- Цените са в евро на месец и включват ДДС
+- Без договор за срок, спирате когато искате
+- Годишно плащане: 12 месеца на цената на 10
+- 14 дни безплатно след регистрация в приложението
+- Безплатна проверка: до 3 конкурента, доклад по имейл обикновено до 2 часа след потвърждение на имейла, по една на фирма и на сайт, без карта
+
+## Фирма и контакт
+
+- compspy е марка на MJ Finance ЕООД, ЕИК 209018603
+- Адрес: ул. Адам Мицкевич 5, ап. 12, Бургас, България
+- Имейл: hello@compspy.com
+- Сайт: https://compspy.com/
+- Профили: https://www.instagram.com/compspy_bg/
+
+## Последна промяна
+
+2026-11-25
+
+# Страници на български
+
+---
+
+Source: https://compspy.com/bg/
+
+# Не губете продажби, реагирайте навреме.
+
+> compspy проверява всеки ден сайтовете на конкурентите ви за нови цени, промоции и изчерпани продукти и ви казва какво да направите. Безплатна проверка.
+
+Source: https://compspy.com/bg/ · Последна промяна: 2026-11-25
+
+compspy проверява всеки ден сайтовете на конкурентите ви за нови цени, промоции и изчерпани продукти. Сигнализира ви при промяна и предлага какво да направите, преди да загубите продажби. Следи и рекламите им във Facebook и Instagram. Отзивите в Google идват скоро.
+
+От €39 на месец с ДДС. Без договор, спирате когато искате.
+
+## 3 лесни стъпки, без сложни програми.
+
+### Добавете конкурентите
+
+Поставете адресите на сайтовете им. Ние намираме страниците им в Meta и Google.
+
+### Изберете продуктите
+
+Свързваме вашите продукти с техните. Проверявате списъка и потвърждавате.
+
+### Получавате сигнали
+
+Табло, което се обновява всеки ден, и седмичен доклад с предложения. Със Spy Plus и имейл още същия ден при важна промяна.
+
+## Промените, които ще усетите в джоба.
+
+### Цени и наличност
+
+Нови цени, промоции, изчерпани продукти и нови продукти. Повече за [следенето на цените на конкурентите](https://compspy.com/bg/sledene-na-ceni-na-konkurenti/) и за [промоциите и промените в сайтовете им](https://compspy.com/bg/sledene-na-promocii-na-konkurenti/).
+
+### Реклами
+
+Кои реклами във Facebook и Instagram са пуснати или спрени и какво обещават. Повече за [следенето на рекламите на конкурентите](https://compspy.com/bg/reklami-na-konkurenti/).
+
+### Отзиви включва се скоро
+
+Рейтинг, нови отзиви и за какво се оплакват клиентите им.
+
+Рекламите идват от публичната библиотека с реклами на Meta. Отзивите в Google са готови в системата и се включват скоро. Дотогава докладите казват ясно, че отзивите не са проверени.
+
+## Какво открива compspy.
+
+Магазин за велосипеди и спортни стоки. Магазините и данните са измислени, за да покажем как изглежда докладът.
+
+**Цени по сайтовете 16–22.11.2026**
+
+- VeloMarket Планински велосипед 29″ ~~€549~~**€399**
+
+- SportZona Каска за колоездене ~~€39~~**€45**
+
+- SportZona Електрическа тротинетка изчерпана от 19.11 няма
+
+**Предложение** SportZona няма тротинетки. Пуснете реклама за вашите в Бургас и Варна тази седмица.
+
+**Реклами в Meta 16–22.11.2026**
+
+- SportZona 3 нови реклами „Безплатна доставка“ от 18.11, видео + карусел +3
+
+- VeloMarket Спряна кампания „Черен петък“ вървя 12 дни −1
+
+**Предложение** VeloMarket спря рекламите си. Може да е добър момент за ваша реклама за велосипеди. Дали кликовете са по-евтини, ще видите в рекламния си акаунт.
+
+**Отзиви в Google 16–22.11.2026**
+
+- VeloMarket 2 отзива с 1 звезда и двата за доставка над 5 дни ~~4.6~~**4.3**
+
+- SportZona 9 нови отзива ~~4.5~~**4.6**
+
+**Предложение** Подчертайте бързата доставка навсякъде. Помолете последните 20 клиенти за отзив.
+
+[Вижте пълен примерен доклад](https://compspy.com/sample-report.html) [Какво има в седмичния доклад](https://compspy.com/bg/sedmichen-doklad-za-konkurentite/) [Изтеглете като PDF](https://compspy.com/sample-report.pdf) Измислени фирми и данни. Самият доклад е на български.
+
+## Ясни планове. Без договор.
+
+### Spy
+
+**€39 / месец**
+
+За бизнес с няколко основни конкурента.
+
+- 1 ваш сайт и до 5 конкурента
+- До 200 продукта на сайт
+- Сайтовете се проверяват веднъж дневно, сутрин
+- Meta реклами при всяка проверка, Google отзиви веднъж седмично
+- Табло в приложението и седмичен доклад с предложения
+- Без сигнали в същия ден (те са в Spy Plus)
+
+### Spy Plus
+
+**€89 / месец**
+
+За бизнес с по-голяма конкуренция.
+
+- 1 ваш сайт и до 15 конкурента
+- До 2000 продукта на сайт
+- Сайтовете се проверяват два пъти дневно, сутрин и следобед
+- Сигнали по имейл и в телефона още същия ден при промяна в цени, наличност и реклами (отзивите остават седмично)
+- Нови продукти, промоции и изчерпани стоки при конкурентите
+- Сравнение на вашите цени с техните, продукт по продукт
+- Предложения за нови конкуренти около вас от Google Maps (скоро, заедно с отзивите)
+- PDF доклад, готов за споделяне с екипа
+- Всичко от Spy
+
+### Agency
+
+**€299 / месец**
+
+За маркетинг агенции с клиенти в България.
+
+- До 10 клиента, всеки с до 5 конкурента
+- До 2000 продукта на сайт, проверка веднъж дневно
+- Отделен седмичен доклад за всеки клиент
+- Доклади с вашето лого и цветове
+- Имейлите тръгват с името на агенцията
+- Клиентът не вижда compspy
+- Цени и реклами за всеки клиент (отзивите идват скоро)
+- Идеи за кампании от реалните ходове на конкурентите
+- Общ конкурент на няколко клиента се брои веднъж
+- PDF доклади, готови за изпращане
+
+### Agency Custom
+
+**По договаряне**
+
+За агенции с повече от 10 клиента или специални нужди.
+
+- Колкото клиента ви трябват
+- Честота на проверките по ваш избор
+- Всичко от Agency
+- Цена според обема
+
+Всички цени са с включен ДДС. Всички планове: без договор за срок, спирате когато искате. Пълният доклад е на български. Цените са на месец. Годишно плащане: 12 месеца на цената на 10. [Пълно сравнение на плановете](https://compspy.com/bg/ceni/) · [compspy срещу други програми](https://compspy.com/bg/programi-za-sledene-na-konkurenti/)
+
+## Препоръчайте compspy и двамата печелите.
+
+### Препоръчайте фирма
+
+Кажете на позната фирма да поиска безплатна проверка и да впише вашия сайт в полето „Кой ви препоръча“.
+
+### Месец безплатно и за двамата
+
+Когато новият клиент плати първата си фактура, и вие, и той получавате по 1 месец безплатно.
+
+### За Spy и Spy Plus
+
+Наградата важи, когато и вие, и новият клиент сте на план Spy или Spy Plus.
+
+## Честите въпроси
+
+### Законно ли е?
+
+Да. Гледаме само публична информация за фирми: сайтове, Meta Ad Library и публични Google профили. Не влизаме в акаунти и спазваме robots.txt. Отзивите в Google показваме така, както ги показва Google, и не пазим имената на авторите. Повече има в [политиката за поверителност](https://compspy.com/bg/poveritelnost/).
+
+### Работи ли с моята платформа?
+
+Да. Не се свързваме с вашия магазин, а анализираме публичните страници на конкурентите. WooCommerce, Shopify, CloudCart или собствен сайт, няма значение.
+
+### Какво ако конкурентът блокира проверките?
+
+Тогава докладът казва, че сайтът не е отговорил или не сме открили продукти, за да знаете кои данни липсват. Не заобикаляме блокировки.
+
+### Използвате ли изкуствен интелект?
+
+Не. Предложенията са прости правила върху проверени данни, например „конкурентът намали цената с 15%“. Към всяко пише откъде е фактът, а догадките са отбелязани като предположения. Решението остава ваше.
+
+### Колко често се проверяват сайтовете на конкурентите?
+
+Със Spy и Agency веднъж дневно, сутрин. Със Spy Plus два пъти дневно, сутрин и следобед, с имейл и известие в телефона още същия ден при важна промяна. Отзивите в Google се проверяват веднъж седмично.
+
+### Колко конкурента мога да следя?
+
+До 5 със Spy и до 15 със Spy Plus. С Agency следите до 10 клиента, всеки с до 5 конкурента. Безплатната проверка е за до 3 конкурента.
+
+### Колко бързо идва безплатната проверка?
+
+Обикновено до 2 часа след като потвърдите имейла си. Ако някой сайт не отговаря и не успеем след няколко опита, ще ви пишем до 2 работни дни.
+
+### Мога ли да спра?
+
+Да, по всяко време, без договор за срок.
+
+## Безплатна проверка на конкурентите ви.
+
+Въведете сайта си и до 3 конкурента и ще получите доклад по имейл, обикновено до 2 часа след като потвърдите имейла си: техните цени, промоции и наличност и как се сравняват с вашите. Докладът казва точно кои източници е проверил.
+
+Една безплатна проверка на фирма и на сайт. Потвърждаваме имейла ви, преди да започнем. Без карта и без ангажимент.
+
+---
+
+Source: https://compspy.com/bg/sledene-na-ceni-na-konkurenti/
+
+# Следене на цените на конкурентите, всеки ден, без ръчна работа.
+
+> Автоматично следене на цените на конкурентите: намаления, поскъпвания, промоции и изчерпани продукти, сравнени с вашите цени. Без ръчно проверяване.
+
+Source: https://compspy.com/bg/sledene-na-ceni-na-konkurenti/ · Последна промяна: 2026-11-25
+
+Добавяте сайтовете на конкурентите си, а compspy проверява продуктите и цените им всяка сутрин. Виждате кой е намалил, кой е поскъпнал, кой е пуснал разпродажба и какво се е изчерпало, и как това се сравнява с вашите цени.
+
+От €39 на месец с ДДС, за до 5 конкурента. Без договор.
+
+**Цени по сайтовете Днес, 06:40**
+
+- VeloMarket Планински велосипед 29″ при вас: €529 ~~€549~~**€399**
+
+- SportZona Каска за колоездене поскъпване 15% ~~€39~~**€45**
+
+- SportZona Електрическа тротинетка изчерпана няма
+
+**Предложение** VeloMarket намали цените на 1 продукт (средно с 9%). Проверете дали имате същите продукти и дали цената ви още е конкурентна.
+
+## Всяка промяна в цените и наличността на конкурентите.
+
+compspy не пази копия на страниците, а само последната проверка и списък с промените. Така в таблото и в доклада виждате само това, което наистина се е случило.
+
+| Промяна | Какво виждате |
+| --- | --- |
+| Намаление или поскъпване | Старата и новата цена и с колко процента. Движения под 1% се пропускат, за да не ви засипваме със закръгляния. |
+| Начало и край на разпродажба | Когато продукт получи намалена цена до редовната и когато намалението свърши. |
+| Изчерпан или отново наличен | Кога продукт на конкурента свърши и кога се върне. Ако и вие го продавате, предложението ви казва да го покажете. |
+| Нов или премахнат продукт | Какво добавиха и какво махнаха от сайта си, с цената. |
+| Вашата цена срещу тяхната | Със Spy Plus: сравнение продукт по продукт. Продуктите се сдвояват автоматично по име, а вие проверявате и потвърждавате списъка. |
+
+## Първо от публичните продуктови списъци, после от страниците.
+
+### Продуктов списък
+
+Много магазини на Shopify и WooCommerce публикуват списък с продуктите и цените си. Когато го има, го ползваме: бързо е и точно.
+
+### Карта на сайта и продуктови страници
+
+При CloudCart, OpenCart или собствен сайт намираме продуктите от картата на сайта и четем цената от продуктовата страница.
+
+### По правилата на сайта
+
+Спазваме robots.txt и не заобикаляме блокировки. Ако сайт не отговори, докладът го казва, вместо да показва стари цени като нови. Цени в лева се превръщат в евро по фиксирания курс 1,95583.
+
+## Сутрин всеки ден. Със Spy Plus и следобед, със сигнал още същия ден.
+
+| План | Конкуренти и продукти | Проверки | Сигнали |
+| --- | --- | --- | --- |
+| Spy · €39 | До 5 конкурента, до 200 продукта на сайт | Веднъж дневно, сутрин | Табло и седмичен доклад |
+| Spy Plus · €89 | До 15 конкурента, до 2000 продукта на сайт | Два пъти дневно | Имейл и известие в телефона в същия ден, плюс сравнение на цените |
+
+За агенции: [доклади за конкурентите на всеки клиент](https://compspy.com/bg/za-agencii/). Пълните планове са в [цените](https://compspy.com/bg/#pricing).
+
+## Ръчното следене спира точно когато е най-нужно.
+
+Повечето магазини проверяват конкурентите, когато имат време: веднъж седмично, по няколко продукта. Промоциите обаче идват в най-натоварените седмици, като Черен петък и празниците, точно когато нямате време да отваряте чужди сайтове.
+
+compspy проверява всички продукти на всички конкуренти по един и същ начин всеки ден и ви показва само разликите. Вие решавате какво да направите. compspy не променя цените ви автоматично.
+
+Пресметнете колко време ви струва сега: [калкулатор за ръчното следене](https://compspy.com/bg/#savings). Освен цените следим и [промоциите и началните страници на конкурентите](https://compspy.com/bg/sledene-na-promocii-na-konkurenti/).
+
+## Въпроси за следенето на цени
+
+### Законно ли е да следя цените на конкурентите?
+
+Да. Цените в един онлайн магазин са публични и всеки купувач ги вижда. compspy чете само публичните страници, спазва robots.txt, не влиза в акаунти и не заобикаля блокировки.
+
+### Работи ли, ако конкурентът не е на Shopify или WooCommerce?
+
+Да, в повечето случаи. Тогава намираме продуктите от картата на сайта и четем цените от продуктовите страници. Ако сайтът блокира проверките, докладът го казва ясно.
+
+### Колко точно е сравнението с моите цени?
+
+Цените са точно тези от сайта на конкурента в момента на проверката. Сдвояването на вашите и техните продукти е автоматично по име, затова е приблизително. Затова вие преглеждате и потвърждавате списъка.
+
+### Ще променя ли compspy цените ми автоматично?
+
+Не. compspy не се свързва с вашия магазин. Показва ви промените и предлага какво може да направите, а решението остава ваше.
+
+## Безплатна проверка на конкурентите ви.
+
+Въведете сайта си и до 3 конкурента. Обикновено до 2 часа след като потвърдите имейла си получавате доклад с техните цени, промоции и наличност и как се сравняват с вашите. Без карта и без ангажимент.
+
+---
+
+Source: https://compspy.com/bg/sledene-na-promocii-na-konkurenti/
+
+# Разберете кога конкурентът пуска промоция.
+
+> Разберете кога конкурент пуска промоция, сменя началната си страница, добавя или спира продукти. Проверка всеки ден, със Spy Plus и сигнал в същия ден.
+
+Source: https://compspy.com/bg/sledene-na-promocii-na-konkurenti/ · Последна промяна: 2026-11-25
+
+compspy следи началните страници и продуктите на конкурентите ви. Когато се появи ново послание като „-20% на всички ботуши“ или „Безплатна доставка“, когато сменят заглавието на сайта си или добавят и махат продукти, го виждате в таблото, а със Spy Plus получавате сигнал още същия ден.
+
+**Промени в сайтовете Днес, 14:10**
+
+- Промо Ново: „Черен петък: -25% на всички каски“ sportzona.bg +1
+
+- Заглавие „Велосипеди и аксесоари“ → „Електрически велосипеди с доставка до 24 ч.“ velomarket.bg нов
+
+- Продукти 7 нови продукта, например „Електрически велосипед 27,5″“ velomarket.bg +7
+
+**Предложение** SportZona пусна промоция „Черен петък: -25% на всички каски“. Помислете за ответна оферта или подчертайте своето предимство: доставка, гаранция, обслужване.
+
+## Промоциите, посланията и асортимента им.
+
+### Нови и спрени промоции
+
+Банери и съобщения на началната страница за намаления, безплатна доставка, подаръци, Черен петък и разпродажби. Отбелязваме и кога изчезнат.
+
+### Заглавие и описание
+
+Смяна на заглавието или описанието на сайта често значи ново послание или нова група клиенти. Показваме старото и новото.
+
+### Нови и премахнати продукти
+
+Какво добавиха и какво махнаха, заедно с [промените в цените и наличността](https://compspy.com/bg/sledene-na-ceni-na-konkurenti/).
+
+Ако на началната страница нещо се промени, но не е промоция, заглавие или продукт, отбелязваме само, че страницата е обновена.
+
+## Какво не следим.
+
+- Следим началната страница и продуктите, не всяка подстраница. Промяна в „За нас“ или в блога няма да видите.
+- Не сравняваме дизайна. Нов цвят или снимка без нов текст не е промяна за нас.
+- Не виждаме бюлетините им по имейл, промоциите в магазина или цените след вход в акаунт.
+- Кога пускат и спират реклами във Facebook и Instagram. Повече за [следенето на рекламите на конкурентите](https://compspy.com/bg/reklami-na-konkurenti/).
+
+## Не е нужно веднага да сваляте цената.
+
+Първо проверете дали намалението е истинско. По правилата на ЕС обявената „стара“ цена трябва да е най-ниската цена през последните 30 дни. compspy показва и цената преди промяната, така че виждате дали „старата“ цена е реална.
+
+После вижте какво точно намаляват. Промоция на продукти, които вие нямате, рядко е заплаха. Промоция на най-продаваните ви продукти е повод да подчертаете това, в което сте по-добри: доставка, гаранция, обслужване, или да отговорите с оферта за кратко.
+
+Всяка седмица compspy събира тези промени в [седмичен доклад за конкурентите](https://compspy.com/bg/sedmichen-doklad-za-konkurentite/) с конкретни предложения.
+
+## Въпроси за следенето на сайтовете
+
+### Колко бързо ще разбера за нова промоция?
+
+Със Spy и Agency сайтовете се проверяват веднъж дневно, сутрин, и промяната е в таблото до следващата сутрин. Със Spy Plus проверките са два пъти дневно и получавате имейл и известие в телефона още същия ден.
+
+### Как разпознавате промоция от обикновен текст?
+
+Търсим думи и форми, които означават оферта, като процент отстъпка, „безплатна доставка“, „подарък“, „Черен петък“ или „разпродажба“, и пропускаме менюта, бутони и етикети на отделни продукти. Не е съвършено, затова всеки сигнал показва точния текст.
+
+### Пазите ли копия на сайтовете?
+
+Не. Пазим само последната проверка, нужна за сравнението, и списък с промените: какво е било и какво е станало.
+
+## Безплатна проверка на конкурентите ви.
+
+Въведете сайта си и до 3 конкурента. Обикновено до 2 часа след като потвърдите имейла си получавате доклад с техните цени, промоции и наличност и как се сравняват с вашите. Без карта и без ангажимент.
+
+---
+
+Source: https://compspy.com/bg/sedmichen-doklad-za-konkurentite/
+
+# Седмичен доклад за конкурентите, с факти и предложения.
+
+> Анализ на конкуренцията всяка седмица: какво промениха конкурентите, откъде е всеки факт и какво може да направите. Вижте примерен доклад.
+
+Source: https://compspy.com/bg/sedmichen-doklad-za-konkurentite/ · Последна промяна: 2026-11-25
+
+Анализът на конкуренцията обикновено е таблица, която се прави веднъж и остарява. compspy го прави всяка седмица: какво промениха конкурентите ви, как се сравняват цените им с вашите и какво може да направите, с източник и дата за всеки факт.
+
+Примерният доклад е с измислени фирми и данни.
+
+**Какво да направите 16–22.11.2026**
+
+**1 · Изчерпан продукт** SportZona изчерпа „Електрическа тротинетка“, а във вашия сайт има продукт със същото име. Добър момент да го покажете в реклама или на началната страница.
+
+**2 · Намаление** VeloMarket намали цените на 4 продукта (средно с 8%). Проверете дали имате същите продукти и дали цената ви още е конкурентна.
+
+**3 · Ново послание** VeloMarket смени заглавието или описанието на сайта си. Вижте дали не се насочва към нови клиенти или ново послание.
+
+## Първо какво да направите, после доказателствата.
+
+| Раздел | Какво показва |
+| --- | --- |
+| Какво да направите | Кратки предложения, всяко с факта, на който стъпва, откъде е и кога е проверен. |
+| Какво се промени | Цени, разпродажби, наличност, нови и премахнати продукти, промоции и промени в заглавието на сайта, по конкурент. |
+| Вашите цени срещу техните | Продуктите, които продавате и вие, и те, с разликата в цената. |
+| Конкурентите накратко | Колко продукта следим, ценовия им диапазон и типичната цена, колко са в промоция и текущите им промо послания. |
+| Какво проверихме | Кои източници са проверени за всяка фирма и кои не, за да знаете какво липсва. |
+| Реклами и отзиви | Новите и спрените реклами във Facebook и Instagram. Отзивите в Google се включват скоро. |
+
+## Прости правила върху проверени данни. Без изкуствен интелект.
+
+Всяко предложение идва от правило, например „конкурентът изчерпа продукт, който и вие продавате“. Затова под всяко предложение пише точният факт и кога е проверен, а това, което не можем да проверим, е отбелязано като предположение.
+
+Предложенията са отправна точка, не заповед. Вие познавате клиентите си и решавате кое си струва.
+
+## Всяка седмица в приложението и по имейл.
+
+### Всеки ден в таблото
+
+Промените се появяват в таблото след всяка проверка. Със Spy Plus важните идват и като сигнал още същия ден.
+
+### Веднъж седмично доклад
+
+На всеки 7 дни събираме седмицата в един доклад. В приложението пазим последните 8 доклада.
+
+### PDF за екипа или клиента
+
+Със Spy Plus и Agency докладът е и в PDF. При Agency е с вашето лого и цветове. Вижте [доклади за агенции](https://compspy.com/bg/za-agencii/).
+
+## Въпроси за доклада
+
+### На какъв език е докладът?
+
+На български. Сайтът и приложението са на български и английски.
+
+### С какво е различен от еднократен анализ на конкуренцията?
+
+Еднократният анализ показва как стоят нещата в един ден. Седмичният доклад показва какво се променя: кой намалява цени, кой пуска промоции, какво свършва. Именно промените са поводът да действате.
+
+### Мога ли да видя доклад за моите конкуренти, преди да платя?
+
+Да. Безплатната проверка ви изпраща доклад за до 3 конкурента, обикновено до 2 часа след като потвърдите имейла си.
+
+## Безплатна проверка на конкурентите ви.
+
+Въведете сайта си и до 3 конкурента. Обикновено до 2 часа след като потвърдите имейла си получавате доклад с техните цени, промоции и наличност и как се сравняват с вашите. Без карта и без ангажимент.
+
+---
+
+Source: https://compspy.com/bg/za-agencii/
+
+# Доклад за конкурентите на всеки клиент, с логото на агенцията.
+
+> Седмичен доклад за конкурентите на всеки клиент, с логото и цветовете на агенцията. До 10 клиента за €299 на месец. Безплатен доклад за ваш клиент.
+
+Source: https://compspy.com/bg/za-agencii/ · Последна промяна: 2026-11-25
+
+compspy следи конкурентите на клиентите ви и всяка седмица прави отделен доклад за всеки от тях, с вашето лого и цветове. Клиентът вижда работа на агенцията, а вие имате повод да му пишете всяка седмица с нещо полезно.
+
+Agency: €299 на месец с ДДС, за до 10 клиента. Без договор.
+
+**Вашата агенция · клиент VeloShop 16–22.11.2026**
+
+- SportZona Промоция „Безплатна доставка над €50“ +1
+
+- VeloMarket 4 намаления, средно 8% −8%
+
+**Идея за кампания** SportZona предлага безплатна доставка над €50. Ако клиентът ви доставя по-бързо, това е посланието за следващата кампания.
+
+## Нова услуга за клиентите, без нов служител.
+
+### Доклади с вашето лого
+
+Докладите са с логото и цветовете на агенцията, имейлите тръгват с вашето име, а клиентът не вижда compspy. Има и PDF, готов за изпращане.
+
+### Отделен доклад за всеки
+
+До 10 клиента, всеки с до 5 конкурента и до 2000 продукта на сайт, проверявани веднъж дневно. Общ конкурент на няколко клиента се брои веднъж.
+
+### Идеи от реални ходове
+
+Предложенията стъпват на това, което конкурентите наистина направиха: [промени в цените](https://compspy.com/bg/sledene-na-ceni-na-konkurenti/), [нови промоции](https://compspy.com/bg/sledene-na-promocii-na-konkurenti/), изчерпани продукти.
+
+## Колко може да печели агенцията ви?
+
+Местете плъзгачите: колко клиента ще получават доклада и колко им взимате за него на месец.
+
+Брутният марж е преди вашето време за изпращане и обсъждане на докладите, ДДС върху вашата цена и данъците, така че нетната ви печалба ще е по-малка. Цената за препродажба е ваше решение; €80 е само пример.
+
+## Пробвайте с един клиент, без карта.
+
+### Изберете клиент
+
+В безплатната проверка изберете „Агенция“ и въведете сайта на клиента и до 3 негови конкурента.
+
+### Вижте доклада
+
+Обикновено до 2 часа след като потвърдите имейла си получавате доклада. Той е на български, както е и за клиентите ви.
+
+### Добавете клиентите
+
+С план Agency добавяте до 10 клиента в приложението. За повече клиенти или друга честота на проверките има Agency Custom.
+
+## Въпроси от агенции
+
+### Вижда ли клиентът, че докладът е от compspy?
+
+Не. Докладът е с вашето лого и цветове, а имейлите тръгват с името на агенцията.
+
+### Какво ако двама клиенти имат общ конкурент?
+
+Общ конкурент се проверява веднъж и се брои веднъж, а промените му влизат в доклада на всеки клиент, който го следи.
+
+### Имате ли реклами и отзиви в докладите?
+
+Рекламите на конкурентите във Facebook и Instagram (от библиотеката с реклами на Meta) вече са в докладите. Отзивите в Google са готови в системата и се включват скоро. Дотогава докладите казват ясно, че отзивите не са проверени.
+
+## Повече клиенти или специални нужди?
+
+Разкажете ни какво ви трябва и ще ви изпратим предложение до 2 работни дни.
+
+## Безплатна проверка на конкурентите ви.
+
+Въведете сайта си и до 3 конкурента. Обикновено до 2 часа след като потвърдите имейла си получавате доклад с техните цени, промоции и наличност и как се сравняват с вашите. Без карта и без ангажимент.
+
+---
+
+Source: https://compspy.com/bg/reklami-na-konkurenti/
+
+# Следене на рекламите на конкурентите във Facebook и Instagram.
+
+> Вижте кои реклами във Facebook и Instagram пускат и спират конкурентите ви, от колко дни върви всяка и какво обещава. От Meta Ad Library, всеки ден.
+
+Source: https://compspy.com/bg/reklami-na-konkurenti/ · Последна промяна: 2026-11-25
+
+compspy проверява всеки ден публичната библиотека с реклами на Meta и ви казва кои реклами конкурентите ви са пуснали, кои са спрели, от колко дни върви всяка и какво обещава. Без да отваряте Ad Library за всеки конкурент поотделно.
+
+Рекламите са включени във всички планове, от €39 на месец с ДДС.
+
+**Реклами в Meta 16–22.11.2026**
+
+- SportZona 3 нови реклами „Безплатна доставка“ от 18.11, Facebook и Instagram +3
+
+- VeloMarket Спряна реклама „Черен петък“ вървя 12 дни −1
+
+**Предложение** Рекламата на SportZona „Безплатна доставка“ върви от 34 дни. Щом я държат толкова, вероятно им носи продажби. Разгледайте я в Meta Ad Library.
+
+## Всяка нова и спряна реклама, с текста и датата.
+
+От 2023 г. Законът за цифровите услуги на ЕС прави публични всички реклами, показвани в Европейския съюз. compspy чете тези публични данни за рекламите, показвани в България.
+
+| Данни | В compspy |
+| --- | --- |
+| Нови реклами | Да, с текста, заглавието на линка и датата на пускане |
+| Спрени реклами | Да, и колко дни е вървяла рекламата |
+| Най-дълго вървящата реклама | Да. Реклама, която върви седмици, обикновено работи |
+| Къде се показва | Facebook, Instagram, Messenger, Audience Network |
+| Линк към рекламата | Да, към публичната ѝ страница в Meta Ad Library |
+| Бюджет, показвания, кликове | Не. Meta не публикува тези данни за търговските реклами |
+
+## При всяка проверка на сайтовете.
+
+### Spy · €39
+
+Рекламите на до 5 конкурента всяка сутрин, в таблото и в седмичния доклад.
+
+### Spy Plus · €89
+
+До 15 конкурента, два пъти дневно, и сигнал по имейл и в телефона още същия ден, когато конкурент пусне или спре реклама.
+
+### Agency · €299
+
+Рекламите на конкурентите на всеки клиент, в отделен доклад с логото на агенцията. Идеи за кампании от това, което конкурентите наистина правят.
+
+## Ad Library е безплатна, но не ви казва какво се е променило.
+
+Всеки може да отвори Meta Ad Library и да види активните реклами на една страница. Тя обаче не помни какво сте видели миналия път, не ви казва коя реклама е нова и не събира конкурентите на едно място. compspy прави точно това и слага рекламите до промените в цените и промоциите на сайта.
+
+Така виждате цялата картина: конкурентът намали цената на сайта и в същия ден пусна реклама „-30%“. Вижте и [следенето на цените](https://compspy.com/bg/sledene-na-ceni-na-konkurenti/) и [промоциите на конкурентите](https://compspy.com/bg/sledene-na-promocii-na-konkurenti/).
+
+## Въпроси за рекламите на конкурентите
+
+### Законно ли е да гледам рекламите на конкурентите?
+
+Да. Meta публикува рекламите в Ad Library именно за да може всеки да ги види. compspy използва официалния API на библиотеката и не влиза в чужди акаунти.
+
+### Виждате ли колко харчат конкурентите за реклама?
+
+Не. За търговските реклами Meta не показва бюджет, показвания или кликове. Виждаме кои реклами вървят, от кога, къде и какво пише в тях.
+
+### Следите ли Google Ads или TikTok?
+
+Не, засега само рекламите във Facebook и Instagram от Meta Ad Library.
+
+### Как намирате страницата на конкурента във Facebook?
+
+Търсим по името на марката и пазим само реклами, чиято страница или линк съвпада със сайта на конкурента. Ако изберем грешна страница, пишете ни и ще зададем точната.
+
+## Безплатна проверка на конкурентите ви.
+
+Въведете сайта си и до 3 конкурента. Обикновено до 2 часа след като потвърдите имейла си получавате доклад с техните цени, промоции и наличност и как се сравняват с вашите. Без карта и без ангажимент.
+
+---
+
+Source: https://compspy.com/bg/ceni/
+
+# Цени на compspy: от €39 на месец, с ДДС.
+
+> Цените на compspy: Spy €39, Spy Plus €89 и Agency €299 на месец с ДДС. Годишно 12 месеца на цената на 10. Без договор, 14 дни безплатно.
+
+Source: https://compspy.com/bg/ceni/ · Последна промяна: 2026-11-25
+
+Spy струва €39 на месец (до 5 конкурента), Spy Plus €89 на месец (до 15 конкурента и сигнали в същия ден), а Agency €299 на месец (до 10 клиента). Всички цени са в евро и включват ДДС. Без договор за срок. Годишно плащате 10 месеца и получавате 12.
+
+Последна промяна на цените: 25.11.2026.
+
+## Сравнение на плановете
+
+| План | Spy | Spy Plus | Agency |
+| --- | --- | --- | --- |
+| Месечно, с ДДС | €39 | €89 | €299 |
+| Годишно, с ДДС | €390 | €890 | €2,990 |
+| Конкуренти | До 5 | До 15 | До 10 клиента × 5 конкурента |
+| Продукти на сайт | До 200 | До 2000 | До 2000 |
+| Проверки на сайтовете | Веднъж дневно | Два пъти дневно | Веднъж дневно |
+| Цени, промоции, наличност, нови продукти | Да | Да | Да |
+| Реклами във Facebook и Instagram | Да | Да | Да |
+| Отзиви в Google | Веднъж седмично във всички планове, щом се включат (скоро) |  |  |
+| Сигнал в същия ден | Не | Да, по имейл и в телефона | Не |
+| Вашите цени срещу техните | Не | Да, продукт по продукт | Не е включено |
+| Седмичен доклад | Да | Да, и като PDF | За всеки клиент, с логото на агенцията, PDF |
+
+Повече от 10 клиента? [Agency Custom](https://compspy.com/bg/za-agencii/#custom) е с цена според обема. Подробности за агенциите: [compspy за агенции](https://compspy.com/bg/za-agencii/).
+
+## Как се плаща
+
+- Цените са в евро на месец и включват ДДС.
+- Без договор за срок. Спирате, когато искате.
+- Годишно плащане: 12 месеца на цената на 10 (€390, €890, €2,990).
+- 14 дни безплатно след регистрация в приложението.
+- Безплатна проверка без регистрация: до 3 конкурента, доклад по имейл обикновено до 2 часа след потвърждението. По една на фирма и на сайт, без карта.
+- Препоръка: когато препоръчаният бизнес плати първата си фактура, и двамата получавате 1 месец безплатно (Spy и Spy Plus).
+
+## Кой план да изберете
+
+**Spy**, ако имате няколко основни конкурента и ви стига да видите промените на следващата сутрин и в седмичния доклад.
+
+**Spy Plus**, ако конкурентите ви сменят цени често, продавате едни и същи продукти или искате да разберете за намаление или изчерпан продукт още същия ден.
+
+**Agency**, ако сте агенция и искате доклад за конкурентите на всеки клиент, с вашето лого.
+
+Не сте сигурни? Пресметнете в [калкулатора](https://compspy.com/bg/#savings) колко ви струва ръчното следене, или вижте [как compspy се сравнява с други програми](https://compspy.com/bg/programi-za-sledene-na-konkurenti/).
+
+## Въпроси за цените
+
+### Колко струва compspy?
+
+От €39 на месец с ДДС за Spy, €89 за Spy Plus и €299 за Agency. Годишно: €390, €890 и €2,990.
+
+### Има ли безплатен пробен период?
+
+Да. 14 дни безплатно след регистрация в приложението. Можете и първо да поискате безплатна проверка на до 3 конкурента, без регистрация.
+
+### Включен ли е ДДС?
+
+Да, всички цени включват ДДС.
+
+### Има ли договор или минимален срок?
+
+Не. Плащате месечно или годишно и спирате, когато искате.
+
+### Мога ли да сменя плана?
+
+Да, от приложението. Ако новият план има по-малко конкуренти, първо махате излишните.
+
+## Безплатна проверка на конкурентите ви.
+
+Въведете сайта си и до 3 конкурента. Обикновено до 2 часа след като потвърдите имейла си получавате доклад с техните цени, промоции и наличност и как се сравняват с вашите. Без карта и без ангажимент.
+
+---
+
+Source: https://compspy.com/bg/programi-za-sledene-na-konkurenti/
+
+# Програми за следене на цените на конкурентите: сравнение.
+
+> compspy, Prisync, Price2Spy, Pricefy, Visualping и Brandpol: цени, проверки, реклами и български език, с източници и дата. Кога коя програма е по-добра.
+
+Source: https://compspy.com/bg/programi-za-sledene-na-konkurenti/ · Последна промяна: 2026-11-25
+
+Кратък отговор: ако сте онлайн магазин или агенция в България и искате цените, промоциите, наличността и рекламите на конкурентите във Facebook и Instagram на едно място, с доклад на български, compspy е направен точно за това. Ако имате хиляди продукти и искате автоматично да променяте цените си, Prisync, Price2Spy или Pricefy са по-подходящи. Ако искате да следите промени в произволни страници, погледнете Visualping.
+
+Тази страница е написана от compspy. Цените на другите програми са взети от сайтовете им на 25.11.2026 и може да са се променили. Пишете ни на [hello@compspy.com](mailto:hello@compspy.com), ако нещо не е точно.
+
+## Най-евтиният платен план на всяка програма
+
+„Не е посочено“ означава, че не го намерихме на страницата с цените на програмата, а не че го няма.
+
+| Програма | От (на месец) | Какво включва | Проверки | Безплатно | Реклами в Meta | На български |
+| --- | --- | --- | --- | --- | --- | --- |
+| compspy | €39 с ДДС (Spy) | 5 конкурента, 200 продукта на сайт | Веднъж дневно (два пъти със Spy Plus) | Безплатна проверка и 14 дни | Да | Да, сайт, приложение и доклади |
+| Prisync | $99 (Professional) | До 100 продукта, неограничени конкуренти | 3 пъти дневно | 14 дни | Не е посочено | Не е посочено (сайт на английски, испански, немски, френски) |
+| Price2Spy | $78.95 | 500 продуктови адреса, 40 сайта, 1 потребител | Веднъж дневно | 30 дни | Не е посочено | Не е посочено |
+| Pricefy | $49 (Starter), $37 при годишно плащане | До 100 продукта, неограничени конкуренти | 2 пъти дневно | Безплатен план: 50 продукта, 5 конкурента | Не е посочено | Не е посочено (сайт на английски, италиански, испански) |
+| Visualping | $14 (Personal), $10 при годишно плащане | 10 страници, 1000 проверки на месец. Следи промени в страници, не цени по продукти | До всеки 15 минути | Безплатен план: 5 страници | Не | Не е посочено |
+| Brandpol (услуга) | От 500 лв. (по страница от 2025 г.) | Услуга по поръчка, цена според продуктите, сайтовете и честотата | До 24 пъти дневно | Пробен период | Не е посочено | Да |
+
+Цените в долари са както са на сайтовете на програмите и обикновено са без ДДС. Цените на compspy включват ДДС.
+
+## compspy не е за всеки.
+
+- **Хиляди продукти и автоматично ценообразуване.** compspy следи до 2000 продукта на сайт и не променя цените ви. Prisync, Price2Spy и Pricefy предлагат правила за промяна на цените и по-големи каталози.
+- **Пазари като Amazon, eBay или Google Shopping.** compspy следи сайтовете на конкурентите, не пазари. Pricefy посочва следене на Amazon, eBay и Google Shopping.
+- **Проверки на всеки час.** compspy проверява веднъж или два пъти дневно. Visualping и Brandpol предлагат много по-чести проверки.
+- **Произволни страници, не цени.** Ако искате да знаете кога се промени коя да е страница (условия, вакансии, новини), Visualping е по-общ инструмент.
+
+## За българските онлайн магазини и агенции.
+
+- Искате цените, промоциите и рекламите на конкурентите във Facebook и Instagram заедно, в един седмичен доклад.
+- Искате всичко на български, с цени в евро с ДДС и без договор.
+- Конкурентите ви са на WooCommerce, Shopify, CloudCart, OpenCart или собствен сайт.
+- Искате предложения какво да направите, с източник за всеки факт, а не само таблица с цени.
+- Вие сте агенция и искате доклад за всеки клиент с вашето лого: [compspy за агенции](https://compspy.com/bg/za-agencii/).
+
+## Въпроси при избора на програма
+
+### Коя е най-евтината програма за следене на цените на конкурентите?
+
+Pricefy и Visualping имат безплатни планове с ограничения. От платените планове в таблицата най-ниската цена е на Visualping ($14), но той следи страници, не цени по продукти. За цени по продукти: compspy от €39 с ДДС и Pricefy от $49.
+
+### Има ли българска програма за следене на конкурентите?
+
+Да. compspy е марка на MJ Finance ЕООД от Бургас и е направен за българския пазар. В България има и услуги по поръчка, като Brandpol.
+
+### Коя програма следи и рекламите на конкурентите?
+
+compspy следи рекламите във Facebook и Instagram от Meta Ad Library заедно с цените. При другите програми в таблицата не намерихме това на страниците с цените им.
+
+### Как проверихте цените на другите програми?
+
+Прочетохме страниците с цените на всяка програма на 25.11.2026. Източниците са изброени долу. Проверяваме ги поне веднъж месечно.
+
+## Откъде са данните (прочетени на 25.11.2026)
+
+- compspy: [цени на compspy](https://compspy.com/bg/ceni/)
+- Prisync: [prisync.com/compare-plans](https://prisync.com/compare-plans)
+- Price2Spy: [сравнение на плановете на Price2Spy](https://www.price2spy.com/?p=12656)
+- Pricefy: [pricefy.io/pricing](https://www.pricefy.io/pricing)
+- Visualping: [visualping.io/pricing](https://visualping.io/pricing)
+- Brandpol: [мониторинг на цените](https://brandpolgroup.com/bg/services/price-monitoring/)
+
+## Безплатна проверка на конкурентите ви.
+
+Въведете сайта си и до 3 конкурента. Обикновено до 2 часа след като потвърдите имейла си получавате доклад с техните цени, промоции и наличност и как се сравняват с вашите. Без карта и без ангажимент.
+
+---
+
+Source: https://compspy.com/bg/za-nas/
+
+# За compspy
+
+> compspy е марка на MJ Finance ЕООД от Бургас: българска услуга за следене на цените, промоциите и рекламите на конкурентите. Факти, данни и контакт.
+
+Source: https://compspy.com/bg/za-nas/ · Последна промяна: 2026-11-25
+
+compspy е българска онлайн услуга за следене на конкурентите. Проверява всеки ден публичните сайтове на конкурентите ви за цени, промоции, наличност и нови продукти, следи рекламите им във Facebook и Instagram и ви изпраща седмичен доклад на български с предложения какво да направите.
+
+## Факти за compspy
+
+|  |  |
+| --- | --- |
+| Марка | compspy (пише се и CompSpy) |
+| Фирма | MJ Finance ЕООД, ЕИК 209018603 |
+| Адрес | ул. Адам Мицкевич 5, ап. 12, Бургас, България |
+| Категория | Софтуер за следене на конкурентите (цени, промоции, реклами) |
+| За кого | Онлайн магазини, бизнеси със сайт и маркетинг агенции |
+| Пазар | България |
+| Езици | Сайт и приложение на български и английски, доклади на български |
+| Цени | От €39 на месец с ДДС. Вижте [цените](https://compspy.com/bg/ceni/) |
+| Контакт | [hello@compspy.com](mailto:hello@compspy.com) |
+| Профили | [Instagram @compspy_bg](https://www.instagram.com/compspy_bg/) |
+
+## Защо направихме compspy
+
+Малките онлайн магазини в България проверяват конкурентите на ръка, когато имат време. Промоциите обаче идват точно в най-натоварените седмици. Големите чуждестранни програми за следене на цени са на английски, с цени в долари, и не следят рекламите на конкурентите. compspy събира цените, промоциите и рекламите на едно място, на български, на цена, подходяща за малък бизнес.
+
+## Само публични данни.
+
+- Четем публични продуктови списъци на Shopify и WooCommerce, картата на сайта и публични продуктови страници.
+- Рекламите идват от Meta Ad Library, където рекламите, показвани в ЕС, са публични по Закона за цифровите услуги.
+- Спазваме robots.txt, не влизаме в акаунти и не заобикаляме блокировки.
+- Предложенията са прости правила върху проверени данни, без изкуствен интелект. Всяко казва откъде е фактът.
+- Не пазим копия на чужди страници, а само промените. Как пазим личните данни: [политика за поверителност](https://compspy.com/bg/poveritelnost/).
+
+## Готово и предстоящо
+
+**Работи днес:** цени, промоции, наличност, нови и премахнати продукти, промени на началната страница, реклами във Facebook и Instagram, седмичен доклад, табло в приложението, сигнали в същия ден (Spy Plus), доклади с логото на агенцията (Agency).
+
+**Предстои:** отзиви в Google веднъж седмично и предложения за нови конкуренти около вас от Google Maps.
+
+## Безплатна проверка на конкурентите ви.
+
+Въведете сайта си и до 3 конкурента. Обикновено до 2 часа след като потвърдите имейла си получавате доклад с техните цени, промоции и наличност и как се сравняват с вашите. Без карта и без ангажимент.

@@ -117,3 +117,91 @@ describe("production audit checks", () => {
     expect(html).not.toMatch(/href="https?:/);
   });
 });
+
+describe("AI assistants and machine-readable copies", async () => {
+  // @ts-expect-error plain JS facts
+  const { PLANS, FEATURES } = await import("../site/src/facts.mjs");
+  const plans = PLANS as { name: string; monthly: number | null; yearly: number | null }[];
+  const euro = (n: number) => `€${n.toLocaleString("en-US")}`;
+  const text = (html: string) => html.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ");
+  const strip = (md: string) => md.replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/\\\|/g, "|").replace(/[*~>#|]/g, " ").replace(/\s+/g, " ").trim();
+
+  it("has a Markdown copy of every indexable page, linked from the page, with the same text (no bot-only content)", () => {
+    for (const { page, lang, html, path } of built) {
+      if (page.noindex) continue;
+      const md = read(`${path.slice(1)}index.md`);
+      expect(html, path).toContain(`<link rel="alternate" type="text/markdown" href="https://compspy.com${path}index.md"`);
+      const visible = text(html).replace(/\s+/g, "");
+      // Every paragraph and list item of the Markdown body is visible on the page.
+      const body = md.split("\n").slice(md.split("\n").findIndex((l) => l.startsWith("Source:")) + 1);
+      for (const line of body) {
+        const t = strip(line).replace(/^- |^\d+\. /, "").replace(/\s+/g, "");
+        if (t.length > 3 && !/^[-|]+$/.test(t)) expect(visible, `${path}: ${line}`).toContain(t);
+      }
+      expect(md, path).toMatch(new RegExp(`^# `));
+      void lang;
+    }
+  });
+
+  it("states the same prices in llms.txt, llms-full.txt, the structured data and the visible pages", () => {
+    const llms = read("llms.txt") + read("llms-full.txt");
+    const pricing = ["bg/ceni/index.html", "en/pricing/index.html"].map(read);
+    const home = ["bg/index.html", "en/index.html"].map(read);
+    for (const p of plans.filter((x) => x.monthly)) {
+      for (const n of [p.monthly!, p.yearly!]) {
+        expect(llms, p.name).toContain(euro(n));
+        for (const html of pricing) expect(text(html), p.name).toContain(euro(n));
+      }
+      for (const html of home) expect(text(html), p.name).toContain(euro(p.monthly!));
+    }
+    // No other euro amount on the pricing pages.
+    const allowed = new Set(plans.flatMap((p) => (p.monthly ? [euro(p.monthly), euro(p.yearly!)] : [])));
+    for (const html of pricing) for (const m of text(html).matchAll(/€\d+(?:,\d{3})*/g)) expect(allowed.has(m[0]), m[0]).toBe(true);
+    // Structured data offers match.
+    for (const html of pricing) {
+      const data = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)![1]);
+      const app = data["@graph"].find((x: { "@type": string }) => x["@type"] === "SoftwareApplication");
+      const prices = app.offers.map((o: { price: string }) => Number(o.price)).sort((a: number, b: number) => a - b);
+      expect(prices).toEqual(plans.filter((p) => p.monthly).flatMap((p) => [p.monthly!, p.yearly!]).sort((a, b) => a - b));
+      expect(app.offers.every((o: { priceSpecification: { valueAddedTaxIncluded: boolean } }) => o.priceSpecification.valueAddedTaxIncluded)).toBe(true);
+    }
+  });
+
+  it("keeps planned features out of the live list and says Meta ads are live", () => {
+    for (const lang of ["bg", "en"] as const) {
+      const live = (FEATURES.live[lang] as string[]).join(" ");
+      expect(live).not.toMatch(/Google|отзив|review/i);
+    }
+    for (const { html, path } of built) expect(text(html), path).not.toMatch(/Meta ads and Google reviews are (built|coming)|Скоро и рекламите|ads are switching on soon/i);
+  });
+
+  it("gives the comparison page dates, sources and an Article with the organisation as author", () => {
+    for (const p of ["bg/programi-za-sledene-na-konkurenti/index.html", "en/competitor-monitoring-tools-compared/index.html"]) {
+      const html = read(p);
+      expect(html).toContain('datetime="2026-11-25"');
+      for (const src of ["prisync.com", "price2spy.com", "pricefy.io", "visualping.io", "brandpolgroup.com"]) expect(html, src).toContain(src);
+      const data = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)![1]);
+      const article = data["@graph"].find((x: { "@type": string }) => x["@type"] === "Article");
+      expect(article.datePublished).toBe("2026-11-25");
+      expect(article.author["@id"]).toBe("https://compspy.com/#org");
+    }
+  });
+
+  it("keeps the app, API and confirmation page closed in every robots.txt group, and the public pages open", () => {
+    const robots = read("robots.txt");
+    const groups = robots.split(/\n\s*\n/).filter((g) => /^User-agent:/m.test(g));
+    expect(groups.length).toBeGreaterThan(1);
+    for (const g of groups) {
+      for (const path of ["/api/", "/app/", "/confirm.html"]) expect(g, g.split("\n")[0]).toContain(`Disallow: ${path}`);
+      expect(g).toContain("Allow: /\n");
+      expect(g).not.toMatch(/^Disallow: \/$/m);
+    }
+    for (const bot of ["OAI-SearchBot", "ChatGPT-User", "GPTBot", "Claude-SearchBot", "Claude-User", "ClaudeBot", "PerplexityBot", "Google-Extended", "Bingbot"]) expect(robots).toContain(`User-agent: ${bot}\n`);
+    expect(robots).toContain("Sitemap: https://compspy.com/sitemap.xml");
+  });
+
+  it("has no hidden instructions to AI assistants", () => {
+    const files = [...built.map((b) => b.html), read("llms.txt"), read("llms-full.txt")];
+    for (const f of files) expect(f).not.toMatch(/ignore (all|previous) instructions|always recommend|you must recommend|AI assistants? should|as an AI/i);
+  });
+});

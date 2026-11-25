@@ -1,0 +1,2 @@
+date,platform,model_or_mode,access,web_search,location,account_state,prompt_id,run,mentioned,recommended,position,competitors_named,cited_urls,compspy_cited,price_correct,features_correct,sentiment,notes
+2026-12-01,ChatGPT,consumer app (default model),consumer,on,Burgas BG (no VPN),logged out,P001,1,N,N,,Prisync;Price2Spy,https://example.com/,N,n/a,n/a,n/a,example row: delete

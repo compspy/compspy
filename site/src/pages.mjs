@@ -2,6 +2,8 @@
 // by scripts/site-build.mjs. Titles stay under ~60 characters and descriptions under ~160, so search results
 // show them whole. Every claim here must match what compspy really does today.
 
+import { BRAND, DEFINITION, FEATURES, PLANS } from './facts.mjs';
+
 export const ORIGIN = 'https://compspy.com';
 export const LANGS = ['bg', 'en'];
 
@@ -12,24 +14,14 @@ export const LANGS = ['bg', 'en'];
  */
 export const CLOUDFLARE_ANALYTICS_TOKEN = '57c1261aa36847fab52993a1c38c60ca';
 
-/** Public business identity. No legal form, EIK or street address until Ross confirms them. */
+/** Public business identity, for the structured data. The facts themselves live in site/src/facts.mjs. */
 export const ORG = {
-  name: 'compspy',
-  email: 'hello@compspy.com',
-  locality: { bg: 'Бургас', en: 'Burgas' },
-  appDescription: {
-    bg: 'Следи всеки ден сайтовете на конкурентите: цени, промоции, наличност, нови и изчерпани продукти. Сигнализира при промяна и дава предложения по прости правила.',
-    en: 'Checks competitors’ websites every day for prices, promotions, stock, new and sold-out products, alerts you to changes and gives rule-based suggestions.',
-  },
-  features: {
-    bg: ['Следене на цените на конкурентите', 'Промоции и промени на началната страница', 'Нови и изчерпани продукти', 'Седмичен доклад с предложения', 'Сигнали в същия ден (Spy Plus)', 'Доклади с логото на агенцията (Agency)'],
-    en: ['Competitor price tracking', 'Promotions and homepage changes', 'New and sold-out products', 'Weekly report with suggestions', 'Same-day alerts (Spy Plus)', 'Reports in the agency’s branding (Agency)'],
-  },
-  offers: [
-    { name: 'Spy', price: '39' },
-    { name: 'Spy Plus', price: '89' },
-    { name: 'Agency', price: '299' },
-  ],
+  name: BRAND.name,
+  email: BRAND.email,
+  locality: BRAND.address.locality,
+  appDescription: DEFINITION,
+  features: FEATURES.live,
+  offers: PLANS.filter((p) => p.monthly).map((p) => ({ name: p.name, price: String(p.monthly), yearly: String(p.yearly) })),
 };
 
 export const PAGES = [
@@ -118,6 +110,72 @@ export const PAGES = [
       crumb: 'For agencies',
       title: 'White-label competitor reports for agencies | compspy',
       description: 'A weekly competitor report for every client, in your agency’s logo and colours. Up to 10 clients for €299 a month. Try a free report for one client.',
+    },
+  },
+  {
+    id: 'ads',
+    src: 'ad-monitoring.html',
+    bg: {
+      path: '/bg/reklami-na-konkurenti/',
+      crumb: 'Реклами на конкурентите',
+      title: 'Следене на рекламите на конкурентите във Facebook | compspy',
+      description: 'Вижте кои реклами във Facebook и Instagram пускат и спират конкурентите ви, от колко дни върви всяка и какво обещава. От Meta Ad Library, всеки ден.',
+    },
+    en: {
+      path: '/en/competitor-ad-monitoring/',
+      crumb: 'Competitor ad monitoring',
+      title: 'Competitor Facebook and Instagram ad monitoring | compspy',
+      description: 'See which Facebook and Instagram ads your competitors start and stop, how long each has run and what it promises. From the Meta Ad Library, every day.',
+    },
+  },
+  {
+    id: 'pricing',
+    src: 'pricing.html',
+    software: true,
+    bg: {
+      path: '/bg/ceni/',
+      crumb: 'Цени',
+      title: 'Цени: от €39 на месец с ДДС | compspy',
+      description: 'Цените на compspy: Spy €39, Spy Plus €89 и Agency €299 на месец с ДДС. Годишно 12 месеца на цената на 10. Без договор, 14 дни безплатно.',
+    },
+    en: {
+      path: '/en/pricing/',
+      crumb: 'Pricing',
+      title: 'Pricing: from €39 a month, VAT included | compspy',
+      description: 'compspy pricing: Spy €39, Spy Plus €89 and Agency €299 a month including VAT. Yearly, 12 months for the price of 10. No contract, 14 days free.',
+    },
+  },
+  {
+    id: 'compare',
+    src: 'compare.html',
+    article: { published: '2026-11-25', modified: '2026-11-25' },
+    bg: {
+      path: '/bg/programi-za-sledene-na-konkurenti/',
+      crumb: 'Сравнение на програми',
+      title: 'Програми за следене на цените на конкурентите: сравнение',
+      description: 'compspy, Prisync, Price2Spy, Pricefy, Visualping и Brandpol: цени, проверки, реклами и български език, с източници и дата. Кога коя програма е по-добра.',
+    },
+    en: {
+      path: '/en/competitor-monitoring-tools-compared/',
+      crumb: 'Tools compared',
+      title: 'Competitor price monitoring tools compared (2026)',
+      description: 'compspy, Prisync, Price2Spy, Pricefy, Visualping and Brandpol: prices, check frequency, ads and language, with sources and dates. Which tool fits whom.',
+    },
+  },
+  {
+    id: 'about',
+    src: 'about.html',
+    bg: {
+      path: '/bg/za-nas/',
+      crumb: 'За нас',
+      title: 'За compspy: следене на конкурентите от Бургас | compspy',
+      description: 'compspy е марка на MJ Finance ЕООД от Бургас: българска услуга за следене на цените, промоциите и рекламите на конкурентите. Факти, данни и контакт.',
+    },
+    en: {
+      path: '/en/about/',
+      crumb: 'About',
+      title: 'About compspy: competitor monitoring from Bulgaria',
+      description: 'compspy is a brand of MJ Finance EOOD in Burgas, Bulgaria: a service that tracks competitors’ prices, promotions and ads. Company facts, data sources, contact.',
     },
   },
   {

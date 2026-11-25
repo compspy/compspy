@@ -178,6 +178,45 @@
           "value": "public, max-age=86400"
         }
       ]
+    },
+    {
+      "source": "/:lang(bg|en)/index.md",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/markdown; charset=utf-8"
+        },
+        {
+          "key": "Link",
+          "value": "<https://compspy.com/:lang/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/:lang(bg|en)/:slug/index.md",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/markdown; charset=utf-8"
+        },
+        {
+          "key": "Link",
+          "value": "<https://compspy.com/:lang/:slug/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/(llms.txt|llms-full.txt|robots.txt)",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
     }
   ]
 }

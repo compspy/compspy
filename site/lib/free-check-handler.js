@@ -11,6 +11,7 @@
 import { validateLead } from '../public/shared/free-check.js';
 import { sendEmail, confirmationEmail } from './mail.js';
 import { hashToken } from './store.js';
+import { aiHost, AI_HOSTS, logRow } from './ai-traffic.js';
 
 export const PENDING_TTL = 48 * 3600;
 
@@ -88,6 +89,10 @@ export async function handleFreeCheck(request, env, fetchImpl = fetch) {
     await env.LEADS.remove(made.id);
     return json(502, { error: 'email' });
   }
+
+  // Visitors who came from an AI assistant: count the request, with only the assistant's host (no lead link).
+  const ai = aiHost(body.ai_source);
+  if (ai) await logRow(env, { kind: 'conversion', agent: AI_HOSTS[ai], ref_host: ai, path: '/api/free-check' }, fetchImpl);
 
   return json(200, { status: 'received', emailConfirmation: true });
 }
