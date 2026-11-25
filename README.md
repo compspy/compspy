@@ -51,10 +51,14 @@ In `watch.json`, give a job an `"email"` and the daily run sends it its report. 
 
 Optional, free. Without it the report simply leaves ads out.
 
-1. Confirm your identity at https://www.facebook.com/ID (the Ad Library API requires it; it can take a few days).
-2. Copy `.env.example` to `.env`. Fill in `META_APP_ID` and `META_APP_SECRET` from developers.facebook.com, your app, App settings, Basic. `.env` stays on your computer and is ignored by git.
-3. Open the Graph API Explorer (https://developers.facebook.com/tools/explorer), choose your app, and press "Generate Access Token". No extra permissions are needed.
-4. Turn that short-lived token into a 60-day one: `npm run meta-token -- <token>`. It is saved to `.env`. The snapshot warns a week before it expires.
+1. Confirm your identity at https://www.facebook.com/ID (the Ad Library API requires it; it can take a few days). Pick "Running ads about social issues, elections or politics": it is the only confirmation the API accepts, even though we only read commercial ads.
+2. Open https://www.facebook.com/ads/library/api and finish any step still shown there.
+3. Copy `.env.example` to `.env`. Fill in `META_APP_ID` and `META_APP_SECRET` from developers.facebook.com, your app, App settings, Basic. `.env` stays on your computer and is ignored by git.
+4. Open the Graph API Explorer (https://developers.facebook.com/tools/explorer), choose your app, and press "Generate Access Token". No extra permissions are needed. Copy it; don't paste it anywhere else.
+5. Run `npm run meta-token -- --github` and paste the token when asked (it stays hidden). It is swapped for a 60-day token, saved to `.env`, and, with `--github` and the `gh` tool signed in, saved as the repo secret `META_ACCESS_TOKEN` for the daily runs. Without `gh`, paste `META_ACCESS_TOKEN` from `.env` into the repo's Settings, Secrets and variables, Actions.
+6. Check it: `npm run meta-check` prints the expiry date.
+
+Renewal: Meta tokens can't renew themselves without a person signing in, so `.github/workflows/meta-token-check.yml` asks Meta every Monday when the token expires. From 10 days before, it emails a reminder through Resend (to the `META_ALERT_EMAIL` variable, or `MAIL_REPLY_TO`) and the run fails, which GitHub also emails about. Renew with steps 4 and 5.
 
 The engine searches the Ad Library by each shop's brand name and keeps only ads whose page name or link matches the shop. If it picks the wrong page, give the page ID (from the page's Ad Library link, `view_all_page_id=...`): `--fb rival.bg=1234567890`.
 
