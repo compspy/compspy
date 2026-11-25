@@ -13,6 +13,7 @@ import { reportsView } from './views/reports.js';
 import { plansView } from './views/plans.js';
 import { settingsView } from './views/settings.js';
 import { clientsView } from './views/clients.js';
+import { aiView } from './views/ai.js';
 
 const root = document.getElementById('app');
 
@@ -21,6 +22,7 @@ const SCREENS = {
   changes: changesView,
   rivals: rivalsView,
   reports: reportsView,
+  ai: aiView,
   clients: clientsView,
   plans: plansView,
   settings: settingsView,
@@ -39,6 +41,7 @@ function nav() {
     ['changes', t('nav.changes')],
     ['rivals', t('nav.rivals')],
     ['reports', t('nav.reports')],
+    ['ai', t('nav.ai')],
     ...(isAgency() ? [['clients', t('nav.clients')]] : []),
     ['plans', t('nav.plans')],
     ['settings', t('nav.settings')],

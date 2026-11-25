@@ -224,3 +224,25 @@ table.grid{border-collapse:collapse;width:100%;font-size:.92rem;min-width:520px}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .toast.bad{background:var(--down);color:#fff}
 @media (prefers-reduced-motion: reduce){.toast{transition:none}}
+
+/* CompSpy AI screen */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:560px){.grid-2{grid-template-columns:1fr}}
+.ai-bars{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ai-bars li{display:grid;grid-template-columns:minmax(0,10rem) 1fr auto;gap:12px;align-items:center;font-size:.92rem}
+.ai-bars li > span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ai-bars li.me{font-weight:700}
+.ai-bar{height:10px;background:var(--chip);border-radius:5px;overflow:hidden}
+.ai-bar i{display:block;height:100%;background:var(--ink-2)}
+.ai-bars li.me .ai-bar i{background:var(--accent)}
+.ai-fixes{margin:0;padding-left:20px;display:grid;gap:8px}
+.ai-checks{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px;font-size:.9rem}
+.ai-checks li{display:grid;grid-template-columns:14px 1fr auto;gap:10px;align-items:center}
+.ai-dot{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.ai-checks li.ok .ai-dot{background:var(--up)}
+.ai-checks li.bad .ai-dot{background:var(--down)}
+details > summary{cursor:pointer;font-weight:600}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:14px;margin:0}
+legend{font-weight:600;padding:0 6px}
+.ai-step{border-top:1px solid var(--line);padding-top:14px}
+.ai-code{margin:0;max-height:220px;overflow:auto;background:var(--chip);border-radius:10px;padding:12px;font:400 .78rem/1.5 var(--f-mono);white-space:pre-wrap;word-break:break-word}
