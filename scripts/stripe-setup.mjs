@@ -18,8 +18,8 @@ const site = process.env.SITE_URL || 'https://compspy.com';
 const stripe = stripeClient(key);
 
 const PLANS = [
-  { id: 'spy', name: 'compspy Spy', month: 4900, year: 49000 },
-  { id: 'spy_plus', name: 'compspy Spy Plus', month: 9900, year: 99000 },
+  { id: 'spy', name: 'compspy Spy', month: 3900, year: 39000 },
+  { id: 'spy_plus', name: 'compspy Spy Plus', month: 8900, year: 89000 },
   { id: 'agency', name: 'compspy Agency', month: 29900, year: 299000 },
 ];
 

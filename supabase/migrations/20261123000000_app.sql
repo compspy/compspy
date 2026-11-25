@@ -30,8 +30,8 @@ create table if not exists public.plans (
 );
 
 insert into public.plans (id, name, sort, max_projects, max_rivals, max_products, crawls_per_day, same_day_alerts, rival_suggestions, white_label, price_month_eur, price_year_eur) values
-  ('spy',      'Spy',      1, 1,  5,  200,  1, false, false, false, 49,  490),
-  ('spy_plus', 'Spy Plus', 2, 1,  15, 2000, 2, true,  true,  false, 99,  990),
+  ('spy',      'Spy',      1, 1,  5,  200,  1, false, false, false, 39,  390),
+  ('spy_plus', 'Spy Plus', 2, 1,  15, 2000, 2, true,  true,  false, 89,  890),
   ('agency',   'Agency',   3, 10, 5,  2000, 1, false, false, true,  299, 2990)
 on conflict (id) do nothing;
 

@@ -26,8 +26,8 @@ export const ORG = {
     en: ['Competitor price tracking', 'Promotions and homepage changes', 'New and sold-out products', 'Weekly report with suggestions', 'Same-day alerts (Spy Plus)', 'Reports in the agency’s branding (Agency)'],
   },
   offers: [
-    { name: 'Spy', price: '49' },
-    { name: 'Spy Plus', price: '99' },
+    { name: 'Spy', price: '39' },
+    { name: 'Spy Plus', price: '89' },
     { name: 'Agency', price: '299' },
   ],
 };
