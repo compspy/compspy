@@ -14,7 +14,9 @@
     "app": "tsx src/cli.ts app",
     "vapid": "tsx src/cli.ts vapid",
     "stripe:setup": "node scripts/stripe-setup.mjs",
-    "sample:report": "tsx scripts/sample-report.ts --pdf"
+    "sample:report": "tsx scripts/sample-report.ts --pdf",
+    "ai:score": "node scripts/ai-visibility-score.mjs",
+    "ai:traffic": "node scripts/ai-traffic-report.mjs"
   },
   "repository": {
     "type": "git",

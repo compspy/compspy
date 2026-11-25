@@ -66,3 +66,14 @@ the site already has SUPABASE_URL and SUPABASE_SECRET_KEY on Vercel, and GitHub 
 Limits: a user agent can be faked (hence the IP check). Some assistants send no Referer, so AI referrals
 are a floor, not a total. A crawler visit is not a recommendation and a visit is not a customer.
 Cloudflare Web Analytics keeps counting human visits as before; it can't see crawlers, which run no JavaScript.
+
+## Weekly AI visibility check
+
+Prompts: `docs/ai-visibility-prompts.csv` (100 buyer questions, classified by language, market, intent,
+category, competitor, segment, problem, feature, branded or not, and purchase readiness).
+Results: copy `docs/ai-visibility-results-template.csv`, one row per prompt, platform and run.
+Score: `npm run ai:score -- results.csv`.
+
+Same conditions every week: logged out or a clean profile, no custom instructions or memory, web search on,
+the same location (Burgas, no VPN), each prompt in a new chat, record the model or mode shown. Keep
+consumer apps (access=consumer) and API answers (access=api) apart. API runs on paid keys need Ross's OK.

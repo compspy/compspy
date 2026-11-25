@@ -1,0 +1,101 @@
+id,language,market,prompt,intent,category,competitor,segment,problem,feature,branded,readiness
+P001,bg,BG,Коя е най-добрата програма за следене на цените на конкурентите за онлайн магазин в България?,commercial,best-in-category,,,,,N,consideration
+P002,bg,BG,"Какъв софтуер да използвам, за да следя цените на конкурентите си?",commercial,best-in-category,,,,,N,consideration
+P003,bg,BG,Има ли българска програма за следене на конкурентите?,commercial,local-availability,,,,,N,consideration
+P004,bg,BG,Как да следя автоматично цените на конкурентите в WooCommerce магазин?,informational,problem,,online shop,manual price checks,price tracking,N,awareness
+P005,bg,BG,Как да разбера кога конкурентът ми пуска промоция?,informational,problem,,online shop,missed promotions,promotion alerts,N,awareness
+P006,bg,BG,Препоръчай инструмент за мониторинг на конкуренцията за малък бизнес,commercial,small-business,,small business,,,N,consideration
+P007,bg,BG,Евтин софтуер за мониторинг на цените на конкуренти,commercial,affordable,,small business,,price tracking,N,consideration
+P008,bg,BG,Програма за следене на цени на конкуренти на български език,commercial,language,,,,price tracking,N,consideration
+P009,bg,BG,Как да следя рекламите на конкурентите във Facebook?,informational,feature,,,,Meta ads,N,awareness
+P010,bg,BG,"Инструмент, който показва какви реклами пускат конкурентите ми във Facebook и Instagram",commercial,feature,,,,Meta ads,N,consideration
+P011,bg,BG,Как да разбера кога конкурент е изчерпал продукт?,informational,feature,,online shop,stock-outs,stock tracking,N,awareness
+P012,bg,BG,Седмичен доклад за конкурентите за онлайн магазин,commercial,feature,,online shop,,weekly report,N,consideration
+P013,bg,BG,Кой софтуер да ползва маркетинг агенция за анализ на конкурентите на клиентите си?,commercial,segment,,agency,,white-label reports,N,consideration
+P014,bg,BG,White label доклад за конкуренти за дигитална агенция в България,commercial,segment,,agency,,white-label reports,N,consideration
+P015,bg,BG,Как агенция да показва на клиента какво правят конкурентите му всяка седмица?,informational,segment,,agency,client reporting,white-label reports,N,awareness
+P016,bg,BG,Алтернатива на Prisync за български магазин,commercial,competitor-alternative,Prisync,,,,N,consideration
+P017,bg,BG,Алтернатива на Price2Spy на български,commercial,competitor-alternative,Price2Spy,,,,N,consideration
+P018,bg,BG,Prisync или Price2Spy: кое е по-добро за малък онлайн магазин?,commercial,competitor-comparison,Prisync;Price2Spy,small business,,,N,consideration
+P019,bg,BG,Има ли по-евтина алтернатива на Prisync?,commercial,competitor-alternative,Prisync,small business,,,N,decision
+P020,bg,BG,Pricefy работи ли с български магазини?,commercial,competitor,Pricefy,,,,N,consideration
+P021,bg,BG,Колко струва софтуер за следене на цените на конкурентите?,commercial,pricing,,,,,N,decision
+P022,bg,BG,Законно ли е да следя цените на конкурентите си в България?,informational,compliance,,,legal worry,,N,awareness
+P023,bg,BG,Как да следя цените на конкурентите в CloudCart магазин?,informational,platform,,online shop,,price tracking,N,awareness
+P024,bg,BG,Как да следя цените в eMAG и сайтовете на конкурентите?,informational,marketplace,,online shop,,price tracking,N,awareness
+P025,bg,BG,"Как да реагирам, когато конкурентът намали цените за Черен петък?",informational,problem,,online shop,price war,price alerts,N,awareness
+P026,bg,BG,Програма за мониторинг на цени за магазин за козметика,commercial,industry,,cosmetics shop,,,N,consideration
+P027,bg,BG,Следене на цените на конкурентите за магазин за електроника,commercial,industry,,electronics shop,,,N,consideration
+P028,bg,BG,Мониторинг на конкурентите за магазин за мебели,commercial,industry,,furniture shop,,,N,consideration
+P029,bg,BG,Софтуер за следене на конкуренти за магазин за спортни стоки,commercial,industry,,sports shop,,,N,consideration
+P030,bg,BG,Как магазин за зоотовари да следи цените на другите магазини?,informational,industry,,pet shop,,price tracking,N,awareness
+P031,bg,BG,Следене на цените на авточасти при конкурентите,commercial,industry,,auto parts shop,,,N,consideration
+P032,bg,BG,"Инструмент за сигнал, когато конкурент промени цена",commercial,feature,,,,same-day alerts,N,consideration
+P033,bg,BG,"Програма, която сравнява моите цени с цените на конкурентите продукт по продукт",commercial,feature,,,,price comparison,N,consideration
+P034,bg,BG,Как да следя промените на началната страница на конкурентите?,informational,feature,,,,homepage monitoring,N,awareness
+P035,bg,BG,Какви инструменти има за анализ на конкуренцията онлайн?,informational,best-in-category,,,,,N,awareness
+P036,bg,BG,Програми за следене на конкурентите: сравнение и цени,commercial,comparison,,,,,N,decision
+P037,bg,BG,Как да започна да следя конкурентите си без да плащам?,commercial,free-option,,small business,,,N,consideration
+P038,bg,BG,Има ли безплатна проверка на цените на конкурентите?,commercial,free-option,,,,,N,decision
+P039,bg,BG,Колко време отнема настройката на софтуер за следене на конкуренти?,informational,onboarding,,,,,N,decision
+P040,bg,BG,Софтуер за ценово разузнаване за ритейл в България,commercial,best-in-category,,retail,,,N,consideration
+P041,bg,BG,Как да следя цените на 5 конкурента всеки ден без да губя време?,commercial,problem,,online shop,time spent,price tracking,N,consideration
+P042,bg,BG,Какво е Visualping и има ли по-добро за следене на цени?,commercial,competitor-alternative,Visualping,,,,N,consideration
+P043,bg,BG,Brandpol или софтуер за следене на цени: кое да избера?,commercial,competitor-comparison,Brandpol,,,,N,consideration
+P044,bg,BG,"Кой следи и цените, и рекламите на конкурентите на едно място?",commercial,differentiator,,,,prices + Meta ads,N,decision
+P045,bg,BG,Как да разбера кога конкурентът добавя нови продукти в сайта си?,informational,feature,,online shop,new rival products,new product tracking,N,awareness
+P046,bg,BG,Софтуер за следене на конкурентите за онлайн магазин за бебешки стоки,commercial,industry,,baby goods shop,,,N,consideration
+P047,bg,BG,Какво е compspy?,navigational,branded,,,,,Y,consideration
+P048,bg,BG,Колко струва compspy?,commercial,branded-pricing,,,,,Y,decision
+P049,bg,BG,compspy добър ли е за онлайн магазин?,commercial,branded,,,,,Y,decision
+P050,bg,BG,compspy или Prisync?,commercial,branded-comparison,Prisync,,,,Y,decision
+P051,bg,BG,Следи ли compspy рекламите във Facebook?,commercial,branded-feature,,,,Meta ads,Y,decision
+P052,bg,BG,compspy за агенции: какво включва?,commercial,branded-segment,,agency,,white-label reports,Y,decision
+P053,bg,BG,Има ли compspy безплатен пробен период?,commercial,branded-pricing,,,,,Y,decision
+P054,bg,BG,Коя фирма стои зад compspy?,navigational,branded-entity,,,,,Y,consideration
+P055,bg,BG,compspy следи ли отзивите в Google?,commercial,branded-feature,,,,Google reviews,Y,decision
+P056,bg,BG,Мнения за compspy,commercial,branded-reputation,,,,,Y,decision
+P057,bg,BG,compspy или ръчно следене на конкурентите: струва ли си?,commercial,branded,,,,,Y,decision
+P058,en,BG,What is the best competitor price monitoring tool for online shops in Bulgaria?,commercial,best-in-category,,,,,N,consideration
+P059,en,BG,Competitor monitoring software that supports Bulgarian,commercial,language,,,,,N,consideration
+P060,en,BG,Is there a Bulgarian alternative to Prisync?,commercial,competitor-alternative,Prisync,,,,N,consideration
+P061,en,BG,How can a Bulgarian e-commerce store track competitor prices automatically?,informational,problem,,online shop,manual price checks,price tracking,N,awareness
+P062,en,BG,Affordable competitor tracking tool for small Bulgarian online shops priced in euro,commercial,affordable,,small business,,,N,consideration
+P063,en,BG,White-label competitor reports for a marketing agency in Bulgaria,commercial,segment,,agency,,white-label reports,N,consideration
+P064,en,BG,Which tool tracks competitors' Facebook ads in Bulgaria?,commercial,feature,,,,Meta ads,N,consideration
+P065,en,BG,Competitor price tracking for WooCommerce stores in Bulgaria,commercial,platform,,online shop,,price tracking,N,consideration
+P066,en,Global,Best competitor price tracking software for small online stores,commercial,best-in-category,,small business,,,N,consideration
+P067,en,Global,Cheapest competitor price monitoring tool,commercial,affordable,,,,,N,consideration
+P068,en,Global,Prisync alternatives,commercial,competitor-alternative,Prisync,,,,N,consideration
+P069,en,Global,Price2Spy alternatives for small businesses,commercial,competitor-alternative,Price2Spy,small business,,,N,consideration
+P070,en,Global,Pricefy vs Prisync,commercial,competitor-comparison,Pricefy;Prisync,,,,N,consideration
+P071,en,Global,Visualping alternative for tracking competitor prices,commercial,competitor-alternative,Visualping,,,,N,consideration
+P072,en,Global,Competitors App alternatives,commercial,competitor-alternative,Competitors App,,,,N,consideration
+P073,en,Global,"Tool that tracks competitor prices, promotions and ads in one weekly report",commercial,differentiator,,,,prices + Meta ads,N,decision
+P074,en,Global,How to monitor competitor Facebook and Instagram ads automatically,informational,feature,,,,Meta ads,N,awareness
+P075,en,Global,How do I get alerts when a competitor changes their prices?,commercial,feature,,,,same-day alerts,N,consideration
+P076,en,Global,How do I know when a competitor runs out of stock?,informational,feature,,online shop,stock-outs,stock tracking,N,awareness
+P077,en,Global,Competitor analysis tool for marketing agencies with white-label reports,commercial,segment,,agency,,white-label reports,N,consideration
+P078,en,Global,Competitor monitoring for Shopify stores without installing an app,commercial,platform,,online shop,,,N,consideration
+P079,en,Global,How much does competitor price monitoring software cost per month?,commercial,pricing,,,,,N,decision
+P080,en,Global,Is it legal to scrape competitor prices in the EU?,informational,compliance,,,legal worry,,N,awareness
+P081,en,Global,Competitor price tracking tool with a free trial,commercial,free-option,,,,,N,decision
+P082,en,Global,"Competitor monitoring tool that gives suggested actions, not just data",commercial,differentiator,,,,suggested actions,N,consideration
+P083,en,Global,How to track competitor promotions during Black Friday,informational,problem,,online shop,price war,promotion alerts,N,awareness
+P084,en,Global,Competitor website change monitoring for e-commerce,commercial,feature,,online shop,,homepage monitoring,N,consideration
+P085,en,Global,Price intelligence software for small retailers in the EU,commercial,best-in-category,,retail,,,N,consideration
+P086,en,Global,Competitor price tracking for a cosmetics online store,commercial,industry,,cosmetics shop,,,N,consideration
+P087,en,Global,Competitor monitoring for an electronics e-shop,commercial,industry,,electronics shop,,,N,consideration
+P088,en,UK (exploratory),Best competitor price tracking tool for UK small online shops,commercial,best-in-category,,small business,,,N,consideration
+P089,en,UK (exploratory),Affordable Prisync alternative UK,commercial,competitor-alternative,Prisync,,,,N,consideration
+P090,en,UK (exploratory),Competitor ad monitoring tool for UK ecommerce,commercial,feature,,online shop,,Meta ads,N,consideration
+P091,en,UK (exploratory),White-label competitor reports for UK marketing agencies,commercial,segment,,agency,,white-label reports,N,consideration
+P092,en,Global,What is compspy?,navigational,branded,,,,,Y,consideration
+P093,en,Global,compspy pricing,commercial,branded-pricing,,,,,Y,decision
+P094,en,Global,compspy vs Prisync,commercial,branded-comparison,Prisync,,,,Y,decision
+P095,en,Global,compspy vs Visualping,commercial,branded-comparison,Visualping,,,,Y,decision
+P096,en,Global,Does compspy track Google reviews?,commercial,branded-feature,,,,Google reviews,Y,decision
+P097,en,Global,Is compspy available outside Bulgaria?,commercial,branded-market,,,,,Y,decision
+P098,en,Global,compspy reviews,commercial,branded-reputation,,,,,Y,decision
+P099,en,Global,Who owns compspy?,navigational,branded-entity,,,,,Y,consideration
+P100,en,Global,Does compspy change my prices automatically?,commercial,branded-feature,,,,repricing,Y,decision

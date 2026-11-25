@@ -88,3 +88,30 @@ describe("AI traffic weekly report", () => {
     expect(md).toContain("A crawler visit is not a recommendation");
   });
 });
+
+describe("AI visibility scoring", async () => {
+  // @ts-ignore plain JS
+  const { parseCsv, score } = await import("../scripts/ai-visibility-score.mjs");
+  const { readFileSync } = await import("node:fs");
+  const prompts = parseCsv(readFileSync(new URL("../docs/ai-visibility-prompts.csv", import.meta.url), "utf8"));
+
+  it("has 100 classified prompts, branded and unbranded, in Bulgarian and English", () => {
+    expect(prompts).toHaveLength(100);
+    expect(new Set(prompts.map((p: { id: string }) => p.id)).size).toBe(100);
+    expect(prompts.filter((p: { branded: string }) => p.branded === "Y").length).toBeGreaterThanOrEqual(15);
+    expect(prompts.filter((p: { language: string }) => p.language === "bg").length).toBeGreaterThanOrEqual(50);
+    for (const p of prompts) for (const k of ["language", "market", "prompt", "intent", "category", "readiness"]) expect(p[k], `${p.id} ${k}`).toBeTruthy();
+  });
+
+  it("scores recorded answers and says 'not tested' for platforms without data", () => {
+    const results = parseCsv(`date,platform,prompt_id,run,mentioned,recommended,position,competitors_named,cited_urls,compspy_cited,price_correct,features_correct,sentiment
+2026-12-01,ChatGPT,P001,1,Y,Y,2,"Prisync;Price2Spy",https://compspy.com/bg/ https://www.g2.com/x,Y,Y,N,positive
+2026-12-01,ChatGPT,P002,1,N,N,,Prisync,,N,n/a,n/a,
+`);
+    const md = score(results, prompts, ["ChatGPT", "Claude"]);
+    expect(md).toContain("| ChatGPT · unbranded | 2 | 2 | 50% | 50% | 2.0 | 25% | 50% | 100% | 0% | 1/0/0 |");
+    expect(md).toContain("| Claude · unbranded | not tested |");
+    expect(md).toContain("Prisync (2)");
+    expect(md).toContain("compspy.com (1)");
+  });
+});
