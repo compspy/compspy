@@ -5,7 +5,7 @@ if (box) {
   const MINUTES_WITH_COMPSPY = 5;
   const WORK_DAYS = 22;
   // Spy covers up to 5 competitors, Spy Plus up to 15 (see the pricing section).
-  const planFor = (rivals) => (rivals <= 5 ? { name: 'Spy', price: 49 } : { name: 'Spy Plus', price: 99 });
+  const planFor = (rivals) => (rivals <= 5 ? { name: 'Spy', price: 39 } : { name: 'Spy Plus', price: 89 });
 
   const root = document.documentElement;
   const ins = Object.fromEntries([...box.querySelectorAll('[data-in]')].map((el) => [el.dataset.in, el]));

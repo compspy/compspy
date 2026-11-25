@@ -349,7 +349,7 @@ export const STR = {
     'guide.branding': 'Добавете логото и цветовете си',
     'guide.branding.hint': 'Клиентите виждат само вашата марка.',
     'guide.plan': 'Разгледайте плановете',
-    'guide.plan.hint': '14 дни безплатно, после от €49 на месец.',
+    'guide.plan.hint': '14 дни безплатно, после от €39 на месец.',
 
     'tip.dashboard.title': 'Как работи',
     'tip.dashboard.text': 'Всяка сутрин анализираме сайтовете на конкурентите (на Spy Plus и следобед). Тук виждате какво се е променило, как стоите с цените и какво да направите. Веднъж седмично докладът идва и по имейл.',
@@ -714,7 +714,7 @@ export const STR = {
     'guide.branding': 'Add your logo and colours',
     'guide.branding.hint': 'Clients see only your brand.',
     'guide.plan': 'Look at the plans',
-    'guide.plan.hint': '14 days free, then from €49 a month.',
+    'guide.plan.hint': '14 days free, then from €39 a month.',
 
     'tip.dashboard.title': 'How it works',
     'tip.dashboard.text': 'Every morning we analyse your rivals’ sites (on Spy Plus, in the afternoon too). Here you see what changed, how your prices compare and what to do. Once a week the report also comes by email.',

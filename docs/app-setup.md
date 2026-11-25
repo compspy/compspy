@@ -95,7 +95,7 @@ Stripe charges per payment only (no monthly fee). Do it first in **test mode**, 
 6. Try it: in the app go to **План**, choose a plan, and pay with card `4242 4242 4242 4242`, any future date, any CVC. Back in the app the plan shows as active within seconds.
 7. When it works: switch Stripe to **live**, and repeat steps 2 to 5 with the live secret key (`sk_live_...`) and the new `whsec_...` it prints. Replace the two Vercel values.
 
-Not switched on, to stay free: Stripe Tax (it charges per transaction). Ask your accountant how VAT should show on invoices; prices are entered as €49, €99 and €299.
+Not switched on, to stay free: Stripe Tax (it charges per transaction). Ask your accountant how VAT should show on invoices; prices are entered as €39, €89 and €299.
 
 ## 6. Phone and computer notifications (optional)
 
