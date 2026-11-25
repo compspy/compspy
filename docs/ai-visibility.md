@@ -29,7 +29,7 @@ feature is listed as live, or if a Markdown copy says anything the page doesn't.
 |---|---|---|---|
 | Search and AI search | Googlebot, Bingbot, Applebot, DuckDuckBot, YandexBot, OAI-SearchBot, Claude-SearchBot, PerplexityBot, DuckAssistBot | Allowed | They show and link our pages in answers. |
 | User-initiated fetches | ChatGPT-User, Claude-User, Perplexity-User, MistralAI-User | Allowed | A person asked about us. Some don't read robots.txt at all. |
-| Model training | GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot, meta-externalagent | Allowed (Ross to confirm) | Public marketing pages only. Lets models learn what compspy is and costs. Opting out does not affect search or answers. |
+| Model training | GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot, meta-externalagent | Allowed (Ross decided 2026-11-25) | Public marketing pages only. Lets models learn what compspy is and costs. Opting out does not affect search or answers. |
 | Everyone | `*` | Allowed | |
 
 `/app/`, `/api/` and `/confirm.html` are closed to every group and also send `X-Robots-Tag: noindex`.

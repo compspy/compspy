@@ -32,7 +32,7 @@ Disallow: /api/
 Disallow: /app/
 Disallow: /confirm.html
 
-# Model training. Allowed for the public marketing pages, so models learn what compspy is and costs.
+# Model training. Allowed for the public marketing pages (Ross decided 2026-11-25), so models learn what compspy is and costs.
 # To opt out of training, change "Allow: /" to "Disallow: /" in this group only; search and answers keep working.
 User-agent: GPTBot
 User-agent: ClaudeBot
