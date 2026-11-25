@@ -1,5 +1,5 @@
 /**
- * AI readiness: how easy it is for ChatGPT, Gemini, Perplexity and Claude to read a shop, trust its facts
+ * AI readiness: how easy it is for ChatGPT, Gemini, Perplexity and Claude to read a business, trust its facts
  * and recommend it. Free to run: a handful of plain page fetches, no AI calls.
  *
  * The checks are the ones that took compspy.com from 56 to 77 (docs/ai-visibility.md). Most AI crawlers read
@@ -29,7 +29,7 @@ export const AI_WEIGHTS: Record<AiCheckId, number> = {
   delivery_returns: 5,
 };
 
-/** What to do when a check fails, in plain words for a shop owner. Ordered by points when picking the top fixes. */
+/** What to do when a check fails, in plain words for a business owner. Ordered by points when picking the top fixes. */
 export const AI_FIXES: Record<AiCheckId, { bg: string; en: string }> = {
   crawlers: {
     bg: "Пуснете AI роботите в сайта: robots.txt или защитната стена спира ботовете на ChatGPT, Perplexity или Claude, затова те не могат да ви препоръчат.",
@@ -48,12 +48,12 @@ export const AI_FIXES: Record<AiCheckId, { bg: string; en: string }> = {
     en: "Add company structured data (Organization schema): name, logo, phone, address and social profiles, so AI knows who you are.",
   },
   llms_txt: {
-    bg: "Сложете файл llms.txt: кратко описание на магазина, какво продавате, доставка и връщане, с връзки към главните страници. AI асистентите го четат първо.",
-    en: "Publish an llms.txt file: a short summary of the shop, what you sell, delivery and returns, with links to key pages.",
+    bg: "Сложете файл llms.txt: кратко описание на бизнеса ви, какво предлагате, доставка и връщане, с връзки към главните страници. AI асистентите го четат първо.",
+    en: "Publish an llms.txt file: a short summary of your business, what you offer, delivery and returns, with links to key pages.",
   },
   ratings_schema: {
-    bg: "Покажете оценките на продуктите в структурираните данни (AggregateRating). AI асистентите предпочитат магазини с видими отзиви.",
-    en: "Show product ratings in structured data (AggregateRating). AI assistants favour shops with visible reviews.",
+    bg: "Покажете оценките на продуктите в структурираните данни (AggregateRating). AI асистентите предпочитат бизнеси с видими отзиви.",
+    en: "Show product ratings in structured data (AggregateRating). AI assistants favour businesses with visible reviews.",
   },
   google_profile: {
     bg: "Създайте или довършете профила си в Google Business Profile и събирайте отзиви. Gemini и Google AI Overviews го ползват като източник.",
@@ -68,8 +68,8 @@ export const AI_FIXES: Record<AiCheckId, { bg: string; en: string }> = {
     en: "Write a clear homepage title and description: who you are, what you sell and where you deliver.",
   },
   contacts: {
-    bg: "Покажете телефон и имейл в HTML на сайта (не само в картинка). AI проверява дали магазинът е истински.",
-    en: "Show a phone number and email in the page text (not only in an image). AI checks that the shop is real.",
+    bg: "Покажете телефон и имейл в HTML на сайта (не само в картинка). AI проверява дали бизнесът е истински.",
+    en: "Show a phone number and email in the page text (not only in an image). AI checks that the business is real.",
   },
   delivery_returns: {
     bg: "Направете ясни страници за доставка и връщане и ги свържете от началната страница. Купувачите питат AI точно за това.",
@@ -115,7 +115,7 @@ export function scoreAiReadiness(input: AiReadinessInput, checkedAt = new Date()
   const checks: AiCheck[] = [
     ok("crawlers", blocked.length === 0, blocked.length ? `blocked: ${blocked.join(", ")}` : undefined),
     ok("no_js", visible.length >= 400, `${visible.length} characters without JavaScript`),
-    // A product page we couldn't fetch is not the shop's fault: left out of the score.
+    // A product page we couldn't fetch is not the business's fault: left out of the score.
     productChecked ? ok("product_schema", hasOffer) : ok("product_schema", undefined),
     ok("org_schema", homeNodes.some((n) => ORG_TYPES.some((t) => hasType(n, t)))),
     ok("llms_txt", !!input.llmsTxt && input.llmsTxt.trim().length > 50),
@@ -165,7 +165,7 @@ export async function collectAiReadiness(opts: {
   return scoreAiReadiness({ homepageHtml: home.body, robotsTxt, llmsTxt, productHtml: product?.body, sitemapFound, productSource: opts.productSource, reviews: opts.reviews });
 }
 
-/** Which shop platform the site runs on, so the app can offer the right one-click install. */
+/** Which platform the site runs on, so the app can offer the right one-click install. */
 export function detectPlatform(html: string, productSource: ProductSource): ShopPlatform {
   if (productSource === "shopify" || /cdn\.shopify\.com|Shopify\.shop\s*=/.test(html)) return "shopify";
   if (productSource === "woocommerce" || /woocommerce|wc-block|wp-content\/plugins\/woo/i.test(html)) return "woocommerce";

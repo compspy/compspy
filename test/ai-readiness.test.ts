@@ -41,7 +41,7 @@ describe("robotsAllows", () => {
 });
 
 describe("scoreAiReadiness", () => {
-  it("gives a well prepared shop a full score", () => {
+  it("gives a well prepared business a full score", () => {
     const ai = scoreAiReadiness({
       homepageHtml: readyHome,
       robotsTxt: "User-agent: *\nDisallow: /cart\nSitemap: https://x.bg/sitemap.xml",
@@ -85,7 +85,7 @@ describe("scoreAiReadiness", () => {
 });
 
 describe("detectPlatform", () => {
-  it("recognises the common Bulgarian shop platforms", () => {
+  it("recognises the common Bulgarian site platforms", () => {
     expect(detectPlatform("", "shopify")).toBe("shopify");
     expect(detectPlatform('<link href="/wp-content/plugins/woocommerce/x.css">', "none")).toBe("woocommerce");
     expect(detectPlatform('<script src="https://cdncloudcart.com/x.js">', "none")).toBe("cloudcart");
@@ -112,7 +112,7 @@ describe("aiSection", () => {
     expect(html).toContain(AI_FIXES.no_js.bg.slice(0, 30));
   });
 
-  it("is left out when the shop's own site was not checked", () => {
+  it("is left out when the business's own site was not checked", () => {
     const me = co("me.bg", spa, "self");
     delete me.ai;
     expect(aiSection(input(me, []))).toBe("");

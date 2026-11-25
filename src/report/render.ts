@@ -287,7 +287,7 @@ function reviewsSection(r: ReportInput): string {
   }<p class="muted">Отзиви и рейтинги от Google.</p>`;
 }
 
-/** How ready each site is for ChatGPT, Gemini, Perplexity and Claude, and the shop's own top 3 fixes. */
+/** How ready each site is for ChatGPT, Gemini, Perplexity and Claude, and the business's own top 3 fixes. */
 export function aiSection(r: ReportInput): string {
   const all = [r.self, ...r.rivals].filter((f) => f.ai);
   if (!r.self.ai || all.length === 0) return "";
@@ -306,7 +306,7 @@ export function aiSection(r: ReportInput): string {
       ? `Вашият сайт е най-добре подготвен за AI асистентите от проверените: <b>${r.self.ai.score}/100</b>.`
       : `Вашият сайт: <b>${r.self.ai.score}/100</b>. ${ahead === 1 ? "Един конкурент е" : `${ahead} конкурента са`} по-добре подготвени, най-добрият е с ${best}/100.`;
   return `<h2>Колко ви виждат AI асистентите</h2>
-<p>${lead} Резултатът показва колко лесно ChatGPT, Gemini, Perplexity и Claude могат да прочетат магазина, да проверят фактите и да го препоръчат.</p>
+<p>${lead} Резултатът показва колко лесно ChatGPT, Gemini, Perplexity и Claude могат да прочетат сайта ви, да проверят фактите и да го препоръчат.</p>
 <div class="table-wrap"><table class="ai"><thead><tr><th>Фирма</th><th class="num">AI готовност</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
 ${fixes.length ? `<h3 style="margin-top:14px">Поправете първо това</h3><ol class="actions">${fixes.map((c) => `<li>${esc(AI_FIXES[c.id].bg)}</li>`).join("")}</ol>` : `<p>Не открихме нищо важно за поправяне.</p>`}
 <p class="muted" style="font-size:13px">Проверка на публичния сайт, без изкуствен интелект: достъп за AI роботите, текст без JavaScript, структурирани данни, llms.txt, sitemap, контакти, доставка и връщане, профил в Google. Повечето AI роботи не изпълняват JavaScript, затова гледаме страницата така, както я изпраща сървърът. Проверката не показва дали AI асистентите вече ви препоръчват.</p>`;
