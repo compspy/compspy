@@ -162,7 +162,8 @@ th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid #e1e7e5; 
 th { font-weight: 600; background: var(--ink); color: #fff; }
 .num { text-align: right; white-space: nowrap; }
 .bar { display: inline-block; width: 100%; min-width: 80px; height: 10px; background: #E3E9E8; border-radius: 5px; overflow: hidden; vertical-align: middle; }
-.bar span { display: block; height: 100%; background: var(--accent, #F2BF3A); }
+.bar span { display: block; height: 100%; background: #8A9BA1; }
+.bar.me span { background: var(--accent); }
 .good { color: var(--good); } .bad { color: var(--bad); }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
 .card { background: #fff; padding: 14px; border-radius: 6px; }
@@ -295,7 +296,7 @@ export function aiSection(r: ReportInput): string {
     .sort((a, b) => b.ai!.score - a.ai!.score)
     .map((f) => {
       const s = f.ai!.score;
-      return `<tr><td>${esc(f.name)}${f === r.self ? " (вие)" : ""}</td><td class="num"><b>${s}</b>/100</td><td><span class="bar"><span style="width:${s}%"></span></span></td></tr>`;
+      return `<tr><td>${esc(f.name)}${f === r.self ? " (вие)" : ""}</td><td class="num"><b>${s}</b>/100</td><td><span class="bar${f === r.self ? " me" : ""}"><span style="width:${s}%"></span></span></td></tr>`;
     })
     .join("");
   const fixes = topFixes(r.self.ai);
