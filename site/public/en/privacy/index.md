@@ -59,6 +59,8 @@ You have the right to access your data, correct it, delete it, restrict its proc
 
 ## Cookies and browser storage
 
+When you arrive from an AI assistant (such as ChatGPT or Perplexity), we record only the assistant’s name, the page, the country and the date, with no IP address and no browser data, and for a free-check request only that it came from such an assistant, with no link to the request. For search engine and AI crawlers we also record their IP address, to check they are genuine. We keep these records for up to 400 days.
+
 The site uses no advertising or tracking cookies. To know how many people visit the public pages and where they come from, we use Cloudflare Web Analytics: no cookies, no cross-site tracking and no visitor profile. The app is not measured. Your browser only remembers your chosen language, and the app also keeps you signed in so you don’t have to log in each time. Cloudflare Turnstile may use technically necessary data to check you are not a bot.
 
 ## Changes

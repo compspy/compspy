@@ -42,3 +42,27 @@ would remove pages from Copilot answers, so we don't use it.
 
 - Vercel > Firewall: Bot protection and the "AI bots" managed rule must not block or challenge verified AI crawlers on the public pages.
 - Search Console and Bing Webmaster Tools: sitemap submitted, new pages indexed, Bing "AI Performance" report.
+
+## Measuring AI crawlers and AI visitors
+
+Free, using what we already pay for (Vercel Pro, Supabase free plan, GitHub Actions):
+
+1. `site/middleware.js` runs on page requests only (not fonts, images or the app). When the user agent names a
+   known crawler, or the visitor came from an AI assistant (Referer or `utm_source`), it writes one row to
+   `public.ai_traffic` after the response is sent. Ordinary visitors are not logged. If Supabase is down or
+   the table is missing, pages are served as normal.
+2. `site/public/ai-ref.js` keeps the assistant's name on internal links (`?src=chatgpt.com`) and in a hidden
+   field of the free-check form, with nothing stored on the device. `/api/free-check` then writes a
+   `conversion` row with only the assistant's host, no link to the lead.
+3. `.github/workflows/ai-traffic.yml` (Mondays 08:30 Sofia) runs `scripts/ai-traffic-report.mjs`: crawler visits
+   by agent, verified against the operators' published IP lists (OpenAI, Anthropic, Perplexity, Google,
+   Microsoft), most crawled pages with their current status, Markdown and llms.txt requests, pages that don't
+   answer 200, AI referrals by assistant and landing page, and free-check requests from AI. Emailed to
+   NOTIFY_EMAIL and shown on the run page. Deletes rows older than 400 days.
+
+Setup once: run `supabase/migrations/20261125000000_ai_traffic.sql` in the Supabase SQL editor. No new keys:
+the site already has SUPABASE_URL and SUPABASE_SECRET_KEY on Vercel, and GitHub already has them for the free checks.
+
+Limits: a user agent can be faked (hence the IP check). Some assistants send no Referer, so AI referrals
+are a floor, not a total. A crawler visit is not a recommendation and a visit is not a customer.
+Cloudflare Web Analytics keeps counting human visits as before; it can't see crawlers, which run no JavaScript.

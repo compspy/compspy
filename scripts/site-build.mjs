@@ -216,6 +216,8 @@ export function buildPage(page, lang, read = (p) => readFileSync(join(SRC, p), '
   // Cookieless visit counts (Cloudflare Web Analytics), when a token is set in site/src/pages.mjs.
   if (CLOUDFLARE_ANALYTICS_TOKEN && !page.noindex)
     html = html.replace('</body>', `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"${CLOUDFLARE_ANALYTICS_TOKEN.replace(/[^a-f0-9]/gi, '')}"}'></script>\n</body>`);
+  // Keeps an AI-assistant source on internal links and in the free-check form (site/public/ai-ref.js).
+  if (!page.noindex) html = html.replace('</body>', '<script type="module" src="/ai-ref.js"></script>\n</body>');
   // Structured data at the end of <body>, so it doesn't delay the stylesheets in <head>.
   if (!page.noindex) html = html.replace('</body>', `<script type="application/ld+json">${jsonLd(page, lang, body)}</script>\n</body>`);
   const left = html.match(/\{\{[^}]*\}\}|<!--(seo|include:[^>]*)-->/);
