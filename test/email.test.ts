@@ -16,6 +16,15 @@ describe("report email", () => {
     expect(htmlOnly.text).toContain("CompSpy");
   });
 
+  it("free check: mentions the AI score and the best rival's when we have them", () => {
+    const bg = buildReportEmail({ to: "a@b.bg", host: "shop.bg", date: "2026-11-23", html: "", freeCheck: { lang: "bg", aiScore: 41, aiBestRival: 68 } });
+    expect(bg.text).toContain("41/100 (най-добрият конкурент: 68/100)");
+    const en = buildReportEmail({ to: "a@b.bg", host: "shop.bg", date: "2026-11-23", html: "", freeCheck: { lang: "en", aiScore: 41 } });
+    expect(en.text).toContain("AI assistants: 41/100. The report");
+    const none = buildReportEmail({ to: "a@b.bg", host: "shop.bg", date: "2026-11-23", html: "", freeCheck: { lang: "bg" } });
+    expect(none.text).not.toContain("AI");
+  });
+
   it("white-label: the agency name replaces CompSpy in the sender and the text", async () => {
     const fetchImpl = vi.fn(async (_url: string, _init: RequestInit) => new Response(JSON.stringify({ id: "m1" })));
     const id = await sendReportEmail(

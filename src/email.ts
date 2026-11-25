@@ -18,7 +18,8 @@ export interface ReportMail {
   /** Agency name for white-label reports. The email then never mentions CompSpy. */
   brandName?: string;
   /** The one free check from the website form, in the language the visitor chose. */
-  freeCheck?: { lang: "bg" | "en" };
+  /** A free check: the email is in the visitor's language, with the AI readiness score when we have one. */
+  freeCheck?: { lang: "bg" | "en"; aiScore?: number; aiBestRival?: number };
 }
 
 export function mailConfigFromEnv(env: NodeJS.ProcessEnv = process.env): MailConfig | undefined {
@@ -33,14 +34,20 @@ export function buildReportEmail(m: ReportMail) {
   const who = m.brandName ?? "CompSpy";
   const en = m.freeCheck?.lang === "en";
   const attach = m.pdf ? (en ? "a PDF file" : "PDF файл") : en ? "an HTML file (opens in your browser)" : "HTML файл (отваря се в браузъра)";
+  const ai = m.freeCheck?.aiScore;
+  const best = m.freeCheck?.aiBestRival;
   let subject: string;
   let lines: string[];
   if (m.freeCheck && en) {
     subject = `Your free competitor check: ${m.host}`;
-    lines = ["Hello,", `Here is your free competitor check for ${m.host}, attached as ${attach}. The report itself is in Bulgarian.`, "Questions? Just reply to this email."];
+    lines = ["Hello,", `Here is your free competitor check for ${m.host}, attached as ${attach}. The report itself is in Bulgarian.`];
+    if (ai !== undefined) lines.push(`New: how ready your site is for ChatGPT, Gemini and other AI assistants: ${ai}/100${best !== undefined ? ` (best rival: ${best}/100)` : ""}. The report lists the first 3 fixes.`);
+    lines.push("Questions? Just reply to this email.");
   } else if (m.freeCheck) {
     subject = `Вашата безплатна проверка на конкурентите: ${m.host}`;
-    lines = ["Здравейте,", `Ето безплатната проверка на конкурентите на ${m.host}, прикачена като ${attach}.`, "Имате въпроси? Просто отговорете на този имейл."];
+    lines = ["Здравейте,", `Ето безплатната проверка на конкурентите на ${m.host}, прикачена като ${attach}.`];
+    if (ai !== undefined) lines.push(`Ново: колко е готов сайтът ви за ChatGPT, Gemini и другите AI асистенти: ${ai}/100${best !== undefined ? ` (най-добрият конкурент: ${best}/100)` : ""}. В доклада са първите 3 поправки.`);
+    lines.push("Имате въпроси? Просто отговорете на този имейл.");
   } else {
     subject = `Доклад за конкурентите: ${m.host} · ${date}`;
     lines = ["Здравейте,", `Новият доклад за конкурентите на ${m.host} е прикачен като ${attach}.`];

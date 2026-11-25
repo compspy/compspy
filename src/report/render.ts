@@ -161,6 +161,8 @@ table { width: 100%; border-collapse: collapse; background: #fff; font-size: 14p
 th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid #e1e7e5; vertical-align: top; }
 th { font-weight: 600; background: var(--ink); color: #fff; }
 .num { text-align: right; white-space: nowrap; }
+.bar { display: inline-block; width: 100%; min-width: 80px; height: 10px; background: #E3E9E8; border-radius: 5px; overflow: hidden; vertical-align: middle; }
+.bar span { display: block; height: 100%; background: var(--accent, #F2BF3A); }
 .good { color: var(--good); } .bad { color: var(--bad); }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
 .card { background: #fff; padding: 14px; border-radius: 6px; }

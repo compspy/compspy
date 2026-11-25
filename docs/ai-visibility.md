@@ -77,3 +77,15 @@ Score: `npm run ai:score -- results.csv`.
 Same conditions every week: logged out or a clean profile, no custom instructions or memory, web search on,
 the same location (Burgas, no VPN), each prompt in a new chat, record the model or mode shown. Keep
 consumer apps (access=consumer) and API answers (access=api) apart. API runs on paid keys need Ross's OK.
+
+## AI readiness score for customers (free check and reports)
+
+Every crawl (at most once a week per site, shared across customers like the rest of the crawl) also scores how ready
+a shop is for ChatGPT, Gemini, Perplexity and Claude: `src/collect/ai-readiness.ts`. It costs nothing to run: about
+five plain page fetches (homepage, robots.txt, llms.txt, sitemap, one product page), no AI calls. Eleven checks add up
+to 100 points; a check that could not be run (no product page found, Google not checked) is left out of the score
+rather than failed. Pages are judged as the server sends them, because most AI crawlers don't run JavaScript.
+
+The report gets a "Колко ви виждат AI асистентите" section with the shop's score against its rivals and its top 3
+fixes, and the free check email mentions the score. It also records the shop's platform (WooCommerce, Shopify,
+CloudCart, OpenCart and others) so the app can later offer the right one-click install.

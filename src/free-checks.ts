@@ -65,6 +65,12 @@ export function maskForActions(value: string, out: (line: string) => void = cons
   if (process.env.GITHUB_ACTIONS === "true" && value) out(`::add-mask::${value}`);
 }
 
+/** The visitor's AI readiness score and their best rival's, for the email text. */
+export function aiScores(r: Partial<Pick<RunResult, "self" | "rivals">>): { aiScore?: number; aiBestRival?: number } {
+  const rivals = (r.rivals ?? []).map((f) => f.ai?.score).filter((n): n is number => n !== undefined);
+  return { aiScore: r.self?.ai?.score, aiBestRival: rivals.length ? Math.max(...rivals) : undefined };
+}
+
 /** Runs every waiting free check once. Returns how many were sent and how many failed. */
 export async function runFreeChecks(deps: FreeCheckDeps): Promise<{ sent: number; failed: number }> {
   const log = deps.log ?? console.log;
@@ -96,7 +102,7 @@ export async function runFreeChecks(deps: FreeCheckDeps): Promise<{ sent: number
       }
       await sendReportEmail(
         deps.mail,
-        { to: lead.email, host: r.snapshot.self.host, date, html: r.html, pdf, freeCheck: { lang: lead.lang === "en" ? "en" : "bg" } },
+        { to: lead.email, host: r.snapshot.self.host, date, html: r.html, pdf, freeCheck: { lang: lead.lang === "en" ? "en" : "bg", ...aiScores(r) } },
         deps.fetchImpl,
       );
       await deps.db.finish(lead.id, null);
