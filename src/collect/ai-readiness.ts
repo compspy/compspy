@@ -163,8 +163,10 @@ export async function collectAiReadiness(opts: {
   const robotsTxt = robots && !looksHtml(robots.body) ? robots.body : undefined;
   const llms = await text("/llms.txt");
   const llmsTxt = llms && !looksHtml(llms.body) && !/html/i.test(llms.contentType) ? llms.body : undefined;
-  const sitemapFound =
-    /^\s*sitemap\s*:/im.test(robotsTxt ?? "") || !!(await text("/sitemap.xml").then((r) => r && /<(urlset|sitemapindex)/i.test(r.body)));
+  // A Sitemap line in robots.txt only counts when that file really opens: a broken link helps no crawler.
+  const isSitemap = async (path: string) => !!(await text(path).then((r) => r && /<(urlset|sitemapindex)/i.test(r.body)));
+  const listed = (robotsTxt ?? "").match(/^\s*sitemap\s*:\s*(\S+)/im)?.[1];
+  const sitemapFound = (listed ? await isSitemap(listed) : false) || (await isSitemap("/sitemap.xml"));
   const product = opts.productUrl ? await text(opts.productUrl) : undefined;
   return scoreAiReadiness({ homepageHtml: home.body, url: home.url, robotsTxt, llmsTxt, productHtml: product?.body, sitemapFound, productSource: opts.productSource, reviews: opts.reviews });
 }
