@@ -117,13 +117,13 @@ section.block + section.block .wrap{border-top:1px solid var(--line)}
 
 
 .plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:stretch}
-.plan{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px 20px;display:grid;gap:12px;align-content:start;grid-template-rows:auto auto auto 1fr auto}
+.plan{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px 20px;display:flex;flex-direction:column;gap:12px}
 .plan.featured{border:1.5px solid var(--ink)}
 .plan .amount{font:var(--f-display-w) 2.3rem/1 var(--f-display);font-variant-numeric:tabular-nums;white-space:nowrap}
 .plan .amount small{font:500 .95rem var(--f-body);color:var(--ink-2)}
 .plan .for{color:var(--ink-2);font-size:.92rem}
 .plan .checks{margin:4px 0 8px;font-size:.92rem;align-content:start}
-.plan .btn{justify-self:stretch;justify-content:center;white-space:nowrap;padding:12px 10px;font-size:.88rem}
+.plan .btn{align-self:stretch;justify-content:center;white-space:nowrap;padding:12px 10px;font-size:.88rem;min-height:48px;margin-top:auto}
 /* Four plans in a row need a little more room than the page's usual width, so each button fits on one line. */
 #pricing .wrap{max-width:1280px}
 .plan .pop{position:absolute;top:-12px;left:22px;font:600 .7rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;background:var(--marker);color:#0F2530;padding:4px 8px;border-radius:5px}
@@ -156,6 +156,7 @@ section.block + section.block .wrap{border-top:1px solid var(--line)}
 @media (max-width:520px){.cta-band .frow{grid-template-columns:1fr}}
 .cta-band .consent{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;font-weight:400;font-size:.8rem;color:var(--ink-2)}
 .cta-band .consent input{width:auto;margin-top:3px}
+.cta-band input[type=radio]{width:auto}
 .cta-band .err{padding:12px;border-radius:8px;border:1px solid var(--down);color:var(--down);font-size:.9rem}
 .cta-band input:user-invalid,.cta-band textarea:user-invalid{border-color:var(--down)}
 .cta-band textarea{resize:vertical;min-height:96px}
@@ -190,7 +191,7 @@ footer.site a{color:var(--ink-2)}
 .legal p+p{margin-top:10px}
 .legal .draft{margin:16px 0;padding:12px 14px;border-radius:10px;background:var(--hl);color:var(--ink)}
 .cta-band input[aria-invalid="true"],.cta-band textarea[aria-invalid="true"],.cta-band select[aria-invalid="true"]{border-color:var(--down)}
-@media (max-width:440px){.nav .right .btn{display:none}}
+@media (max-width:440px){.nav .right > .btn{display:none}}
 
 /* savings calculator */
 .calc{display:grid;grid-template-columns:1fr 1fr;gap:20px 40px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px}
@@ -278,3 +279,46 @@ footer.site .foot-links{flex-basis:100%;order:3}
 .hero-calc .verdict{font-size:.85rem;padding:10px 12px}
 .hero-calc .calc-note{font-size:.72rem;padding-top:10px}
 .plans-sub{margin:48px 0 6px;font-size:1.25rem} .price-note{color:var(--ink-2);margin:0 0 18px;max-width:62ch}
+
+/* phone menu: the nav links fold into a menu button below 760px (no script needed) */
+.menu{display:none}
+.menu summary{list-style:none;display:grid;place-items:center;width:44px;height:44px;border-radius:10px;border:1.5px solid var(--line);color:var(--ink);cursor:pointer}
+.menu summary::-webkit-details-marker{display:none}
+.menu summary:focus-visible{outline:2px solid var(--marker);outline-offset:2px}
+.menu .i-close,.menu[open] .i-open{display:none} .menu[open] .i-close{display:inline}
+.menu-panel{position:absolute;left:0;right:0;top:100%;z-index:50;display:grid;gap:2px;background:var(--paper);border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(15,37,48,.12);padding:8px max(16px,env(safe-area-inset-right,0px)) 18px max(16px,env(safe-area-inset-left,0px))}
+.menu-panel a:not(.btn){display:block;padding:12px 4px;font-weight:600;font-size:1.05rem;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.menu-panel .btn{justify-content:center;margin-top:12px;min-height:48px;font-size:1rem}
+@media (max-width:760px){
+  .nav{position:relative}
+  .menu{display:block}
+  .nav .wrap{flex-wrap:nowrap;gap:10px}
+  .nav .right{gap:8px}
+  .nav .seg a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px}
+  .nav .login{min-height:44px}
+}
+@media (max-width:440px){
+  .nav .login{width:44px;padding:0;justify-content:center}
+  .nav .login span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .logo svg{width:26px;height:26px}
+}
+
+/* phone tap targets and forms */
+@media (max-width:760px){
+  .hero .ctas .btn{flex:1 1 100%;justify-content:center;min-height:48px}
+  .billing button{min-height:40px;padding:8px 14px}
+  footer.site nav{gap:0 18px}
+  footer.site nav a{display:inline-block;padding-block:10px}
+  footer.site a[href^="mailto"]{display:inline-block;padding-block:10px}
+  .slider input{height:36px}
+  .hero-calc .slider input{height:36px}
+  .cta-band input[type=radio],.cta-band input[type=checkbox]{width:20px;height:20px;flex:none}
+  .cta-band label:has(> input[type=radio]){display:inline-flex;align-items:center;gap:8px;min-height:44px}
+  .text-link{display:inline-block;padding-block:9px}
+  .cta-band .consent{font-size:.88rem}
+  .sample-more a:not(.btn),.crumbs a{display:inline-block;padding-block:10px}
+  .math input[type=range]{height:36px}
+  .cta-band form > .btn,.cta-band button[type=submit]{width:100%;justify-content:center;min-height:48px}
+}
+/* the three CompSpy AI plans sit three across on wide screens, like the plans above */
+@media (min-width:1280px){.plans.ai-plans{grid-template-columns:repeat(3,minmax(0,1fr))}}

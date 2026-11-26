@@ -238,7 +238,7 @@
     </div>
     <h3 class="plans-sub" id="compspy-ai"><span class="bg">CompSpy AI: само видимост в ChatGPT, Gemini, Claude и Perplexity</span><span class="en">CompSpy AI: visibility in ChatGPT, Gemini, Claude and Perplexity only</span></h3>
     <p class="price-note"><span class="bg">AI оценката е безплатна. Подробната проверка, поправките и добавките са във всеки платен план или само с CompSpy AI.</span><span class="en">The AI score is free. The full check, the fixes and the plugins come with every paid plan, or on their own with CompSpy AI.</span></p>
-    <div class="plans">
+    <div class="plans ai-plans">
       <div class="plan">
         <h3>CompSpy AI Basic</h3>
         <div class="amount" data-month="€19" data-year="€190">€19<small class="per"><span class="bg"> / месец</span><span class="en"> / month</span></small></div>
@@ -322,8 +322,8 @@
     <form id="lead" action="/api/free-check" method="post" novalidate>
       <fieldset style="border:0;padding:0;margin:0;display:flex;gap:16px;flex-wrap:wrap">
         <legend style="font-size:.85rem;font-weight:500;margin-bottom:6px"><span class="bg">Вие сте</span><span class="en">You are</span></legend>
-        <label for="f-shop" style="display:flex;gap:6px;align-items:center"><input type="radio" id="f-shop" name="type" value="shop" checked style="width:auto"><span class="bg">Онлайн бизнес</span><span class="en">Online business</span></label>
-        <label for="f-agency-type" style="display:flex;gap:6px;align-items:center"><input type="radio" id="f-agency-type" name="type" value="agency" style="width:auto"><span class="bg">Агенция</span><span class="en">Agency</span></label>
+        <label for="f-shop" style="display:flex;gap:6px;align-items:center"><input type="radio" id="f-shop" name="type" value="shop" checked><span class="bg">Онлайн бизнес</span><span class="en">Online business</span></label>
+        <label for="f-agency-type" style="display:flex;gap:6px;align-items:center"><input type="radio" id="f-agency-type" name="type" value="agency"><span class="bg">Агенция</span><span class="en">Agency</span></label>
       </fieldset>
       <div class="frow">
         <label for="f-name"><span class="bg">Име и фамилия</span><span class="en">Full name</span><input id="f-name" name="name" autocomplete="name" required minlength="2" maxlength="120" placeholder="Иван Петров" data-ph-en="Ivan Petrov"></label>

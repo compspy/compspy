@@ -4,6 +4,11 @@ const root = document.documentElement;
 // Each language is its own page (/bg/ and /en/), built by scripts/site-build.mjs, so nothing here switches language.
 // <html lang> says which page this is; the forms send it so emails and the report come in that language.
 
+// ---------- phone menu ----------
+// The menu is a <details>; a link to a section on this page would leave it open over the content, so close it.
+const menu = document.querySelector('.menu');
+menu?.addEventListener('click', (e) => { if (e.target.closest('a')) menu.open = false; });
+
 // ---------- sample report tabs ----------
 const tabs = [...document.querySelectorAll('[role=tab]')];
 function selectTab(t) {
