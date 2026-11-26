@@ -105,6 +105,10 @@ gets a public, unguessable 64-character site key. Its files are served at `https
 - `schema.json` and `snippet.html`: OnlineStore (or OnlineBusiness when no products) + WebSite JSON-LD
 - `robots.txt`: the lines that let the AI assistants' crawlers in
 
+The app shows the shortest install: one block in the `<head>` (structured data); the robots.txt lines only when the
+weekly check found AI crawlers blocked; llms.txt as an optional extra (+10 points). The WordPress plugin and Shopify
+app will make it one install with no copying.
+
 Only confirmed facts are published. The files are cached at the edge for an hour, so the WordPress plugin and
 Shopify app (next) can fetch them daily for free. The app asks with a version parameter, so it always sees the
 latest save. No AI calls, no new services, €0.

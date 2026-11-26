@@ -109,7 +109,11 @@ function download(name, text) {
 
 const PLATFORM_HINT = { woocommerce: 'wordpress', wordpress: 'wordpress', shopify: 'shopify' };
 
-async function installCard(p, row, platform) {
+/**
+ * The shortest install for this business: one block in the <head> (structured data). The robots.txt lines only
+ * when the weekly check found AI crawlers blocked, and llms.txt as an optional extra (+10 points).
+ */
+export async function installCard(p, row, ai) {
   const v = row.confirmed_at ?? row.updated_at ?? '';
   const card = h('section', { class: 'card stack' }, h('h2', {}, t('ai.install')), h('p', { class: 'muted', 'aria-busy': 'true' }, t('common.loading')));
   const [llms, snippet, robots] = await Promise.all(['llms.txt', 'snippet.html', 'robots.txt'].map((f) => aiFileText(row.site_key, f, v).catch(() => null)));
@@ -117,19 +121,24 @@ async function installCard(p, row, platform) {
     card.replaceChildren(h('h2', {}, t('ai.install')), h('p', { class: 'error' }, t('common.loadFailed')));
     return card;
   }
-  const hint = PLATFORM_HINT[platform] ?? 'other';
+  const hint = PLATFORM_HINT[ai?.platform] ?? 'other';
+  const blocked = ai?.checks?.find((c) => c.id === 'crawlers')?.ok === false;
   const step = (n, title, text, body, ...buttons) => h('div', { class: 'ai-step stack' },
-    h('h3', {}, `${n}. ${title}`), h('p', {}, text), body, h('div', { class: 'row gap' }, buttons));
+    h('h3', {}, n ? `${n}. ${title}` : title), h('p', {}, text), body, h('div', { class: 'row gap' }, buttons));
   const pre = (txt) => h('pre', { class: 'ai-code', tabindex: '0' }, txt);
   const btn = (label, fn) => h('button', { type: 'button', class: 'btn ghost small', onclick: (e) => fn(e.currentTarget) }, label);
+  const steps = blocked ? 2 : 1;
   card.replaceChildren(
     h('h2', {}, t('ai.install')),
-    h('p', {}, t('ai.installLead')),
+    h('p', {}, t(steps === 1 ? 'ai.installLead1' : 'ai.installLead2')),
     h('p', { class: 'small muted' }, t(`ai.platform.${hint}`)),
-    step(1, 'llms.txt', t('ai.step.llms', { site: p.site }), pre(llms),
-      btn(t('ai.download'), () => download('llms.txt', llms)), btn(t('ai.copy'), (b) => copy(llms, b))),
-    step(2, t('ai.step.schemaTitle'), t(`ai.step.schema.${hint}`), pre(snippet), btn(t('ai.copy'), (b) => copy(snippet, b))),
-    step(3, 'robots.txt', t('ai.step.robots'), pre(robots), btn(t('ai.copy'), (b) => copy(robots, b))),
+    step(steps > 1 ? 1 : 0, t('ai.step.schemaTitle'), t(`ai.step.schema.${hint}`), pre(snippet), btn(t('ai.copy'), (b) => copy(snippet, b))),
+    ...(blocked ? [step(2, 'robots.txt', t('ai.step.robots'), pre(robots), btn(t('ai.copy'), (b) => copy(robots, b)))] : []),
+    h('details', { class: 'ai-step' },
+      h('summary', {}, t('ai.step.llmsOptional')),
+      h('div', { class: 'stack', style: { marginTop: '10px' } },
+        h('p', {}, t('ai.step.llms', { site: p.site })), pre(llms),
+        h('div', { class: 'row gap' }, btn(t('ai.download'), () => download('llms.txt', llms)), btn(t('ai.copy'), (b) => copy(llms, b))))),
     h('p', { class: 'small muted' }, t('ai.installNote')));
   return card;
 }
@@ -145,7 +154,7 @@ export async function aiView({ project: p, rerender }) {
   const installSlot = h('div');
   const showInstall = async () => {
     if (!row?.confirmed_at) return installSlot.replaceChildren();
-    installSlot.replaceChildren(await installCard(p, row, ai?.platform));
+    installSlot.replaceChildren(await installCard(p, row, ai));
   };
   const formCard = h('section', { class: 'card stack' }, h('h2', {}, t('ai.facts')),
     factsForm(p, facts, Boolean(row?.confirmed_at), async (saved) => {
