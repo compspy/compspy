@@ -78,6 +78,14 @@ describe("scoreAiReadiness", () => {
     expect(ai.score).toBe(Math.round((100 * 65) / 75));
   });
 
+  it("does not mark a business without products down for delivery and returns", () => {
+    const service = readyHome.replace(/<a[^>]*>[^<]*(Доставка|Връщане|delivery|returns?)[^<]*<\/a>/gi, "");
+    const ai = scoreAiReadiness({ homepageHtml: service, sitemapFound: true, productSource: "none" });
+    expect(ai.checks.find((c) => c.id === "delivery_returns")!.ok).toBeUndefined();
+    const shop = scoreAiReadiness({ homepageHtml: service, sitemapFound: true, productSource: "woocommerce" });
+    expect(shop.checks.find((c) => c.id === "delivery_returns")!.ok).toBe(false);
+  });
+
   it("does not count an HTML page served at /llms.txt", () => {
     const ai = scoreAiReadiness({ homepageHtml: readyHome, llmsTxt: undefined, sitemapFound: true, productSource: "none" });
     expect(ai.checks.find((c) => c.id === "llms_txt")!.ok).toBe(false);
