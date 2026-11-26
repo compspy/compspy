@@ -20,7 +20,8 @@ describe("report email", () => {
     const bg = buildReportEmail({ to: "a@b.bg", host: "shop.bg", date: "2026-11-23", html: "", freeCheck: { lang: "bg", aiScore: 41, aiBestRival: 68 } });
     expect(bg.text).toContain("41/100 (най-добрият конкурент: 68/100)");
     const en = buildReportEmail({ to: "a@b.bg", host: "shop.bg", date: "2026-11-23", html: "", freeCheck: { lang: "en", aiScore: 41 } });
-    expect(en.text).toContain("AI assistants: 41/100. The report");
+    expect(en.text).toContain("AI assistants: 41/100. What to fix, and the ready-made files and plugins, are in the CompSpy app");
+    expect(bg.text).not.toContain("първите 3 поправки");
     const none = buildReportEmail({ to: "a@b.bg", host: "shop.bg", date: "2026-11-23", html: "", freeCheck: { lang: "bg" } });
     expect(none.text).not.toContain("AI");
   });

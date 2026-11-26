@@ -2,11 +2,11 @@
 
 > See which Facebook and Instagram ads your competitors start and stop, how long each has run and what it promises. From the Meta Ad Library, every day.
 
-Source: https://compspy.com/en/competitor-ad-monitoring/ · Last updated: 2026-11-25
+Source: https://compspy.com/en/competitor-ad-monitoring/ · Last updated: 2026-11-26
 
 compspy checks Meta’s public Ad Library every day and tells you which ads your competitors started, which they stopped, how long each one has been running and what it promises. No more opening the Ad Library for each competitor one by one.
 
-Ads are included in every plan, from €39 a month, VAT included.
+Ads are included in Spy, Spy Plus and Agency, from €39 a month, VAT included.
 
 **Meta ads 16–22.11.2026**
 

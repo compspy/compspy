@@ -86,7 +86,8 @@ export async function runFreeChecks(deps: FreeCheckDeps): Promise<{ sent: number
       if (!lead.rivals?.length) throw new Error("no rivals given");
       // A fresh store per request: the free check is a first snapshot, and nothing personal is kept on disk.
       const store = new FileStore(join(dir, lead.id));
-      const r = await deps.runSnapshot({ ...deps.snapshotOptions, site: lead.site, rivals: lead.rivals, store });
+      // Free: the AI score only. The diagnosis, the fixes and the add-ons are in the app (trial or paid plan).
+      const r = await deps.runSnapshot({ ...deps.snapshotOptions, site: lead.site, rivals: lead.rivals, store, aiScoreOnly: true });
       const date = r.snapshot.createdAt.slice(0, 10);
       const base = join(dir, `${lead.id}.html`);
       await mkdir(dir, { recursive: true });

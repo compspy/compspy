@@ -1,4 +1,4 @@
-// Sets up Stripe for compspy in one go: the three plans with monthly and yearly prices (EUR), the customer portal
+// Sets up Stripe for compspy in one go: the six plans with monthly and yearly prices (EUR), the customer portal
 // (change plan, card, invoices, cancel) and the webhook that tells compspy about payments.
 // Safe to run again: it only adds what's missing. Run it once with the test key, and again with the live key.
 //
@@ -21,7 +21,11 @@ const PLANS = [
   { id: 'spy', name: 'compspy Spy', month: 3900, year: 39000 },
   { id: 'spy_plus', name: 'compspy Spy Plus', month: 8900, year: 89000 },
   { id: 'agency', name: 'compspy Agency', month: 29900, year: 299000 },
+  { id: 'ai_basic', name: 'CompSpy AI Basic', month: 1900, year: 19000 },
+  { id: 'ai_plus', name: 'CompSpy AI Plus', month: 2900, year: 29000 },
+  { id: 'ai_agency', name: 'CompSpy AI Agency', month: 9900, year: 99000 },
 ];
+const AGENCY = ['agency', 'ai_agency'];
 
 console.log(`Stripe ${live ? 'LIVE' : 'test'} mode.\n`);
 
@@ -57,11 +61,11 @@ for (const plan of PLANS) {
     }
     priceIds.push(price.id);
   }
-  portalProducts.push({ product: product.id, prices: priceIds });
+  portalProducts.push({ product: product.id, prices: priceIds, agency: AGENCY.includes(plan.id) });
 }
 
 // Customer portal: switch plan or monthly/yearly, update the card, see invoices, cancel at the end of the period.
-// One setup for businesses (Spy, Spy Plus) and one for agencies, so nobody can switch to the other kind.
+// One setup for businesses (Spy, Spy Plus, CompSpy AI Basic and Plus) and one for agencies (Agency, CompSpy AI Agency), so nobody can switch to the other kind.
 function portalBody(kind, list) {
   const features = {
     customer_update: { enabled: 'true', 'allowed_updates[0]': 'email', 'allowed_updates[1]': 'address', 'allowed_updates[2]': 'tax_id' },
@@ -77,7 +81,7 @@ function portalBody(kind, list) {
   return { features, business_profile: { headline: 'compspy' }, default_return_url: `${site}/app/#/plans`, metadata: { compspy_kind: kind } };
 }
 const configs = (await stripe.get('/billing_portal/configurations', { limit: 100, active: 'true' })).data;
-for (const [kind, list] of [['business', portalProducts.slice(0, 2)], ['agency', portalProducts.slice(2)]]) {
+for (const [kind, list] of [['business', portalProducts.filter((p) => !p.agency)], ['agency', portalProducts.filter((p) => p.agency)]]) {
   const found = configs.find((c) => c.metadata?.compspy_kind === kind);
   if (found) await stripe.post(`/billing_portal/configurations/${found.id}`, portalBody(kind, list));
   else await stripe.post('/billing_portal/configurations', portalBody(kind, list));

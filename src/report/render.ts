@@ -24,6 +24,8 @@ export interface ReportInput {
   suggestions?: { name: string; website?: string; rating?: number; count?: number }[];
   /** A demonstration report with made-up businesses: shows a banner saying so on every page. */
   demo?: boolean;
+  /** Free check: the AI part shows the scores only; what to fix is in the app (trial or paid plan). */
+  aiScoreOnly?: boolean;
 }
 
 const esc = (s: unknown) =>
@@ -308,7 +310,7 @@ export function aiSection(r: ReportInput): string {
   return `<h2>Колко ви виждат AI асистентите</h2>
 <p>${lead} Резултатът показва колко лесно ChatGPT, Gemini, Perplexity и Claude могат да прочетат сайта ви, да проверят фактите и да го препоръчат.</p>
 <div class="table-wrap"><table class="ai"><thead><tr><th>Фирма</th><th class="num">AI готовност</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
-${fixes.length ? `<h3 style="margin-top:14px">Поправете първо това</h3><ol class="actions">${fixes.map((c) => `<li>${esc(AI_FIXES[c.id].bg)}</li>`).join("")}</ol>` : `<p>Не открихме нищо важно за поправяне.</p>`}
+${r.aiScoreOnly ? `<p><b>Какво точно да поправите</b> (подробна проверка, готовите файлове и добавките за WordPress и OpenCart) виждате в приложението на CompSpy: безплатно 14 дни, после с всеки платен план. <a href="https://compspy.com/app/">compspy.com/app</a></p>` : fixes.length ? `<h3 style="margin-top:14px">Поправете първо това</h3><ol class="actions">${fixes.map((c) => `<li>${esc(AI_FIXES[c.id].bg)}</li>`).join("")}</ol>` : `<p>Не открихме нищо важно за поправяне.</p>`}
 <p class="muted" style="font-size:13px">Проверка на публичния сайт, без изкуствен интелект: достъп за AI роботите, текст без JavaScript, структурирани данни, llms.txt, sitemap, контакти, доставка и връщане, профил в Google. Повечето AI роботи не изпълняват JavaScript, затова гледаме страницата така, както я изпраща сървърът. Проверката не показва дали AI асистентите вече ви препоръчват.</p>`;
 }
 

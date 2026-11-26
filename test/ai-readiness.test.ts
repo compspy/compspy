@@ -120,6 +120,15 @@ describe("aiSection", () => {
     expect(html).toContain(AI_FIXES.no_js.bg.slice(0, 30));
   });
 
+  it("free check: the scores only, the fixes are in the app", () => {
+    const html = aiSection({ ...input(co("me.bg", spa, "self"), [co("rival.bg", readyHome, "rival")]), aiScoreOnly: true });
+    expect(html).toContain("rival.bg");
+    expect(html).toContain("/100");
+    expect(html).not.toContain("Поправете първо това");
+    expect(html).not.toContain(AI_FIXES.no_js.bg.slice(0, 30));
+    expect(html).toContain("compspy.com/app");
+  });
+
   it("is left out when the business's own site was not checked", () => {
     const me = co("me.bg", spa, "self");
     delete me.ai;

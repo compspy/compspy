@@ -3,7 +3,7 @@
  * which only the GitHub Actions job has. The tables and functions are in supabase/migrations/20261123000000_app.sql.
  */
 import type { CustomerState, LoggedChange, Store } from "./store.js";
-import type { Branding, Change, CompanySnapshot } from "./types.js";
+import type { AiCheck, Branding, Change, CompanySnapshot } from "./types.js";
 
 export interface TrackedSite {
   host: string;
@@ -77,6 +77,11 @@ export function appDb(url: string, key: string, fetchImpl: typeof fetch = fetch)
     pending: () => rpc<number>("app_pending"),
     trackedSites: () => rpc<TrackedSite[]>("app_tracked_sites"),
     projects: () => rpc<AppProject[]>("app_projects"),
+    /** The business's own AI checks from the project's last summary, to spot a setup that broke since. */
+    aiChecks: async (id: string) => {
+      const rows = await call<{ checks: AiCheck[] | null }[]>(`/projects?id=eq.${enc(id)}&select=checks:summary->self->ai->checks`);
+      return rows[0]?.checks ?? null;
+    },
     latest: async (host: string) => {
       const rows = await call<{ latest: CompanySnapshot | null }[]>(`/sites?host=eq.${enc(host)}&select=latest`);
       return rows[0]?.latest ?? undefined;

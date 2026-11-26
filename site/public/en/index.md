@@ -2,7 +2,7 @@
 
 > compspy checks your competitors’ websites every day for price changes, promotions and sold-out products, and suggests what to do next. Free check.
 
-Source: https://compspy.com/en/ · Last updated: 2026-11-25
+Source: https://compspy.com/en/ · Last updated: 2026-11-26
 
 compspy checks your competitors’ websites every day for new prices, promotions and sold-out products. It alerts you to changes and suggests what to do, before you lose sales. It also tracks their Facebook and Instagram ads. Google reviews are coming soon.
 
@@ -89,6 +89,7 @@ For a business with a few main rivals.
 - Sites checked once a day, in the morning
 - Meta ads with every check, Google reviews weekly
 - App dashboard and a weekly report with suggestions
+- AI visibility: full check, fixes and WordPress and OpenCart plugins
 - No same-day alerts (those are in Spy Plus)
 
 ### Spy Plus
@@ -105,6 +106,7 @@ For a business with more competition.
 - Your prices against theirs, product by product
 - Suggested new rivals near you from Google Maps (soon, with reviews)
 - PDF report ready to share with your team
+- Weekly AI tracking: what ChatGPT, Gemini, Claude and Perplexity recommend (soon)
 - Everything in Spy
 
 ### Agency
@@ -123,6 +125,7 @@ For marketing agencies with clients in Bulgaria.
 - Campaign ideas from what rivals actually did
 - A rival shared by several clients counts once
 - PDF reports ready to send
+- AI visibility with fixes and plugins for every client
 
 ### Agency Custom
 
@@ -134,6 +137,34 @@ For agencies with more than 10 clients or special needs.
 - Check frequency to suit you
 - Everything in Agency
 - Priced on volume
+
+### CompSpy AI: visibility in ChatGPT, Gemini, Claude and Perplexity only
+
+The AI score is free. The full check, the fixes and the plugins come with every paid plan, or on their own with CompSpy AI.
+
+### CompSpy AI Basic
+
+**€19 / month**
+
+- 1 site and up to 3 competitors
+- Full AI check and every fix and plugin
+- An alert if the AI setup stops working
+
+### CompSpy AI Plus
+
+**€29 / month**
+
+- 1 site and up to 5 competitors
+- Everything in Basic
+- More questions in the weekly AI tracking (soon)
+
+### CompSpy AI Agency
+
+**€99 / month**
+
+- Up to 10 clients, each with up to 3 competitors
+- Every AI fix and plugin for each client
+- A PDF report in your agency’s logo
 
 All prices include VAT. All plans: no fixed-term contract, cancel any time. The full report is in Bulgarian. Prices are per month. Paid yearly: 12 months for the price of 10. [Full plan comparison](https://compspy.com/en/pricing/) · [compspy vs other tools](https://compspy.com/en/competitor-monitoring-tools-compared/)
 

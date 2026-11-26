@@ -87,8 +87,35 @@ to 100 points; a check that could not be run (no product page found, Google not 
 rather than failed. Pages are judged as the server sends them, because most AI crawlers don't run JavaScript.
 
 The report gets a "Колко ви виждат AI асистентите" section with the business's score against its rivals and its top 3
-fixes, and the free check email mentions the score. It also records the shop's platform (WooCommerce, Shopify,
+fixes, and the free check email mentions the score. The free check shows the scores only (`aiScoreOnly`): the
+diagnosis, the fixes and the add-ons are paid (see "Plans and what is paid" below). It also records the shop's platform (WooCommerce, Shopify,
 CloudCart, OpenCart and others) so the app can later offer the right one-click install.
+
+## Plans and what is paid (Ross, 2026-11-26)
+
+Free, without an account: the AI score only (in the free check). Every paid plan and the 14-day trial: the full
+check, what to fix first, the confirmed facts, the ready-made files, the WordPress and OpenCart add-ons, and an
+alert when the business's own AI setup breaks (a check among crawlers, llms.txt, Organization or Product schema that
+passed last week and fails now; `brokenSetup()` in `src/app-worker.ts`). All prices include VAT, yearly = 10 months.
+
+| Plan | Month | Year | What |
+|---|---|---|---|
+| Spy | €39 | €390 | competitors + AI fixes, add-ons, setup alerts |
+| Spy Plus | €89 | €890 | + weekly AI tracking: 5 rivals, about 20 questions |
+| Agency | €299 | €2,990 | the same tracking for each of 10 clients, 5 rivals each |
+| CompSpy AI Basic (`ai_basic`) | €19 | €190 | AI only: 3 rivals, 10 questions a week, all fixes and add-ons |
+| CompSpy AI Plus (`ai_plus`) | €29 | €290 | AI only: 5 rivals, 25 questions a week |
+| CompSpy AI Agency (`ai_agency`) | €99 | €990 | AI only: 10 clients, 3 rivals and 10 questions each, branded PDF |
+
+The limits live in the `plans` table (`supabase/migrations/20261127000000_ai_plans.sql`: `product`, `for_agency`,
+`ai_rivals`, `ai_questions_week`). CompSpy AI accounts see only the AI, rivals, clients, plans and settings screens,
+and get no weekly price report or rival alerts. The weekly AI questions are **not switched on**: they need a paid AI
+account, which Ross hasn't approved; the plans say "coming soon".
+
+How it is enforced: the app hides the diagnosis and the files once the trial has ended or the plan is cancelled; the
+file endpoint (`/ai/<key>/...`) answers **410 Gone** for such an account (`active` from `ai_profile_by_key`), which
+switches the WordPress and OpenCart add-ons off cleanly (they remove their own llms.txt and add nothing). After
+payment they start again by themselves on their next daily check (WordPress comes back in preview first).
 
 ## AI profile and ready-made files (CompSpy AI, part 2)
 
@@ -119,35 +146,54 @@ has `SUPABASE_URL` and the secret key; nothing else to add.
 
 ## WordPress plugin (CompSpy AI, part 3)
 
-`wordpress/compspy-ai/` is the WordPress/WooCommerce plugin. The app's AI screen offers a personal download
-(`/api/ai-plugin?key=<site_key>`, `site/lib/ai-plugin.js`): the plugin as a .zip with the business's site key inside
-(`site-key.php`), so installing and activating it is the only step. The plugin:
+`wordpress/compspy-ai/` is the WordPress/WooCommerce plugin (WordPress 5.3+, PHP 7.0+). The app's AI screen offers a
+personal download (`/api/ai-plugin?key=<site_key>`, `site/lib/ai-plugin.js`): the plugin as a .zip with the business's
+site key inside (`site-key.php`). The plugin:
 
 - prints the business facts as JSON-LD in every page's `<head>` (re-encoded in PHP, so only data comes out)
-- serves `/llms.txt` (a real file on the server wins)
-- adds the AI crawler `Allow` lines to WordPress's own robots.txt (only `User-agent`/`Allow: /`/comment lines are kept,
-  so nothing fetched can block a site)
+- serves `/llms.txt`
 - downloads the latest files from `https://compspy.com/ai/<key>/` once a day (WP-Cron), keeps the last good copy if
-  that fails, and shows its status under Settings > CompSpy AI
-
-After changing the plugin, run `npm run wp:build` (copies it into `site/lib/wp-plugin-files.js` for the download
-function; a test fails while they differ). `test/wordpress/plugin-test.php` runs it against stand-ins for WordPress.
-Listing it in the WordPress.org plugin directory is a later, optional step (free; needs a wordpress.org account).
+  that fails, and shows its status and a preview under Settings > CompSpy AI
 
 ## OpenCart extension (CompSpy AI, part 4)
 
-`opencart/compspy-ai/` is an OCMOD extension for OpenCart 3.0 and 2.x (most Bulgarian OpenCart stores). The app
-offers it as `/api/ai-plugin?key=<site_key>&platform=opencart` (`compspy-ai.ocmod.zip`, key inside
+`opencart/compspy-ai/` is an OCMOD extension for OpenCart 3.0 and 2.x (PHP 5.6+). The app offers it as
+`/api/ai-plugin?key=<site_key>&platform=opencart` (`compspy-ai.ocmod.zip`, key inside
 `upload/system/library/compspy_ai_key.php`). Install: Extensions > Installer > Upload, then Extensions >
 Modifications > Refresh.
 
-- `install.xml` adds one call before `return $this->load->view('common/header', $data);` in the header controller and
-  prints `{{ compspy_ai }}` before `</head>` in every theme's `common/header.twig` (or `.tpl` on 2.x).
-- `system/library/compspy_ai.php` refreshes at most once a day, on a page view (no cron needed; 4-second timeout):
-  JSON-LD for the head, `llms.txt` written in the store root, and a `# BEGIN/END CompSpy AI` block of `Allow` lines in
-  robots.txt (the store's own lines stay; only `User-agent`/`Allow: /`/comments are written). The state is kept in
-  `system/storage/cache/compspy_ai.json`. Uninstalling in the Installer removes the files.
+- `install.xml` adds one guarded call before `return $this->load->view('common/header', $data);` in the header
+  controller and prints `{{ compspy_ai }}` before `</head>` in every theme's `common/header.twig` (or `.tpl` on 2.x).
+- `system/library/compspy_ai.php` refreshes at most once a day, after a page has been sent (3-second timeout): JSON-LD
+  for the head and `llms.txt` in the store root. The state is kept in `system/storage/cache/compspy_ai.json`.
+  Uninstalling in the Installer removes the files.
 - OpenCart 4 has no OCMOD; those stores use the code + file route for now.
 
-`test/opencart/extension-test.php` applies install.xml to OpenCart 3.0.4.1's header lines and runs the library
-against a local copy of the files. `npm run wp:build` also copies the extension into `site/lib/wp-plugin-files.js`.
+## Safety rules for both add-ons (version 1.1.0)
+
+Ross asked for them to be impossible to break a site with. What they do, and what is tested:
+
+| Rule | WordPress plugin | OpenCart extension |
+|---|---|---|
+| robots.txt is never changed | no robots filter at all | never written (1.0.0's marked block is removed, nothing else) |
+| No second set of company facts | skipped when Yoast, Rank Math, AIOSEO, SEOPress, The SEO Framework, Slim SEO, Squirrly, WPSSO or a schema plugin is active (admin can tick "add anyway") | not detected (OpenCart has no common SEO plugin to check for) |
+| An existing llms.txt always wins | served only on a WordPress 404 at `/llms.txt`, never over a real file or another plugin's | written only when there is none, or when it is the one it wrote (checked by hash) |
+| Preview before anything goes live | starts in preview: nothing on the site until the admin presses Go live | preview in the app before downloading |
+| Errors can't break the site | every hook inside a guard; an error switches the plugin off and shows the admin why | the header call and the library are guarded; a missing or broken library prints nothing |
+| A slow CompSpy can't slow the site | WP-Cron, in the background | runs after the page; under mod_php one visit a day can wait up to 3 s |
+| Uninstall leaves the site as it was | deletes all options and the cron job; it never wrote files | Installer removes the files; `llms.txt` stays (OpenCart has no uninstall hook) |
+| Off switch from CompSpy | `AI_PLUGINS_OFF=1` on Vercel: every file answers 410, the plugin stops and drops its copy | the same: prints nothing and removes its `llms.txt` |
+
+The off switch takes effect within a day (the add-ons check daily; the edge cache holds files for up to an hour).
+
+**Tests.** `npm test` runs both add-ons against stand-ins (`test/wordpress/plugin-test.php`,
+`test/opencart/extension-test.php`). The real-install tests run in Docker and are not part of `npm test`:
+
+- `bash test/wordpress/docker/run.sh`: WordPress latest (PHP 8.2) with WooCommerce 10.3, Yoast SEO, Rank Math, All in
+  One SEO, WP Super Cache and LiteSpeed Cache, plus WordPress 5.3 on PHP 7.2, against a fake compspy.com.
+- `bash test/opencart/docker/run.sh`: OpenCart 3.0.4.1 on PHP 7.4, installed through Extensions > Installer like a
+  business would, then uninstalled.
+
+After changing either add-on, run `npm run wp:build` (copies them into `site/lib/wp-plugin-files.js` for the download
+function; a test fails while they differ). Listing the plugin in the WordPress.org directory is a later, optional
+step (free; needs a wordpress.org account).

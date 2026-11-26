@@ -83,6 +83,13 @@ insert into project_rivals (project_id, host) values (:'ana_project', 'r6.bg');
 select pg_temp.expect((public.choose_plan('spy', 'month'))->>'reason' = 'too_many_rivals', 'downgrade refused with 6 rivals');
 select pg_temp.expect((public.choose_plan('agency', 'month'))->>'reason' = 'wrong_kind', 'business cannot pick Agency');
 delete from project_rivals where host = 'r6.bg';
+select pg_temp.expect((public.choose_plan('ai_agency', 'month'))->>'reason' = 'wrong_kind', 'business cannot pick CompSpy AI Agency');
+select pg_temp.expect((public.choose_plan('ai_plus', 'month'))->>'ok' = 'true', 'business can switch to CompSpy AI Plus (5 rivals)');
+select pg_temp.expect((public.choose_plan('ai_basic', 'month'))->>'reason' = 'too_many_rivals', 'CompSpy AI Basic allows only 3 rivals');
+select pg_temp.expect((public.choose_plan('spy_plus', 'year'))->>'ok' = 'true', 'and back to Spy Plus');
+select pg_temp.expect((select count(*) = 6 from plans) and (select price_month_eur = 19 and price_year_eur = 190 from plans where id = 'ai_basic')
+  and (select price_month_eur = 29 from plans where id = 'ai_plus') and (select price_month_eur = 99 and white_label and for_agency from plans where id = 'ai_agency'),
+  'the CompSpy AI plans and prices');
 
 insert into push_subscriptions (endpoint, p256dh, auth) values ('https://push.example/ana', 'k', 'a');
 insert into profiles (user_id) values (auth.uid()) on conflict do nothing;
@@ -92,7 +99,7 @@ reset role;
 -- ---------- Boris: an agency, can't see Ana ----------
 select pg_temp.as_user('00000000-0000-0000-0000-00000000000b');
 select pg_temp.expect(public.my_free_check() is null, 'no free check for Boris');
-select public.create_account('Agency EOOD', 'agency', 'spy', 'month', 'en') as boris_account \gset
+select public.create_account('Agency EOOD', 'agency', 'ai_basic', 'month', 'en') as boris_account \gset
 select pg_temp.expect((select plan = 'agency' from accounts), 'agency account gets the Agency plan');
 select pg_temp.expect((select count(*) = 1 from accounts), 'Boris sees only his account');
 select pg_temp.expect((select count(*) = 0 from projects), 'Boris sees no projects of Ana');
@@ -231,6 +238,13 @@ reset role;
 select pg_temp.expect((public.ai_profile_by_key(:'ana_key'))->>'site' = 'shop.bg', 'the file endpoint finds the business by key');
 select pg_temp.expect((public.ai_profile_by_key(:'ana_key'))->'facts'->>'name' = 'Shop 2', 'with its latest facts');
 select pg_temp.expect(public.ai_profile_by_key(repeat('0', 64)) is null, 'an unknown key finds nothing');
+select pg_temp.expect((public.ai_profile_by_key(:'ana_key'))->>'active' = 'false', 'a trial that ended is not active: the add-on gets 410');
+update accounts set trial_ends_at = now() + interval '3 days' where id = :'ana_account';
+select pg_temp.expect((public.ai_profile_by_key(:'ana_key'))->>'active' = 'true', 'an account in its trial is active');
+update accounts set status = 'canceled' where id = :'ana_account';
+select pg_temp.expect((public.ai_profile_by_key(:'ana_key'))->>'active' = 'false', 'a cancelled plan is not active');
+update accounts set status = 'active' where id = :'ana_account';
+select pg_temp.expect((public.ai_profile_by_key(:'ana_key'))->>'active' = 'true', 'after payment it is active again');
 
 -- Deleting an account removes everything in it and the login.
 select pg_temp.as_user('00000000-0000-0000-0000-00000000000a');

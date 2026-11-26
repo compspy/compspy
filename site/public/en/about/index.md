@@ -2,7 +2,7 @@
 
 > compspy is a brand of MJ Finance EOOD in Burgas, Bulgaria: a service that tracks competitors’ prices, promotions and ads. Company facts, data sources, contact.
 
-Source: https://compspy.com/en/about/ · Last updated: 2026-11-25
+Source: https://compspy.com/en/about/ · Last updated: 2026-11-26
 
 compspy is a Bulgarian online competitor monitoring service. Every day it checks your competitors’ public websites for prices, promotions, stock and new products, tracks their Facebook and Instagram ads and sends you a weekly report in Bulgarian with suggestions on what to do.
 

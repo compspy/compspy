@@ -2,7 +2,7 @@
 
 > A weekly competitor analysis report: what your rivals changed, where each fact comes from and what you could do about it. See a sample report.
 
-Source: https://compspy.com/en/weekly-competitor-report/ · Last updated: 2026-11-25
+Source: https://compspy.com/en/weekly-competitor-report/ · Last updated: 2026-11-26
 
 Competitor analysis is usually a spreadsheet made once that goes stale. compspy does it every week: what your competitors changed, how their prices compare with yours and what you could do, with a source and date for every fact.
 

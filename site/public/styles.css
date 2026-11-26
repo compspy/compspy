@@ -277,3 +277,4 @@ footer.site .foot-links{flex-basis:100%;order:3}
 .hero-calc .tile b{font-size:1.35rem}
 .hero-calc .verdict{font-size:.85rem;padding:10px 12px}
 .hero-calc .calc-note{font-size:.72rem;padding-top:10px}
+.plans-sub{margin:48px 0 6px;font-size:1.25rem} .price-note{color:var(--ink-2);margin:0 0 18px;max-width:62ch}

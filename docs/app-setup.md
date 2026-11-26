@@ -86,7 +86,7 @@ Stripe charges per payment only (no monthly fee). Do it first in **test mode**, 
    npm ci
    npm run stripe:setup
    ```
-   It creates the three plans with monthly and yearly prices, the customer portal and the webhook. At the end it prints a **webhook signing secret** (`whsec_...`) once.
+   It creates the six plans (Spy, Spy Plus, Agency and CompSpy AI Basic, Plus and Agency) with monthly and yearly prices, the customer portal and the webhook. At the end it prints a **webhook signing secret** (`whsec_...`) once.
 5. Vercel, compspy project, **Settings**, **Environment Variables**, add (for Production and Preview):
    - `STRIPE_SECRET_KEY`: the same secret key
    - `STRIPE_WEBHOOK_SECRET`: the `whsec_...` value
@@ -95,7 +95,7 @@ Stripe charges per payment only (no monthly fee). Do it first in **test mode**, 
 6. Try it: in the app go to **План**, choose a plan, and pay with card `4242 4242 4242 4242`, any future date, any CVC. Back in the app the plan shows as active within seconds.
 7. When it works: switch Stripe to **live**, and repeat steps 2 to 5 with the live secret key (`sk_live_...`) and the new `whsec_...` it prints. Replace the two Vercel values.
 
-Not switched on, to stay free: Stripe Tax (it charges per transaction). Ask your accountant how VAT should show on invoices; prices are entered as €39, €89 and €299.
+Not switched on, to stay free: Stripe Tax (it charges per transaction). Ask your accountant how VAT should show on invoices; prices are entered as €39, €89, €299, €19, €29 and €99.
 
 ## 6. Phone and computer notifications (optional)
 
@@ -140,7 +140,7 @@ To look at accounts: Supabase, **Table Editor**: `accounts` (plan and trial), `p
 
 ## How it works
 
-- **Plans and limits** are in the `plans` table (Spy: 5 rivals, 200 products, daily; Spy Plus: 15 rivals, 2,000 products, twice daily, same-day alerts, nearby rival suggestions; Agency: 10 clients with 5 rivals each, white label). Change a number there and it applies at once. The database refuses anything over the limit.
+- **Plans and limits** are in the `plans` table (Spy: 5 rivals, 200 products, daily; Spy Plus: 15 rivals, 2,000 products, twice daily, same-day alerts, nearby rival suggestions; Agency: 10 clients with 5 rivals each, white label; CompSpy AI Basic, Plus and Agency: AI visibility only, 3, 5 and 3 rivals, the agency one for 10 clients with its logo). Change a number there and it applies at once. The database refuses anything over the limit.
 - **Trial**: new accounts get 14 days on the plan they pick (Spy Plus is preselected for businesses), no card needed. Subscribing during the trial keeps the remaining days: the card is charged when they end. When a trial ends unpaid, tracking pauses and the app shows "Choose a plan". To keep someone going by hand: `accounts`, set `status` to `active`.
 - **Shared crawls**: each website is read once per round however many customers track it (06:00 Sofia time; also 14:00 if any Spy Plus customer tracks it). Only the latest structured reading and the list of changes are kept. Sites nobody tracks are deleted after 30 days, changes after about 13 months.
 - **Reports**: weekly per website, emailed as PDF (in the agency's name for agencies with a brand name set), and the last 8 kept in the app.

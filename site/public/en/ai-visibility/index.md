@@ -2,11 +2,11 @@
 
 > A free AI score for your website: how easily ChatGPT, Gemini, Claude and Perplexity can read it, compared with your competitors, and the 3 fixes to make first.
 
-Source: https://compspy.com/en/ai-visibility/ · Last updated: 2026-11-25
+Source: https://compspy.com/en/ai-visibility/ · Last updated: 2026-11-26
 
 More and more people ask an AI assistant where to buy instead of searching Google. The assistant gives a short answer with two or three names in it. compspy checks how easily AI assistants can read your website and trust its facts, compares you with your competitors and tells you the 3 things to fix first.
 
-The AI score is part of the free competitor check and of every weekly report. No card needed.
+The AI score is free, in the competitor check, no card needed. The fixes and plugins come with every paid plan, from €19 a month with CompSpy AI Basic.
 
 **How AI assistants see you points of 100**
 
@@ -46,15 +46,15 @@ The fixes help in Google too: readable text, structured data and a sitemap are t
 
 ### AI score
 
-Live today: a score from 0 to 100 for you and your competitors and the first 3 fixes, in the free check and the weekly report.
+Live today, free: a score from 0 to 100 for you and your competitors, in the free check. The full check and what to fix first are in the paid plans and the 14 free days.
 
 ### One-step fixes
 
-Live today: you confirm the facts about your business once, and compspy builds the structured data, llms.txt and robots.txt lines. On WordPress, WooCommerce and OpenCart the compspy plugin puts them in place and updates them daily. On other sites you paste one block of code and upload one file. A Shopify app is coming soon.
+Live today: you confirm the facts about your business once, and compspy builds the structured data, llms.txt and robots.txt lines. On WordPress, WooCommerce and OpenCart the compspy plugin puts them in place and updates them daily. It shows you what it will add first, never changes robots.txt and never overwrites an llms.txt of yours. On other sites you paste one block of code and upload one file. A Shopify app is coming soon. On every paid plan, with an alert if something stops working.
 
 ### What assistants say soon
 
-Every week we ask ChatGPT, Gemini, Claude and Perplexity your customers’ questions and show you whom they recommend: you or your competitors. It will be in Spy Plus and Agency, and as a separate plan for AI visibility only.
+Every week we ask ChatGPT, Gemini, Claude and Perplexity your customers’ questions and show you whom they recommend: you or your competitors. It will be in Spy Plus, Agency and the [CompSpy AI](https://compspy.com/en/pricing/#compspy-ai) plans (from €19 a month).
 
 ## Questions about AI visibility
 
@@ -64,7 +64,7 @@ How often and how accurately AI assistants such as ChatGPT, Gemini, Claude and P
 
 ### How much does the AI score cost?
 
-Nothing. It is in the free competitor check and in every weekly report, on every plan.
+Nothing. The score is in the free competitor check. The full check, the fixes and the plugins are paid: on every compspy plan, or on their own with CompSpy AI from €19 a month, with 14 days free.
 
 ### Do you use AI to work out the score?
 
