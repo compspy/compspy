@@ -112,6 +112,7 @@ export function scoreAiReadiness(input: AiReadinessInput, checkedAt = new Date()
 
   const ok = (id: AiCheckId, pass: boolean | undefined, detail?: string): AiCheck => ({ id, ok: pass, points: pass ? AI_WEIGHTS[id] : 0, max: AI_WEIGHTS[id], detail });
   const productChecked = !!product || productNodes.length > 0 || input.productSource !== "none";
+  const deliveryReturns = /достав|delivery|shipping/.test(links) && /връщан|рекламаци|return|refund/.test(links);
   const reviewsChecked = input.reviews && (input.reviews.status === "ok" || input.reviews.status === "not_found");
 
   const checks: AiCheck[] = [
@@ -126,7 +127,8 @@ export function scoreAiReadiness(input: AiReadinessInput, checkedAt = new Date()
     ok("sitemap", input.sitemapFound),
     ok("title_description", !!clean(home("title").first().text()) && (home('meta[name="description"]').attr("content") ?? "").trim().length >= 50),
     ok("contacts", /(\+359|\b0)[\s-]?[2-9](\d[\s-]?){6,8}\b/.test(visible) || /tel:|mailto:/i.test(input.homepageHtml) || /[\w.+-]+@[\w-]+\.[\w.]+/.test(visible)),
-    ok("delivery_returns", /достав|delivery|shipping/.test(links) && /връщан|рекламаци|return|refund/.test(links)),
+    // Delivery and returns are a shop question: a service or software business with no products is not marked down for them.
+    productChecked || deliveryReturns ? ok("delivery_returns", deliveryReturns) : ok("delivery_returns", undefined),
   ];
   const counted = checks.filter((c) => c.ok !== undefined);
   const max = counted.reduce((s, c) => s + c.max, 0);
