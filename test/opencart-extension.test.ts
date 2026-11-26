@@ -17,9 +17,9 @@ const has = (cmd: string) => {
 const KEY = "cd".repeat(32);
 
 describe("CompSpy AI OpenCart extension", () => {
-  it.skipIf(!has("php"))("patches the header and keeps llms.txt and robots.txt up to date", async () => {
+  it.skipIf(!has("php"))("patches the header safely, keeps llms.txt up to date and never touches what is not its own", async () => {
     const port = 18000 + (process.pid % 1000);
-    const server = spawn("php", ["-S", `127.0.0.1:${port}`, "-t", "test/opencart/fixtures/www"], { stdio: "ignore" });
+    const server = spawn("php", ["-S", `127.0.0.1:${port}`, "test/opencart/fixtures/router.php"], { stdio: "ignore" });
     try {
       await new Promise((r) => setTimeout(r, 400));
       expect(execFileSync("php", ["test/opencart/extension-test.php", String(port)], { encoding: "utf8" })).toContain("ALL OPENCART CHECKS PASSED");

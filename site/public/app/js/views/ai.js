@@ -149,7 +149,15 @@ export async function installCard(p, row, ai) {
       href: `/api/ai-plugin?key=${encodeURIComponent(row.site_key)}${platform ? `&platform=${platform}` : ''}`,
       download: platform === 'opencart' ? 'compspy-ai.ocmod.zip' : 'compspy-ai.zip',
     }, t(`${px}.download`))),
-    h('p', { class: 'small muted' }, t(`${px}.note`)));
+    h('p', { class: 'small muted' }, t(`${px}.note`)),
+    // Before anything is downloaded: exactly what it will add, and what it never touches.
+    h('details', {}, h('summary', {}, t('ai.preview.title')),
+      h('div', { class: 'stack', style: { marginTop: '10px' } },
+        h('p', { class: 'small' }, t('ai.preview.safe')),
+        h('p', { class: 'small' }, h('b', {}, '1. '), t('ai.preview.schema')), pre(snippet),
+        h('p', { class: 'small' }, h('b', {}, '2. '), t('ai.preview.llms')), pre(llms))));
+  // The add-ons never change robots.txt. When the weekly check found AI crawlers blocked, the business decides.
+  const robotsStep = blocked ? [step(null, 'robots.txt', t('ai.step.robotsPlugin'), pre(robots), btn(t('ai.copy'), (b) => copy(robots, b)))] : [];
   const plugin = pluginCard('ai.wp');
   if (hint === 'wordpress' || hint === 'opencart') {
     const px = hint === 'opencart' ? 'ai.oc' : 'ai.wp';
@@ -157,6 +165,7 @@ export async function installCard(p, row, ai) {
       h('h2', {}, t('ai.install')),
       h('p', {}, t(`${px}.lead`)),
       hint === 'opencart' ? pluginCard(px, 'opencart') : plugin,
+      ...robotsStep,
       h('details', { class: 'ai-step' }, h('summary', {}, t(`${px}.manual`)), h('div', { class: 'stack', style: { marginTop: '10px' } }, manual)));
     return card;
   }

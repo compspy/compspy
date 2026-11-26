@@ -2,18 +2,29 @@
 <modification>
   <name>CompSpy AI</name>
   <code>compspy_ai</code>
-  <version>1.0.0</version>
+  <version>1.1.0</version>
   <author>compspy</author>
   <link>https://compspy.com/bg/ai-vidimost/</link>
-  <!-- Adds the business facts (JSON-LD) before </head>. llms.txt and robots.txt are kept up to date by
-       system/library/compspy_ai.php once a day. The facts are managed in the CompSpy app. -->
+  <!-- Adds the business facts (JSON-LD) before </head>. llms.txt is kept up to date by
+       system/library/compspy_ai.php once a day; robots.txt is never changed. The facts are managed in the CompSpy app.
+       Every change is error="skip": a theme without these lines is simply left as it is. The header code is wrapped
+       in a guard, so nothing the extension does can stop a page. -->
   <file path="catalog/controller/common/header.php">
     <operation error="skip">
       <search><![CDATA[return $this->load->view('common/header', $data);]]></search>
       <add position="before"><![CDATA[
-		if (is_file(DIR_SYSTEM . 'library/compspy_ai.php')) {
-			require_once(DIR_SYSTEM . 'library/compspy_ai.php');
-			$data['compspy_ai'] = \CompspyAi::head();
+		$data['compspy_ai'] = '';
+		try {
+			if (is_file(DIR_SYSTEM . 'library/compspy_ai.php')) {
+				require_once(DIR_SYSTEM . 'library/compspy_ai.php');
+				if (class_exists('CompspyAi', false)) {
+					$data['compspy_ai'] = \CompspyAi::head();
+				}
+			}
+		} catch (\Exception $e) {
+			$data['compspy_ai'] = '';
+		} catch (\Throwable $e) {
+			$data['compspy_ai'] = '';
 		}
 ]]></add>
     </operation>

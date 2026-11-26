@@ -73,6 +73,14 @@ describe("CompSpy AI file endpoint", () => {
     expect((await handleAiFile(req(KEY, "llms.txt"), { AI: { byKey: async () => { throw new Error("down"); } } })).status).toBe(502);
   });
 
+  it("is the off switch for every plugin: 410 Gone, without asking the database", async () => {
+    let asked = false;
+    const res = await handleAiFile(req(KEY, "schema.json"), { AI: { byKey: async () => ((asked = true), { site: "a.bg", facts }) }, OFF: true });
+    expect(res.status).toBe(410);
+    expect(res.headers.get("cache-control")).toBe("no-store");
+    expect(asked).toBe(false);
+  });
+
   it("asks Supabase with the server key", async () => {
     const calls: [string, RequestInit][] = [];
     const s = aiStore("https://x.supabase.co/", "sb_secret_1", async (url: string, init: RequestInit) => {
