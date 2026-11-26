@@ -56,7 +56,8 @@ export function stripLang(html, cls) {
 /** Visible FAQ (<details><summary>Q</summary><p>A</p></details> inside .faq) as schema.org Question items. */
 function faqItems(html) {
   const text = (s) => s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
-  return [...html.matchAll(/<details[^>]*>\s*<summary[^>]*>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/g)].map((m) => ({
+  // The phone menu is a <details class="menu"> too; it is not a question.
+  return [...html.matchAll(/<details(?![^>]*class="menu")[^>]*>\s*<summary[^>]*>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/g)].map((m) => ({
     '@type': 'Question',
     name: text(m[1]),
     acceptedAnswer: { '@type': 'Answer', text: text(m[2]) },
