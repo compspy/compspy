@@ -110,8 +110,8 @@ function download(name, text) {
 const PLATFORM_HINT = { woocommerce: 'wordpress', wordpress: 'wordpress', shopify: 'shopify' };
 
 /**
- * The shortest install for this business: one block in the <head> (structured data). The robots.txt lines only
- * when the weekly check found AI crawlers blocked, and llms.txt as an optional extra (+10 points).
+ * The shortest install for this business: one step (the <head> code and the llms.txt file). The robots.txt lines
+ * only when the weekly check found AI crawlers blocked.
  */
 export async function installCard(p, row, ai) {
   const v = row.confirmed_at ?? row.updated_at ?? '';
@@ -127,18 +127,20 @@ export async function installCard(p, row, ai) {
     h('h3', {}, n ? `${n}. ${title}` : title), h('p', {}, text), body, h('div', { class: 'row gap' }, buttons));
   const pre = (txt) => h('pre', { class: 'ai-code', tabindex: '0' }, txt);
   const btn = (label, fn) => h('button', { type: 'button', class: 'btn ghost small', onclick: (e) => fn(e.currentTarget) }, label);
+  // One step: the code in the <head> and the llms.txt file go in together (a <head> block can't create a file at
+  // the site root, and that's the only place AI tools look for llms.txt). robots.txt only when bots are blocked.
   const steps = blocked ? 2 : 1;
   card.replaceChildren(
     h('h2', {}, t('ai.install')),
     h('p', {}, t(steps === 1 ? 'ai.installLead1' : 'ai.installLead2')),
     h('p', { class: 'small muted' }, t(`ai.platform.${hint}`)),
-    step(steps > 1 ? 1 : 0, t('ai.step.schemaTitle'), t(`ai.step.schema.${hint}`), pre(snippet), btn(t('ai.copy'), (b) => copy(snippet, b))),
+    h('div', { class: 'ai-step stack' },
+      h('h3', {}, steps > 1 ? `1. ${t('ai.step.mainTitle')}` : t('ai.step.mainTitle')),
+      h('p', {}, h('b', {}, 'a) '), t(`ai.step.schema.${hint}`)), pre(snippet),
+      h('div', { class: 'row gap' }, btn(t('ai.copy'), (b) => copy(snippet, b))),
+      h('p', {}, h('b', {}, 'b) '), t('ai.step.llms', { site: p.site })), pre(llms),
+      h('div', { class: 'row gap' }, btn(t('ai.download'), () => download('llms.txt', llms)), btn(t('ai.copy'), (b) => copy(llms, b)))),
     ...(blocked ? [step(2, 'robots.txt', t('ai.step.robots'), pre(robots), btn(t('ai.copy'), (b) => copy(robots, b)))] : []),
-    h('details', { class: 'ai-step' },
-      h('summary', {}, t('ai.step.llmsOptional')),
-      h('div', { class: 'stack', style: { marginTop: '10px' } },
-        h('p', {}, t('ai.step.llms', { site: p.site })), pre(llms),
-        h('div', { class: 'row gap' }, btn(t('ai.download'), () => download('llms.txt', llms)), btn(t('ai.copy'), (b) => copy(llms, b))))),
     h('p', { class: 'small muted' }, t('ai.installNote')));
   return card;
 }
