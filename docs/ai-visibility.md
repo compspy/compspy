@@ -116,3 +116,20 @@ latest save. No AI calls, no new services, €0.
 
 **Setup (once):** run `supabase/migrations/20261126000000_ai_profile.sql` in Supabase > SQL Editor. Vercel already
 has `SUPABASE_URL` and the secret key; nothing else to add.
+
+## WordPress plugin (CompSpy AI, part 3)
+
+`wordpress/compspy-ai/` is the WordPress/WooCommerce plugin. The app's AI screen offers a personal download
+(`/api/ai-plugin?key=<site_key>`, `site/lib/ai-plugin.js`): the plugin as a .zip with the business's site key inside
+(`site-key.php`), so installing and activating it is the only step. The plugin:
+
+- prints the business facts as JSON-LD in every page's `<head>` (re-encoded in PHP, so only data comes out)
+- serves `/llms.txt` (a real file on the server wins)
+- adds the AI crawler `Allow` lines to WordPress's own robots.txt (only `User-agent`/`Allow: /`/comment lines are kept,
+  so nothing fetched can block a site)
+- downloads the latest files from `https://compspy.com/ai/<key>/` once a day (WP-Cron), keeps the last good copy if
+  that fails, and shows its status under Settings > CompSpy AI
+
+After changing the plugin, run `npm run wp:build` (copies it into `site/lib/wp-plugin-files.js` for the download
+function; a test fails while they differ). `test/wordpress/plugin-test.php` runs it against stand-ins for WordPress.
+Listing it in the WordPress.org plugin directory is a later, optional step (free; needs a wordpress.org account).

@@ -11,7 +11,7 @@ Key facts:
 - Does not use artificial intelligence for its suggestions
 - Does not log into accounts or get around blocks
 - Plans per month, euro, VAT included, no fixed-term contract: Spy €39, Spy Plus €89, Agency €299, Agency Custom priced on volume. Paid yearly: 12 months for the price of 10.
-- Live today: website prices, promotions, stock, new and removed products, homepage changes, Facebook and Instagram ads (Meta Ad Library), and a free AI visibility score (how easily ChatGPT, Gemini, Claude and Perplexity can read a website, against its competitors, with the first 3 fixes). Coming next, not live yet: Google reviews, one-click AI fixes, weekly tracking of what AI assistants recommend.
+- Live today: website prices, promotions, stock, new and removed products, homepage changes, Facebook and Instagram ads (Meta Ad Library), and a free AI visibility score (how easily ChatGPT, Gemini, Claude and Perplexity can read a website, against its competitors, with the first 3 fixes). One-step AI fixes from confirmed business facts (WordPress/WooCommerce plugin, or code and a file for other sites). Coming next, not live yet: Google reviews, a Shopify app for the AI fixes, weekly tracking of what AI assistants recommend.
 - Reports are in Bulgarian. The website and app are in Bulgarian and English.
 
 Every page below has a Markdown copy at the same address plus index.md. The full facts and all pages in one file: [llms-full.txt](https://compspy.com/llms-full.txt).

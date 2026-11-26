@@ -48,9 +48,9 @@ The fixes help in Google too: readable text, structured data and a sitemap are t
 
 Live today: a score from 0 to 100 for you and your competitors and the first 3 fixes, in the free check and the weekly report.
 
-### One-click fixes soon
+### One-step fixes
 
-You confirm the facts about your business once, and compspy builds the llms.txt, the structured data and the robots.txt lines. A WordPress and WooCommerce plugin, a Shopify app, or one block of code for other sites.
+Live today: you confirm the facts about your business once, and compspy builds the structured data, llms.txt and robots.txt lines. On WordPress and WooCommerce the compspy plugin puts them in place and updates them daily. On other sites you paste one block of code and upload one file. A Shopify app is coming soon.
 
 ### What assistants say soon
 

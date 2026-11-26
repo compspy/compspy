@@ -61,6 +61,7 @@ export const FEATURES = {
       'Реклами във Facebook и Instagram от публичната библиотека с реклами на Meta: нови и спрени реклами и какво обещават',
       'Седмичен доклад на български с предложения по прости правила, с източник за всеки факт',
       'AI оценка от 0 до 100: колко лесно ChatGPT, Gemini, Claude и Perplexity могат да прочетат вашия сайт и тези на конкурентите, с първите 3 поправки (безплатно, в проверката и в седмичния доклад)',
+      'AI поправки с една стъпка: структурирани данни, llms.txt и редове за robots.txt от фактите, които потвърдите; добавка за WordPress и WooCommerce, която ги слага и обновява всеки ден, или код и файл за другите сайтове',
       'Табло в уеб приложение, което се инсталира на телефона',
       'Spy Plus: проверка два пъти дневно и сигнал по имейл и в телефона още същия ден',
       'Spy Plus: сравнение на вашите цени с техните, продукт по продукт (сдвояване по име, което вие потвърждавате)',
@@ -74,6 +75,7 @@ export const FEATURES = {
       'Facebook and Instagram ads from Meta’s public Ad Library: new and stopped ads and what they promise',
       'Weekly report in Bulgarian with rule-based suggestions, each fact with its source',
       'AI score from 0 to 100: how easily ChatGPT, Gemini, Claude and Perplexity can read your website and your competitors’, with the first 3 fixes (free, in the check and the weekly report)',
+      'One-step AI fixes: structured data, llms.txt and robots.txt lines from the facts you confirm; a WordPress and WooCommerce plugin that adds them and updates them daily, or code and a file for other sites',
       'Dashboard in a web app that installs on your phone',
       'Spy Plus: checks twice a day and same-day email and phone alerts',
       'Spy Plus: your prices against theirs, product by product (paired by name, which you confirm)',
@@ -81,8 +83,8 @@ export const FEATURES = {
     ],
   },
   planned: {
-    bg: ['Отзиви в Google веднъж седмично (готово в системата, включва се скоро)', 'Предложения за нови конкуренти около вас от Google Maps (Spy Plus, с отзивите)', 'Плащане с карта в приложението', 'AI поправки с един клик: llms.txt, структурирани данни и robots.txt от фактите, които потвърдите (добавка за WordPress и WooCommerce, приложение за Shopify, код за останалите сайтове)', 'Всяка седмица: какво отговарят ChatGPT, Gemini, Claude и Perplexity на въпросите на клиентите ви и кого препоръчват (Spy Plus, Agency и отделен план само за AI видимост)'],
-    en: ['Google reviews, weekly (built, switching on soon)', 'Suggested new rivals near you from Google Maps (Spy Plus, with reviews)', 'Card payments in the app', 'One-click AI fixes: llms.txt, structured data and robots.txt lines from the facts you confirm (WordPress and WooCommerce plugin, Shopify app, code block for other sites)', 'Weekly: what ChatGPT, Gemini, Claude and Perplexity answer to your customers’ questions and whom they recommend (Spy Plus, Agency and a separate AI-visibility-only plan)'],
+    bg: ['Отзиви в Google веднъж седмично (готово в системата, включва се скоро)', 'Предложения за нови конкуренти около вас от Google Maps (Spy Plus, с отзивите)', 'Плащане с карта в приложението', 'Приложение за Shopify за AI поправките', 'Всяка седмица: какво отговарят ChatGPT, Gemini, Claude и Perplexity на въпросите на клиентите ви и кого препоръчват (Spy Plus, Agency и отделен план само за AI видимост)'],
+    en: ['Google reviews, weekly (built, switching on soon)', 'Suggested new rivals near you from Google Maps (Spy Plus, with reviews)', 'Card payments in the app', 'Shopify app for the AI fixes', 'Weekly: what ChatGPT, Gemini, Claude and Perplexity answer to your customers’ questions and whom they recommend (Spy Plus, Agency and a separate AI-visibility-only plan)'],
   },
   not: {
     bg: ['Не променя цените ви автоматично и не се свързва с вашия сайт', 'Не оценява трафика или продажбите на конкурентите', 'Не използва изкуствен интелект за предложенията', 'Не влиза в акаунти и не заобикаля блокировки'],

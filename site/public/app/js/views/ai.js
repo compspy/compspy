@@ -130,10 +130,7 @@ export async function installCard(p, row, ai) {
   // One step: the code in the <head> and the llms.txt file go in together (a <head> block can't create a file at
   // the site root, and that's the only place AI tools look for llms.txt). robots.txt only when bots are blocked.
   const steps = blocked ? 2 : 1;
-  card.replaceChildren(
-    h('h2', {}, t('ai.install')),
-    h('p', {}, t(steps === 1 ? 'ai.installLead1' : 'ai.installLead2')),
-    h('p', { class: 'small muted' }, t(`ai.platform.${hint}`)),
+  const manual = [
     h('div', { class: 'ai-step stack' },
       h('h3', {}, steps > 1 ? `1. ${t('ai.step.mainTitle')}` : t('ai.step.mainTitle')),
       h('p', {}, h('b', {}, 'a) '), t(`ai.step.schema.${hint}`)), pre(snippet),
@@ -141,7 +138,29 @@ export async function installCard(p, row, ai) {
       h('p', {}, h('b', {}, 'b) '), t('ai.step.llms', { site: p.site })), pre(llms),
       h('div', { class: 'row gap' }, btn(t('ai.download'), () => download('llms.txt', llms)), btn(t('ai.copy'), (b) => copy(llms, b)))),
     ...(blocked ? [step(2, 'robots.txt', t('ai.step.robots'), pre(robots), btn(t('ai.copy'), (b) => copy(robots, b)))] : []),
-    h('p', { class: 'small muted' }, t('ai.installNote')));
+  ];
+  // WordPress: the plugin, with the site key already inside, does everything and keeps it up to date.
+  const pluginHref = `/api/ai-plugin?key=${encodeURIComponent(row.site_key)}`;
+  const plugin = h('div', { class: 'ai-step stack' },
+    h('h3', {}, t('ai.wp.title')),
+    h('p', {}, t('ai.wp.text')),
+    h('div', { class: 'row gap' }, h('a', { class: 'btn', href: pluginHref, download: 'compspy-ai.zip' }, t('ai.wp.download'))),
+    h('p', { class: 'small muted' }, t('ai.wp.note')));
+  if (hint === 'wordpress') {
+    card.replaceChildren(
+      h('h2', {}, t('ai.install')),
+      h('p', {}, t('ai.wp.lead')),
+      plugin,
+      h('details', { class: 'ai-step' }, h('summary', {}, t('ai.wp.manual')), h('div', { class: 'stack', style: { marginTop: '10px' } }, manual)));
+    return card;
+  }
+  card.replaceChildren(
+    h('h2', {}, t('ai.install')),
+    h('p', {}, t(steps === 1 ? 'ai.installLead1' : 'ai.installLead2')),
+    h('p', { class: 'small muted' }, t(`ai.platform.${hint}`)),
+    ...manual,
+    h('p', { class: 'small muted' }, t('ai.installNote')),
+    ...(hint === 'other' ? [h('details', { class: 'ai-step' }, h('summary', {}, t('ai.wp.other')), h('div', { style: { marginTop: '10px' } }, plugin))] : []));
   return card;
 }
 

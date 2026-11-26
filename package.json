@@ -16,7 +16,8 @@
     "stripe:setup": "node scripts/stripe-setup.mjs",
     "sample:report": "tsx scripts/sample-report.ts --pdf",
     "ai:score": "node scripts/ai-visibility-score.mjs",
-    "ai:traffic": "node scripts/ai-traffic-report.mjs"
+    "ai:traffic": "node scripts/ai-traffic-report.mjs",
+    "wp:build": "node scripts/wp-build.mjs"
   },
   "repository": {
     "type": "git",

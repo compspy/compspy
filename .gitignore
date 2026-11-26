@@ -4,3 +4,4 @@ data/
 reports/
 .env
 .vercel/
+wordpress/compspy-ai/site-key.php
