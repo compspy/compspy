@@ -218,5 +218,11 @@
         }
       ]
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/ai/:key/:file",
+      "destination": "/api/ai?key=:key&file=:file"
+    }
   ]
 }

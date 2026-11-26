@@ -89,3 +89,30 @@ rather than failed. Pages are judged as the server sends them, because most AI c
 The report gets a "Колко ви виждат AI асистентите" section with the business's score against its rivals and its top 3
 fixes, and the free check email mentions the score. It also records the shop's platform (WooCommerce, Shopify,
 CloudCart, OpenCart and others) so the app can later offer the right one-click install.
+
+## AI profile and ready-made files (CompSpy AI, part 2)
+
+In the app, the "AI видимост" screen (`#/ai`, `site/public/app/js/views/ai.js`) shows the business's AI score
+against its rivals, the 11 checks and the top 3 fixes. Below it the business confirms the facts about itself once:
+the form starts from what the weekly check found on its homepage (`AiReadiness.found`: name, description,
+phones, emails, delivery/returns/about/contact/terms links, social profiles).
+
+Confirming saves them with `save_ai_profile` (`supabase/migrations/20261126000000_ai_profile.sql`). Each business
+gets a public, unguessable 64-character site key. Its files are served at `https://compspy.com/ai/<key>/<file>`
+(`site/api/ai.js`, logic in `site/lib/ai-handler.js` and `site/lib/ai-files.js`):
+
+- `llms.txt`: summary, key facts, pages and up to 50 products with prices from the latest crawl
+- `schema.json` and `snippet.html`: OnlineStore (or OnlineBusiness when no products) + WebSite JSON-LD
+- `robots.txt`: the lines that let the AI assistants' crawlers in
+
+The app shows the shortest install: one step, the `<head>` code plus the llms.txt file (a `<head>` block can't create
+a file at the site root, which is the only place llms.txt is looked for). The robots.txt lines only when the weekly
+check found AI crawlers blocked. The WordPress plugin and Shopify app will make it one install with no copying: they
+add the code, serve /llms.txt and keep both up to date.
+
+Only confirmed facts are published. The files are cached at the edge for an hour, so the WordPress plugin and
+Shopify app (next) can fetch them daily for free. The app asks with a version parameter, so it always sees the
+latest save. No AI calls, no new services, €0.
+
+**Setup (once):** run `supabase/migrations/20261126000000_ai_profile.sql` in Supabase > SQL Editor. Vercel already
+has `SUPABASE_URL` and the secret key; nothing else to add.
