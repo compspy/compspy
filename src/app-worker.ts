@@ -6,6 +6,8 @@
  *  2. Refresh the dashboard of every project whose sites were just read.
  *  3. Weekly: email each project its report (PDF), keep a copy for the app, and send a push notice.
  *  4. Spy Plus: email and push same-day alerts for rivals' price, stock and ad changes.
+ *  5. Every paid plan: an alert when the business's own AI setup breaks (llms.txt gone, AI crawlers newly blocked,
+ *     structured data gone), found by the weekly AI check. CompSpy AI plans (ai_*) get only this, no price reports.
  *
  * The repository is public, so the run logs are too: they show counts and the start of IDs only, and every
  * email address and website is masked before anything is printed.
@@ -23,6 +25,7 @@ import { type MailConfig, sendReportEmail } from "./email.js";
 import { maskForActions } from "./free-checks.js";
 import { mapLimit } from "./http.js";
 import type { LoggedChange } from "./store.js";
+import type { AiCheck } from "./types.js";
 
 type Lang = "bg" | "en";
 interface ChangeText {
@@ -82,6 +85,18 @@ export function buildSummary(r: RunResult, p: AppProject) {
   };
 }
 
+/** The AI checks our files and add-ons fix. When one of them goes from passing to failing, the setup broke. */
+export const SETUP_CHECKS = ["crawlers", "llms_txt", "org_schema", "product_schema"] as const;
+
+/** Checks that passed last time and fail now (a check that couldn't run either time is ignored). */
+export function brokenSetup(before: AiCheck[] | null | undefined, after: AiCheck[] | null | undefined): string[] {
+  if (!before?.length || !after?.length) return [];
+  return SETUP_CHECKS.filter((id) => before.find((c) => c.id === id)?.ok === true && after.find((c) => c.id === id)?.ok === false);
+}
+
+/** CompSpy AI plans: AI visibility only, so no weekly price report and no rival alerts. */
+export const aiOnlyPlan = (plan: string) => plan.startsWith("ai_");
+
 const TEXT = {
   bg: {
     alertSubject: (n: number, site: string) => `${n} ${n === 1 ? "промяна" : "промени"} при конкурентите днес · ${site}`,
@@ -91,6 +106,10 @@ const TEXT = {
     pushReport: (site: string) => `Седмичният доклад за ${site} е готов`,
     pushReportBody: (n: number) => (n ? `${n} ${n === 1 ? "промяна" : "промени"} при конкурентите за седмицата.` : "Вижте как стоите спрямо конкурентите."),
     pushAlert: (n: number) => `${n} ${n === 1 ? "промяна" : "промени"} при конкурентите`,
+    setupSubject: (site: string) => `Нещо в AI настройката на ${site} спря да работи`,
+    setupIntro: (site: string) => `Седмичната AI проверка на ${site} откри, че нещо, което работеше, вече не работи:`,
+    setupOutro: "Отворете CompSpy AI в приложението: там е какво да направите и готовите файлове.",
+    setup: { crawlers: "AI роботите вече са спрени (robots.txt или защитна стена)", llms_txt: "файлът llms.txt вече не се отваря", org_schema: "данните за фирмата (Organization schema) липсват", product_schema: "данните за продуктите (Product schema) липсват" } as Record<string, string>,
   },
   en: {
     alertSubject: (n: number, site: string) => `${n} rival change${n === 1 ? "" : "s"} today · ${site}`,
@@ -100,6 +119,10 @@ const TEXT = {
     pushReport: (site: string) => `Your weekly report for ${site} is ready`,
     pushReportBody: (n: number) => (n ? `${n} rival change${n === 1 ? "" : "s"} this week.` : "See how you compare with your rivals."),
     pushAlert: (n: number) => `${n} rival change${n === 1 ? "" : "s"}`,
+    setupSubject: (site: string) => `Something in ${site}'s AI setup stopped working`,
+    setupIntro: (site: string) => `The weekly AI check of ${site} found that something that worked no longer does:`,
+    setupOutro: "Open CompSpy AI in the app for what to do and the ready-made files.",
+    setup: { crawlers: "AI crawlers are now blocked (robots.txt or a firewall)", llms_txt: "llms.txt no longer opens", org_schema: "the company facts (Organization schema) are gone", product_schema: "the product facts (Product schema) are gone" } as Record<string, string>,
   },
 };
 
@@ -190,7 +213,8 @@ export async function runApp(deps: AppDeps): Promise<{ crawled: number; updated:
   for (const p of work) {
     try {
       const result: ProjectResult = { summary: undefined };
-      const reportNow = p.report_due && p.rivals.length > 0;
+      const aiOnly = aiOnlyPlan(p.plan);
+      const reportNow = !aiOnly && p.report_due && p.rivals.length > 0;
       const branding = p.white_label && p.branding?.name ? { ...p.branding, preparedFor: p.prepared_for ?? undefined } : undefined;
       const r = await deps.runSnapshot({
         ...deps.crawlOptions,
@@ -236,7 +260,25 @@ export async function runApp(deps: AppDeps): Promise<{ crawled: number; updated:
         await notify(p, { title: TEXT[p.lang].pushReport(p.site), body: TEXT[p.lang].pushReportBody(r.changes.length), url: `${appUrl}#/reports`, tag: `report-${p.id}` });
       }
 
-      if (p.same_day_alerts && p.rivals.length) {
+      // The business's own AI setup broke since the last check: tell them the same day.
+      const broken = brokenSetup(await deps.db.aiChecks?.(p.id).catch(() => null), r.self.ai?.checks);
+      if (broken.length) {
+        const t = TEXT[p.lang];
+        const lines = broken.map((id) => t.setup[id]);
+        const link = `${appUrl}#/ai`;
+        if (deps.mail) {
+          const m = {
+            subject: t.setupSubject(p.site),
+            text: [t.setupIntro(p.site), "", ...lines.map((l) => `• ${l}`), "", t.setupOutro, link].join("\n"),
+            html: `<p>${esc(t.setupIntro(p.site))}</p><ul>${lines.map((l) => `<li>${esc(l)}</li>`).join("")}</ul><p>${esc(t.setupOutro)} <a href="${esc(link)}">${esc(link)}</a></p>`,
+          };
+          for (const to of p.emails) await sendMail(deps.mail, to, m, fetchImpl);
+        }
+        await notify(p, { title: t.setupSubject(p.site), body: lines[0], url: link, tag: `ai-setup-${p.id}` });
+        alerts++;
+      }
+
+      if (!aiOnly && p.same_day_alerts && p.rivals.length) {
         const since = p.last_alert_at ?? p.created_at;
         const fresh = (await Promise.all(p.rivals.map((h) => deps.db.changesSince(h, since))))
           .flat()

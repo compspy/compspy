@@ -5,11 +5,15 @@ import { busy, h, mark, toast } from '../dom.js';
 import { getLang, t } from '../i18n.js';
 import { reload } from '../main.js';
 import { isValidEik, normalizeSite } from '/shared/free-check.js';
-import { refresh, state } from '../state.js';
-import { planCard } from './plans.js';
+import { agencyPlan, plansForKind, refresh, state } from '../state.js';
+import { planCard, planGroups } from './plans.js';
 
 export function setupView() {
   const s = { step: 1, kind: 'business', name: '', eik: '', site: '', city: '', clientName: '', plan: 'spy_plus', period: 'month', rivals: [], prefilled: false };
+  // The plan picked on compspy.com (/app/?plan=ai_basic), remembered through sign-up.
+  let wanted = null;
+  try { wanted = state.plans.find((p) => p.id === localStorage.getItem('cs-plan')) ?? null; } catch {}
+  if (wanted) Object.assign(s, { plan: wanted.id, kind: agencyPlan(wanted) ? 'agency' : 'business' });
   const box = h('div', { class: 'card setup' });
   const root = h('div', { class: 'center' }, box);
 
@@ -22,7 +26,7 @@ export function setupView() {
         eik: fc.eik ?? '',
         site: fc.site ?? '',
         rivals: Array.isArray(fc.rivals) ? fc.rivals : [],
-        plan: fc.kind === 'agency' ? 'agency' : 'spy_plus',
+        plan: wanted && agencyPlan(wanted) === (fc.kind === 'agency') ? wanted.id : fc.kind === 'agency' ? 'agency' : 'spy_plus',
         prefilled: true,
       });
       draw();
@@ -58,8 +62,8 @@ export function setupView() {
           err.hidden = false;
           return;
         }
-        if (s.kind === 'agency') s.plan = 'agency';
-        else if (s.plan === 'agency') s.plan = 'spy_plus';
+        if (s.kind === 'agency' && !agencyPlan(state.plans.find((p) => p.id === s.plan))) s.plan = 'agency';
+        else if (s.kind !== 'agency' && agencyPlan(state.plans.find((p) => p.id === s.plan))) s.plan = 'spy_plus';
         s.step = 2;
         draw();
       },
@@ -110,7 +114,7 @@ export function setupView() {
   }
 
   function step3() {
-    const choices = state.plans.filter((p) => (s.kind === 'agency' ? p.id === 'agency' : p.id !== 'agency'));
+    const choices = plansForKind(s.kind);
     const f = h('form', {
       class: 'stack',
       onsubmit: (e) => {
@@ -122,10 +126,10 @@ export function setupView() {
       h('p', { class: 'lead' }, t('setup.planLead')),
       h('div', { class: 'seg billing', role: 'group', 'aria-label': t('plans.billing') },
         ['month', 'year'].map((p) => h('button', { type: 'button', 'aria-pressed': String(s.period === p), onclick: () => { s.period = p; draw(); } }, t(`plans.${p}`)))),
-      h('div', { class: 'plans' }, choices.map((p) => planCard(p, s.period, {
+      ...planGroups(choices, (p) => planCard(p, s.period, {
         selected: p.id === s.plan,
         action: p.id === s.plan ? null : { label: t('setup.pick'), run: () => { s.plan = p.id; s.rivals = s.rivals.slice(0, maxRivals()); draw(); } },
-      }))),
+      })),
       h('p', { class: 'small muted' }, t('setup.noCard')),
       nav());
     return f;
@@ -177,6 +181,7 @@ export function setupView() {
         await busy(finish, async () => {
           try {
             await createAccount({ name: s.name, kind: s.kind, plan: s.plan, period: s.period, lang: getLang(), eik: s.eik });
+            try { localStorage.removeItem('cs-plan'); } catch {}
             await refresh(); // now there's an account
             const p = await addProject(state.account.id, { site: s.site, city: s.city, prepared_for: s.kind === 'agency' ? s.clientName : null });
             for (const r of s.rivals) await addRival(p.id, r).catch(() => {});

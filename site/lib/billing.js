@@ -6,13 +6,15 @@
 // Prices are found by lookup key (spy_month, spy_year, spy_plus_month, ...), made by `npm run stripe:setup`.
 import { createHmac, timingSafeEqual } from 'node:crypto';
 
-export const PLANS = ['spy', 'spy_plus', 'agency'];
+export const PLANS = ['spy', 'spy_plus', 'agency', 'ai_basic', 'ai_plus', 'ai_agency'];
+/** Plans for agencies (many clients). A business account can't pick these, an agency account can't pick the others. */
+export const AGENCY_PLANS = ['agency', 'ai_agency'];
 export const PERIODS = ['month', 'year'];
 export const lookupKey = (plan, period) => `${plan}_${period}`;
 
 /** "spy_plus_year" -> { plan: "spy_plus", period: "year" }, or null for a price that isn't ours. */
 export function planFromLookupKey(key) {
-  const m = /^(spy|spy_plus|agency)_(month|year)$/.exec(String(key ?? ''));
+  const m = /^(spy|spy_plus|agency|ai_basic|ai_plus|ai_agency)_(month|year)$/.exec(String(key ?? ''));
   return m ? { plan: m[1], period: m[2] } : null;
 }
 
@@ -129,7 +131,7 @@ export async function handleCheckout(request, env, fetchImpl = fetch, now = Date
   const who = await owner(request, env, fetchImpl);
   if (who.error) return who.error;
   const { user, account } = who;
-  if ((account.kind === 'agency') !== (plan === 'agency')) return json({ error: 'wrong_kind' }, 400);
+  if ((account.kind === 'agency') !== AGENCY_PLANS.includes(plan)) return json({ error: 'wrong_kind' }, 400);
   // Someone already paying changes plan in the portal, so they never end up with two subscriptions.
   if (account.billing_subscription_id && account.status !== 'canceled') return json({ error: 'use_portal' }, 409);
 

@@ -41,12 +41,12 @@ export function buildReportEmail(m: ReportMail) {
   if (m.freeCheck && en) {
     subject = `Your free competitor check: ${m.host}`;
     lines = ["Hello,", `Here is your free competitor check for ${m.host}, attached as ${attach}. The report itself is in Bulgarian.`];
-    if (ai !== undefined) lines.push(`New: how ready your site is for ChatGPT, Gemini and other AI assistants: ${ai}/100${best !== undefined ? ` (best rival: ${best}/100)` : ""}. The report lists the first 3 fixes.`);
+    if (ai !== undefined) lines.push(`New: how ready your site is for ChatGPT, Gemini and other AI assistants: ${ai}/100${best !== undefined ? ` (best rival: ${best}/100)` : ""}. What to fix, and the ready-made files and plugins, are in the CompSpy app: free for 14 days.`);
     lines.push("Questions? Just reply to this email.");
   } else if (m.freeCheck) {
     subject = `Вашата безплатна проверка на конкурентите: ${m.host}`;
     lines = ["Здравейте,", `Ето безплатната проверка на конкурентите на ${m.host}, прикачена като ${attach}.`];
-    if (ai !== undefined) lines.push(`Ново: колко е готов сайтът ви за ChatGPT, Gemini и другите AI асистенти: ${ai}/100${best !== undefined ? ` (най-добрият конкурент: ${best}/100)` : ""}. В доклада са първите 3 поправки.`);
+    if (ai !== undefined) lines.push(`Ново: колко е готов сайтът ви за ChatGPT, Gemini и другите AI асистенти: ${ai}/100${best !== undefined ? ` (най-добрият конкурент: ${best}/100)` : ""}. Какво да поправите, готовите файлове и добавките са в приложението на CompSpy: безплатно 14 дни.`);
     lines.push("Имате въпроси? Просто отговорете на този имейл.");
   } else {
     subject = `Доклад за конкурентите: ${m.host} · ${date}`;

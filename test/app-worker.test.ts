@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { AppStore, appDb, type AppProject, type TrackedSite } from "../src/app-store.js";
-import { buildAlertEmail, feedPagesFor, loadChangeText, runApp } from "../src/app-worker.js";
+import { brokenSetup, buildAlertEmail, feedPagesFor, loadChangeText, runApp } from "../src/app-worker.js";
 
 const project = (over: Partial<AppProject> = {}): AppProject => ({
   id: "11111111-2222-3333-4444-555555555555",
@@ -79,6 +79,41 @@ function setup(sites: TrackedSite[], projects: AppProject[], changes: Record<str
   };
   return { deps, db, refresh, runSnapshot, finished, mails, pushes, lines };
 }
+
+const check = (id: string, ok: boolean | undefined) => ({ id, ok, points: ok ? 10 : 0, max: 10 }) as any;
+
+describe("AI setup alerts", () => {
+  it("finds only the checks our files fix that went from passing to failing", () => {
+    const before = [check("crawlers", true), check("llms_txt", true), check("org_schema", false), check("sitemap", true)];
+    const after = [check("crawlers", false), check("llms_txt", undefined), check("org_schema", false), check("sitemap", false)];
+    expect(brokenSetup(before, after)).toEqual(["crawlers"]);
+    expect(brokenSetup(null, after)).toEqual([]);
+    expect(brokenSetup(before, undefined)).toEqual([]);
+  });
+
+  it("emails and pushes when the business's own AI setup broke since the last check", async () => {
+    const t = setup([], [project({ report_due: false, summary_at: "2026-11-22T05:00:00Z" })]);
+    (t.db as any).aiChecks = vi.fn(async () => [check("llms_txt", true)]);
+    t.runSnapshot.mockImplementation(async (opts: any) => ({
+      html: "", changes: [], firstRun: false, snapshot: { createdAt: "2026-11-23T05:00:00Z", self: { host: opts.site } },
+      actions: [], matches: [], suggestions: [], rivals: [],
+      self: { ...facts(opts.site), ai: { score: 50, checks: [check("llms_txt", false)] } },
+    }));
+    const r = await runApp(t.deps);
+    expect(r.alerts).toBe(1);
+    expect(t.mails[0].subject).toContain("AI настройката на moyat.bg");
+    expect(t.mails[0].text).toContain("llms.txt");
+    expect(t.pushes[0].url).toContain("#/ai");
+  });
+
+  it("CompSpy AI plans get no weekly price report and no rival alerts", async () => {
+    const t = setup([], [project({ plan: "ai_basic", same_day_alerts: true })], { "rival.bg": [{ kind: "price_down", host: "rival.bg", at: "2026-11-23T04:00:00Z", data: {} }] });
+    const r = await runApp(t.deps);
+    expect(r).toMatchObject({ updated: 1, reports: 0, alerts: 0 });
+    expect(t.finished[0][1].reportHtml).toBeUndefined();
+    expect(t.mails).toHaveLength(0);
+  });
+});
 
 describe("customer app job", () => {
   it("crawls only due sites, once each, with the plan's product limit", async () => {

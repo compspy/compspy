@@ -5,7 +5,7 @@ import { tip } from '../guide.js';
 import { t } from '../i18n.js';
 import { go, reload } from '../main.js';
 import { normalizeSite } from '/shared/free-check.js';
-import { plan, rivalsOf, selectProject, state } from '../state.js';
+import { aiOnly, plan, rivalsOf, selectProject, state } from '../state.js';
 import { pageHead } from './dashboard.js';
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -64,7 +64,7 @@ export async function clientsView({ rerender }) {
   const list = h('ul', { class: 'site-list' }, state.projects.map((p) => h('li', { class: 'site-row' },
     h('div', {}, h('b', {}, p.prepared_for || p.site), h('small', { class: 'muted' }, `${p.site} · ${t('clients.rivals', { n: rivalsOf(p.id).length })}`)),
     h('div', { class: 'row gap' },
-      h('button', { type: 'button', class: 'btn ghost small', onclick: () => { selectProject(p.id); go('dashboard'); } }, t('clients.open')),
+      h('button', { type: 'button', class: 'btn ghost small', onclick: () => { selectProject(p.id); go(aiOnly() ? 'ai' : 'dashboard'); } }, t('clients.open')),
       h('button', {
         type: 'button', class: 'btn ghost small',
         onclick: (e) => {

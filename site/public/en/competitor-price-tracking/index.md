@@ -2,7 +2,7 @@
 
 > Track competitor prices automatically: price cuts, rises, sales and sold-out products, compared with your own prices. Built for online businesses in Bulgaria.
 
-Source: https://compspy.com/en/competitor-price-tracking/ · Last updated: 2026-11-25
+Source: https://compspy.com/en/competitor-price-tracking/ · Last updated: 2026-11-26
 
 Add your competitors’ websites and compspy checks their products and prices every morning. You see who cut prices, who raised them, who started a sale and what sold out, and how it compares with your own prices.
 

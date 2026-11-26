@@ -4,23 +4,35 @@ import { busy, h, toast } from '../dom.js';
 import { markStep, tip } from '../guide.js';
 import { getLang, t } from '../i18n.js';
 import { reload } from '../main.js';
-import { accountActive, isOwner, state, trialDaysLeft } from '../state.js';
+import { accountActive, isOwner, plansForKind, state, trialDaysLeft } from '../state.js';
 import { fmtDate, pageHead } from './dashboard.js';
 
 const FEATURES = {
-  spy: ['rivals', 'products', 'daily', 'adsReviews', 'weekly'],
-  spy_plus: ['rivals', 'products', 'twice', 'alerts', 'byProduct', 'suggest', 'pdf'],
-  agency: ['clients', 'rivals', 'whiteLabel', 'weeklyEach', 'shared', 'pdf'],
+  spy: ['rivals', 'products', 'daily', 'adsReviews', 'weekly', 'aiFixes', 'aiAlerts'],
+  spy_plus: ['rivals', 'products', 'twice', 'alerts', 'byProduct', 'suggest', 'pdf', 'aiFixes', 'aiAlerts', 'aiTrack'],
+  agency: ['clients', 'rivals', 'whiteLabel', 'weeklyEach', 'shared', 'pdf', 'aiFixes', 'aiTrackEach'],
+  ai_basic: ['aiOnly', 'aiFixes', 'aiAlerts', 'aiTrack'],
+  ai_plus: ['aiOnly', 'aiFixes', 'aiAlerts', 'aiTrack'],
+  ai_agency: ['clients', 'aiOnly', 'aiFixes', 'aiTrackEach', 'aiPdf'],
 };
+const RECOMMENDED = new Set(['spy_plus', 'ai_plus']);
+
+/** The plans in two groups: CompSpy (rivals, prices, ads and AI) and CompSpy AI (AI only). */
+export function planGroups(plans, card) {
+  const groups = ['spy', 'ai'].map((g) => [g, plans.filter((p) => (p.product ?? 'spy') === g)]).filter(([, list]) => list.length);
+  return groups.map(([g, list]) => h('div', { class: 'stack' },
+    groups.length > 1 ? h('h2', {}, t(`plans.group.${g}`)) : null,
+    h('div', { class: 'plans' }, list.map(card))));
+}
 
 const eur = (n) => `€${Number(n).toLocaleString('en-US')}`;
 
 /** One plan, used here and in the setup. */
 export function planCard(p, period, { selected = false, current = false, action = null } = {}) {
   const price = period === 'year' ? p.price_year_eur : p.price_month_eur;
-  const vars = { rivals: p.max_rivals, products: p.max_products.toLocaleString(getLang() === 'en' ? 'en-GB' : 'bg-BG'), clients: p.max_projects };
+  const vars = { rivals: p.max_rivals, products: p.max_products.toLocaleString(getLang() === 'en' ? 'en-GB' : 'bg-BG'), clients: p.max_projects, aiRivals: p.ai_rivals ?? 5, questions: p.ai_questions_week ?? 20 };
   return h('div', { class: `plan ${p.id} ${selected ? 'featured' : ''}` },
-    p.id === 'spy_plus' ? h('span', { class: 'pop' }, t('plans.recommended')) : null,
+    RECOMMENDED.has(p.id) ? h('span', { class: 'pop' }, t('plans.recommended')) : null,
     h('h3', {}, p.name),
     h('div', { class: 'amount' }, eur(price), h('small', { class: 'per' }, period === 'year' ? t('plans.perYear') : t('plans.perMonth'))),
     h('ul', { class: 'checks' }, (FEATURES[p.id] ?? []).map((f) => h('li', {}, t(`plans.f.${f}`, vars)))),
@@ -36,7 +48,7 @@ export async function plansView({ rerender }) {
   period ??= a.billing_period;
   const days = trialDaysLeft();
   const owner = isOwner();
-  const kindPlans = state.plans.filter((p) => (a.kind === 'agency' ? p.id === 'agency' : p.id !== 'agency'));
+  const kindPlans = plansForKind(a.kind);
 
   let status;
   if (a.status === 'trialing' && accountActive()) status = t('plans.trial', { days, date: fmtDate(a.trial_ends_at, { day: 'numeric', month: 'long' }) });
@@ -98,14 +110,14 @@ export async function plansView({ rerender }) {
     h('div', { class: 'seg billing', role: 'group', 'aria-label': t('plans.billing') },
       ['month', 'year'].map((p) => h('button', { type: 'button', 'aria-pressed': String(period === p), onclick: () => { period = p; rerender(); } },
         t(`plans.${p}`), p === 'year' ? h('span', { class: 'save' }, t('plans.save')) : null))),
-    h('div', { class: 'plans' }, kindPlans.map((p) => {
+    ...planGroups(kindPlans, (p) => {
       const current = p.id === a.plan && period === a.billing_period && (paying || (!billing && a.status === 'trialing'));
       return planCard(p, period, {
         selected: p.id === a.plan,
         current,
         action: current || !canSwitch ? null : { label: t(label), run: choose(p) },
       });
-    })),
+    }),
     billing ? h('p', { class: 'small muted' }, t('plans.vatNote')) : null,
     a.kind === 'agency'
       ? h('p', { class: 'small muted' }, t('plans.custom'), ' ', h('a', { href: 'mailto:hello@compspy.com' }, 'hello@compspy.com'))

@@ -1,6 +1,6 @@
 // CompSpy app service worker: lets the app open offline (last loaded version) and shows push notices.
 // Files are fetched from the network first, so a new version is used as soon as it's online.
-const CACHE = 'compspy-app-v3';
+const CACHE = 'compspy-app-v4';
 const SHELL = [
   '/app/', '/app/app.css', '/app/manifest.webmanifest', '/app/vendor/supabase-2.118.0.js',
   '/app/js/main.js', '/app/js/api.js', '/app/js/state.js', '/app/js/dom.js', '/app/js/i18n.js', '/app/js/push.js',

@@ -3,7 +3,7 @@ import { auth, loadConfig, saveProfile } from './api.js';
 import { h, mark, mount, toast } from './dom.js';
 import { getLang, onLang, setLang, t } from './i18n.js';
 import { registerWorker } from './push.js';
-import { isAgency, project, refresh, selectProject, state, trialDaysLeft, accountActive } from './state.js';
+import { aiOnly, isAgency, project, refresh, selectProject, state, trialDaysLeft, accountActive } from './state.js';
 import { authView } from './views/auth.js';
 import { setupView } from './views/setup.js';
 import { dashboardView } from './views/dashboard.js';
@@ -35,12 +35,14 @@ export const go = (r) => {
   else location.hash = `#/${r}`;
 };
 
+// CompSpy AI plans track AI visibility only: no price, ad or report screens.
+const AI_ONLY_SCREENS = ['ai', 'rivals', 'clients', 'plans', 'settings'];
+
 function nav() {
   const items = [
-    ['dashboard', t('nav.dashboard')],
-    ['changes', t('nav.changes')],
+    ...(aiOnly() ? [] : [['dashboard', t('nav.dashboard')], ['changes', t('nav.changes')]]),
     ['rivals', t('nav.rivals')],
-    ['reports', t('nav.reports')],
+    ...(aiOnly() ? [] : [['reports', t('nav.reports')]]),
     ['ai', t('nav.ai')],
     ...(isAgency() ? [['clients', t('nav.clients')]] : []),
     ['plans', t('nav.plans')],
@@ -86,7 +88,7 @@ function frame(content) {
   return [
     h('header', { class: 'top' },
       h('div', { class: 'wrap row' },
-        h('a', { class: 'logo', href: '#/dashboard', 'aria-label': 'compspy' }, mark(28), h('span', { class: 'word' }, 'comp', h('span', {}, 'spy'))),
+        h('a', { class: 'logo', href: aiOnly() ? '#/ai' : '#/dashboard', 'aria-label': 'compspy' }, mark(28), h('span', { class: 'word' }, 'comp', h('span', {}, 'spy'))),
         h('div', { class: 'top-right' }, projectSwitch(), langSwitch())),
       h('div', { class: 'wrap' }, nav())),
     banner(),
@@ -107,8 +109,9 @@ export async function render() {
   if (r === 'new-password') return mount(root, authView('new-password'));
   if (!state.account) return mount(root, setupView());
 
+  if (r === 'clients' && !isAgency()) return go(aiOnly() ? 'ai' : 'dashboard');
+  if (aiOnly() && !AI_ONLY_SCREENS.includes(r)) return go('ai');
   const screen = SCREENS[r] ?? dashboardView;
-  if (r === 'clients' && !isAgency()) return go('dashboard');
   const content = h('div', { class: 'loading', 'aria-busy': 'true' }, t('common.loading'));
   mount(root, frame(content));
   try {
@@ -129,6 +132,11 @@ export async function reload() {
 
 async function start() {
   registerWorker();
+  // A plan chosen on compspy.com's price page: kept until the setup asks for one.
+  const wantedPlan = new URLSearchParams(location.search).get('plan');
+  if (wantedPlan && /^[a-z_]{2,20}$/.test(wantedPlan)) {
+    try { localStorage.setItem('cs-plan', wantedPlan); } catch {}
+  }
   const config = await loadConfig();
   if (!config) {
     mount(root, h('div', { class: 'center' }, h('div', { class: 'card narrow' }, mark(40), h('h1', {}, 'compspy'), h('p', {}, t('common.notSetUp')))));

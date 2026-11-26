@@ -81,6 +81,13 @@ describe("CompSpy AI file endpoint", () => {
     expect(asked).toBe(false);
   });
 
+  it("stops a business's add-on (410) once its trial ended or its plan was cancelled, and serves it while active", async () => {
+    const off = await handleAiFile(req(KEY, "schema.json"), { AI: store({ site: "a.bg", facts, active: false }) });
+    expect(off.status).toBe(410);
+    expect(off.headers.get("cache-control")).toBe("no-store");
+    expect((await handleAiFile(req(KEY, "llms.txt"), { AI: store({ site: "a.bg", facts, active: true }) })).status).toBe(200);
+  });
+
   it("asks Supabase with the server key", async () => {
     const calls: [string, RequestInit][] = [];
     const s = aiStore("https://x.supabase.co/", "sb_secret_1", async (url: string, init: RequestInit) => {

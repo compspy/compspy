@@ -3,10 +3,19 @@
 import { aiFileText, aiProfile, saveAiProfile } from '../api.js';
 import { busy, h, toast } from '../dom.js';
 import { getLang, t } from '../i18n.js';
+import { accountActive } from '../state.js';
 import { pageHead, emptyProject } from './dashboard.js';
 import { CHECKS, LINKS, readFacts, startFacts, topFixes } from '../ai-facts.js';
 
-function scoreCard(sum) {
+/** Free: the score. Paid (or the trial): what to fix, the facts, the files and the add-ons. */
+function lockedCard() {
+  return h('section', { class: 'card warn stack' },
+    h('h2', {}, t('ai.locked.title')),
+    h('p', {}, t('ai.locked.text')),
+    h('div', { class: 'row-end' }, h('a', { class: 'btn', href: '#/plans' }, t('ai.locked.cta'))));
+}
+
+function scoreCard(sum, locked = false) {
   const rows = [sum.self, ...(sum.rivals ?? [])].filter((c) => c?.ai).sort((a, b) => b.ai.score - a.ai.score);
   if (!sum.self?.ai) return h('section', { class: 'card' }, h('h2', {}, t('ai.score')), h('p', { class: 'muted' }, t('ai.noScore')));
   const fixes = topFixes(sum.self.ai);
@@ -17,8 +26,8 @@ function scoreCard(sum) {
       h('span', {}, c === sum.self ? t('ai.you') : c.name || c.host),
       h('span', { class: 'ai-bar', 'aria-hidden': 'true' }, h('i', { style: { width: `${c.ai.score}%` } })),
       h('b', { class: 'mono' }, `${c.ai.score}/100`)))),
-    fixes.length ? h('div', { class: 'stack' }, h('h3', {}, t('ai.fixFirst')), h('ol', { class: 'ai-fixes' }, fixes.map((id) => h('li', {}, t(`ai.fix.${id}`))))) : h('p', {}, t('ai.allGood')),
-    h('details', {},
+    locked ? null : fixes.length ? h('div', { class: 'stack' }, h('h3', {}, t('ai.fixFirst')), h('ol', { class: 'ai-fixes' }, fixes.map((id) => h('li', {}, t(`ai.fix.${id}`))))) : h('p', {}, t('ai.allGood')),
+    locked ? null : h('details', {},
       h('summary', {}, t('ai.allChecks')),
       h('ul', { class: 'ai-checks' }, CHECKS.map((id) => {
         const c = sum.self.ai.checks.find((x) => x.id === id);
@@ -183,6 +192,8 @@ export async function aiView({ project: p, rerender }) {
   const head = pageHead(t('nav.ai'), null, rerender);
   if (!p) return h('div', { class: 'stack-lg' }, head, emptyProject());
   const sum = p.summary ?? {};
+  // Trial ended or plan cancelled: the score stays visible, everything else waits for a plan.
+  if (!accountActive()) return h('div', { class: 'stack-lg' }, head, h('p', { class: 'muted' }, t('ai.lead')), scoreCard(sum, true), lockedCard());
   let row = await aiProfile(p.id).catch(() => null);
   const ai = sum.self?.ai;
   const facts = startFacts(row?.facts, ai?.found, getLang());

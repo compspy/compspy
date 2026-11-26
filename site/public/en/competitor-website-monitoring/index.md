@@ -2,7 +2,7 @@
 
 > Know when a competitor launches a promotion, changes its homepage, or adds and drops products. Checked daily, with same-day alerts on Spy Plus.
 
-Source: https://compspy.com/en/competitor-website-monitoring/ · Last updated: 2026-11-25
+Source: https://compspy.com/en/competitor-website-monitoring/ · Last updated: 2026-11-26
 
 compspy watches your competitors’ homepages and products. When a new message like “-20% on all boots” or “Free delivery” appears, when they change their site’s title, or add and drop products, you see it on the dashboard, and with Spy Plus you get an alert the same day.
 

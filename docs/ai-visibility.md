@@ -87,8 +87,35 @@ to 100 points; a check that could not be run (no product page found, Google not 
 rather than failed. Pages are judged as the server sends them, because most AI crawlers don't run JavaScript.
 
 The report gets a "Колко ви виждат AI асистентите" section with the business's score against its rivals and its top 3
-fixes, and the free check email mentions the score. It also records the shop's platform (WooCommerce, Shopify,
+fixes, and the free check email mentions the score. The free check shows the scores only (`aiScoreOnly`): the
+diagnosis, the fixes and the add-ons are paid (see "Plans and what is paid" below). It also records the shop's platform (WooCommerce, Shopify,
 CloudCart, OpenCart and others) so the app can later offer the right one-click install.
+
+## Plans and what is paid (Ross, 2026-11-26)
+
+Free, without an account: the AI score only (in the free check). Every paid plan and the 14-day trial: the full
+check, what to fix first, the confirmed facts, the ready-made files, the WordPress and OpenCart add-ons, and an
+alert when the business's own AI setup breaks (a check among crawlers, llms.txt, Organization or Product schema that
+passed last week and fails now; `brokenSetup()` in `src/app-worker.ts`). All prices include VAT, yearly = 10 months.
+
+| Plan | Month | Year | What |
+|---|---|---|---|
+| Spy | €39 | €390 | competitors + AI fixes, add-ons, setup alerts |
+| Spy Plus | €89 | €890 | + weekly AI tracking: 5 rivals, about 20 questions |
+| Agency | €299 | €2,990 | the same tracking for each of 10 clients, 5 rivals each |
+| CompSpy AI Basic (`ai_basic`) | €19 | €190 | AI only: 3 rivals, 10 questions a week, all fixes and add-ons |
+| CompSpy AI Plus (`ai_plus`) | €29 | €290 | AI only: 5 rivals, 25 questions a week |
+| CompSpy AI Agency (`ai_agency`) | €99 | €990 | AI only: 10 clients, 3 rivals and 10 questions each, branded PDF |
+
+The limits live in the `plans` table (`supabase/migrations/20261127000000_ai_plans.sql`: `product`, `for_agency`,
+`ai_rivals`, `ai_questions_week`). CompSpy AI accounts see only the AI, rivals, clients, plans and settings screens,
+and get no weekly price report or rival alerts. The weekly AI questions are **not switched on**: they need a paid AI
+account, which Ross hasn't approved; the plans say "coming soon".
+
+How it is enforced: the app hides the diagnosis and the files once the trial has ended or the plan is cancelled; the
+file endpoint (`/ai/<key>/...`) answers **410 Gone** for such an account (`active` from `ai_profile_by_key`), which
+switches the WordPress and OpenCart add-ons off cleanly (they remove their own llms.txt and add nothing). After
+payment they start again by themselves on their next daily check (WordPress comes back in preview first).
 
 ## AI profile and ready-made files (CompSpy AI, part 2)
 

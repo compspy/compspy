@@ -2,7 +2,7 @@
 
 > A weekly competitor report for every client, in your agency’s logo and colours. Up to 10 clients for €299 a month. Try a free report for one client.
 
-Source: https://compspy.com/en/for-agencies/ · Last updated: 2026-11-25
+Source: https://compspy.com/en/for-agencies/ · Last updated: 2026-11-26
 
 compspy tracks your clients’ competitors and makes a separate weekly report for each of them, in your logo and colours. The client sees your agency’s work, and you have a reason to write to them every week with something useful.
 

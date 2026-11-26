@@ -62,6 +62,8 @@ describe("checkout", () => {
     expect((await handleCheckout(post({ plan: "spy", period: "month" }, "bad"), env, fakeFetch(account()).f)).status).toBe(401);
     expect((await handleCheckout(post({ plan: "spy", period: "month" }), env, fakeFetch(null).f)).status).toBe(403);
     expect((await handleCheckout(post({ plan: "agency", period: "month" }), env, fakeFetch(account()).f)).status).toBe(400);
+    expect((await handleCheckout(post({ plan: "ai_agency", period: "month" }), env, fakeFetch(account()).f)).status).toBe(400);
+    expect((await handleCheckout(post({ plan: "ai_basic", period: "month" }), env, fakeFetch(account({ kind: "agency" })).f)).status).toBe(400);
     expect((await handleCheckout(post({ plan: "gold", period: "month" }), env, fakeFetch(account()).f)).status).toBe(400);
     const paying = account({ status: "active", billing_subscription_id: "sub_1", billing_customer_id: "cus_1" });
     expect((await handleCheckout(post({ plan: "spy_plus", period: "month" }), env, fakeFetch(paying).f)).status).toBe(409);
@@ -134,6 +136,8 @@ describe("billing helpers", () => {
   it("maps Stripe to plans and statuses", () => {
     expect(planFromLookupKey("agency_month")).toEqual({ plan: "agency", period: "month" });
     expect(planFromLookupKey("spy_plus_year")).toEqual({ plan: "spy_plus", period: "year" });
+    expect(planFromLookupKey("ai_basic_year")).toEqual({ plan: "ai_basic", period: "year" });
+    expect(planFromLookupKey("ai_agency_month")).toEqual({ plan: "ai_agency", period: "month" });
     expect(planFromLookupKey("gold_month")).toBeNull();
     expect(accountStatus("trialing")).toBe("active");
     expect(accountStatus("unpaid")).toBe("past_due");

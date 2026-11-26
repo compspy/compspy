@@ -2,7 +2,7 @@
 
 > How compspy collects, uses and protects personal data: the forms, the app, payments, retention periods and your rights.
 
-Source: https://compspy.com/en/privacy/ · Last updated: 2026-11-25
+Source: https://compspy.com/en/privacy/ · Last updated: 2026-11-26
 
 This page explains what personal data compspy.com collects, why, how long we keep it and what your rights are. It is written plainly, but it is binding.
 

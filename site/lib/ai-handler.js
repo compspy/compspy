@@ -24,6 +24,10 @@ export async function handleAiFile(request, env) {
     return text(502, 'try again later\n');
   }
   if (!profile) return text(404, 'not found\n');
+  // The fixes and add-ons are paid: once the trial ends or the plan is cancelled, the same "410 Gone" switches the
+  // business's add-on off cleanly. It comes back on by itself after payment. (Missing "active": an older database
+  // function, treated as active.)
+  if (profile.active === false) return text(410, 'plan not active\n');
   const out = aiFile(file, { site: profile.site, facts: profile.facts, products: profile.products, updatedAt: profile.confirmed_at });
   if (!out) return text(404, 'not found\n');
   return new Response(out.body, {

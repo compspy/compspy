@@ -46,6 +46,8 @@ export interface RunOptions extends CrawlOptions {
   suggestRivals?: boolean;
   /** Record this report as seen, so the next one shows only newer changes. Default true. */
   saveState?: boolean;
+  /** Free check: the AI part shows only the scores. The diagnosis and the fixes are for paying businesses. */
+  aiScoreOnly?: boolean;
 }
 
 export interface RunResult {
@@ -158,6 +160,7 @@ export async function runSnapshot(opts: RunOptions): Promise<RunResult> {
     matches,
     since,
     suggestions: newSuggestions,
+    aiScoreOnly: opts.aiScoreOnly,
   });
 
   if (opts.saveState !== false) await store.saveCustomer(self.host, { lastReportAt: snapshot.createdAt, rivals: [...tracked] });
