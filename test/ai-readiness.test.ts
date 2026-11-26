@@ -1,5 +1,5 @@
-import { describe, expect, it } from "vitest";
-import { AI_FIXES, AI_WEIGHTS, detectPlatform, robotsAllows, scoreAiReadiness, topFixes } from "../src/collect/ai-readiness.js";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { AI_FIXES, AI_WEIGHTS, collectAiReadiness, detectPlatform, robotsAllows, scoreAiReadiness, topFixes } from "../src/collect/ai-readiness.js";
 import { facts } from "../src/compare.js";
 import { aiSection, DEFAULT_BRANDING } from "../src/report/render.js";
 import type { CompanySnapshot } from "../src/types.js";
@@ -124,5 +124,25 @@ describe("aiSection", () => {
     const me = co("me.bg", spa, "self");
     delete me.ai;
     expect(aiSection(input(me, []))).toBe("");
+  });
+});
+
+describe("collectAiReadiness sitemap", () => {
+  afterEach(() => vi.unstubAllGlobals());
+  const site = (pages: Record<string, string>) =>
+    vi.stubGlobal("fetch", async (url: string) => {
+      const body = pages[new URL(url).pathname];
+      return new Response(body ?? "Not found", { status: body === undefined ? 404 : 200, headers: { "content-type": "text/plain" } });
+    });
+  const sitemap = async () => (await collectAiReadiness({ url: "https://example.bg/", productSource: "none" }))!.checks.find((c) => c.id === "sitemap")!.ok;
+
+  it("does not count a Sitemap line in robots.txt that leads nowhere", async () => {
+    site({ "/": readyHome, "/robots.txt": "User-agent: *\nAllow: /\nSitemap: https://example.bg/sitemap.xml" });
+    expect(await sitemap()).toBe(false);
+  });
+
+  it("counts the sitemap robots.txt names when it opens", async () => {
+    site({ "/": readyHome, "/robots.txt": "Sitemap: https://example.bg/map.xml", "/map.xml": "<urlset></urlset>" });
+    expect(await sitemap()).toBe(true);
   });
 });
