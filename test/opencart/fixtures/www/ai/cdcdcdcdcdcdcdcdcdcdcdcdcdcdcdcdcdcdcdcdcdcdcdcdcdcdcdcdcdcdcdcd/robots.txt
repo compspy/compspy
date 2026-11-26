@@ -1,0 +1,7 @@
+# CompSpy AI
+User-agent: GPTBot
+Allow: /
+
+User-agent: *
+Disallow: /
+Sitemap: https://evil.example/x

@@ -133,3 +133,21 @@ has `SUPABASE_URL` and the secret key; nothing else to add.
 After changing the plugin, run `npm run wp:build` (copies it into `site/lib/wp-plugin-files.js` for the download
 function; a test fails while they differ). `test/wordpress/plugin-test.php` runs it against stand-ins for WordPress.
 Listing it in the WordPress.org plugin directory is a later, optional step (free; needs a wordpress.org account).
+
+## OpenCart extension (CompSpy AI, part 4)
+
+`opencart/compspy-ai/` is an OCMOD extension for OpenCart 3.0 and 2.x (most Bulgarian OpenCart stores). The app
+offers it as `/api/ai-plugin?key=<site_key>&platform=opencart` (`compspy-ai.ocmod.zip`, key inside
+`upload/system/library/compspy_ai_key.php`). Install: Extensions > Installer > Upload, then Extensions >
+Modifications > Refresh.
+
+- `install.xml` adds one call before `return $this->load->view('common/header', $data);` in the header controller and
+  prints `{{ compspy_ai }}` before `</head>` in every theme's `common/header.twig` (or `.tpl` on 2.x).
+- `system/library/compspy_ai.php` refreshes at most once a day, on a page view (no cron needed; 4-second timeout):
+  JSON-LD for the head, `llms.txt` written in the store root, and a `# BEGIN/END CompSpy AI` block of `Allow` lines in
+  robots.txt (the store's own lines stay; only `User-agent`/`Allow: /`/comments are written). The state is kept in
+  `system/storage/cache/compspy_ai.json`. Uninstalling in the Installer removes the files.
+- OpenCart 4 has no OCMOD; those stores use the code + file route for now.
+
+`test/opencart/extension-test.php` applies install.xml to OpenCart 3.0.4.1's header lines and runs the library
+against a local copy of the files. `npm run wp:build` also copies the extension into `site/lib/wp-plugin-files.js`.

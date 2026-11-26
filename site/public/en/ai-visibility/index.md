@@ -50,7 +50,7 @@ Live today: a score from 0 to 100 for you and your competitors and the first 3 f
 
 ### One-step fixes
 
-Live today: you confirm the facts about your business once, and compspy builds the structured data, llms.txt and robots.txt lines. On WordPress and WooCommerce the compspy plugin puts them in place and updates them daily. On other sites you paste one block of code and upload one file. A Shopify app is coming soon.
+Live today: you confirm the facts about your business once, and compspy builds the structured data, llms.txt and robots.txt lines. On WordPress, WooCommerce and OpenCart the compspy plugin puts them in place and updates them daily. On other sites you paste one block of code and upload one file. A Shopify app is coming soon.
 
 ### What assistants say soon
 
