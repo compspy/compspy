@@ -5,3 +5,4 @@ reports/
 .env
 .vercel/
 wordpress/compspy-ai/site-key.php
+opencart/compspy-ai/upload/system/library/compspy_ai_key.php

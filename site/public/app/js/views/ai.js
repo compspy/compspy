@@ -107,7 +107,7 @@ function download(name, text) {
   setTimeout(() => URL.revokeObjectURL(url), 2000);
 }
 
-const PLATFORM_HINT = { woocommerce: 'wordpress', wordpress: 'wordpress', shopify: 'shopify' };
+const PLATFORM_HINT = { woocommerce: 'wordpress', wordpress: 'wordpress', shopify: 'shopify', opencart: 'opencart' };
 
 /**
  * The shortest install for this business: one step (the <head> code and the llms.txt file). The robots.txt lines
@@ -133,25 +133,31 @@ export async function installCard(p, row, ai) {
   const manual = [
     h('div', { class: 'ai-step stack' },
       h('h3', {}, steps > 1 ? `1. ${t('ai.step.mainTitle')}` : t('ai.step.mainTitle')),
-      h('p', {}, h('b', {}, 'a) '), t(`ai.step.schema.${hint}`)), pre(snippet),
+      h('p', {}, h('b', {}, 'a) '), t(`ai.step.schema.${hint === 'opencart' ? 'other' : hint}`)), pre(snippet),
       h('div', { class: 'row gap' }, btn(t('ai.copy'), (b) => copy(snippet, b))),
       h('p', {}, h('b', {}, 'b) '), t('ai.step.llms', { site: p.site })), pre(llms),
       h('div', { class: 'row gap' }, btn(t('ai.download'), () => download('llms.txt', llms)), btn(t('ai.copy'), (b) => copy(llms, b)))),
     ...(blocked ? [step(2, 'robots.txt', t('ai.step.robots'), pre(robots), btn(t('ai.copy'), (b) => copy(robots, b)))] : []),
   ];
-  // WordPress: the plugin, with the site key already inside, does everything and keeps it up to date.
-  const pluginHref = `/api/ai-plugin?key=${encodeURIComponent(row.site_key)}`;
-  const plugin = h('div', { class: 'ai-step stack' },
-    h('h3', {}, t('ai.wp.title')),
-    h('p', {}, t('ai.wp.text')),
-    h('div', { class: 'row gap' }, h('a', { class: 'btn', href: pluginHref, download: 'compspy-ai.zip' }, t('ai.wp.download'))),
-    h('p', { class: 'small muted' }, t('ai.wp.note')));
-  if (hint === 'wordpress') {
+  // WordPress and OpenCart: our plugin/extension, with the site key already inside, does everything and keeps it
+  // up to date. `px` picks the texts: ai.wp.* or ai.oc.*.
+  const pluginCard = (px, platform) => h('div', { class: 'ai-step stack' },
+    h('h3', {}, t(`${px}.title`)),
+    h('p', {}, t(`${px}.text`)),
+    h('div', { class: 'row gap' }, h('a', {
+      class: 'btn',
+      href: `/api/ai-plugin?key=${encodeURIComponent(row.site_key)}${platform ? `&platform=${platform}` : ''}`,
+      download: platform === 'opencart' ? 'compspy-ai.ocmod.zip' : 'compspy-ai.zip',
+    }, t(`${px}.download`))),
+    h('p', { class: 'small muted' }, t(`${px}.note`)));
+  const plugin = pluginCard('ai.wp');
+  if (hint === 'wordpress' || hint === 'opencart') {
+    const px = hint === 'opencart' ? 'ai.oc' : 'ai.wp';
     card.replaceChildren(
       h('h2', {}, t('ai.install')),
-      h('p', {}, t('ai.wp.lead')),
-      plugin,
-      h('details', { class: 'ai-step' }, h('summary', {}, t('ai.wp.manual')), h('div', { class: 'stack', style: { marginTop: '10px' } }, manual)));
+      h('p', {}, t(`${px}.lead`)),
+      hint === 'opencart' ? pluginCard(px, 'opencart') : plugin,
+      h('details', { class: 'ai-step' }, h('summary', {}, t(`${px}.manual`)), h('div', { class: 'stack', style: { marginTop: '10px' } }, manual)));
     return card;
   }
   card.replaceChildren(
@@ -160,7 +166,7 @@ export async function installCard(p, row, ai) {
     h('p', { class: 'small muted' }, t(`ai.platform.${hint}`)),
     ...manual,
     h('p', { class: 'small muted' }, t('ai.installNote')),
-    ...(hint === 'other' ? [h('details', { class: 'ai-step' }, h('summary', {}, t('ai.wp.other')), h('div', { style: { marginTop: '10px' } }, plugin))] : []));
+    ...(hint === 'other' ? [h('details', { class: 'ai-step' }, h('summary', {}, t('ai.wp.other')), h('div', { class: 'stack', style: { marginTop: '10px' } }, plugin, pluginCard('ai.oc', 'opencart')))] : []));
   return card;
 }
 
