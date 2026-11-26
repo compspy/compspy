@@ -32,6 +32,7 @@ Competitor monitoring software (competitor price, promotion and ad tracking)
 - Facebook and Instagram ads from Meta’s public Ad Library: new and stopped ads and what they promise
 - Weekly report in Bulgarian with rule-based suggestions, each fact with its source
 - AI score from 0 to 100: how easily ChatGPT, Gemini, Claude and Perplexity can read your website and your competitors’, with the first 3 fixes (free, in the check and the weekly report)
+- One-step AI fixes: structured data, llms.txt and robots.txt lines from the facts you confirm; a WordPress and WooCommerce plugin that adds them and updates them daily, or code and a file for other sites
 - Dashboard in a web app that installs on your phone
 - Spy Plus: checks twice a day and same-day email and phone alerts
 - Spy Plus: your prices against theirs, product by product (paired by name, which you confirm)
@@ -42,7 +43,7 @@ Competitor monitoring software (competitor price, promotion and ad tracking)
 - Google reviews, weekly (built, switching on soon)
 - Suggested new rivals near you from Google Maps (Spy Plus, with reviews)
 - Card payments in the app
-- One-click AI fixes: llms.txt, structured data and robots.txt lines from the facts you confirm (WordPress and WooCommerce plugin, Shopify app, code block for other sites)
+- Shopify app for the AI fixes
 - Weekly: what ChatGPT, Gemini, Claude and Perplexity answer to your customers’ questions and whom they recommend (Spy Plus, Agency and a separate AI-visibility-only plan)
 
 ## What compspy does not do
@@ -725,9 +726,9 @@ The fixes help in Google too: readable text, structured data and a sitemap are t
 
 Live today: a score from 0 to 100 for you and your competitors and the first 3 fixes, in the free check and the weekly report.
 
-### One-click fixes soon
+### One-step fixes
 
-You confirm the facts about your business once, and compspy builds the llms.txt, the structured data and the robots.txt lines. A WordPress and WooCommerce plugin, a Shopify app, or one block of code for other sites.
+Live today: you confirm the facts about your business once, and compspy builds the structured data, llms.txt and robots.txt lines. On WordPress and WooCommerce the compspy plugin puts them in place and updates them daily. On other sites you paste one block of code and upload one file. A Shopify app is coming soon.
 
 ### What assistants say soon
 
@@ -996,6 +997,7 @@ compspy е онлайн услуга за следене на конкурент
 - Реклами във Facebook и Instagram от публичната библиотека с реклами на Meta: нови и спрени реклами и какво обещават
 - Седмичен доклад на български с предложения по прости правила, с източник за всеки факт
 - AI оценка от 0 до 100: колко лесно ChatGPT, Gemini, Claude и Perplexity могат да прочетат вашия сайт и тези на конкурентите, с първите 3 поправки (безплатно, в проверката и в седмичния доклад)
+- AI поправки с една стъпка: структурирани данни, llms.txt и редове за robots.txt от фактите, които потвърдите; добавка за WordPress и WooCommerce, която ги слага и обновява всеки ден, или код и файл за другите сайтове
 - Табло в уеб приложение, което се инсталира на телефона
 - Spy Plus: проверка два пъти дневно и сигнал по имейл и в телефона още същия ден
 - Spy Plus: сравнение на вашите цени с техните, продукт по продукт (сдвояване по име, което вие потвърждавате)
@@ -1006,7 +1008,7 @@ compspy е онлайн услуга за следене на конкурент
 - Отзиви в Google веднъж седмично (готово в системата, включва се скоро)
 - Предложения за нови конкуренти около вас от Google Maps (Spy Plus, с отзивите)
 - Плащане с карта в приложението
-- AI поправки с един клик: llms.txt, структурирани данни и robots.txt от фактите, които потвърдите (добавка за WordPress и WooCommerce, приложение за Shopify, код за останалите сайтове)
+- Приложение за Shopify за AI поправките
 - Всяка седмица: какво отговарят ChatGPT, Gemini, Claude и Perplexity на въпросите на клиентите ви и кого препоръчват (Spy Plus, Agency и отделен план само за AI видимост)
 
 ## Какво compspy не прави
@@ -1689,9 +1691,9 @@ AI оценката е част от безплатната проверка н�
 
 Работи днес: оценка от 0 до 100 за вас и за конкурентите ви и първите 3 поправки, в безплатната проверка и в седмичния доклад.
 
-### Поправки с един клик скоро
+### Поправки с една стъпка
 
-Потвърждавате фактите за бизнеса си веднъж, а compspy прави llms.txt, структурираните данни и редовете за robots.txt. Добавка за WordPress и WooCommerce, приложение за Shopify или едно парче код за останалите сайтове.
+Работи днес: потвърждавате фактите за бизнеса си веднъж, а compspy прави структурираните данни, llms.txt и редовете за robots.txt. На WordPress и WooCommerce ги слага добавката на compspy и ги обновява всеки ден. На другите сайтове поставяте един код и качвате един файл. Приложение за Shopify идва скоро.
 
 ### Какво казват асистентите скоро
 
