@@ -8,7 +8,7 @@
 // The link opens confirm.html, whose button calls /api/confirm (lib/confirm-handler.js).
 // Unconfirmed requests expire on their own, so nobody can block a company's free check by typing its EIK.
 
-import { validateLead } from '../public/shared/free-check.js';
+import { validateLead, emailKey } from '../public/shared/free-check.js';
 import { sendEmail, confirmationEmail } from './mail.js';
 import { hashToken } from './store.js';
 import { aiHost, AI_HOSTS, logRow } from './ai-traffic.js';
@@ -67,6 +67,11 @@ export async function handleFreeCheck(request, env, fetchImpl = fetch) {
 
   const record = {
     ...lead,
+    eik: lead.eik || null,
+    // For the limits in the database: the same inbox written differently counts once, and the visitor's
+    // IP is kept only as a salted hash, never as the address itself.
+    emailKey: emailKey(lead.email),
+    ipHash: ip ? await hashToken(`${env.TURNSTILE_SECRET}:${ip}`) : null,
     status: 'unconfirmed',
     createdAt: new Date().toISOString(),
     consentVersion: CONSENT_VERSION,
@@ -74,8 +79,9 @@ export async function handleFreeCheck(request, env, fetchImpl = fetch) {
   };
   const token = crypto.randomUUID().replace(/-/g, '') + crypto.randomUUID().replace(/-/g, '');
 
-  // One free check per company (first 9 digits of the EIK, so branches count as the company) and per
-  // website. The database checks and writes in one step, so two requests at once can't both get through.
+  // One free check per website, per company when the EIK is given (first 9 digits, so branches count as
+  // the company), one per email address every 30 days, and at most 3 requests a day from one IP.
+  // The database checks and writes in one step, so two requests at once can't both get through.
   const made = await env.LEADS.create(record, await hashToken(token), PENDING_TTL);
   if (!made.ok) return json(409, { error: 'duplicate', reason: made.reason });
   record.id = made.id;

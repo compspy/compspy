@@ -63,7 +63,7 @@ export function newLeadEmail(lead, to) {
     ['Type', lead.type === 'agency' ? 'agency' : 'business'],
     ['Name', lead.name],
     ['Company', lead.company],
-    ['EIK', lead.eik],
+    ['EIK', lead.eik || '-'],
     ['Website', lead.site],
     ['Rivals', (lead.rivals ?? []).join(', ')],
     ['Referred by', lead.referrer || '-'],

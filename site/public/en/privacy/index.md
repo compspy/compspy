@@ -12,7 +12,7 @@ The controller is MJ Finance EOOD (a Bulgarian single-owner limited company), ow
 
 ## What we collect
 
-- **Free check:** name, company, EIK (company ID), your website and up to 3 competitors’ websites, email, phone (optional), whether you are a business or an agency, who referred you (optional), whether you want tips and offers, your language and when you confirmed the request.
+- **Free check:** name, company, EIK (company ID, optional), your website and up to 3 competitors’ websites, email, phone (optional), whether you are a business or an agency, who referred you (optional), whether you want tips and offers, your language and when you confirmed the request.
 - **Agency Custom enquiry:** name, agency, email, phone (optional), number of clients and your message. It is not stored in a database; we receive it by email.
 - **App account (compspy.com/app):** email, password (only a secure hash is kept), company name, the sites and competitors you track, report recipients, notification settings and, if you turn them on, the push-notification details of your device.
 - **Payments:** when you pay for a subscription, payment goes through Stripe. We never see or keep your card number, only the subscription status and invoices.
@@ -24,6 +24,7 @@ For the checks themselves we collect public information about competing business
 
 - To prepare and send the free check you asked for, and to answer an enquiry: steps at your request before a contract (GDPR Art. 6(1)(b)).
 - To keep to one free check per company and website, we keep the EIK and website address: our legitimate interest in preventing abuse (Art. 6(1)(f)). We never show the EIK anywhere.
+- To stop misuse of the free check (one per email every 30 days and at most 3 requests a day from one place), we keep a scrambled fingerprint (hash) of the email and of the IP address the request came from, never the IP address itself: our legitimate interest (Art. 6(1)(f)). We delete them with the personal details, after 12 months.
 - To provide the app and your subscription: performance of a contract (Art. 6(1)(b)).
 - Invoices and accounting records: legal obligation (Art. 6(1)(c)).
 - Tips and offers by email: only with your consent (Art. 6(1)(a)), given with the separate box on the form. You can withdraw it any time by replying to an email or writing to us.
