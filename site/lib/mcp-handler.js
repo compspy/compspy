@@ -176,7 +176,8 @@ async function oauth(request, url, rpc) {
     if (q.get('response_type') !== 'code' || q.get('code_challenge_method') !== 'S256' || !matches(TOKEN, q.get('code_challenge')) ||
       (q.get('state')?.length ?? 0) > 1024) return oauthError('invalid_request');
     if (q.has('resource') && q.get('resource') !== RESOURCE) return oauthError('invalid_target');
-    if (q.get('scope') && q.get('scope') !== SCOPE) return oauthError('invalid_scope');
+    // Any requested scope (for example "offline_access") is accepted; the grant is always read-only compspy.read.
+    if ((q.get('scope')?.length ?? 0) > 1024) return oauthError('invalid_scope');
     const id = await rpc('create_request', {
       client: q.get('client_id'), redirect: q.get('redirect_uri'), oauth_state: q.get('state'), pkce: q.get('code_challenge'),
     });
@@ -195,12 +196,14 @@ async function oauth(request, url, rpc) {
       (data.grant_types !== undefined && (!Array.isArray(data.grant_types) || !data.grant_types.includes('authorization_code') ||
         !data.grant_types.every((g) => ['authorization_code', 'refresh_token'].includes(g)))) ||
       (data.response_types !== undefined && (!Array.isArray(data.response_types) || data.response_types.length !== 1 || data.response_types[0] !== 'code')) ||
-      (data.scope !== undefined && data.scope !== SCOPE)) return oauthError('invalid_client_metadata');
+      (data.scope !== undefined && typeof data.scope !== 'string')) return oauthError('invalid_client_metadata');
     const name = String(typeof data.client_name === 'string' ? data.client_name : '').replace(/[\p{Cc}\p{Cf}]/gu, '').trim().slice(0, 120)
       || new URL(data.redirect_uris[0]).hostname;
     const redirects = [...new Set(data.redirect_uris)];
     const clientSecret = method === 'none' ? null : secret();
     const id = await rpc('register', { client_name: name, redirects, method, digest: clientSecret === null ? null : hash(clientSecret) });
+    // The database refuses new registrations above an hourly cap, so open registration can't flood the free plan.
+    if (!id) return response(503, { error: 'temporarily_unavailable' }, { 'retry-after': '3600' });
     return response(201, { client_id: id, client_name: name, redirect_uris: redirects, token_endpoint_auth_method: method,
       ...(clientSecret && { client_secret: clientSecret, client_secret_expires_at: 0 }),
       grant_types: ['authorization_code', 'refresh_token'], response_types: ['code'], scope: SCOPE });
@@ -218,7 +221,6 @@ async function oauth(request, url, rpc) {
     return response(200, null);
   }
   if (data.resource !== undefined && data.resource !== RESOURCE) return oauthError('invalid_target');
-  if (data.scope && data.scope !== SCOPE) return oauthError('invalid_scope');
   const access_token = secret();
   const refresh_token = secret();
   const args = { client: credentials.client, access_hash: hash(access_token), refresh_hash: hash(refresh_token) };

@@ -19,6 +19,7 @@ function fixture() {
   let plan = "spy_plus";
   let active = true;
   let lang = "en";
+  let full = false;
   let data: unknown = { items: [{ name: "Fixture" }] };
   const calls: { name: string; args: Record<string, any> }[] = [];
   const authState = { redirects: [callback], method: "none", digest: null as string | null, challenge: "", codeHash: "", redirect: callback, used: false };
@@ -36,7 +37,7 @@ function fixture() {
     switch (name) {
       case "mcp_register":
         Object.assign(authState, { redirects: args.redirects, method: args.method, digest: args.digest });
-        result = client;
+        result = full ? null : client;
         break;
       case "mcp_auth_client":
         result = args.client === client && args.method === authState.method && args.digest === authState.digest;
@@ -91,6 +92,7 @@ function fixture() {
     calls, send, json, form, register, invoke, call, access, authState,
     use: (p: string, enabled = true, language = "en") => { plan = p; active = enabled; lang = language; },
     invalidate: () => { valid = false; },
+    fill: () => { full = true; },
     setResult: (r: unknown) => { data = r; },
   };
 }
@@ -240,6 +242,25 @@ describe("CompSpy OAuth", () => {
       expect(await (await f.register([redirect])).json()).toEqual({ error: "invalid_redirect_uri" });
       expect(f.calls).toEqual([]);
     });
+
+  it("accepts extra requested scopes but grants only read access", async () => {
+    const f = fixture();
+    const reg = await f.json("/oauth/register", { client_name: "Test AI app", redirect_uris: [callback],
+      token_endpoint_auth_method: "none", scope: "compspy.read offline_access" });
+    expect(reg.status).toBe(201);
+    expect((await reg.json()).scope).toBe("compspy.read");
+    const q = new URLSearchParams({ client_id: client, redirect_uri: callback, response_type: "code",
+      code_challenge_method: "S256", code_challenge: random(), scope: "offline_access compspy.read", resource });
+    expect((await f.send("/oauth/authorize?" + q)).status).toBe(302);
+  });
+
+  it("answers 503 when the hourly registration cap is reached", async () => {
+    const f = fixture();
+    f.fill();
+    const reg = await f.register();
+    expect(reg.status).toBe(503);
+    expect(await reg.json()).toEqual({ error: "temporarily_unavailable" });
+  });
 
   it("requires PKCE S256 and exact redirect matching", async () => {
     const f = fixture();

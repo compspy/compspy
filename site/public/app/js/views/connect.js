@@ -74,8 +74,10 @@ export async function connectView() {
 }
 
 export async function connectionsCard(rerender) {
-  const enabled = !!plan()?.mcp_access && accountActive();
-  const apps = plan()?.mcp_access !== undefined ? await myConnections().catch(() => null) : [];
+  // Until the connector's SQL has been run, plans have no mcp_access column: show nothing rather than a wrong lock.
+  if (plan()?.mcp_access === undefined) return null;
+  const enabled = plan().mcp_access && accountActive();
+  const apps = await myConnections().catch(() => null);
   const copy = h('button', { class: 'btn ghost', type: 'button', onclick: async () => {
     try {
       await navigator.clipboard.writeText(ADDRESS);
@@ -95,7 +97,7 @@ export async function connectionsCard(rerender) {
     h('h3', {}, t('connect.apps')),
     apps === null ? h('p', { class: 'error' }, t('common.loadFailed')) :
       apps.length === 0 ? h('p', { class: 'muted' }, t('connect.empty')) :
-        h('ul', { class: 'stack' }, apps.map((app) => h('li', {},
+        h('ul', { class: 'stack', style: { listStyle: 'none', padding: '0', margin: '0' } }, apps.map((app) => h('li', {},
           h('strong', {}, app.client_name), ' · ', app.account_name,
           h('p', { class: 'muted small' }, t('connect.lastUsed', { date: app.last_used_at ? fmtTime(app.last_used_at) : t('connect.never') })),
           h('button', { class: 'btn ghost', type: 'button', onclick: (e) => busy(e.target, async () => {
