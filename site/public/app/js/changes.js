@@ -2,6 +2,8 @@
 // Shared by the app (in the browser) and the alert emails (src/app-worker.ts), so both say the same thing.
 // Returns plain text: callers escape it (the app sets textContent, emails escape HTML).
 
+import { AD_PLATFORM } from './i18n.js';
+
 const LOCALE = { bg: 'bg-BG', en: 'en-IE' };
 
 export function money(n, lang = 'bg') {
@@ -38,6 +40,8 @@ export function isHot(kind) {
   return kind === 'price_down' || kind === 'sale_started' || kind === 'ad_started' || kind === 'promo_added';
 }
 
+const adPlacement = (source, lang) => source === 'chatgpt' ? ` ${lang === 'en' ? 'on' : 'в'} ${AD_PLATFORM[source]}` : '';
+
 export function describeChange(c, lang = 'bg') {
   const en = lang === 'en';
   const p = c.productName ? q(c.productName, lang) : en ? 'A product' : 'Продукт';
@@ -69,9 +73,9 @@ export function describeChange(c, lang = 'bg') {
     case 'homepage_changed':
       return en ? 'The homepage changed' : 'Началната страница е променена';
     case 'ad_started':
-      return (en ? 'New ad' : 'Нова реклама') + (c.after ? `: ${q(c.after, lang)}` : '');
+      return (en ? 'New ad' : 'Нова реклама') + adPlacement(c.source, lang) + (c.after ? `: ${q(c.after, lang)}` : '');
     case 'ad_stopped':
-      return (en ? 'Ad stopped' : 'Спряна реклама') + (c.before ? `: ${q(c.before, lang)}` : '');
+      return (en ? 'Ad stopped' : 'Спряна реклама') + adPlacement(c.source, lang) + (c.before ? `: ${q(c.before, lang)}` : '');
     case 'rating_changed':
       return `${en ? 'Google rating' : 'Рейтинг в Google'}: ${Number(c.before).toFixed(1)} → ${Number(c.after).toFixed(1)}`;
     case 'reviews_added': {

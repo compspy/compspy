@@ -156,7 +156,9 @@ fieldset.choice legend{font-weight:600;margin-bottom:10px}
 @keyframes pulse{50%{opacity:.3}}
 @media (prefers-reduced-motion: reduce){.pulse{animation:none}}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (min-width:761px){.stats-with-chatgpt{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media (max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.stats-with-chatgpt .stat:last-child{grid-column:1/-1}}
 .stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:2px;min-width:0}
 .stat .label{font:600 .72rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
 .stat b{font-size:1.8rem;line-height:1.2}

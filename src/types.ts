@@ -41,6 +41,7 @@ export interface CompanySnapshot {
   role: "self" | "rival";
   website: WebsiteSnapshot;
   ads?: AdsSnapshot;
+  chatgptAds?: AdsSnapshot;
   reviews?: ReviewsSnapshot;
   /** How ready the site is to be read and recommended by AI assistants. Rechecked weekly. */
   ai?: AiReadiness;
@@ -116,12 +117,22 @@ export interface ReviewsSnapshot {
   recent: Review[];
 }
 
-/** One ad from the Meta Ad Library (Facebook, Instagram, Messenger, Audience Network). */
+export type AdSource = "meta" | "chatgpt";
+
+/** One ad from a public ad repository. */
 export interface Ad {
+  /** Defaults to Meta for older records. */
+  source?: AdSource;
   id: string;
   pageName: string;
   /** Day the ad started running, YYYY-MM-DD. */
   startedAt?: string;
+  /** Day the ad stopped running, YYYY-MM-DD. */
+  endedAt?: string;
+  advertiser?: string;
+  payer?: string;
+  targeting?: string[];
+  reachByCountry?: Record<string, number>;
   text?: string;
   title?: string;
   /** Domain or caption shown under the ad, e.g. "shoes.bg". */
@@ -136,7 +147,7 @@ export interface AdsSnapshot {
   status: "ok" | "skipped" | "error";
   error?: string;
   fetchedAt: string;
-  /** Facebook pages the ads were matched to. */
+  /** Pages or advertisers the ads were matched to. */
   pages: string[];
   active: Ad[];
 }
@@ -170,6 +181,8 @@ export type ChangeKind =
 
 export interface Change {
   kind: ChangeKind;
+  /** Ad source. Older ad changes default to Meta. */
+  source?: AdSource;
   host: string;
   productName?: string;
   url?: string;

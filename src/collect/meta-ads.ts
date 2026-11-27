@@ -1,4 +1,4 @@
-import { get } from "../http.js";
+import { get, redact } from "../http.js";
 import type { Ad, AdsSnapshot } from "../types.js";
 
 /**
@@ -145,10 +145,6 @@ export async function checkToken(token: string, now = Date.now()): Promise<Token
   } catch (e) {
     return { valid: false, error: redact((e as Error).message, token) };
   }
-}
-
-function redact(msg: string, token: string): string {
-  return msg.split(token).join("***");
 }
 
 /** Brand words for the Ad Library search: the company name without the domain ending. */

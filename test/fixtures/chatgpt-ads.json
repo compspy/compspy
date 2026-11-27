@@ -1,0 +1,44 @@
+{
+  "data": [
+    {
+      "id": "bg-1",
+      "status": "active",
+      "advertiser": { "id": "fictional-1", "name": "Синя Точка 77" },
+      "payer": "Лунна Сметка 99",
+      "creative": { "text": "  Измислена оферта за хартиени звезди.  ", "title": "Хартиени звезди", "landing_url": "https://paper.example/" },
+      "started_at": "2026-11-20T10:00:00Z",
+      "ended_at": "2026-12-20T10:00:00Z",
+      "targeting": ["Държава: България", "Език: български"],
+      "reach_by_country": { "BG": 12000, "RO": 42 }
+    },
+    {
+      "id": "bg-2",
+      "status": "active",
+      "advertiser": { "id": "fictional-2", "name": "Квадратна Дъга 82" },
+      "creative": { "landing_url": "https://offers.blue-dot.example/offer" }
+    },
+    {
+      "id": "bg-3",
+      "status": "active",
+      "advertiser": { "id": "fictional-3", "name": "Вятър от Картон 76", "domain": "www.blue-dot.example" }
+    },
+    {
+      "id": "bg-4",
+      "status": "active",
+      "advertiser": { "id": "fictional-4", "name": "Синя Точка 77 и приятели" },
+      "creative": { "landing_url": "https://blue-dot.example.unrelated.example/" }
+    },
+    {
+      "id": "bg-5",
+      "status": "ended",
+      "advertiser": { "id": "fictional-1", "name": "Синя Точка 77" },
+      "ended_at": "2026-11-10"
+    },
+    {
+      "id": "bg-6",
+      "status": "active",
+      "advertiser": { "id": "fictional-6", "name": "Книжна Луна 92" }
+    }
+  ],
+  "next_cursor": null
+}

@@ -66,3 +66,7 @@ export function normaliseSite(input: string): URL {
 export function hostOf(u: URL | string): string {
   return (typeof u === "string" ? new URL(u) : u).host.replace(/^www\./, "");
 }
+
+export function redact(message: string, secret: string): string {
+  return message.split(secret).join("***");
+}

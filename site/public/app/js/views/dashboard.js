@@ -3,7 +3,7 @@ import { changes as loadChanges } from '../api.js';
 import { describeChange, isHot, money } from '../changes.js';
 import { h } from '../dom.js';
 import { checklist, helpButton, tip } from '../guide.js';
-import { getLang, t } from '../i18n.js';
+import { AD_PLATFORM, getLang, t } from '../i18n.js';
 import { accountActive, isAgency, plan, rivalsOf, siteStatus, state, trialDaysLeft } from '../state.js';
 
 export const fmtDate = (iso, opts = { day: 'numeric', month: 'short' }) =>
@@ -78,8 +78,10 @@ export async function dashboardView({ project: p, rerender }) {
   if (!p) return h('div', { class: 'stack-lg' }, parts, emptyProject());
 
   const sum = p.summary;
+  const chatgptRivals = (sum?.rivals ?? []).filter((r) => r.chatgptAds);
+  const chatgptTracked = chatgptRivals.length > 0;
   const since = p.last_report_at ?? new Date(Date.now() - 7 * 86_400_000).toISOString();
-  const recent = rivals.length ? await loadChanges(rivals, since, 60).catch(() => []) : [];
+  const recent = rivals.length ? await loadChanges(rivals, since, 60, chatgptTracked).catch(() => []) : [];
 
   if (!rivals.length) {
     parts.push(h('section', { class: 'card empty' }, h('h2', {}, t('dash.noRivals')), h('p', {}, t('dash.noRivalsText')), h('a', { class: 'btn', href: '#/rivals' }, t('rivals.add'))));
@@ -88,11 +90,17 @@ export async function dashboardView({ project: p, rerender }) {
 
   const dearer = (sum?.matches ?? []).filter((m) => m.pct > 0.02).length;
   const ads = (sum?.rivals ?? []).reduce((n, r) => n + (r.ads?.count ?? 0), 0);
-  parts.push(h('section', { class: 'stats', 'aria-label': t('dash.numbers') },
+  parts.push(h('section', { class: chatgptTracked ? 'stats stats-with-chatgpt' : 'stats', 'aria-label': t('dash.numbers') },
     stat(t('dash.rivals'), String(rivals.length), t('dash.ofMax', { max: plan()?.max_rivals ?? '–' })),
     stat(t('dash.changes'), String(recent.length), p.last_report_at ? t('dash.sinceReport') : t('dash.lastWeek')),
     stat(t('dash.dearer'), sum ? String(dearer) : '–', t('dash.dearerNote')),
-    stat(t('dash.ads'), sum ? String(ads) : '–', t('dash.adsNote'))));
+    stat(t('dash.ads'), sum ? String(ads) : '–', t('dash.adsNote')),
+    chatgptTracked ? stat(
+      t('dash.adsChatgpt', { platform: AD_PLATFORM.chatgpt }),
+      chatgptRivals.some((r) => r.chatgptAds.status === 'ok')
+        ? String(chatgptRivals.reduce((n, r) => n + r.chatgptAds.count, 0)) : '–',
+      t('dash.adsChatgptNote'),
+    ) : null));
 
   if (sum?.actions?.length) {
     parts.push(h('section', { class: 'card' },
@@ -114,13 +122,14 @@ export async function dashboardView({ project: p, rerender }) {
     parts.push(h('section', { class: 'card' },
       h('h2', {}, t('dash.compare')),
       h('div', { class: 'table-wrap' }, h('table', { class: 'grid' },
-        h('thead', {}, h('tr', {}, [t('dash.col.site'), t('dash.col.products'), t('dash.col.median'), t('dash.col.sale'), t('dash.col.ads'), t('dash.col.rating')].map((c) => h('th', { scope: 'col' }, c)))),
+        h('thead', {}, h('tr', {}, [t('dash.col.site'), t('dash.col.products'), t('dash.col.median'), t('dash.col.sale'), t('dash.col.ads'), ...(chatgptTracked ? [AD_PLATFORM.chatgpt] : []), t('dash.col.rating')].map((c) => h('th', { scope: 'col' }, c)))),
         h('tbody', {}, [sum.self, ...sum.rivals].map((r, i) => h('tr', { class: i === 0 ? 'self' : undefined },
           h('th', { scope: 'row' }, i === 0 ? t('dash.you') : r.name, h('small', {}, r.host), r.ok === false ? h('small', { class: 'bad' }, t('dash.notRead')) : null),
           h('td', { class: 'mono' }, r.productCount || '–'),
           h('td', { class: 'mono' }, money(r.medianPrice, lang)),
           h('td', { class: 'mono' }, r.onSaleCount || '–'),
           h('td', { class: 'mono' }, r.ads?.status === 'ok' ? r.ads.count : '–'),
+          chatgptTracked ? h('td', { class: 'mono' }, r.chatgptAds?.status === 'ok' ? r.chatgptAds.count : '–') : null,
           h('td', { class: 'mono' }, r.reviews?.rating ? `${Number(r.reviews.rating).toFixed(1)} (${r.reviews.count ?? 0})` : '–')))))),
       h('p', { class: 'small muted' }, t('dash.compareNote'))));
   }

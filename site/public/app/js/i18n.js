@@ -1,6 +1,8 @@
 // Every text in the app, in Bulgarian and English. t('key', { var }) fills in {var}.
 // test/app-i18n.test.ts checks that both languages have every key the screens use.
 
+export const AD_PLATFORM = { meta: 'Meta', chatgpt: 'ChatGPT' };
+
 export const STR = {
   bg: {
     'connect.title': "Свържете с Claude или ChatGPT",
@@ -272,7 +274,9 @@ export const STR = {
     'dash.dearer': 'По-високи цени на',
     'dash.dearerNote': 'продукта спрямо конкурент',
     'dash.ads': 'Активни реклами',
-    'dash.adsNote': 'при конкурентите в Meta',
+    'dash.adsNote': `при конкурентите в ${AD_PLATFORM.meta}`,
+    'dash.adsChatgptNote': `при конкурентите в ${AD_PLATFORM.chatgpt}`,
+    'dash.adsChatgpt': 'Активни реклами в {platform}',
     'dash.actions': 'Какво да направите тази седмица',
     'dash.actionsBg': '',
     'dash.recent': 'Последни промени',
@@ -769,7 +773,9 @@ export const STR = {
     'dash.dearer': 'Higher prices on',
     'dash.dearerNote': 'products vs a rival',
     'dash.ads': 'Active ads',
-    'dash.adsNote': 'by rivals on Meta',
+    'dash.adsNote': `by rivals on ${AD_PLATFORM.meta}`,
+    'dash.adsChatgptNote': `by rivals on ${AD_PLATFORM.chatgpt}`,
+    'dash.adsChatgpt': 'Active ads on {platform}',
     'dash.actions': 'What to do this week',
     'dash.actionsBg': 'Suggestions are written in Bulgarian for now.',
     'dash.recent': 'Latest changes',

@@ -1,6 +1,7 @@
+import { AD_LABELS, AD_SOURCES } from "../ads.js";
 import { AI_FIXES, topFixes } from "../collect/ai-readiness.js";
 import type { CompanyFacts, PriceMatch } from "../compare.js";
-import type { Action, Branding, Change } from "../types.js";
+import type { Action, AdSource, Branding, Change } from "../types.js";
 
 export const DEFAULT_BRANDING: Branding = {
   name: "CompSpy",
@@ -73,7 +74,7 @@ export function describeChange(c: Change): string {
     case "homepage_changed":
       return "Началната страница е променена";
     case "ad_started":
-      return `Нова реклама${c.after ? `: „${esc(short(String(c.after)))}“` : ""}${c.url ? ` (<a href="${esc(c.url)}">виж</a>)` : ""}`;
+      return `Нова реклама${c.source === "chatgpt" ? ` ${AD_LABELS[c.source].placement}` : ""}${c.after ? `: „${esc(short(String(c.after)))}“` : ""}${c.url ? ` (<a href="${esc(c.url)}">виж</a>)` : ""}`;
     case "rating_changed":
       return `Рейтинг в Google: ${Number(c.before).toFixed(1)} → <b>${Number(c.after).toFixed(1)}</b>`;
     case "reviews_added":
@@ -81,7 +82,7 @@ export function describeChange(c: Change): string {
     case "bad_review":
       return `Нов отзив с ${c.before} ${Number(c.before) === 1 ? "звезда" : "звезди"}${c.after ? `: „${esc(short(String(c.after)))}“` : ""}`;
     case "ad_stopped":
-      return `Спряна реклама${c.before ? `: „${esc(short(String(c.before)))}“` : ""}`;
+      return `Спряна реклама${c.source === "chatgpt" ? ` ${AD_LABELS[c.source].placement}` : ""}${c.before ? `: „${esc(short(String(c.before)))}“` : ""}`;
   }
 }
 
@@ -126,7 +127,10 @@ export function renderReport(r: ReportInput): string {
             <dt>Продукти, които следим</dt><dd>${f.productCount || "няма открити"}</dd>
             ${f.productCount ? `<dt>Цени</dt><dd>${money(f.minPrice)} – ${money(f.maxPrice)}, типична ${money(f.medianPrice)}</dd>` : ""}
             ${f.productCount ? `<dt>В промоция</dt><dd>${f.onSaleCount} от ${f.productCount}</dd>` : ""}
-            ${f.ads.status === "ok" ? `<dt>Активни реклами (Facebook, Instagram)</dt><dd>${f.ads.count}</dd>` : ""}
+            ${AD_SOURCES.map((source) => {
+              const ads = adsFactsFor(f, source);
+              return ads?.status === "ok" ? `<dt>Активни реклами (${AD_LABELS[source].platforms})</dt><dd>${ads.count}</dd>` : "";
+            }).join("")}
             ${f.reviews?.status === "ok" && f.reviews.rating !== undefined ? `<dt>Google</dt><dd>${f.reviews.rating.toFixed(1)} ★ от ${f.reviews.count ?? 0} отзива</dd>` : ""}
           </dl>${f.promos.length ? `<div class="promos">${f.promos.slice(0, 3).map((p) => `<span>${esc(p)}</span>`).join(" ")}</div>` : ""}`
       }</div>`,
@@ -210,7 +214,7 @@ ${changesHtml ? `<h2>Какво се промени</h2>${changesHtml}` : ""}
 ${!matchRows && r.self.productCount === 0 ? `<h2>Вашите цени срещу техните</h2><p class="muted">Не успяхме да прочетем продуктите и цените от вашия сайт, затова тук няма сравнение.</p>` : ""}
 ${matchRows ? `<h2>Вашите цени срещу техните</h2><div class="table-wrap"><table><thead><tr><th>Продукт</th><th class="num">Вие</th><th>Конкурент</th><th class="num">Те</th><th class="num">Разлика</th></tr></thead><tbody>${matchRows}</tbody></table></div>` : ""}
 
-${adsSection(r)}
+${AD_SOURCES.map((source) => adsSection(r, source)).join("")}
 
 ${reviewsSection(r)}
 
@@ -243,28 +247,33 @@ const SOURCE_NAME: Record<string, string> = {
 
 /** What was checked for each business, and what could not be, so missing data is never silent. */
 export function coverageSection(r: ReportInput): string {
-  const rows = [r.self, ...r.rivals]
+  const companies = [r.self, ...r.rivals];
+  const sources = AD_SOURCES.filter((source) => companies.some((f) => adsFactsFor(f, source)));
+  const rows = companies
     .map((f) => {
       const site = !f.ok
         ? `не отговори (${esc(f.error ?? "грешка")})`
         : f.productCount
           ? `${f.productCount} продукта от ${esc(SOURCE_NAME[f.productSource] ?? "сайта")}`
           : "началната страница; не открихме продукти с цени";
-      const ads =
-        f.ads.status === "ok" ? `проверено, ${f.ads.count} активни`
-        : f.ads.status === "error" ? "не успяхме да проверим този път"
-        : "не е проверено";
+      const ads = sources.map((source) => {
+        const facts = adsFactsFor(f, source);
+        const status = facts?.status === "ok" ? `проверено, ${facts.count} активни`
+          : facts?.status === "error" ? "не успяхме да проверим този път"
+          : "не е проверено";
+        return `<td>${status}</td>`;
+      }).join("");
       const rv = f.reviews;
       const reviews =
         rv?.status === "ok" ? `проверено${rv.rating !== undefined ? `, ${rv.rating.toFixed(1)} ★` : ""}`
         : rv?.status === "not_found" ? "не намерихме профил в Google Maps"
         : rv?.status === "error" ? "не успяхме да проверим този път"
         : "не е проверено";
-      return `<tr><td>${esc(f.name)}${f === r.self ? " (вие)" : ""}</td><td>${site}</td><td>${ads}</td><td>${reviews}</td></tr>`;
+      return `<tr><td>${esc(f.name)}${f === r.self ? " (вие)" : ""}</td><td>${site}</td>${ads}<td>${reviews}</td></tr>`;
     })
     .join("");
-  return `<h2>Какво проверихме</h2><div class="table-wrap"><table class="coverage"><thead><tr><th>Фирма</th><th>Сайт</th><th>Реклами в Meta</th><th>Отзиви в Google</th></tr></thead><tbody>${rows}</tbody></table></div>
-<p class="muted" style="font-size:13px">Данните са публични и са към датата на доклада. Спазваме robots.txt на сайтовете, затова някои страници може да липсват. Цените са на продукти, които сме открили; съвпаденията между вашите и техните продукти са автоматични, по име. Meta Ad Library показва активните реклами, но не и колко струват или колко продават. Google дава до 5 последни отзива за всеки профил. „Не е проверено“ означава, че този източник още не е включен или не е наличен за тази фирма.</p>`;
+  return `<h2>Какво проверихме</h2><div class="table-wrap"><table class="coverage"><thead><tr><th>Фирма</th><th>Сайт</th>${sources.map((source) => `<th>Реклами в ${AD_LABELS[source].platform}</th>`).join("")}<th>Отзиви в Google</th></tr></thead><tbody>${rows}</tbody></table></div>
+<p class="muted" style="font-size:13px">Данните са публични и са към датата на доклада. Спазваме robots.txt на сайтовете, затова някои страници може да липсват. Цените са на продукти, които сме открили; съвпаденията между вашите и техните продукти са автоматични, по име. ${AD_LABELS.meta.library} показва активните реклами, но не и колко струват или колко продават. Google дава до 5 последни отзива за всеки профил. „Не е проверено“ означава, че този източник още не е включен или не е наличен за тази фирма.</p>`;
 }
 
 function reviewsSection(r: ReportInput): string {
@@ -314,22 +323,28 @@ ${r.aiScoreOnly ? `<p><b>Какво точно да поправите</b> (по
 <p class="muted" style="font-size:13px">Проверка на публичния сайт, без изкуствен интелект: достъп за AI роботите, текст без JavaScript, структурирани данни, llms.txt, sitemap, контакти, доставка и връщане, профил в Google. Повечето AI роботи не изпълняват JavaScript, затова гледаме страницата така, както я изпраща сървърът. Проверката не показва дали AI асистентите вече ви препоръчват.</p>`;
 }
 
-function adsSection(r: ReportInput): string {
-  const checked = r.rivals.filter((f) => f.ads.status === "ok");
+const adsFactsFor = (f: CompanyFacts, source: AdSource) => source === "chatgpt" ? f.chatgptAds : f.ads;
+
+function adsSection(r: ReportInput, source: AdSource): string {
+  const checked = r.rivals.flatMap((f) => {
+    const ads = adsFactsFor(f, source);
+    return ads?.status === "ok" ? [{ name: f.name, ...ads }] : [];
+  });
   if (!checked.length) return "";
+  const linkText = source === "meta" ? "виж в Ad Library" : "виж в публичния регистър";
   const blocks = checked
-    .filter((f) => f.ads.count)
+    .filter((f) => f.count)
     .map(
-      (f) => `<div class="rival-changes"><h3>${esc(f.name)} · ${f.ads.count} ${f.ads.count === 1 ? "активна реклама" : "активни реклами"}</h3><ul>${f.ads.latest
+      (f) => `<div class="rival-changes"><h3>${esc(f.name)} · ${f.count} ${f.count === 1 ? "активна реклама" : "активни реклами"}</h3><ul>${f.latest
         .map(
           (a) =>
-            `<li>${a.text ? `„${esc(short(a.text, 140))}“` : esc(a.title ?? "Реклама без текст")}<span class="muted"> · от ${esc(a.startedAt ?? "?")} · <a href="${esc(a.libraryUrl)}">виж в Ad Library</a></span></li>`,
+            `<li>${a.text ? `„${esc(short(a.text, 140))}“` : esc(a.title ?? "Реклама без текст")}<span class="muted"> · от ${esc(a.startedAt ?? "?")} · <a href="${esc(a.libraryUrl)}">${linkText}</a></span></li>`,
         )
         .join("")}</ul></div>`,
     )
     .join("");
-  const quiet = checked.filter((f) => !f.ads.count).map((f) => esc(f.name));
-  return `<h2>Реклами във Facebook и Instagram</h2>${blocks}${quiet.length ? `<p class="muted">Без активни реклами в момента: ${quiet.join(", ")}.</p>` : ""}`;
+  const quiet = checked.filter((f) => !f.count).map((f) => esc(f.name));
+  return `<h2>Реклами ${AD_LABELS[source].placement}</h2>${blocks}${quiet.length ? `<p class="muted">Без активни реклами в момента: ${quiet.join(", ")}.</p>` : ""}`;
 }
 
 function short(s: string, n = 90): string {

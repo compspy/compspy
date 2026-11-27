@@ -1,5 +1,7 @@
-import { appendFile, mkdir, readdir, readFile, writeFile } from "node:fs/promises";
-import { join } from "node:path";
+import { randomUUID } from "node:crypto";
+import { appendFile, mkdir, readdir, readFile, rename, rm, writeFile } from "node:fs/promises";
+import { join, resolve } from "node:path";
+import { chatgptAdsCutoff } from "./ads.js";
 import type { Change, CompanySnapshot } from "./types.js";
 
 export interface LoggedChange extends Change {
@@ -25,12 +27,14 @@ export interface Store {
 /**
  * Shared, diff-only storage. Each tracked site has:
  *   <dir>/sites/<host>/latest.json    the last crawl, needed to compute the next diff
- *   <dir>/sites/<host>/changes.jsonl  every change ever found, one JSON per line
+ *   <dir>/sites/<host>/changes.jsonl  retained changes, one JSON per line
  * Each customer has <dir>/customers/<host>.json with the time of their last report,
  * so a rival crawled once can feed every customer's report with the changes they haven't seen yet.
  * The app uses a database behind the same methods (src/app-store.ts).
  */
 export class FileStore implements Store {
+  private static logWrites = new Map<string, Promise<unknown>>();
+
   constructor(private dir = "data") {}
 
   private site(host: string) {
@@ -60,24 +64,50 @@ export class FileStore implements Store {
     const d = this.site(company.host);
     await mkdir(d, { recursive: true });
     await writeFile(join(d, "latest.json"), JSON.stringify(company));
-    if (changes.length) {
-      const at = company.website.fetchedAt;
-      await appendFile(join(d, "changes.jsonl"), changes.map((c) => JSON.stringify({ at, ...c })).join("\n") + "\n");
-    }
+    const at = company.website.fetchedAt;
+    await this.changeLog(company.host, changes.map((c) => ({ ...c, at })));
   }
 
   async changesSince(host: string, since?: string): Promise<LoggedChange[]> {
-    let text: string;
+    return (await this.changeLog(host)).filter((c) => !since || c.at > since);
+  }
+
+  /** Serialize appends and retention rewrites for a host within this process. */
+  private async changeLog(host: string, incoming: LoggedChange[] = []): Promise<LoggedChange[]> {
+    const path = resolve(this.site(host), "changes.jsonl");
+    const cutoff = Date.parse(chatgptAdsCutoff());
+    const retained = (c: LoggedChange) => c.source !== "chatgpt" || Date.parse(c.at) >= cutoff;
+    const entries = incoming.filter(retained);
+    const update = (FileStore.logWrites.get(path) ?? Promise.resolve()).catch(() => {}).then(async () => {
+      let text: string;
+      try {
+        text = await readFile(path, "utf8");
+      } catch (error) {
+        if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
+        text = "";
+      }
+      const rows = text.split("\n").filter(Boolean).map((line) => ({ line, change: JSON.parse(line) as LoggedChange }));
+      const kept = rows.filter(({ change }) => retained(change));
+      const lines = entries.map((c) => JSON.stringify(c));
+      if (kept.length < rows.length) {
+        const replacement = `${path}.${randomUUID()}.tmp`;
+        try {
+          await writeFile(replacement, [...kept.map(({ line }) => line), ...lines].map((line) => line + "\n").join(""));
+          await rename(replacement, path);
+        } finally {
+          await rm(replacement, { force: true });
+        }
+      } else if (lines.length) {
+        await appendFile(path, lines.join("\n") + "\n");
+      }
+      return [...kept.map(({ change }) => change), ...entries];
+    });
+    FileStore.logWrites.set(path, update);
     try {
-      text = await readFile(join(this.site(host), "changes.jsonl"), "utf8");
-    } catch {
-      return [];
+      return await update;
+    } finally {
+      if (FileStore.logWrites.get(path) === update) FileStore.logWrites.delete(path);
     }
-    return text
-      .split("\n")
-      .filter(Boolean)
-      .map((l) => JSON.parse(l) as LoggedChange)
-      .filter((c) => !since || c.at > since);
   }
 
   async customer(host: string): Promise<CustomerState> {

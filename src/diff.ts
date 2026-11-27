@@ -1,4 +1,5 @@
-import type { Change, CompanySnapshot, Product } from "./types.js";
+import { AD_SOURCES, adsFor, shortAdText } from "./ads.js";
+import type { Ad, Change, CompanySnapshot, Product } from "./types.js";
 
 /** Ignore price moves smaller than this (rounding, currency noise). */
 const MIN_PRICE_PCT = 0.01;
@@ -65,13 +66,18 @@ export function diffProducts(host: string, prev: Product[], curr: Product[]): Ch
 
 /** New and stopped ads, only when both runs actually checked ads. */
 export function diffAds(prev: CompanySnapshot, curr: CompanySnapshot): Change[] {
-  if (prev.ads?.status !== "ok" || curr.ads?.status !== "ok") return [];
-  const before = new Set(prev.ads.active.map((a) => a.id));
-  const after = new Set(curr.ads.active.map((a) => a.id));
-  return [
-    ...curr.ads.active.filter((a) => !before.has(a.id)).map((a) => ({ kind: "ad_started" as const, host: curr.host, after: a.text ?? a.title, url: a.libraryUrl })),
-    ...prev.ads.active.filter((a) => !after.has(a.id)).map((a) => ({ kind: "ad_stopped" as const, host: curr.host, before: a.text ?? a.title, url: a.libraryUrl })),
-  ];
+  return AD_SOURCES.flatMap((source) => {
+    const text = (a: Ad) => source === "chatgpt" ? shortAdText(a.text ?? a.title) : a.text ?? a.title;
+    const previous = adsFor(prev, source);
+    const current = adsFor(curr, source);
+    if (previous?.status !== "ok" || current?.status !== "ok") return [];
+    const before = new Set(previous.active.map((a) => a.id));
+    const after = new Set(current.active.map((a) => a.id));
+    return [
+      ...current.active.filter((a) => !before.has(a.id)).map((a) => ({ kind: "ad_started" as const, source, host: curr.host, after: text(a), url: a.libraryUrl })),
+      ...previous.active.filter((a) => !after.has(a.id)).map((a) => ({ kind: "ad_stopped" as const, source, host: curr.host, before: text(a), url: a.libraryUrl })),
+    ];
+  });
 }
 
 /** Rating moves, new reviews and new bad reviews (1-2 stars), when both runs read Google. */
