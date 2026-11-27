@@ -16,7 +16,8 @@ export async function changesView({ project: p, rerender }) {
   const rivals = rivalsOf(p.id);
   if (!filters.host || (filters.host !== 'all' && !rivals.includes(filters.host))) filters.host = 'all';
   const since = new Date(Date.now() - filters.days * 86_400_000).toISOString();
-  const rows = await loadChanges(filters.host === 'all' ? rivals : [filters.host], since, 500).catch(() => []);
+  const chatgptTracked = p.summary?.rivals?.some((r) => r.chatgptAds);
+  const rows = await loadChanges(filters.host === 'all' ? rivals : [filters.host], since, 500, chatgptTracked).catch(() => []);
   const shown = rows.filter((c) => filters.group === 'all' || groupOf(c.kind) === filters.group);
 
   const chip = (key, value, label) => h('button', {

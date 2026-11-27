@@ -15,6 +15,7 @@
 import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { chatgptAdsEnabled, storedChatgptAd } from "./ads.js";
 import type { RunOptions, RunResult } from "./engine.js";
 import { refreshCompany } from "./engine.js";
 import type { AppDb, AppProject, ProjectResult, PushTarget } from "./app-store.js";
@@ -46,7 +47,7 @@ export interface PushMessage {
 }
 
 export interface AppDeps {
-  db: AppDb;
+  db: Omit<AppDb, "pruneChatgptAds"> & Partial<Pick<AppDb, "pruneChatgptAds">>;
   mail?: MailConfig;
   /** Sends one web push. Resolves "gone" when the subscription no longer exists. */
   push?: (target: PushTarget, msg: PushMessage) => Promise<"ok" | "gone">;
@@ -67,7 +68,13 @@ const tag = (id: string) => id.slice(0, 8);
 
 /** Drops review texts (only IDs and stars are kept between runs) and trims lists for the dashboard. */
 export function summaryFacts(f: CompanyFacts): CompanyFacts {
-  return { ...f, reviews: forStorage(f.reviews), promos: f.promos.slice(0, 8), ads: { ...f.ads, latest: f.ads.latest.slice(0, 3) } };
+  return {
+    ...f,
+    reviews: forStorage(f.reviews),
+    promos: f.promos.slice(0, 8),
+    ads: { ...f.ads, latest: f.ads.latest.slice(0, 3) },
+    ...(f.chatgptAds && { chatgptAds: { ...f.chatgptAds, latest: f.chatgptAds.latest.slice(0, 3).map(storedChatgptAd) } }),
+  };
 }
 
 export function buildSummary(r: RunResult, p: AppProject) {
@@ -163,6 +170,12 @@ export async function runApp(deps: AppDeps): Promise<{ crawled: number; updated:
   const store = new AppStore(deps.db, undefined, now);
   const text = await loadChangeText();
   let failed = 0;
+  try {
+    await deps.db.pruneChatgptAds?.(now());
+  } catch {
+    failed++;
+    log("Could not prune expired ad changes.");
+  }
 
   // 1. Crawl what's due, each site once.
   const sites = await deps.db.trackedSites();
@@ -282,7 +295,7 @@ export async function runApp(deps: AppDeps): Promise<{ crawled: number; updated:
         const since = p.last_alert_at ?? p.created_at;
         const fresh = (await Promise.all(p.rivals.map((h) => deps.db.changesSince(h, since))))
           .flat()
-          .filter((c) => text.ALERT_KINDS.has(c.kind));
+          .filter((c) => text.ALERT_KINDS.has(c.kind) && (c.source !== "chatgpt" || chatgptAdsEnabled()));
         result.alertAt = new Date(now()).toISOString();
         if (fresh.length) {
           if (deps.mail) {

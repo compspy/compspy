@@ -112,10 +112,11 @@ export async function saveProfile(userId, fields) {
 export const choosePlan = (plan, period) => sb.rpc('choose_plan', { plan_id: plan, period }).then(check);
 export const deleteMyAccount = () => sb.rpc('delete_my_account').then(check);
 
-export function changes(hosts, sinceIso, limit = 300) {
+export function changes(hosts, sinceIso, limit = 300, chatgptTracked = false) {
   if (!hosts.length) return Promise.resolve([]);
-  return sb.from('site_changes').select('id, host, at, kind, data').in('host', hosts).gt('at', sinceIso)
-    .order('at', { ascending: false }).limit(limit).then(check);
+  const query = sb.from('site_changes').select('id, host, at, kind, data').in('host', hosts).gt('at', sinceIso);
+  if (!chatgptTracked) query.or('data->>source.is.null,data->>source.neq.chatgpt');
+  return query.order('at', { ascending: false }).limit(limit).then(check);
 }
 
 // ---------- CompSpy AI ----------

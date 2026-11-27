@@ -182,7 +182,8 @@ async function main() {
     store: new FileStore(values.data),
     maxProductPages: Number(values["max-pages"]),
     metaToken: process.env.META_ACCESS_TOKEN,
-    facebookPages: parseFb(values.fb),
+    facebookPages: parseIdsByHost(values.fb),
+    chatgptAdvertisers: parseIdsByHost(process.env.CHATGPT_ADS_ADVERTISERS),
     googleKey,
     city: values.city,
   });
@@ -240,7 +241,8 @@ async function runAll(file: string, out: string, data: string, maxPages: number,
         maxProductPages: maxPages,
         metaToken: process.env.META_ACCESS_TOKEN,
         googleKey: process.env.GOOGLE_PLACES_API_KEY || undefined,
-        facebookPages: parseFb(job.fb),
+        facebookPages: parseIdsByHost(job.fb),
+        chatgptAdvertisers: parseIdsByHost(process.env.CHATGPT_ADS_ADVERTISERS),
       });
       const path = join(out, `${r.snapshot.self.host.replace(/[^a-z0-9.-]/gi, "_")}-${r.snapshot.createdAt.slice(0, 10)}.html`);
       await writeFile(path, r.html);
@@ -314,6 +316,7 @@ async function app(maxPages: number) {
     crawlOptions: {
       maxProductPages: maxPages,
       metaToken: process.env.META_ACCESS_TOKEN,
+      chatgptAdvertisers: parseIdsByHost(process.env.CHATGPT_ADS_ADVERTISERS),
       googleKey: process.env.GOOGLE_PLACES_API_KEY || undefined,
     },
   });
@@ -327,9 +330,9 @@ function vapid() {
   console.log(`Private key (GitHub secret VAPID_PRIVATE_KEY only; don't share it):\n${k.privateKey}`);
 }
 
-function parseFb(v?: string): Record<string, string[]> | undefined {
+function parseIdsByHost(v?: string): Record<string, string[]> | undefined {
   if (!v) return undefined;
-  const out: Record<string, string[]> = {};
+  const out: Record<string, string[]> = Object.create(null);
   for (const pair of v.split(",")) {
     const [host, id] = pair.split("=").map((s) => s.trim());
     if (host && id) (out[host.replace(/^www\./, "")] ??= []).push(id);

@@ -1,5 +1,6 @@
+import { AD_LABELS, AD_SOURCES, adsFor } from "./ads.js";
 import type { PriceMatch } from "./compare.js";
-import type { Action, Change, CompanySnapshot } from "./types.js";
+import type { Action, AdSource, Change, CompanySnapshot } from "./types.js";
 
 const pct = (x: number) => `${Math.round(Math.abs(x) * 100)}%`;
 const quote = (s: string) => `„${s}“`;
@@ -15,7 +16,11 @@ const on = (iso?: string) => (day(iso) ? `, проверено на ${day(iso)}`
 /** Where each kind of fact comes from, said in the report under the suggestion. */
 const SRC = {
   site: (c: CompanySnapshot) => `сайтът на ${c.name === c.host ? c.host : `${c.name} (${c.host})`}${on(c.website.fetchedAt)}`,
-  ads: (c: CompanySnapshot) => `Meta Ad Library (публичният регистър на рекламите във Facebook и Instagram)${on(c.ads?.fetchedAt)}`,
+  ads: (c: CompanySnapshot, source: AdSource) => {
+    const label = AD_LABELS[source];
+    const library = source === "meta" ? `${label.library} (публичният регистър на рекламите ${label.placement})` : `Публичният регистър на рекламите ${label.placement}`;
+    return library + on(adsFor(c, source)?.fetchedAt);
+  },
   reviews: (c: CompanySnapshot) => `Google Maps${on(c.reviews?.fetchedAt)}`,
 };
 const MATCHED_BY_NAME = "Продуктите са сдвоени автоматично по сходство на имената. Проверете дали наистина са едни и същи, преди да промените цена.";
@@ -99,27 +104,31 @@ export function suggestActions(input: {
       });
     }
 
-    const newAds = mine.filter((c) => c.kind === "ad_started");
-    if (newAds.length) {
-      actions.push({
-        priority: 87,
-        text: `${name} пусна ${plural(newAds.length, "нова реклама", "нови реклами")} във Facebook и Instagram${newAds[0].after ? `, например ${quote(short(String(newAds[0].after)))}` : ""}. Вижте какво предлагат и дали е насочено към вашите клиенти.`,
-        source: SRC.ads(r),
-        url: newAds[0].url,
-      });
-    }
+    for (const source of AD_SOURCES) {
+      const label = AD_LABELS[source];
+      const newAds = mine.filter((c) => c.kind === "ad_started" && (c.source ?? "meta") === source);
+      if (newAds.length) {
+        actions.push({
+          priority: 87,
+          text: `${name} пусна ${plural(newAds.length, "нова реклама", "нови реклами")} ${label.placement}${newAds[0].after ? `, например ${quote(short(String(newAds[0].after)))}` : ""}. Вижте какво предлагат и дали е насочено към вашите клиенти.`,
+          source: SRC.ads(r, source),
+          url: newAds[0].url,
+        });
+      }
 
-    // An ad that has run for a month or more may be paying off for them. That is a guess, and the report says so.
-    const longest = r.ads?.status === "ok" ? r.ads.active.filter((a) => a.startedAt).sort((a, b) => a.startedAt!.localeCompare(b.startedAt!))[0] : undefined;
-    const days = longest ? Math.floor((Date.now() - Date.parse(longest.startedAt!)) / 86_400_000) : 0;
-    if (longest && days >= 30) {
-      actions.push({
-        priority: 65,
-        text: `Рекламата на ${name}${longest.text ? ` ${quote(short(longest.text))}` : ""} върви от ${days} дни. Разгледайте я в Meta Ad Library и помислете какво от нея важи и за вас.`,
-        source: SRC.ads(r),
-        url: longest.libraryUrl,
-        assumption: "Реклама, която върви дълго, често се изплаща, но Meta не показва нейните резултати и разходи, така че това не е сигурно.",
-      });
+      // An ad that has run for a month or more may be paying off for them. That is a guess, and the report says so.
+      const ads = adsFor(r, source);
+      const longest = ads?.status === "ok" ? ads.active.filter((a) => a.startedAt).sort((a, b) => a.startedAt!.localeCompare(b.startedAt!))[0] : undefined;
+      const days = longest ? Math.floor((Date.now() - Date.parse(longest.startedAt!)) / 86_400_000) : 0;
+      if (longest && days >= 30) {
+        actions.push({
+          priority: 65,
+          text: `Рекламата на ${name}${longest.text ? ` ${quote(short(longest.text))}` : ""} върви от ${days} дни. Разгледайте я в ${label.library} и помислете какво от нея важи и за вас.`,
+          source: SRC.ads(r, source),
+          url: longest.libraryUrl,
+          assumption: `Реклама, която върви дълго, често се изплаща, но ${label.platform} не показва нейните резултати и разходи, така че това не е сигурно.`,
+        });
+      }
     }
 
     const bad = mine.filter((c) => c.kind === "bad_review");
@@ -151,15 +160,22 @@ export function suggestActions(input: {
     }
   }
 
-  const selfAds = input.self.ads;
-  const advertisers = rivals.filter((r) => r.ads?.status === "ok" && r.ads.active.length > 0);
-  if (selfAds?.status === "ok" && selfAds.active.length === 0 && advertisers.length) {
-    actions.push({
-      priority: 70,
-      text: `${advertisers.map((r) => r.name).join(" и ")} ${advertisers.length === 1 ? "върти" : "въртят"} реклами във Facebook и Instagram, а за вас не открихме активни. Помислете дали малък рекламен бюджет няма да ви държи пред същите клиенти.`,
-      source: SRC.ads(advertisers[0]),
-      assumption: "Търсим рекламите по името и сайта ви. Ако страницата ви във Facebook е с друго име, може да не сме ги открили.",
+  for (const source of AD_SOURCES) {
+    const selfAds = adsFor(input.self, source);
+    const advertisers = rivals.filter((r) => {
+      const ads = adsFor(r, source);
+      return ads?.status === "ok" && ads.active.length > 0;
     });
+    if (selfAds?.status === "ok" && selfAds.active.length === 0 && advertisers.length) {
+      actions.push({
+        priority: 70,
+        text: `${advertisers.map((r) => r.name).join(" и ")} ${advertisers.length === 1 ? "върти" : "въртят"} реклами ${AD_LABELS[source].placement}, а за вас не открихме активни. Помислете дали малък рекламен бюджет няма да ви държи пред същите клиенти.`,
+        source: SRC.ads(advertisers[0], source),
+        assumption: source === "meta"
+          ? "Търсим рекламите по името и сайта ви. Ако страницата ви във Facebook е с друго име, може да не сме ги открили."
+          : "Търсим рекламите по името и сайта на бизнеса ви. Ако рекламодателят е вписан с друго име, може да не сме ги открили.",
+      });
+    }
   }
 
   // Google rating: yours against the rivals'.

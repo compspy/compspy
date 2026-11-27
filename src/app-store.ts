@@ -2,6 +2,7 @@
  * The customer app's database (Supabase), as the background job sees it. Uses the project's secret key,
  * which only the GitHub Actions job has. The tables and functions are in supabase/migrations/20261123000000_app.sql.
  */
+import { chatgptAdsCutoff, chatgptAdsEnabled } from "./ads.js";
 import type { CustomerState, LoggedChange, Store } from "./store.js";
 import type { AiCheck, Branding, Change, CompanySnapshot } from "./types.js";
 
@@ -95,9 +96,13 @@ export function appDb(url: string, key: string, fetchImpl: typeof fetch = fetch)
         at: c.website.fetchedAt,
         changes,
       }),
+    pruneChatgptAds: (now: number) =>
+      call<null>(`/site_changes?data->>source=eq.chatgpt&at=lt.${enc(chatgptAdsCutoff(now))}`, { method: "DELETE" }),
     changesSince: async (host: string, since: string) => {
+      const legacy = "data->>source.is.null,data->>source.neq.chatgpt";
+      const filter = chatgptAdsEnabled() ? `${legacy},at.gte.${enc(chatgptAdsCutoff())}` : legacy;
       const rows = await call<{ at: string; data: Change }[]>(
-        `/site_changes?host=eq.${enc(host)}&at=gt.${enc(since)}&select=at,data&order=at.asc&limit=${MAX_CHANGES}`,
+        `/site_changes?host=eq.${enc(host)}&at=gt.${enc(since)}&or=(${filter})&select=at,data&order=at.asc&limit=${MAX_CHANGES}`,
       );
       return rows.map((r) => ({ ...r.data, at: r.at }) as LoggedChange);
     },

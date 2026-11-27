@@ -1,6 +1,8 @@
+import { chatgptAdsEnabled, storedChatgptAd } from "./ads.js";
 import { suggestActions } from "./actions.js";
 import { collectReviews, forStorage, suggestRivals, type FoundPlace } from "./collect/google-places.js";
 import { collectAiReadiness } from "./collect/ai-readiness.js";
+import { collectChatgptAds } from "./collect/chatgpt-ads.js";
 import { brandTerms, collectMetaAds } from "./collect/meta-ads.js";
 import { collectWebsite, type WebsiteOptions } from "./collect/website.js";
 import { facts, matchPrices, type CompanyFacts, type PriceMatch } from "./compare.js";
@@ -20,6 +22,8 @@ export interface CrawlOptions extends WebsiteOptions {
   metaToken?: string;
   /** Known Facebook page IDs per site, e.g. { "shoes.bg": ["1234567890"] }. Otherwise we search by brand name. */
   facebookPages?: Record<string, string[]>;
+  /** Known ChatGPT advertiser IDs keyed by site host. */
+  chatgptAdvertisers?: Record<string, string[]>;
   /** Google Places key. Without it, reviews and rival suggestions are skipped. */
   googleKey?: string;
   /** City to help find the shop on Google Maps, e.g. "Бургас". */
@@ -71,14 +75,24 @@ export async function refreshCompany(input: string, role: CompanySnapshot["role"
   const store = opts.store ?? new FileStore();
   const host = hostOf(normaliseSite(input));
   const prev = await store.latest(host);
+  const chatgptEnabled = chatgptAdsEnabled();
   const age = (iso?: string) => (iso ? Date.now() - Date.parse(iso) : Infinity);
   // A failed crawl is not reused (unless asked): try the site again next time.
-  if (prev && (prev.website.ok || opts.reuseFailed) && age(prev.website.fetchedAt) < (opts.maxAgeHours ?? 20) * HOUR) return { company: { ...prev, role }, crawled: false };
+  if (prev && (prev.website.ok || opts.reuseFailed) && age(prev.website.fetchedAt) < (opts.maxAgeHours ?? 20) * HOUR) {
+    const company = { ...prev, role };
+    if (!chatgptEnabled) delete company.chatgptAds;
+    return { company, crawled: false };
+  }
 
   const website = await collectWebsite(normaliseSite(input), opts);
   if (opts.maxProducts !== undefined && website.products.length > opts.maxProducts) website.products = website.products.slice(0, opts.maxProducts);
   const company: CompanySnapshot = { host, name: companyName(website.siteName, website.title, hostOf(website.url)), role, website };
   company.ads = await collectMetaAds({ token: opts.metaToken, host, pageIds: opts.facebookPages?.[host], searchTerms: brandTerms(company.name, host) });
+
+  if (chatgptEnabled) {
+    // Use the full business name for an exact advertiser-name match.
+    company.chatgptAds = await collectChatgptAds({ host, advertiserIds: opts.chatgptAdvertisers?.[host], searchTerms: company.name });
+  }
 
   // Reviews change slowly and cost money: weekly, cached in between.
   const reviewsFresh = prev?.reviews?.status === "ok" && age(prev.reviews.fetchedAt) < (opts.reviewsMaxAgeDays ?? 7) * 24 * HOUR;
@@ -93,7 +107,12 @@ export async function refreshCompany(input: string, role: CompanySnapshot["role"
   }
 
   const changes = diffCompany(prev, company);
-  await store.save({ ...company, reviews: forStorage(company.reviews) }, changes);
+  const stored = { ...company, reviews: forStorage(company.reviews) };
+  if (company.chatgptAds) {
+    const { active, fetchedAt, status } = company.chatgptAds;
+    stored.chatgptAds = { status, fetchedAt, pages: [], active: active.map(storedChatgptAd) };
+  }
+  await store.save(stored, changes);
   return { company, crawled: true };
 }
 
@@ -138,7 +157,9 @@ export async function runSnapshot(opts: RunOptions): Promise<RunResult> {
 
   const state = await store.customer(self.host);
   const since = state.lastReportAt ? new Date(state.lastReportAt) : undefined;
-  const changes = (await Promise.all(rivals.map((r) => store.changesSince(r.host, state.lastReportAt)))).flat();
+  const chatgptEnabled = chatgptAdsEnabled();
+  const changes = (await Promise.all(rivals.map((r) => store.changesSince(r.host, state.lastReportAt))))
+    .flat().filter((c) => chatgptEnabled || c.source !== "chatgpt");
   const newRivals = rivals.filter((r) => !state.rivals.includes(r.host)).map((r) => r.host);
 
   const matches = matchPrices(self, rivals);
