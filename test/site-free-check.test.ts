@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 // @ts-ignore plain JS module shared with the browser
-import { isValidEik, normalizeSite, normalizePhone, validateLead, parseRivals, validateContact } from '../site/public/shared/free-check.js';
+import { isValidEik, normalizeSite, normalizePhone, validateLead, parseRivals, validateContact, isDisposableEmail, emailKey } from '../site/public/shared/free-check.js';
 // @ts-ignore plain JS form backend
 import { handleContact } from '../site/lib/contact-handler.js';
 // @ts-ignore plain JS form backend
@@ -92,6 +92,19 @@ describe('validateLead', () => {
     expect(r.lead.email).toBe('ivan@primer.bg');
     expect(r.lead.optin).toBe(false);
   });
+  it('takes the EIK as optional, but checks it when given', () => {
+    const r = validateLead({ ...good, eik: '' });
+    expect(r.ok).toBe(true);
+    expect(r.lead.eik).toBe('');
+    expect(validateLead({ ...good, eik: '123' }).errors).toEqual(['eik']);
+  });
+  it('refuses throwaway inboxes and counts one inbox written differently once', () => {
+    expect(validateLead({ ...good, email: 'x@mailinator.com' }).errors).toEqual(['email']);
+    expect(validateLead({ ...good, email: 'x@eu.yopmail.com' }).errors).toEqual(['email']);
+    expect(isDisposableEmail('ivan@primer.bg')).toBe(false);
+    expect(emailKey('I.van+test@GoogleMail.com')).toBe('ivan@gmail.com');
+    expect(emailKey('i.van+x@primer.bg')).toBe('i.van@primer.bg');
+  });
   it('needs consent and lists every bad field', () => {
     const r = validateLead({ ...good, consent: false, eik: '1', email: 'x' });
     expect(r.ok).toBe(false);
@@ -110,8 +123,10 @@ function mem() {
     create: async (lead: any, tokenHash: string, ttl: number) => {
       for (const [id, r] of rows) if (!live(r)) rows.delete(id);
       const taken = [...rows.values()];
-      if (taken.some((r) => r.eik.slice(0, 9) === lead.eik.slice(0, 9))) return { ok: false, reason: 'eik' };
+      if (lead.eik && taken.some((r) => r.eik && r.eik.slice(0, 9) === lead.eik.slice(0, 9))) return { ok: false, reason: 'eik' };
       if (taken.some((r) => r.site === lead.site)) return { ok: false, reason: 'site' };
+      if (lead.emailKey && taken.some((r) => r.emailKey === lead.emailKey)) return { ok: false, reason: 'email' };
+      if (lead.ipHash && taken.filter((r) => r.ipHash === lead.ipHash).length >= 3) return { ok: false, reason: 'limit' };
       const id = crypto.randomUUID();
       rows.set(id, { ...lead, id, tokenHash, ttl, expiresAt: now + ttl * 1000 });
       return { ok: true, id };
@@ -129,7 +144,7 @@ const ORIGIN = 'https://compspy.pages.dev';
 const req = (body: unknown, origin = ORIGIN, path = '/api/free-check') =>
   new Request(ORIGIN + path, {
     method: 'POST',
-    headers: { 'content-type': 'application/json', origin },
+    headers: { 'content-type': 'application/json', origin, 'x-real-ip': '203.0.113.9' },
     body: JSON.stringify(body),
   });
 
@@ -187,6 +202,27 @@ describe('free-check function', () => {
     const sameSite = await handleFreeCheck(req({ ...good, eik: otherEik, turnstile: 't' }), env, fetchImpl);
     expect(sameSite.status).toBe(409);
     expect(await sameSite.json()).toMatchObject({ reason: 'site' });
+  });
+
+  it('works without an EIK, limits one email to one check and one IP to 3 requests a day', async () => {
+    const env = envWith();
+    const { fetchImpl } = net();
+    const noEik = { ...good, eik: '', turnstile: 't' };
+    expect((await handleFreeCheck(req(noEik), env, fetchImpl)).status).toBe(200);
+    const [row] = [...env.LEADS.rows.values()];
+    expect(row).toMatchObject({ eik: null, emailKey: 'ivan@primer.bg' });
+    expect(row.ipHash).toMatch(/^[0-9a-f]{64}$/);
+    expect(JSON.stringify(row)).not.toContain('203.0.113.9');
+
+    const sameEmail = await handleFreeCheck(req({ ...noEik, site: 'b.bg', email: 'IVAN+2@primer.bg' }), env, fetchImpl);
+    expect(sameEmail.status).toBe(409);
+    expect(await sameEmail.json()).toMatchObject({ reason: 'email' });
+
+    expect((await handleFreeCheck(req({ ...noEik, site: 'c.bg', email: 'c@c.bg' }), env, fetchImpl)).status).toBe(200);
+    expect((await handleFreeCheck(req({ ...noEik, site: 'd.bg', email: 'd@d.bg' }), env, fetchImpl)).status).toBe(200);
+    const fourth = await handleFreeCheck(req({ ...noEik, site: 'e.bg', email: 'e@e.bg' }), env, fetchImpl);
+    expect(fourth.status).toBe(409);
+    expect(await fourth.json()).toMatchObject({ reason: 'limit' });
   });
 
   it('frees the company again once an unconfirmed request has expired', async () => {

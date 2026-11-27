@@ -60,6 +60,32 @@ export function parseRivals(value, ownSite = '') {
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+// Throwaway inboxes: a free check is a real report for a real business, so these are refused.
+// A short list of the common ones; it does not need to be complete, the emailed confirmation link does the rest.
+export const DISPOSABLE_DOMAINS = new Set([
+  'mailinator.com', 'guerrillamail.com', 'guerrillamail.net', 'guerrillamail.org', 'sharklasers.com', 'grr.la',
+  '10minutemail.com', '10minutemail.net', 'temp-mail.org', 'temp-mail.io', 'tempmail.com', 'tempmail.net', 'tempmailo.com',
+  'tempail.com', 'tempr.email', 'throwawaymail.com', 'yopmail.com', 'yopmail.net', 'yopmail.fr', 'getnada.com', 'nada.email',
+  'dispostable.com', 'maildrop.cc', 'mintemail.com', 'mohmal.com', 'trashmail.com', 'trashmail.de', 'trashmail.net',
+  'fakeinbox.com', 'mailnesia.com', 'mailcatch.com', 'emailondeck.com', 'spamgourmet.com', 'mytemp.email',
+  'burnermail.io', 'moakt.com', 'inboxkitten.com', 'mail.tm', 'mail.gw', 'emailfake.com', 'fakemail.net',
+  'tmpmail.org', 'tmpmail.net', 'tmail.ws', 'discard.email', 'spambox.us', 'mailpoof.com', 'linshiyouxiang.net',
+  '33mail.com', 'anonaddy.me', 'harakirimail.com', 'mail7.io', 'mailsac.com', 'mvrht.net', 'owlymail.com',
+]);
+export function isDisposableEmail(email) {
+  const domain = String(email ?? '').toLowerCase().split('@')[1] ?? '';
+  return DISPOSABLE_DOMAINS.has(domain) || [...DISPOSABLE_DOMAINS].some((d) => domain.endsWith('.' + d));
+}
+
+// The same inbox written differently counts once: case, "+tags", and dots in Gmail names.
+export function emailKey(email) {
+  let [user = '', domain = ''] = String(email ?? '').trim().toLowerCase().split('@');
+  user = user.split('+')[0];
+  if (domain === 'googlemail.com') domain = 'gmail.com';
+  if (domain === 'gmail.com') user = user.replace(/\./g, '');
+  return `${user}@${domain}`;
+}
+
 const clean = (v, max) => String(v ?? '').trim().replace(/\s+/g, ' ').slice(0, max);
 
 // Returns { ok: true, lead } or { ok: false, errors: [field names] }.
@@ -82,9 +108,10 @@ export function validateLead(input) {
 
   if (name.length < 2) errors.push('name');
   if (company.length < 2) errors.push('company');
-  if (!isValidEik(eik)) errors.push('eik');
+  // The EIK is optional. When given it must be a real one, and it then counts towards one free check per company.
+  if (eik && !isValidEik(eik)) errors.push('eik');
   if (!site) errors.push('site');
-  if (!EMAIL.test(email)) errors.push('email');
+  if (!EMAIL.test(email) || isDisposableEmail(email)) errors.push('email');
   if (phoneRaw && !phone) errors.push('phone');
   if (!rivals || rivals.length < 1 || rivals.length > MAX_RIVALS) errors.push('rivals');
   if (refRaw && (!referrer || referrer === site)) errors.push('referrer');
@@ -108,7 +135,7 @@ export function validateContact(input) {
   const consent = input?.consent === true || input?.consent === 'on' || input?.consent === 'true';
   if (name.length < 2) errors.push('name');
   if (agency.length < 2) errors.push('agency');
-  if (!EMAIL.test(email)) errors.push('email');
+  if (!EMAIL.test(email) || isDisposableEmail(email)) errors.push('email');
   if (phoneRaw && !phone) errors.push('phone');
   if (!clients) errors.push('clients');
   if (needs.length < 5) errors.push('needs');

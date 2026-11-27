@@ -39,7 +39,7 @@ export function supabaseStore(url, key, fetchImpl = fetch) {
   const rpc = (fn, args) => call(`/rpc/${fn}`, { method: 'POST', body: JSON.stringify(args) });
 
   return {
-    // Stores an unconfirmed request. { ok: true, id } or { ok: false, reason: 'eik' | 'site' }.
+    // Stores an unconfirmed request. { ok: true, id } or { ok: false, reason: 'eik' | 'site' | 'email' | 'limit' }.
     create: (lead, tokenHash, ttlSeconds) => rpc('submit_free_check', { lead, token_hash: tokenHash, ttl_seconds: ttlSeconds }),
     // Removes an unconfirmed request, used when its confirmation email couldn't be sent.
     remove: (id) => call(`/leads?id=eq.${encodeURIComponent(id)}&status=eq.unconfirmed`, { method: 'DELETE' }),

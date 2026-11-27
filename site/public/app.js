@@ -269,7 +269,7 @@ form?.addEventListener('submit', async (e) => {
     if (res.status === 400 && body.errors) {
       markInvalid(body.errors);
       show('invalid');
-    } else if (res.status === 409) show('duplicate');
+    } else if (res.status === 409) show(body.reason === 'email' || body.reason === 'limit' ? 'limit' : 'duplicate');
     else if (res.status === 403 && body.error === 'turnstile') show('turnstile');
     // 502: the confirmation email could not be sent; nothing was kept, so they can retry.
     else if (res.status === 502 && body.error === 'email') show('email');
