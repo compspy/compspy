@@ -161,3 +161,10 @@ export async function startCheckout(plan, period) {
 }
 
 export const openPortal = () => billingCall('/api/billing/portal', { lang: document.documentElement.lang });
+
+// ---------- Connected AI apps ----------
+export const myConnections = () => sb.rpc('my_mcp_connections').then(check);
+export const disconnectApp = (id) => sb.rpc('revoke_mcp_connection', { id }).then(check);
+export const connectionRequest = (requestId) => sb.rpc('my_mcp_request', { request_id: requestId }).then(check);
+export const decideConnection = (requestId, accountId) =>
+  sb.rpc('approve_mcp_request', { request_id: requestId, account_id: accountId }).then(check);
