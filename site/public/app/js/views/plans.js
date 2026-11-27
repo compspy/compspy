@@ -9,11 +9,11 @@ import { fmtDate, pageHead } from './dashboard.js';
 
 const FEATURES = {
   spy: ['rivals', 'products', 'daily', 'adsReviews', 'weekly', 'aiFixes', 'aiAlerts'],
-  spy_plus: ['rivals', 'products', 'twice', 'alerts', 'byProduct', 'suggest', 'pdf', 'aiFixes', 'aiAlerts', 'aiTrack'],
-  agency: ['clients', 'rivals', 'whiteLabel', 'weeklyEach', 'shared', 'pdf', 'aiFixes', 'aiTrackEach'],
+  spy_plus: ['rivals', 'products', 'twice', 'alerts', 'byProduct', 'suggest', 'pdf', 'aiFixes', 'aiAlerts', 'aiTrack', 'connect'],
+  agency: ['clients', 'rivals', 'whiteLabel', 'weeklyEach', 'shared', 'pdf', 'aiFixes', 'aiTrackEach', 'connect'],
   ai_basic: ['aiOnly', 'aiFixes', 'aiAlerts', 'aiTrack'],
   ai_plus: ['aiOnly', 'aiFixes', 'aiAlerts', 'aiTrack'],
-  ai_agency: ['clients', 'aiOnly', 'aiFixes', 'aiTrackEach', 'aiPdf'],
+  ai_agency: ['clients', 'aiOnly', 'aiFixes', 'aiTrackEach', 'aiPdf', 'connect'],
 };
 const RECOMMENDED = new Set(['spy_plus', 'ai_plus']);
 

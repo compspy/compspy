@@ -246,6 +246,142 @@ select pg_temp.expect((public.ai_profile_by_key(:'ana_key'))->>'active' = 'false
 update accounts set status = 'active' where id = :'ana_account';
 select pg_temp.expect((public.ai_profile_by_key(:'ana_key'))->>'active' = 'true', 'after payment it is active again');
 
+-- ---------- AI connector on real PostgreSQL ----------
+select pg_temp.expect((select array_agg(id order by id) from plans where mcp_access)
+  = array['agency','ai_agency','spy_plus'], 'only eligible plans include the connector');
+select id as boris_project from projects where account_id = :'boris_account' and site = 'client1.bg' \gset
+insert into project_rivals(project_id, host) values (:'boris_project', 'boris-rival.bg');
+insert into sites(host, latest) values
+  ('boris-rival.bg', '{"website":{"products":[{"name":"Private rival fixture","price":8}]}}'),
+  ('r2.bg', '{"website":{"products":[{"name":"Tracked product","price":9,"regularPrice":10,"inStock":true}]},"ads":{"active":[{"libraryUrl":"https://www.facebook.com/ads/library/?id=123"}]},"reviews":{"rating":4,"count":7}}')
+on conflict (host) do update set latest = excluded.latest;
+insert into site_changes(host, at, kind, data) values
+  ('boris-rival.bg', now(), 'price_down', '{"after":8}'),
+  ('r2.bg', now(), 'bad_review', '{"before":2,"after":"Review text fixture"}'),
+  ('r2.bg', now(), 'ad_started', '{"url":"https://www.facebook.com/ads/library/?id=123"}');
+update projects set summary = '{"self":{"ai":{"score":42}},"rivals":[{"host":"r2.bg"},{"host":"boris-rival.bg"}],"matches":[{"rivalHost":"r2.bg","pct":0.2},{"rivalHost":"boris-rival.bg","pct":0.3}],"actions":[]}'
+  where id = :'ana_project';
+insert into reports (project_id, html) values (:'ana_project', '<p>Latest report fixture</p>');
+
+select pg_temp.expect(not exists (
+  select 1 from pg_proc f join pg_namespace n on n.oid = f.pronamespace
+  cross join (values ('anon'), ('authenticated')) r(role)
+  where n.nspname = 'public' and f.proname like 'mcp_%'
+    and has_function_privilege(r.role, f.oid, 'EXECUTE')
+), 'anon and authenticated cannot execute any server connector function');
+select pg_temp.expect(not has_function_privilege('anon', 'public.approve_mcp_request(uuid,uuid)', 'EXECUTE'),
+  'anon cannot approve a connection');
+
+set role service_role;
+select public.mcp_register('Test AI app', array['https://example.com/callback'], 'none', null) as mcp_client \gset
+select public.mcp_create_request(:'mcp_client', 'https://example.com/callback', 'test-state', 'test-challenge') as mcp_req \gset
+select public.mcp_create_request(:'mcp_client', 'https://example.com/callback', null, 'test-challenge') as mcp_req_b \gset
+select pg_temp.expect(public.mcp_create_request(:'mcp_client', 'https://other.example/callback', null, 'test-challenge') is null,
+  'consent is only created for a registered redirect');
+reset role;
+insert into mcp_auth_requests(client_id, redirect_uri, challenge, expires_at)
+  values (:'mcp_client', 'https://example.com/callback', 'old', now() - interval '2 days');
+set role service_role;
+select public.mcp_create_request(:'mcp_client', 'https://example.com/callback', null, 'test-challenge') as mcp_req_c \gset
+reset role;
+select pg_temp.expect(not exists (select 1 from mcp_auth_requests where challenge = 'old'), 'old sign-in requests are cleared');
+insert into mcp_clients(name, redirect_uris, auth_method, created_at)
+  select 'flood', array['https://example.com/cb'], 'none', now() from generate_series(1, 200);
+set role service_role;
+select pg_temp.expect(public.mcp_register('One too many', array['https://example.com/callback'], 'none', null) is null,
+  'registration stops at 200 new apps an hour');
+reset role;
+delete from mcp_clients where name = 'flood';
+set role service_role;
+reset role;
+
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000a');
+select pg_temp.expect(jsonb_array_length(public.my_mcp_request(:'mcp_req')->'accounts') = 1, 'consent lists only accounts of the user');
+select pg_temp.expect(public.approve_mcp_request(:'mcp_req', :'boris_account') is null, 'nonmember cannot approve a connection');
+select public.approve_mcp_request(:'mcp_req', :'ana_account')->>'code' as mcp_code \gset
+select pg_temp.expect(length(:'mcp_code') = 43 and public.approve_mcp_request(:'mcp_req', :'ana_account') is null,
+  'owner approves once with a 32-byte code');
+reset role;
+-- A member can approve and see their own connection, even without ownership.
+insert into account_members (user_id, account_id, role)
+  values ('00000000-0000-0000-0000-00000000000c', :'boris_account', 'member');
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000c');
+select public.approve_mcp_request(:'mcp_req_b', :'boris_account')->>'code' as mcp_code_b \gset
+reset role;
+
+select encode(sha256(convert_to(:'mcp_code', 'UTF8')), 'hex') as mcp_hash,
+       encode(sha256(convert_to(:'mcp_code_b', 'UTF8')), 'hex') as mcp_hash_b \gset
+set role service_role;
+select pg_temp.expect(not public.mcp_exchange(:'mcp_hash', :'mcp_client', 'https://example.com/callback', 'wrong', 'access-a', 'refresh-a'),
+  'wrong PKCE verifier cannot consume the code');
+select pg_temp.expect(not public.mcp_exchange(:'mcp_hash', :'mcp_client', 'https://example.com/wrong', 'test-challenge', 'access-a', 'refresh-a'),
+  'exchange requires the original redirect');
+select pg_temp.expect(public.mcp_exchange(:'mcp_hash', :'mcp_client', 'https://example.com/callback', 'test-challenge', 'access-a', 'refresh-a'),
+  'correct authorization code issues a pair');
+select pg_temp.expect(not public.mcp_exchange(:'mcp_hash', :'mcp_client', 'https://example.com/callback', 'test-challenge', 'access-reuse', 'refresh-reuse'),
+  'authorization code is single use');
+select pg_temp.expect(public.mcp_exchange(:'mcp_hash_b', :'mcp_client', 'https://example.com/callback', 'test-challenge', 'access-b', 'refresh-b'),
+  'member approval issues a pair');
+select pg_temp.expect(public.mcp_resolve('access-a')->>'account_id' = :'ana_account', 'access resolves only the approved account');
+select pg_temp.expect(jsonb_array_length(public.mcp_read('access-a', 'list_projects', '{}')->'items') = 1
+  and public.mcp_read('access-a', 'list_projects', '{}')->'items'->0->>'id' = :'ana_project', 'project list is scoped');
+select pg_temp.expect(bool_and(public.mcp_read('access-a', tool, jsonb_build_object('project_id', :'boris_project', 'rival', 'boris-rival.bg'))->>'error' = 'not_found'),
+  'all project tools reject another account’s project')
+  from unnest(array['get_overview','get_rival_changes','get_price_comparison','get_rival_products','get_rival_ads','get_reviews','get_ai_visibility','get_latest_report']) as tool;
+select pg_temp.expect(bool_and(public.mcp_read('access-a', tool, jsonb_build_object('project_id', :'ana_project', 'rival', 'boris-rival.bg'))->>'error' = 'not_found'),
+  'shared snapshots and changes cannot be read for an untracked host')
+  from unnest(array['get_rival_changes','get_rival_products','get_rival_ads']) as tool;
+select pg_temp.expect(public.mcp_read('access-a', 'get_overview', jsonb_build_object('project_id', :'ana_project', 'section', 'rivals'))->'items'
+  = '[{"host":"r2.bg"}]', 'overview removes rival facts outside the project');
+select pg_temp.expect(jsonb_array_length(public.mcp_read('access-a', 'get_price_comparison', jsonb_build_object('project_id', :'ana_project'))->'items') = 1,
+  'price matches include only currently tracked rivals');
+select pg_temp.expect(public.mcp_read('access-a', 'get_rival_products', jsonb_build_object('project_id', :'ana_project', 'rival', 'r2.bg', 'search', 'TRACKED'))->'items'->0->>'name' = 'Tracked product',
+  'product search reads the tracked snapshot');
+select pg_temp.expect(public.mcp_read('access-a', 'get_rival_ads', jsonb_build_object('project_id', :'ana_project', 'feed', 'active'))->'active_ads'->0->>'libraryUrl' like 'https://www.facebook.com/%',
+  'active ads include public links');
+select pg_temp.expect(public.mcp_read('access-a', 'get_reviews', jsonb_build_object('project_id', :'ana_project'))->'items'->0->'data' = '{"before":2}',
+  'review activity excludes text');
+select pg_temp.expect(public.mcp_read('access-a', 'get_ai_visibility', jsonb_build_object('project_id', :'ana_project'))->>'score' = '42',
+  'AI visibility uses the saved score');
+select pg_temp.expect(public.mcp_read('access-a', 'get_latest_report', jsonb_build_object('project_id', :'ana_project'))->>'html' = '<p>Latest report fixture</p>',
+  'newest report comes from the project');
+reset role;
+
+select id as conn_a from mcp_connections where account_id = :'ana_account' \gset
+select id as conn_b from mcp_connections where account_id = :'boris_account' \gset
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000a');
+select pg_temp.expect(jsonb_array_length(public.my_mcp_connections()) = 1 and public.my_mcp_connections()->0->>'id' = :'conn_a',
+  'a person sees only their own connections');
+select pg_temp.expect(not public.revoke_mcp_connection(:'conn_b'), 'a person cannot revoke another account’s connection');
+reset role;
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000b');
+select pg_temp.expect(public.my_mcp_connections() = '[]' and not public.revoke_mcp_connection(:'conn_b'),
+  'even a member of the same account cannot manage another person’s grant');
+reset role;
+
+update mcp_connections set call_day = (now() at time zone 'UTC')::date, calls = 1999 where id = :'conn_a';
+set role service_role;
+select pg_temp.expect(public.mcp_read('access-a', 'list_projects', '{}') ? 'items', 'call number 2000 is allowed');
+select pg_temp.expect(public.mcp_read('access-a', 'list_projects', '{}')->>'error' = 'quota', 'call number 2001 is refused');
+select pg_temp.expect(public.mcp_refresh('refresh-a', :'mcp_client', 'access-next', 'refresh-next'), 'refresh rotates the pair');
+select pg_temp.expect(public.mcp_resolve('access-next') is not null, 'rotated access is valid');
+select pg_temp.expect(not public.mcp_refresh('refresh-a', :'mcp_client', 'cannot-access', 'cannot-refresh'), 'refresh reuse is rejected');
+select pg_temp.expect(public.mcp_resolve('access-next') is null and public.mcp_resolve('access-a') is null, 'reuse revokes the connection');
+reset role;
+
+update mcp_tokens set expires_at = now() - interval '1 second' where hash = 'access-b';
+select pg_temp.expect(public.mcp_resolve('access-b') is null, 'expired access token is refused');
+update mcp_tokens set expires_at = now() + interval '1 hour' where hash = 'access-b';
+update accounts set status = 'canceled' where id = :'boris_account';
+select pg_temp.expect(public.mcp_read('access-b', 'list_projects', '{}')->>'error' = 'plan', 'cancelled plan cannot return data');
+update accounts set status = 'trialing', trial_ends_at = now() - interval '1 day' where id = :'boris_account';
+select pg_temp.expect(public.mcp_read('access-b', 'list_projects', '{}')->>'error' = 'plan', 'expired trial cannot return data');
+update accounts set status = 'active' where id = :'boris_account';
+set role service_role;
+select public.mcp_revoke('refresh-b', :'mcp_client');
+select pg_temp.expect(public.mcp_resolve('access-b') is null, 'OAuth revocation disables both token types');
+reset role;
+
 -- Deleting an account removes everything in it and the login.
 select pg_temp.as_user('00000000-0000-0000-0000-00000000000a');
 select public.delete_my_account();
