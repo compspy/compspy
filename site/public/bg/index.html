@@ -64,6 +64,17 @@
     </div>
     <a class="login" href="/app/"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="bg">Вход</span></a>
     <a class="btn" href="/bg/#start"><span class="bg">Безплатна проверка</span></a>
+    <details class="menu">
+      <summary aria-label="Меню / Menu"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path class="i-open" d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="i-close" d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary>
+      <div class="menu-panel">
+        <a href="/bg/#how"><span class="bg">Как работи</span></a>
+        <a href="/bg/sledene-na-ceni-na-konkurenti/"><span class="bg">Следене на цени</span></a>
+        <a href="/bg/ai-vidimost/"><span class="bg">AI видимост</span></a>
+        <a href="/bg/#pricing"><span class="bg">Цени</span></a>
+        <a href="/bg/za-agencii/"><span class="bg">За агенции</span></a>
+        <a class="btn" href="/bg/#start"><span class="bg">Безплатна проверка на конкурентите</span></a>
+      </div>
+    </details>
   </div>
 </div></nav>
 
@@ -291,7 +302,7 @@
     </div>
     <h3 class="plans-sub" id="compspy-ai"><span class="bg">CompSpy AI: само видимост в ChatGPT, Gemini, Claude и Perplexity</span></h3>
     <p class="price-note"><span class="bg">AI оценката е безплатна. Подробната проверка, поправките и добавките са във всеки платен план или само с CompSpy AI.</span></p>
-    <div class="plans">
+    <div class="plans ai-plans">
       <div class="plan">
         <h3>CompSpy AI Basic</h3>
         <div class="amount" data-month="€19" data-year="€190">€19<small class="per"><span class="bg"> / месец</span></small></div>
@@ -375,8 +386,8 @@
     <form id="lead" action="/api/free-check" method="post" novalidate>
       <fieldset style="border:0;padding:0;margin:0;display:flex;gap:16px;flex-wrap:wrap">
         <legend style="font-size:.85rem;font-weight:500;margin-bottom:6px"><span class="bg">Вие сте</span></legend>
-        <label for="f-shop" style="display:flex;gap:6px;align-items:center"><input type="radio" id="f-shop" name="type" value="shop" checked style="width:auto"><span class="bg">Онлайн бизнес</span></label>
-        <label for="f-agency-type" style="display:flex;gap:6px;align-items:center"><input type="radio" id="f-agency-type" name="type" value="agency" style="width:auto"><span class="bg">Агенция</span></label>
+        <label for="f-shop" style="display:flex;gap:6px;align-items:center"><input type="radio" id="f-shop" name="type" value="shop" checked><span class="bg">Онлайн бизнес</span></label>
+        <label for="f-agency-type" style="display:flex;gap:6px;align-items:center"><input type="radio" id="f-agency-type" name="type" value="agency"><span class="bg">Агенция</span></label>
       </fieldset>
       <div class="frow">
         <label for="f-name"><span class="bg">Име и фамилия</span><input id="f-name" name="name" autocomplete="name" required minlength="2" maxlength="120" placeholder="Иван Петров"></label>

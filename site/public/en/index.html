@@ -64,6 +64,17 @@
     </div>
     <a class="login" href="/app/"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="en">Log in</span></a>
     <a class="btn" href="/en/#start"><span class="en">Free check</span></a>
+    <details class="menu">
+      <summary aria-label="Меню / Menu"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path class="i-open" d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="i-close" d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary>
+      <div class="menu-panel">
+        <a href="/en/#how"><span class="en">How it works</span></a>
+        <a href="/en/competitor-price-tracking/"><span class="en">Price tracking</span></a>
+        <a href="/en/ai-visibility/"><span class="en">AI visibility</span></a>
+        <a href="/en/#pricing"><span class="en">Pricing</span></a>
+        <a href="/en/for-agencies/"><span class="en">For agencies</span></a>
+        <a class="btn" href="/en/#start"><span class="en">Free competitor check</span></a>
+      </div>
+    </details>
   </div>
 </div></nav>
 
@@ -291,7 +302,7 @@
     </div>
     <h3 class="plans-sub" id="compspy-ai"><span class="en">CompSpy AI: visibility in ChatGPT, Gemini, Claude and Perplexity only</span></h3>
     <p class="price-note"><span class="en">The AI score is free. The full check, the fixes and the plugins come with every paid plan, or on their own with CompSpy AI.</span></p>
-    <div class="plans">
+    <div class="plans ai-plans">
       <div class="plan">
         <h3>CompSpy AI Basic</h3>
         <div class="amount" data-month="€19" data-year="€190">€19<small class="per"><span class="en"> / month</span></small></div>
@@ -375,8 +386,8 @@
     <form id="lead" action="/api/free-check" method="post" novalidate>
       <fieldset style="border:0;padding:0;margin:0;display:flex;gap:16px;flex-wrap:wrap">
         <legend style="font-size:.85rem;font-weight:500;margin-bottom:6px"><span class="en">You are</span></legend>
-        <label for="f-shop" style="display:flex;gap:6px;align-items:center"><input type="radio" id="f-shop" name="type" value="shop" checked style="width:auto"><span class="en">Online business</span></label>
-        <label for="f-agency-type" style="display:flex;gap:6px;align-items:center"><input type="radio" id="f-agency-type" name="type" value="agency" style="width:auto"><span class="en">Agency</span></label>
+        <label for="f-shop" style="display:flex;gap:6px;align-items:center"><input type="radio" id="f-shop" name="type" value="shop" checked><span class="en">Online business</span></label>
+        <label for="f-agency-type" style="display:flex;gap:6px;align-items:center"><input type="radio" id="f-agency-type" name="type" value="agency"><span class="en">Agency</span></label>
       </fieldset>
       <div class="frow">
         <label for="f-name"><span class="en">Full name</span><input id="f-name" name="name" autocomplete="name" required minlength="2" maxlength="120" placeholder="Ivan Petrov"></label>

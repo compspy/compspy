@@ -45,6 +45,7 @@ p{margin:0} a{color:inherit} a:hover{color:var(--hl-text)}
 .top .logo .word span{color:#F2BF3A}
 .top-right{display:flex;align-items:center;gap:10px}
 .switch select{background:#18313A;color:#F3F6F5;border:1px solid #23404A;border-radius:8px;padding:6px 10px;font:500 .9rem var(--f-body);max-width:46vw}
+@media (max-width:760px){.switch select{font-size:16px;min-height:40px}}
 .seg{display:inline-flex;border:1px solid color-mix(in srgb,currentColor 30%,transparent);border-radius:999px;padding:2px}
 .seg button{all:unset;cursor:pointer;font:600 .8rem var(--f-body);padding:5px 12px;border-radius:999px}
 .seg button[aria-pressed="true"]{background:var(--marker);color:#0F2530}
