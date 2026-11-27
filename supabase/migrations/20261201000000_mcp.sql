@@ -49,6 +49,8 @@ create table if not exists public.mcp_tokens (
 );
 create index if not exists mcp_tokens_connection on public.mcp_tokens (connection_id);
 create index if not exists mcp_connections_account on public.mcp_connections (account_id);
+create index if not exists mcp_clients_created on public.mcp_clients (created_at);
+create index if not exists mcp_auth_requests_expires on public.mcp_auth_requests (expires_at);
 alter table public.mcp_clients enable row level security;
 alter table public.mcp_connections enable row level security;
 alter table public.mcp_auth_requests enable row level security;
@@ -56,10 +58,14 @@ alter table public.mcp_tokens enable row level security;
 revoke all on public.mcp_clients, public.mcp_connections, public.mcp_auth_requests, public.mcp_tokens
   from public, anon, authenticated, service_role;
 
+-- Registration is open to anyone (the MCP spec expects it), so cap it at 200 new apps an hour to keep
+-- the free database plan safe from floods. Real apps register once and reuse their client id.
 create or replace function public.mcp_register(client_name text, redirects text[], method text, digest text) returns uuid
 language sql security definer set search_path = public, pg_temp as $$
   insert into mcp_clients(name, redirect_uris, auth_method, secret_hash)
-    values (client_name, redirects, method, digest) returning id
+    select client_name, redirects, method, digest
+    where (select count(*) from mcp_clients where created_at > now() - interval '1 hour') < 200
+  returning id
 $$;
 
 create or replace function public.mcp_auth_client(client uuid, method text, digest text) returns boolean
@@ -67,12 +73,19 @@ language sql stable security definer set search_path = public, pg_temp as $$
   select exists(select 1 from mcp_clients where id = client and auth_method = method and secret_hash is not distinct from digest)
 $$;
 
+-- Sign-in requests are created before anyone signs in, so old ones are cleared here and open ones are capped.
 create or replace function public.mcp_create_request(client uuid, redirect text, oauth_state text, pkce text) returns uuid
-language sql security definer set search_path = public, pg_temp as $$
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare
+  new_id uuid;
+begin
+  delete from mcp_auth_requests where expires_at < now() - interval '1 day';
+  if (select count(*) from mcp_auth_requests where expires_at > now()) >= 2000 then return null; end if;
   insert into mcp_auth_requests(client_id, redirect_uri, state, challenge)
   select id, redirect, oauth_state, pkce from mcp_clients where id = client and redirect = any(redirect_uris)
-  returning id
-$$;
+  returning id into new_id;
+  return new_id;
+end $$;
 
 create or replace function public.my_mcp_request(request_id uuid) returns jsonb
 language sql stable security definer set search_path = public, pg_temp as $$
@@ -177,7 +190,8 @@ begin
     select 1 from account_members m where m.user_id = conn.user_id and m.account_id = conn.account_id
   ) then return false; end if;
   update mcp_tokens set used_at = now() where hash = token;
-  delete from mcp_tokens where connection_id = conn.id and kind = 'access' and expires_at <= now();
+  -- Expired tokens are no longer needed (an expired refresh token can't be replayed), so only live rows are kept.
+  delete from mcp_tokens where connection_id = conn.id and expires_at <= now();
   perform mcp_issue(conn.id, conn.grant_version, access_hash, refresh_hash);
   return true;
 end $$;

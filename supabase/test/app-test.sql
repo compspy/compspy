@@ -279,6 +279,21 @@ select public.mcp_create_request(:'mcp_client', 'https://example.com/callback', 
 select pg_temp.expect(public.mcp_create_request(:'mcp_client', 'https://other.example/callback', null, 'test-challenge') is null,
   'consent is only created for a registered redirect');
 reset role;
+insert into mcp_auth_requests(client_id, redirect_uri, challenge, expires_at)
+  values (:'mcp_client', 'https://example.com/callback', 'old', now() - interval '2 days');
+set role service_role;
+select public.mcp_create_request(:'mcp_client', 'https://example.com/callback', null, 'test-challenge') as mcp_req_c \gset
+reset role;
+select pg_temp.expect(not exists (select 1 from mcp_auth_requests where challenge = 'old'), 'old sign-in requests are cleared');
+insert into mcp_clients(name, redirect_uris, auth_method, created_at)
+  select 'flood', array['https://example.com/cb'], 'none', now() from generate_series(1, 200);
+set role service_role;
+select pg_temp.expect(public.mcp_register('One too many', array['https://example.com/callback'], 'none', null) is null,
+  'registration stops at 200 new apps an hour');
+reset role;
+delete from mcp_clients where name = 'flood';
+set role service_role;
+reset role;
 
 select pg_temp.as_user('00000000-0000-0000-0000-00000000000a');
 select pg_temp.expect(jsonb_array_length(public.my_mcp_request(:'mcp_req')->'accounts') = 1, 'consent lists only accounts of the user');
