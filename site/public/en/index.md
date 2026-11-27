@@ -9,9 +9,9 @@ compspy checks your competitors’ websites every day for new prices, promotions
 No card needed. Report by email, usually within 2 hours. Paid plans from €39 a month, VAT included, no contract. See pricing
 
 - **EU data** database in Frankfurt
-- **EU company** MJ Finance EOOD, EIK 209018603
+- **No card** for the free check
 - **Public data only** we respect robots.txt
-- **Made in Bulgaria** Burgas
+- **Made in Bulgaria**
 
 ## 3 easy steps, no complicated software.
 

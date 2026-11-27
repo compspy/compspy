@@ -94,6 +94,15 @@ document.querySelectorAll('.plans').forEach((row, r) => {
   });
   row.before(nav);
   chipRows.push({ nav, cards });
+  // Mark the chip of the plan in view while swiping.
+  const mark = () => {
+    const x = row.scrollLeft;
+    let best = 0;
+    cards.forEach((c, i) => { if (Math.abs(c.offsetLeft - row.offsetLeft - x) < Math.abs(cards[best].offsetLeft - row.offsetLeft - x)) best = i; });
+    [...nav.children].forEach((b, i) => b.setAttribute('aria-current', String(i === best)));
+  };
+  row.addEventListener('scroll', () => requestAnimationFrame(mark), { passive: true });
+  mark();
   cards.forEach((card) => {
     const list = card.querySelector('.checks');
     const items = list ? list.children.length : 0;
@@ -120,7 +129,7 @@ function fillChips() {
       const amount = card.querySelector('.amount');
       const price = amount?.dataset.month ? amount.firstChild.textContent.trim() : '';
       const name = card.querySelector('h3').textContent.replace(/^CompSpy AI /, 'AI ');
-      nav.children[i].innerHTML = `<b>${name}</b> ${price ? price + per(yearly) : (amount?.textContent.trim() ?? '')}`;
+      nav.children[i].innerHTML = `<b>${name}</b>${price ? price + per(yearly) : (amount?.textContent.trim() ?? '')}`;
     }),
   );
 }
