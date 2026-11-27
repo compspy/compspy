@@ -105,6 +105,10 @@ Suggested actions come from plain rules in `src/actions.ts`, with no AI cost. Ea
 - Google reviews and rating, and rival suggestions from Google Maps for local businesses (needs a Google Places API key).
 - PDF export, scheduled runs, and the self-serve app.
 
+## CompSpy AI connector
+
+Businesses on eligible plans can connect Claude or ChatGPT to read their saved CompSpy data. See the [setup and testing guide](docs/mcp-connector.md).
+
 ## Tests
 
 ```sh

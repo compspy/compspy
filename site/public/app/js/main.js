@@ -14,6 +14,7 @@ import { plansView } from './views/plans.js';
 import { settingsView } from './views/settings.js';
 import { clientsView } from './views/clients.js';
 import { aiView } from './views/ai.js';
+import { connectView, pendingConnection, rememberConnection } from './views/connect.js';
 
 const root = document.getElementById('app');
 
@@ -31,6 +32,7 @@ const AUTH_SCREENS = ['login', 'signup', 'verify', 'code', 'reset', 'new-passwor
 
 export const route = () => (location.hash.replace(/^#\/?/, '').split('?')[0] || 'dashboard');
 export const go = (r) => {
+  if (r === 'dashboard' && [...AUTH_SCREENS, 'connect'].includes(route())) r = pendingConnection() ?? r;
   if (route() === r) render();
   else location.hash = `#/${r}`;
 };
@@ -103,10 +105,18 @@ export async function render() {
   const r = route();
 
   if (!state.session) {
+    if (r === 'connect') rememberConnection();
     if (r === 'new-password') return mount(root, authView('new-password'));
     return mount(root, authView(AUTH_SCREENS.includes(r) ? r : 'login'));
   }
   if (r === 'new-password') return mount(root, authView('new-password'));
+  if (r === 'connect') {
+    const content = h('div', { class: 'wrap main', id: 'main', tabindex: '-1' }, t('common.loading'));
+    mount(root, content);
+    const el = await connectView();
+    if (n === rendering) mount(content, el);
+    return;
+  }
   if (!state.account) return mount(root, setupView());
 
   if (r === 'clients' && !isAgency()) return go(aiOnly() ? 'ai' : 'dashboard');
@@ -169,6 +179,7 @@ async function start() {
       render();
     }
   });
+  if (state.session && !location.hash && pendingConnection()) location.hash = `#/${pendingConnection()}`;
   window.addEventListener('hashchange', () => {
     render();
     document.getElementById('main')?.focus({ preventScroll: true });

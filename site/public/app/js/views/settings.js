@@ -7,6 +7,7 @@ import { go, reload } from '../main.js';
 import { canInstall, install, isIOS, isStandalone, pushState, turnOffPush, turnOnPush } from '../push.js';
 import { isValidEik } from '/shared/free-check.js';
 import { isAgency, isOwner, state } from '../state.js';
+import { connectionsCard } from './connect.js';
 import { pageHead } from './dashboard.js';
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -200,7 +201,7 @@ export async function settingsView({ project: p, rerender }) {
   }
 
   if (isAgency() && owner) parts.push(brandingSection());
-  parts.push(await alertsSection(rerender));
+  parts.push(...await Promise.all([connectionsCard(rerender), alertsSection(rerender)]));
   parts.push(section('signout', t('settings.signOut'),
     h('button', { type: 'button', class: 'btn ghost', onclick: async () => { await turnOffPush().catch(() => {}); await auth.signOut(); go('login'); } }, t('settings.signOut'))));
   parts.push(deleteSection());
