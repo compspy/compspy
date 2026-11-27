@@ -70,6 +70,79 @@ document.querySelectorAll('[data-billing]').forEach((b) =>
   }),
 );
 
+// ---------- plans on phones ----------
+// Below 640px each row of plans is a sideways swipe. A row of chips above it names every plan with its price,
+// and long feature lists show their first 4 lines with a button for the rest. Without script, all of it just shows.
+const lang = root.lang === 'en' ? 'en' : 'bg';
+const per = (yearly) => (yearly ? { bg: ' / год.', en: ' / yr' } : { bg: ' / мес.', en: ' / mo' })[lang];
+const chipRows = [];
+document.querySelectorAll('.plans').forEach((row, r) => {
+  const cards = [...row.querySelectorAll('.plan')];
+  if (cards.length < 2) return;
+  row.tabIndex = 0;
+  const nav = document.createElement('div');
+  nav.className = 'plan-chips';
+  cards.forEach((card, i) => {
+    card.id ||= `plan-${r}-${i}`;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-controls', card.id);
+    b.addEventListener('click', () => {
+      row.scrollTo({ left: card.offsetLeft - row.offsetLeft - parseFloat(getComputedStyle(row).paddingLeft || 0), behavior: 'smooth' });
+    });
+    nav.append(b);
+  });
+  row.before(nav);
+  chipRows.push({ nav, cards });
+  cards.forEach((card) => {
+    const list = card.querySelector('.checks');
+    const items = list ? list.children.length : 0;
+    if (items <= 5) return;
+    list.classList.add('clamp');
+    const more = document.createElement('button');
+    more.type = 'button';
+    more.className = 'more';
+    more.setAttribute('aria-expanded', 'false');
+    const label = (open) => (open ? { bg: 'По-малко', en: 'Show less' } : { bg: `Всички ${items} неща в плана`, en: `All ${items} features` })[lang];
+    more.textContent = label(false);
+    more.addEventListener('click', () => {
+      const open = list.classList.toggle('clamp') === false;
+      more.setAttribute('aria-expanded', String(open));
+      more.textContent = label(open);
+    });
+    list.after(more);
+  });
+});
+function fillChips() {
+  const yearly = document.querySelector('[data-billing="year"]')?.getAttribute('aria-pressed') === 'true';
+  chipRows.forEach(({ nav, cards }) =>
+    cards.forEach((card, i) => {
+      const amount = card.querySelector('.amount');
+      const price = amount?.dataset.month ? amount.firstChild.textContent.trim() : '';
+      const name = card.querySelector('h3').textContent.replace(/^CompSpy AI /, 'AI ');
+      nav.children[i].innerHTML = `<b>${name}</b> ${price ? price + per(yearly) : (amount?.textContent.trim() ?? '')}`;
+    }),
+  );
+}
+fillChips();
+document.querySelectorAll('[data-billing]').forEach((b) => b.addEventListener('click', fillChips));
+
+// ---------- website box at the top ----------
+// The hero asks only for the website, then hands over to the free-check form with it filled in.
+const quick = document.getElementById('quick');
+const siteParam = new URLSearchParams(location.search).get('site');
+if (siteParam && document.getElementById('f-site')) document.getElementById('f-site').value = siteParam.slice(0, 200);
+quick?.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const q = document.getElementById('q-site');
+  const site = q.value.trim();
+  if (!site) { q.setAttribute('aria-invalid', 'true'); q.focus(); return; }
+  q.removeAttribute('aria-invalid');
+  document.getElementById('f-site').value = site;
+  document.getElementById('start').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  document.getElementById('f-rivals').focus({ preventScroll: true });
+});
+
 // ---------- free-check form ----------
 const form = document.getElementById('lead');
 const sitekey = document.querySelector('meta[name=turnstile-sitekey]')?.content.trim();
@@ -130,6 +203,29 @@ function markInvalid(errors) {
   Object.values(FIELD).forEach((id) => document.getElementById(id).removeAttribute('aria-invalid'));
   errors.forEach((f) => FIELD[f] && document.getElementById(FIELD[f]).setAttribute('aria-invalid', 'true'));
   if (errors[0] && FIELD[errors[0]]) document.getElementById(FIELD[errors[0]]).focus();
+}
+
+// Two steps: first the websites, then who to send the report to. Without script, the whole form shows at once.
+if (form && form.querySelector('.next')) {
+  const next = form.querySelector('.next');
+  form.classList.add('stepped');
+  next.hidden = false;
+  form.querySelectorAll('.step-label').forEach((p) => (p.hidden = false));
+  const goOn = () => {
+    const check = validateLead(Object.fromEntries(new FormData(form)));
+    const errs = check.ok ? [] : check.errors.filter((f) => f === 'site' || f === 'rivals');
+    markInvalid(errs);
+    if (errs.length) { show('invalid'); return; }
+    show('');
+    form.classList.remove('stepped');
+    next.hidden = true;
+    document.getElementById('f-name').focus();
+  };
+  next.addEventListener('click', goOn);
+  // Enter in a step-1 field moves on instead of trying to send a half-filled form.
+  ['f-site', 'f-rivals'].forEach((id) => document.getElementById(id).addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && form.classList.contains('stepped')) { e.preventDefault(); goOn(); }
+  }));
 }
 
 // The free-check form is on the home pages only; the agency pages have just the Agency Custom form.

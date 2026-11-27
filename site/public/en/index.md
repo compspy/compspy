@@ -6,7 +6,12 @@ Source: https://compspy.com/en/ · Last updated: 2026-11-26
 
 compspy checks your competitors’ websites every day for new prices, promotions and sold-out products. It alerts you to changes and suggests what to do, before you lose sales. It also tracks their Facebook and Instagram ads. Google reviews are coming soon.
 
-From €39 a month, VAT included. No contract, cancel any time.
+No card needed. Report by email, usually within 2 hours. Paid plans from €39 a month, VAT included, no contract. See pricing
+
+- **EU data** database in Frankfurt
+- **EU company** MJ Finance EOOD, EIK 209018603
+- **Public data only** we respect robots.txt
+- **Made in Bulgaria** Burgas
 
 ## 3 easy steps, no complicated software.
 

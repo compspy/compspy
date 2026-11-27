@@ -86,13 +86,20 @@
         <span class="bg"><span class="hl">Не губете продажби,</span> реагирайте навреме.</span>
       </h1>
       <p class="lead">
-        <span class="bg">compspy проверява всеки ден сайтовете на конкурентите ви за нови цени, промоции и изчерпани продукти. Сигнализира ви при промяна и предлага какво да направите, преди да загубите продажби. Следи и рекламите им във Facebook и Instagram. Отзивите в Google идват скоро.</span>
+        <span class="bg">compspy проверява всеки ден сайтовете на конкурентите ви за нови цени, промоции и изчерпани продукти. Сигнализира ви при промяна и предлага какво да направите, преди да загубите продажби.<span class="lead-more"> Следи и рекламите им във Facebook и Instagram. Отзивите в Google идват скоро.</span></span>
       </p>
-      <div class="ctas">
-        <a class="btn" href="#start"><span class="bg">Безплатна проверка на конкурентите</span></a>
-        <a class="btn ghost" href="#pricing"><span class="bg">Вижте цените</span></a>
-      </div>
-      <p class="fine"><span class="bg">От €39 на месец с ДДС. Без договор, спирате когато искате.</span></p>
+      <form class="quick" id="quick" action="#start" method="get">
+        <label for="q-site" class="sr"><span class="bg">Вашият сайт</span></label>
+        <input id="q-site" name="site" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" maxlength="200" placeholder="Вашият сайт, напр. moiat-biznes.bg">
+        <button class="btn" type="submit"><span class="bg">Проверете безплатно</span></button>
+      </form>
+      <p class="fine"><span class="bg">Без карта. Доклад по имейл, обикновено до 2 часа. Платените планове са от €39 на месец с ДДС, без договор. <a href="#pricing">Вижте цените</a></span></p>
+<ul class="trust" aria-label="Защо да ни се доверите / Why you can trust us">
+  <li><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b><span class="bg">Данни в ЕС</span></b><small><span class="bg">базата е във Франкфурт</span></small></span></li>
+  <li><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V9l8-5 8 5v12M9 21v-6h6v6M3 21h18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b><span class="bg">Фирма в ЕС</span></b><small>MJ Finance <span class="bg">ЕООД</span>, <span class="bg">ЕИК</span> 209018603</small></span></li>
+  <li><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span><b><span class="bg">Само публични данни</span></b><small><span class="bg">спазваме robots.txt</span></small></span></li>
+  <li><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0114 0c0 5.4-7 11-7 11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span><b><span class="bg">Създадено в България</span></b><small><span class="bg">Бургас</span></small></span></li>
+</ul>
     </div>
 
     <div class="calc hero-calc" id="calc">
@@ -384,6 +391,12 @@
       <p style="font-size:.85rem"><span class="bg">Една безплатна проверка на фирма и на сайт. Потвърждаваме имейла ви, преди да започнем. Без карта и без ангажимент.</span></p>
     </div>
     <form id="lead" action="/api/free-check" method="post" novalidate>
+      <p class="step-label" data-step="1" hidden><span class="bg">Стъпка 1 от 2: сайтовете</span></p>
+      <label for="f-site"><span class="bg">Вашият сайт</span><input id="f-site" name="site" autocomplete="url" required maxlength="200" placeholder="moiat-biznes.bg"></label>
+      <label for="f-rivals"><span class="bg">Сайтове на конкуренти (1 до 3, разделени със запетая)</span><input id="f-rivals" name="rivals" required maxlength="400" placeholder="konkurent1.bg, konkurent2.bg"></label>
+      <button class="btn next" type="button" hidden><span class="bg">Продължете</span></button>
+      <div class="step2" id="lead-step2">
+      <p class="step-label" data-step="2" hidden><span class="bg">Стъпка 2 от 2: къде да изпратим доклада</span></p>
       <fieldset style="border:0;padding:0;margin:0;display:flex;gap:16px;flex-wrap:wrap">
         <legend style="font-size:.85rem;font-weight:500;margin-bottom:6px"><span class="bg">Вие сте</span></legend>
         <label for="f-shop" style="display:flex;gap:6px;align-items:center"><input type="radio" id="f-shop" name="type" value="shop" checked><span class="bg">Онлайн бизнес</span></label>
@@ -394,20 +407,17 @@
         <label for="f-company"><span class="bg">Фирма</span><input id="f-company" name="company" autocomplete="organization" required minlength="2" maxlength="160" placeholder="Пример ЕООД"></label>
       </div>
       <div class="frow">
-        <label for="f-eik"><span class="bg">ЕИК / Булстат</span><input id="f-eik" name="eik" inputmode="numeric" required placeholder="123456789" pattern="[0-9]{9}([0-9]{4})?" maxlength="13" aria-describedby="f-eik-why"><small class="hint" id="f-eik-why"><span class="bg">Само за да има по една безплатна проверка на фирма. Не го показваме никъде.</span></small></label>
-        <label for="f-site"><span class="bg">Вашият сайт</span><input id="f-site" name="site" autocomplete="url" required maxlength="200" placeholder="moiat-biznes.bg"></label>
-      </div>
-      <label for="f-rivals"><span class="bg">Сайтове на конкуренти (1 до 3, разделени със запетая)</span><input id="f-rivals" name="rivals" required maxlength="400" placeholder="konkurent1.bg, konkurent2.bg"></label>
-      <label for="f-ref"><span class="bg">Кой ви препоръча? (сайт на фирмата, по желание)</span><input id="f-ref" name="referrer" maxlength="200" placeholder="priatel.bg"></label>
-      <div class="frow">
         <label for="f-email"><span class="bg">Имейл</span><input id="f-email" name="email" type="email" autocomplete="email" required maxlength="200" placeholder="ivan@moiat-biznes.bg"></label>
         <label for="f-phone"><span class="bg">Телефон (по желание)</span><input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="+359 88 123 4567" maxlength="30"></label>
       </div>
+      <label for="f-eik"><span class="bg">ЕИК / Булстат</span><input id="f-eik" name="eik" inputmode="numeric" required placeholder="123456789" pattern="[0-9]{9}([0-9]{4})?" maxlength="13" aria-describedby="f-eik-why"><small class="hint" id="f-eik-why"><span class="bg">Само за да има по една безплатна проверка на фирма. Не го показваме никъде.</span></small></label>
+      <label for="f-ref"><span class="bg">Кой ви препоръча? (сайт на фирмата, по желание)</span><input id="f-ref" name="referrer" maxlength="200" placeholder="priatel.bg"></label>
       <div class="hp" aria-hidden="true"><label for="f-hp">Leave empty<input id="f-hp" name="hp" tabindex="-1" autocomplete="off"></label></div>
       <label for="f-consent" class="consent"><input type="checkbox" id="f-consent" name="consent" required><span><span class="bg">Съгласен съм compspy да използва данните ми, за да изготви проверката и да се свърже с мен за нея. Прочетох <a href="/bg/poveritelnost/">политиката за поверителност</a>.</span></span></label>
       <label for="f-optin" class="consent"><input type="checkbox" id="f-optin" name="optin"><span><span class="bg">Искам да получавам съвети и оферти от compspy по имейл. Мога да се отпиша по всяко време. (по желание)</span></span></label>
       <div class="cf-turnstile" id="turnstile"></div>
       <button class="btn" type="submit"><span class="bg">Искам безплатна проверка</span></button>
+      </div>
       <div aria-live="polite">
         <p class="err" data-msg="invalid" hidden><span class="bg">Проверете полетата в червено. ЕИК е 9 или 13 цифри, сайтовете са адреси като moiat-biznes.bg (от 1 до 3 конкурента), а телефонът, ако го въведете, е като +359 88 123 4567.</span></p>
         <p class="err" data-msg="duplicate" hidden><span class="bg">За тази фирма или този сайт вече има заявена безплатна проверка. Пишете ни на <a href="mailto:hello@compspy.com">hello@compspy.com</a>, ако е грешка.</span></p>

@@ -322,3 +322,46 @@ footer.site .foot-links{flex-basis:100%;order:3}
 }
 /* the three CompSpy AI plans sit three across on wide screens, like the plans above */
 @media (min-width:1280px){.plans.ai-plans{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* hero: one website box as the main call to action */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.quick{display:flex;gap:10px;margin-top:28px;max-width:560px}
+.quick input{flex:1;min-width:0;font:inherit;font-size:1rem;padding:14px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}
+.quick input:focus-visible{outline:2px solid var(--marker);outline-offset:1px;border-color:var(--ink)}
+.quick input[aria-invalid="true"]{border-color:var(--down)}
+.quick .btn{flex:none;justify-content:center;min-height:52px;padding-inline:22px}
+.hero .fine a{color:var(--ink);font-weight:600}
+@media (max-width:520px){.quick{flex-direction:column}.quick .btn{width:100%}}
+
+/* trust badges: only claims that are true today */
+.trust{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:560px}
+.trust li{display:flex;gap:9px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);line-height:1.25}
+.trust svg{flex:none;color:var(--up)}
+.trust b{display:block;font-size:.84rem;font-weight:600}
+.trust small{display:block;font-size:.78rem;color:var(--ink-2)}
+@media (max-width:520px){.hero .lead-more{display:none}}
+
+/* free-check form in two steps (script adds .stepped) */
+.step-label{font:600 .72rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin:0}
+/* Top-aligned so the hero text does not move when the web fonts arrive (it was centred against the taller calculator). */
+.hero .wrap{align-items:start}
+.step2{display:grid;gap:inherit}
+#lead.stepped .step2{display:none}
+#lead .next{justify-content:center;min-height:48px}
+
+/* plans: chips and sideways swipe on phones */
+.plan-chips{display:none}
+.plan .more{display:none}
+@media (max-width:640px){
+  section.block .wrap{padding-block:52px}
+  .plan-chips{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 12px;padding:2px 16px 4px;scrollbar-width:none}
+  .plan-chips::-webkit-scrollbar{display:none}
+  .plan-chips button{flex:none;font:500 .85rem var(--f-body);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:9px 13px;min-height:40px;cursor:pointer;white-space:nowrap}
+  .plan-chips button b{font-weight:600}
+  .plans{align-items:start;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:84%;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:16px;margin-inline:-16px;padding:14px 16px 6px;overscroll-behavior-x:contain;scrollbar-width:thin}
+  .plans:focus-visible{outline:2px solid var(--marker);outline-offset:-2px}
+  .plan{scroll-snap-align:start}
+  .plan .checks.clamp li:nth-child(n+5){display:none}
+  .plan .more{display:block;align-self:start;background:none;border:0;padding:8px 0;min-height:40px;font:600 .88rem var(--f-body);color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  .plans-sub{margin-top:36px}
+}
