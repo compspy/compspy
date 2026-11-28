@@ -410,3 +410,17 @@ h1{font-family:var(--f-hero);font-weight:800;letter-spacing:-.01em;line-height:1
 @keyframes rot-a{0%,30%{opacity:1;transform:none}36%,94%{opacity:0;transform:translateY(-.35em)}97%{opacity:0;transform:translateY(.35em)}100%{opacity:1;transform:none}}
 @keyframes rot-b{0%,30%{opacity:0;transform:translateY(.35em)}36%,63%{opacity:1;transform:none}69%,100%{opacity:0;transform:translateY(-.35em)}}
 @keyframes rot-c{0%,63%{opacity:0;transform:translateY(.35em)}69%,94%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-.35em)}}
+/* Home: AI visibility pitch */
+.ai-top{align-items:center}
+.ai-why{font-size:1.05rem;margin-top:8px}
+.ai-reasons{list-style:none;padding:0;margin:0;display:grid;gap:10px;color:var(--ink)}
+.ai-reasons li{display:grid;grid-template-columns:22px 1fr;gap:10px}
+.ai-reasons li::before{content:"\00d7";font:700 1.15rem/1.2 var(--f-body);color:var(--down)}
+.ai-steps{margin-top:48px}
+.ai-cta{margin-top:40px;display:grid;gap:16px;max-width:44em}
+.ai-now{color:var(--ink-2)}
+.ai-now strong{color:var(--ink)}
+.ai-cta .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.ai-cta .fine{font-size:.85rem;color:var(--ink-2)}
+.ai-cta .fine a{color:var(--ink);font-weight:600}
+@media (max-width:520px){.ai-cta .ctas .btn{flex:1 1 100%;justify-content:center;min-height:48px}.ai-steps{margin-top:36px}}
