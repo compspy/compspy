@@ -1,11 +1,9 @@
 // Savings calculator on the landing page. Illustrative only: every figure comes from the visitor's own sliders.
-// Assumptions (also shown under the calculator): about 5 minutes a day reading compspy, 22 working days a month, sales kept = 1% of online sales.
+// Assumptions (also shown under the calculator): about 5 minutes a day reading compspy, 22 working days a month.
 const box = document.getElementById('calc');
 if (box) {
   const MINUTES_WITH_COMPSPY = 5;
   const WORK_DAYS = 22;
-  // Sales kept by reacting in time to rival moves: a cautious, fixed share of the visitor's online sales.
-  const KEPT_SHARE = 0.01;
   // Spy covers up to 5 competitors, Spy Plus up to 15 (see the pricing section).
   const planFor = (rivals) => (rivals <= 5 ? { name: 'Spy', price: 39 } : { name: 'Spy Plus', price: 89 });
 
@@ -21,7 +19,7 @@ if (box) {
       hours: (v) => `${num(v, 1)} ч`,
       chart: (v, p, plan) => `Стойност за вас ${v} на месец срещу ${p} за плана ${plan}`,
       win: (x, net, plan) => `По вашите стойности ${plan.name} за ${eur(plan.price)} носи около <b>${x}×</b> цената си, или <b>${net}</b> на месец над нея. Това е оценка, не обещан резултат.`,
-      lose: (plan) => `При тези стойности ${plan.name} не се изплаща от спестено време и запазени продажби. Безплатната проверка ще ви покаже дали си струва.`,
+      lose: (plan) => `При тези стойности ${plan.name} не се изплаща от спестено време и реакции. Безплатната проверка ще ви покаже дали си струва.`,
     },
     en: {
       perHour: (v) => `${eur(v)}/h`,
@@ -29,7 +27,7 @@ if (box) {
       hours: (v) => `${num(v, 1)} h`,
       chart: (v, p, plan) => `Value to you ${v} a month against ${p} for the ${plan} plan`,
       win: (x, net, plan) => `On your figures ${plan.name} at ${eur(plan.price)} returns about <b>${x}×</b> its price, or <b>${net}</b> a month above it. This is an estimate, not a promised result.`,
-      lose: (plan) => `At these values ${plan.name} doesn’t pay for itself from saved time and kept sales. The free check will show you whether it’s worth it.`,
+      lose: (plan) => `At these values ${plan.name} doesn’t pay for itself from saved time and reactions. The free check will show you whether it’s worth it.`,
     },
   };
   const lang = () => (root.dataset.lang === 'en' ? 'en' : 'bg');
@@ -46,14 +44,15 @@ if (box) {
     const v = Object.fromEntries(Object.entries(ins).map(([k, el]) => [k, +el.value]));
     const hours = (Math.max(0, v.minutes - MINUTES_WITH_COMPSPY) * WORK_DAYS) / 60;
     const timeValue = hours * v.rate;
-    const movesValue = v.sales * KEPT_SHARE;
+    const movesValue = v.moves * v.value;
     const total = timeValue + movesValue;
     const plan = planFor(v.rivals);
 
     out('rate').textContent = t.perHour(v.rate);
     out('minutes').textContent = t.min(v.minutes);
     out('rivals').textContent = `${num(v.rivals)} · ${plan.name}`;
-    out('sales').textContent = eur(v.sales);
+    out('moves').textContent = num(v.moves);
+    out('value').textContent = eur(v.value);
 
     res('hours').textContent = t.hours(hours);
     res('time').textContent = eur(timeValue);
