@@ -368,3 +368,45 @@ footer.site .foot-links{flex-basis:100%;order:3}
   .plan .more{display:block;align-self:start;background:none;border:0;padding:8px 0;min-height:40px;font:600 .88rem var(--f-body);color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
   .plans-sub{margin-top:36px}
 }
+
+/* headline font: Exo 2 for h1 (yellow + white lines) */
+:root{--f-hero:"Exo 2","Exo 2 Fallback","Segoe UI",system-ui,sans-serif}
+h1{font-family:var(--f-hero);font-weight:800;letter-spacing:-.01em;line-height:1.08;font-size:clamp(2.3rem,3.6vw + .9rem,3.5rem)}
+.hero h1 .hl{display:block}
+
+/* border light: a soft yellow highlight that runs around the edge (website box, featured plan, calculator) */
+@property --glow-a{syntax:"<angle>";inherits:false;initial-value:0deg}
+.glow,.plan.featured{position:relative;isolation:isolate}
+.glow::after,.plan.featured::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:2px;pointer-events:none;z-index:2;
+  background:conic-gradient(from var(--glow-a),transparent 0 18%,color-mix(in srgb,var(--marker) 35%,transparent) 30%,var(--marker) 42%,#FFF3C8 46%,transparent 50%,transparent 68%,color-mix(in srgb,var(--marker) 35%,transparent) 80%,var(--marker) 92%,#FFF3C8 96%,transparent 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+  animation:glow-run 6s linear 2.5s infinite}
+.plan.featured::after{animation-duration:7s}
+.plan.featured .pop{z-index:3}
+.hero-calc.glow::after{animation-duration:9s;animation-delay:3.5s}
+.glow,.plan.featured{box-shadow:0 0 0 1px color-mix(in srgb,var(--marker) 14%,transparent),0 18px 44px -26px color-mix(in srgb,var(--marker) 55%,transparent)}
+@keyframes glow-run{to{--glow-a:360deg}}
+@media (prefers-reduced-motion:reduce){.glow::after,.plan.featured::after{animation:none}}
+/* the website box: the light runs round the input */
+.quick .field{flex:1;min-width:0;display:flex;border-radius:12px}
+.quick .field input{flex:1;width:100%}
+@media (max-width:520px){.quick .field{width:100%}}
+
+/* rotating word in the home headline: "продажби / пари / клиенти" ("sales / money / customers").
+   Only the first word is real text; the other two come from data attributes through CSS, so search engines,
+   AI crawlers and the .md copy see the headline unchanged, and screen readers skip them (empty alt text).
+   All three share one grid cell, so the line is as wide as the longest word from the first paint (no layout shift). */
+.rot{display:inline-grid;justify-items:start;vertical-align:top}
+.hero h1 .rot{display:grid}
+.rot>span,.rot::before,.rot::after{grid-area:1/1;white-space:nowrap}
+.rot::before{content:attr(data-w1);content:attr(data-w1) / ""}
+.rot::after{content:attr(data-w2);content:attr(data-w2) / ""}
+@media (prefers-reduced-motion:no-preference){
+  .rot>span{animation:rot-a 9s ease-in-out 3s infinite}
+  .rot::before{opacity:0;animation:rot-b 9s ease-in-out 3s infinite}
+  .rot::after{opacity:0;animation:rot-c 9s ease-in-out 3s infinite}
+}
+@media (prefers-reduced-motion:reduce){.rot::before,.rot::after{visibility:hidden}}
+@keyframes rot-a{0%,30%{opacity:1;transform:none}36%,94%{opacity:0;transform:translateY(-.35em)}97%{opacity:0;transform:translateY(.35em)}100%{opacity:1;transform:none}}
+@keyframes rot-b{0%,30%{opacity:0;transform:translateY(.35em)}36%,63%{opacity:1;transform:none}69%,100%{opacity:0;transform:translateY(-.35em)}}
+@keyframes rot-c{0%,63%{opacity:0;transform:translateY(.35em)}69%,94%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-.35em)}}

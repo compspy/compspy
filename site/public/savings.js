@@ -19,7 +19,7 @@ if (box) {
       hours: (v) => `${num(v, 1)} ч`,
       chart: (v, p, plan) => `Стойност за вас ${v} на месец срещу ${p} за плана ${plan}`,
       win: (x, net, plan) => `По вашите стойности ${plan.name} за ${eur(plan.price)} носи около <b>${x}×</b> цената си, или <b>${net}</b> на месец над нея. Това е оценка, не обещан резултат.`,
-      lose: (plan) => `При тези стойности ${plan.name} не се изплаща от спестено време и реакции. Безплатната проверка ще ви покаже дали си струва.`,
+      lose: (plan) => `При тези стойности ${plan.name} не се изплаща само от спестено време. Безплатната проверка ще ви покаже дали си струва.`,
     },
     en: {
       perHour: (v) => `${eur(v)}/h`,
@@ -27,7 +27,7 @@ if (box) {
       hours: (v) => `${num(v, 1)} h`,
       chart: (v, p, plan) => `Value to you ${v} a month against ${p} for the ${plan} plan`,
       win: (x, net, plan) => `On your figures ${plan.name} at ${eur(plan.price)} returns about <b>${x}×</b> its price, or <b>${net}</b> a month above it. This is an estimate, not a promised result.`,
-      lose: (plan) => `At these values ${plan.name} doesn’t pay for itself from saved time and reactions. The free check will show you whether it’s worth it.`,
+      lose: (plan) => `At these values ${plan.name} doesn’t pay for itself from saved time alone. The free check will show you whether it’s worth it.`,
     },
   };
   const lang = () => (root.dataset.lang === 'en' ? 'en' : 'bg');
@@ -44,19 +44,14 @@ if (box) {
     const v = Object.fromEntries(Object.entries(ins).map(([k, el]) => [k, +el.value]));
     const hours = (Math.max(0, v.minutes - MINUTES_WITH_COMPSPY) * WORK_DAYS) / 60;
     const timeValue = hours * v.rate;
-    const movesValue = v.moves * v.value;
-    const total = timeValue + movesValue;
+    const total = timeValue;
     const plan = planFor(v.rivals);
 
     out('rate').textContent = t.perHour(v.rate);
     out('minutes').textContent = t.min(v.minutes);
-    out('rivals').textContent = num(v.rivals);
-    out('moves').textContent = num(v.moves);
-    out('value').textContent = eur(v.value);
+    out('rivals').textContent = `${num(v.rivals)} · ${plan.name}`;
 
     res('hours').textContent = t.hours(hours);
-    res('time').textContent = eur(timeValue);
-    res('moves').textContent = eur(movesValue);
     res('total').textContent = eur(total);
     res('total2').textContent = eur(total);
     res('plan').textContent = `compspy ${plan.name}`;
@@ -64,7 +59,6 @@ if (box) {
 
     const max = Math.max(total, plan.price, 1);
     box.querySelector('.bar .b-time').style.width = `${(timeValue / max) * 100}%`;
-    box.querySelector('.bar .b-moves').style.width = `${(movesValue / max) * 100}%`;
     box.querySelector('.bar .b-plan').style.width = `${(plan.price / max) * 100}%`;
     res('chart').setAttribute('aria-label', t.chart(eur(total), eur(plan.price), plan.name));
 
