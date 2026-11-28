@@ -6,7 +6,7 @@ Source: https://compspy.com/en/ · Last updated: 2026-11-26
 
 Every day we track your competitors’ prices, promotions and stock, and tell you what to do before you lose sales. We also track their Facebook and Instagram ads.
 
-No card needed. Report by email, usually within 2 hours. Paid plans from €39 a month, VAT included, no contract. See pricing
+No card · report within 2 hours · plans from €39/month incl. VAT
 
 - **EU data** database in Frankfurt
 - **No card** for the free check
