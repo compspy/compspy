@@ -15,25 +15,24 @@
 <main id="main">
   <header class="hero" id="top"><div class="wrap">
     <div>
-      <p class="eyebrow"><span class="bg">Следене на конкурентите · за онлайн бизнеси в България</span><span class="en">Competitor monitoring · for online businesses in Bulgaria</span></p>
-      <h1 style="margin-top:16px">
+      <h1>
         <span class="bg"><span class="hl">Не губете продажби,</span> реагирайте навреме.</span>
         <span class="en"><span class="hl">Don’t lose sales,</span> react in time.</span>
       </h1>
       <p class="lead">
-        <span class="bg">compspy проверява всеки ден сайтовете на конкурентите ви за нови цени, промоции и изчерпани продукти. Сигнализира ви при промяна и предлага какво да направите, преди да загубите продажби.<span class="lead-more"> Следи и рекламите им във Facebook и Instagram. Отзивите в Google идват скоро.</span></span>
-        <span class="en">compspy checks your competitors’ websites every day for new prices, promotions and sold-out products. It alerts you to changes and suggests what to do, before you lose sales.<span class="lead-more"> It also tracks their Facebook and Instagram ads. Google reviews are coming soon.</span></span>
+        <span class="bg">Всеки ден следим цените, промоциите и наличностите на конкурентите ви. Казваме ви какво да направите, преди да загубите продажби.<span class="lead-more"> Следим и рекламите им във Facebook и Instagram.</span></span>
+        <span class="en">Every day we track your competitors’ prices, promotions and stock, and tell you what to do before you lose sales.<span class="lead-more"> We also track their Facebook and Instagram ads.</span></span>
       </p>
       <form class="quick" id="quick" action="#start" method="get">
         <label for="q-site" class="sr"><span class="bg">Вашият сайт</span><span class="en">Your website</span></label>
-        <input id="q-site" name="site" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" maxlength="200" placeholder="Вашият сайт, напр. moiat-biznes.bg" data-ph-en="Your website, e.g. mybusiness.bg">
+        <span class="field glow"><input id="q-site" name="site" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" maxlength="200" placeholder="Вашият сайт, напр. moiat-biznes.bg" data-ph-en="Your website, e.g. mybusiness.bg"></span>
         <button class="btn" type="submit"><span class="bg">Проверете безплатно</span><span class="en">Check it free</span></button>
       </form>
       <p class="fine"><span class="bg">Без карта. Доклад по имейл, обикновено до 2 часа. Платените планове са от €39 на месец с ДДС, без договор. <a href="#pricing">Вижте цените</a></span><span class="en">No card needed. Report by email, usually within 2 hours. Paid plans from €39 a month, VAT included, no contract. <a href="#pricing">See pricing</a></span></p>
 <!--include:trust-->
     </div>
 
-    <div class="calc hero-calc" id="calc">
+    <div class="calc hero-calc glow" id="calc">
       <h2 class="calc-title" id="savings"><span class="bg">Колко ви струва <span class="hl">ръчното следене</span>?</span><span class="en">What does <span class="hl">checking by hand</span> cost you?</span></h2>
       <div class="calc-in">
         <label class="slider"><span class="lbl"><span class="bg">Колко струва един ваш час</span><span class="en">What one hour of your time is worth</span></span><output class="mono" data-out="rate"></output>
@@ -42,26 +41,24 @@
           <input type="range" data-in="minutes" min="5" max="120" step="5" value="30"></label>
         <label class="slider"><span class="lbl"><span class="bg">Колко конкурента искате да следите</span><span class="en">How many competitors you want to track</span></span><output class="mono" data-out="rivals"></output>
           <input type="range" data-in="rivals" min="1" max="15" step="1" value="3"></label>
-        <label class="slider"><span class="lbl"><span class="bg">Ходове на конкурентите, на които реагирате навреме, на месец</span><span class="en">Rival moves you react to in time each month</span><small><span class="bg">намаление, изчерпан продукт, нова реклама</span><span class="en">a price cut, a sold-out item, a new ad</span></small></span><output class="mono" data-out="moves"></output>
-          <input type="range" data-in="moves" min="0" max="10" step="1" value="2"></label>
-        <label class="slider"><span class="lbl"><span class="bg">Печалба от една навременна реакция</span><span class="en">Profit from one timely reaction</span><small><span class="bg">запазен марж или продажби, които не отидоха при конкурента</span><span class="en">margin kept or sales that didn’t go to a rival</span></small></span><output class="mono" data-out="value"></output>
-          <input type="range" data-in="value" min="10" max="500" step="10" value="50"></label>
+        <label class="slider"><span class="lbl"><span class="bg">Онлайн продажби на месец</span><span class="en">Online sales per month</span><small><span class="bg">приблизително, от сайта ви</span><span class="en">roughly, from your website</span></small></span><output class="mono" data-out="sales"></output>
+          <input type="range" data-in="sales" min="1000" max="100000" step="1000" value="10000"></label>
       </div>
       <div class="calc-out" aria-live="polite">
         <div class="tiles">
           <div class="tile"><span class="bg">Спестено време на месец</span><span class="en">Time saved per month</span><b class="mono" data-res="hours"></b></div>
           <div class="tile"><span class="bg">Стойност на спестеното време</span><span class="en">Value of saved time</span><b class="mono" data-res="time"></b></div>
-          <div class="tile"><span class="bg">Печалба от навременни реакции</span><span class="en">Profit from timely reactions</span><b class="mono" data-res="moves"></b></div>
+          <div class="tile"><span class="bg">Запазени продажби (1%)</span><span class="en">Sales kept (1%)</span><b class="mono" data-res="moves"></b></div>
           <div class="tile total"><span class="bg">Обща стойност на месец</span><span class="en">Total monthly value</span><b class="mono" data-res="total"></b></div>
         </div>
         <div class="bars" role="img" data-res="chart">
           <div class="bar-row"><span class="bar-lbl"><span class="bg">Стойност за вас</span><span class="en">Value to you</span></span><div class="bar"><i class="b-time"></i><i class="b-moves"></i></div><span class="mono" data-res="total2"></span></div>
           <div class="bar-row"><span class="bar-lbl" data-res="plan"></span><div class="bar"><i class="b-plan"></i></div><span class="mono" data-res="price"></span></div>
-          <p class="legend"><span><i class="b-time"></i><span class="bg">Време</span><span class="en">Time</span></span><span><i class="b-moves"></i><span class="bg">Реакции</span><span class="en">Reactions</span></span><span><i class="b-plan"></i><span class="bg">Цена на плана</span><span class="en">Plan price</span></span></p>
+          <p class="legend"><span><i class="b-time"></i><span class="bg">Време</span><span class="en">Time</span></span><span><i class="b-moves"></i><span class="bg">Запазени продажби</span><span class="en">Sales kept</span></span><span><i class="b-plan"></i><span class="bg">Цена на плана</span><span class="en">Plan price</span></span></p>
         </div>
         <p class="verdict" data-res="verdict"></p>
       </div>
-      <p class="calc-note"><span class="bg">Примерни сметки, не обещани резултати. Приемаме, че с compspy отделяте около 5 минути на ден за сигналите и доклада и че месецът има 22 работни дни. Спестеното време носи пари само ако го използвате за друга работа. Броят и стойността на навременните реакции са ваша преценка.</span><span class="en">Illustrative figures, not promised results. We assume you spend about 5 minutes a day on compspy’s alerts and report, over 22 working days a month. Saved time is only worth money if you put it to other work. The number and value of timely reactions are your own estimate.</span></p>
+      <p class="calc-note"><span class="bg">Примерни сметки, не обещани резултати. Приемаме, че с compspy отделяте около 5 минути на ден за сигналите и доклада и че месецът има 22 работни дни. Спестеното време носи пари само ако го използвате за друга работа. За запазените продажби приемаме предпазливо 1% от онлайн продажбите ви: клиенти, които не отиват при конкурент, защото сте реагирали навреме на намаление, промоция или изчерпан продукт. Броят конкуренти избира плана: до 5 е Spy, повече е Spy Plus.</span><span class="en">Illustrative figures, not promised results. We assume you spend about 5 minutes a day on compspy’s alerts and report, over 22 working days a month. Saved time is only worth money if you put it to other work. For sales kept we assume a cautious 1% of your online sales: customers who don’t go to a rival because you reacted in time to a price cut, promotion or sold-out item. The number of competitors picks the plan: up to 5 is Spy, more is Spy Plus.</span></p>
     </div>
     </div>
   </div></header>

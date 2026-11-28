@@ -4,7 +4,7 @@
 
 Source: https://compspy.com/en/ · Last updated: 2026-11-26
 
-compspy checks your competitors’ websites every day for new prices, promotions and sold-out products. It alerts you to changes and suggests what to do, before you lose sales. It also tracks their Facebook and Instagram ads. Google reviews are coming soon.
+Every day we track your competitors’ prices, promotions and stock, and tell you what to do before you lose sales. We also track their Facebook and Instagram ads.
 
 No card needed. Report by email, usually within 2 hours. Paid plans from €39 a month, VAT included, no contract. See pricing
 
