@@ -43,11 +43,41 @@ Rating, new reviews and what their customers complain about.
 
 Ads come from Meta’s public Ad Library. Google reviews are built and switching on soon. Until then reports say clearly that reviews weren’t checked.
 
-## Do ChatGPT and Gemini recommend you, or your competitors?
+## Your customers already ask ChatGPT what to buy. Who does it recommend?
 
-More and more customers ask an AI assistant where to buy. compspy gives your website and your competitors’ a score from 0 to 100 for how easily ChatGPT, Gemini, Claude and Perplexity can read them, and tells you the 3 things to fix first. Free, in the check and in the weekly report.
+Google gives 10 links. ChatGPT, Gemini, Claude and Perplexity give 2 or 3 names. If your business isn’t one of them, the customer buys from a competitor without ever seeing your website. And you never find out you lost them.
 
-[How the AI score works](https://compspy.com/en/ai-visibility/)
+### Why AI assistants skip a business
+
+- The website blocks their bots, sometimes through a setting the owner doesn’t know about.
+- Prices and descriptions only show with JavaScript, which AI bots don’t run. To them the page is empty.
+- Facts they can trust are missing: prices, stock, delivery, returns, contacts.
+
+**How AI assistants see you points of 100**
+
+- SportZona Lets AI bots in, has llms.txt and product data **68**
+
+- You Text only shows with JavaScript AI bots don’t run JavaScript **41**
+
+- VeloMarket Blocks GPTBot and ClaudeBot in robots.txt **35**
+
+**Fix this first** Show product prices and descriptions in the page HTML. Then ChatGPT and Perplexity can see what you offer.
+
+### See where you stand, free
+
+A score from 0 to 100 for your website and up to 3 competitors: how easily AI assistants can read you. It comes with the free check, no card needed.
+
+### Learn what to fix
+
+The full check tells you what to fix first and why, and an alert tells you if the AI setup stops working.
+
+### Fix it without a developer
+
+The WordPress and WooCommerce plugin and the OpenCart extension put the fixes in place and update them daily. For other websites: one block of code and one file.
+
+**Why now:** AI assistants are only now becoming the place where people decide where to buy. The business that prepares its website now is ready before its competitors.
+
+The score is free. The full check and the fixes come with Spy (€39), Spy Plus (€89) or on their own with CompSpy AI from €19 a month, with 14 days free. [How the AI score works](https://compspy.com/en/ai-visibility/)
 
 ## What compspy finds.
 
