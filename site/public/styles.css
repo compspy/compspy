@@ -424,3 +424,34 @@ h1{font-family:var(--f-hero);font-weight:800;letter-spacing:-.01em;line-height:1
 .ai-cta .fine{font-size:.85rem;color:var(--ink-2)}
 .ai-cta .fine a{color:var(--ink);font-weight:600}
 @media (max-width:520px){.ai-cta .ctas .btn{flex:1 1 100%;justify-content:center;min-height:48px}.ai-steps{margin-top:36px}}
+
+/* hero headline in fixed lines: "Не губете" / rotating word / "реагирайте навреме." */
+.hero-h1 .l{display:block;white-space:nowrap}
+.hero-h1 .l3{display:block;background:linear-gradient(180deg,var(--ink) 35%,color-mix(in srgb,var(--ink) 55%,var(--ink-2)) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* faint grid and a soft glow behind the hero */
+.hero{position:relative;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse 80% 60% at 50% 25%,transparent 10%,var(--paper) 75%),linear-gradient(color-mix(in srgb,var(--ink) 7%,transparent) 1px,transparent 1px) center top/44px 44px,linear-gradient(90deg,color-mix(in srgb,var(--ink) 7%,transparent) 1px,transparent 1px) center top/44px 44px}
+.hero::after{content:"";position:absolute;left:50%;top:-120px;width:min(720px,140vw);height:420px;transform:translateX(-50%);z-index:-1;pointer-events:none;background:radial-gradient(closest-side,color-mix(in srgb,var(--marker) 13%,transparent),transparent)}
+/* main button glows; a quieter second button under it */
+.quick .btn{box-shadow:0 12px 32px -10px color-mix(in srgb,var(--btn) 75%,transparent)}
+.hero-alt{margin-top:12px;justify-content:center;min-height:52px;border-color:var(--line);font-weight:600}
+.hero-alt:hover{border-color:var(--ink)}
+.hero .fine{letter-spacing:.01em}
+.hero .fine a{font-weight:500;text-underline-offset:3px}
+
+/* phones and tablets: centred hero, each headline line on its own */
+@media (max-width:900px){
+  .hero .wrap>div:first-child{text-align:center}
+  .hero-h1{font-size:clamp(2.2rem,10.4vw,3.4rem);line-height:1.04;letter-spacing:-.015em}
+  .hero-h1 .rot{justify-items:center}
+  .hero-h1 .l3>span{display:block;white-space:nowrap}
+  .hero p.lead{margin-inline:auto;max-width:30em;font-size:1.08rem}
+  .quick,.trust{margin-inline:auto}
+  .hero-alt{display:flex;max-width:560px;margin-inline:auto}
+  .hero .fine{margin-inline:auto;max-width:34em;text-wrap:balance}
+  .quick input{text-align:center}
+  .trust li{text-align:left}
+}
+@media (max-width:520px){.hero-alt{width:100%}}
+.hero .fine .nw{white-space:nowrap}
