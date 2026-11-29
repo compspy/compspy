@@ -56,6 +56,8 @@ Live today: you confirm the facts about your business once, and compspy builds t
 
 Every week we ask ChatGPT, Gemini, Claude and Perplexity your customers’ questions and show you whom they recommend: you or your competitors. It will be in Spy Plus, Agency and the [CompSpy AI](https://compspy.com/en/pricing/#compspy-ai) plans (from €19 a month).
 
+**While you read this, a competitor may already have changed a price.** See what yours are doing, free and with no card.
+
 ## Questions about AI visibility
 
 ### What is AI visibility?
@@ -82,6 +84,6 @@ No major AI assistant has officially said it reads it yet. It takes minutes to a
 
 The score works with any public website: WooCommerce, Shopify, CloudCart, OpenCart or a custom site. It also recognises your platform, so it can suggest the right fix.
 
-## A free check of your competitors.
+## Your competitors won’t wait. See what they’re doing, free.
 
 Enter your website and up to 3 competitors. Usually within 2 hours of confirming your email you get a report on their prices, promotions and stock and how they compare with yours. The report is in Bulgarian. No card, no commitment.

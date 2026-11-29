@@ -4,7 +4,7 @@
 
 Source: https://compspy.com/en/weekly-competitor-report/ · Last updated: 2026-11-26
 
-Competitor analysis is usually a spreadsheet made once that goes stale. compspy does it every week: what your competitors changed, how their prices compare with yours and what you could do, with a source and date for every fact.
+Competitor analysis is usually a spreadsheet made once that goes stale within a week, while the market moves on without you. compspy does it every week: what your competitors changed, how their prices compare with yours and what you could do, with a source and date for every fact.
 
 The sample report uses made-up businesses and data. Reports are written in Bulgarian.
 
@@ -47,6 +47,8 @@ Every 7 days we gather the week into one report. The app keeps your last 8 repor
 
 With Spy Plus and Agency the report also comes as a PDF. On Agency it carries your logo and colours. See [reports for agencies](https://compspy.com/en/for-agencies/).
 
+**While you read this, a competitor may already have changed a price.** See what yours are doing, free and with no card.
+
 ## Questions about the report
 
 ### What language is the report in?
@@ -61,6 +63,6 @@ A one-off analysis shows how things stand on one day. The weekly report shows wh
 
 Yes. The free check emails you a report on up to 3 competitors, usually within 2 hours of confirming your email.
 
-## A free check of your competitors.
+## Your competitors won’t wait. See what they’re doing, free.
 
 Enter your website and up to 3 competitors. Usually within 2 hours of confirming your email you get a report on their prices, promotions and stock and how they compare with yours. The report is in Bulgarian. No card, no commitment.

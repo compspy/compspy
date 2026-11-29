@@ -359,13 +359,13 @@ One free check per company and per website. We confirm your email before we star
 
 Source: https://compspy.com/en/competitor-price-tracking/
 
-# Competitor price tracking, every day, without the manual work.
+# Competitor price tracking every day. Find out first, not last.
 
 > Track competitor prices automatically: price cuts, rises, sales and sold-out products, compared with your own prices. Built for online businesses in Bulgaria.
 
 Source: https://compspy.com/en/competitor-price-tracking/ · Last updated: 2026-11-26
 
-Add your competitors’ websites and compspy checks their products and prices every morning. You see who cut prices, who raised them, who started a sale and what sold out, and how it compares with your own prices.
+A competitor cuts a price on Monday. If you find out on Friday, customers have already bought from them. compspy checks your competitors’ products and prices every morning and shows you who cut prices, who raised them, who started a sale and what sold out, next to your own prices.
 
 From €39 a month, VAT included, for up to 5 competitors. No contract.
 
@@ -395,7 +395,7 @@ compspy keeps no copies of the pages, only the latest check and a log of changes
 
 ### Product feed
 
-Many Shopify and WooCommerce shops publish a list of their products and prices. When it’s there we use it: it’s fast and accurate.
+Many Shopify and WooCommerce sites publish a list of their products and prices. When it’s there we use it: it’s fast and accurate.
 
 ### Sitemap and product pages
 
@@ -418,9 +418,11 @@ For agencies: [competitor reports for every client](https://compspy.com/en/for-a
 
 Most businesses check competitors when they have time: once a week, a few products at a time. Yet promotions come in the busiest weeks, like Black Friday and the holidays, exactly when there’s no time to open other people’s sites.
 
-compspy checks every product of every competitor the same way each day and shows you only the differences. You decide what to do. compspy never changes your prices automatically.
+And every week you don’t know their prices, they are the ones making the decisions in your market. compspy checks every product of every competitor the same way each day and shows you only the differences. You decide what to do. compspy never changes your prices automatically.
 
 Work out what it costs you now: [the manual checking calculator](https://compspy.com/en/#savings). Besides prices we also watch [competitors’ promotions and homepages](https://compspy.com/en/competitor-website-monitoring/).
+
+**While you read this, a competitor may already have changed a price.** See what yours are doing, free and with no card.
 
 ## Questions about price tracking
 
@@ -440,7 +442,7 @@ Prices are exactly what the competitor’s site showed at the time of the check.
 
 No. compspy doesn’t connect to your website. It shows you the changes and suggests what you could do, and the decision stays yours.
 
-## A free check of your competitors.
+## Your competitors won’t wait. See what they’re doing, free.
 
 Enter your website and up to 3 competitors. Usually within 2 hours of confirming your email you get a report on their prices, promotions and stock and how they compare with yours. The report is in Bulgarian. No card, no commitment.
 
@@ -448,13 +450,13 @@ Enter your website and up to 3 competitors. Usually within 2 hours of confirming
 
 Source: https://compspy.com/en/competitor-website-monitoring/
 
-# Know when a competitor launches a promotion.
+# Hear about a competitor’s promotion when it starts, not when it’s over.
 
 > Know when a competitor launches a promotion, changes its homepage, or adds and drops products. Checked daily, with same-day alerts on Spy Plus.
 
 Source: https://compspy.com/en/competitor-website-monitoring/ · Last updated: 2026-11-26
 
-compspy watches your competitors’ homepages and products. When a new message like “-20% on all boots” or “Free delivery” appears, when they change their site’s title, or add and drop products, you see it on the dashboard, and with Spy Plus you get an alert the same day.
+A competitor’s promotion does most of its work in the first days. Find out late and customers have already chosen. compspy watches your competitors’ homepages and products. When a new message like “-20% on all boots” or “Free delivery” appears, when they change their site’s title, or add and drop products, you see it on the dashboard, and with Spy Plus you get an alert the same day.
 
 **Website changes Today, 14:10**
 
@@ -497,6 +499,8 @@ Then look at what exactly they discount. A promotion on products you don’t sel
 
 Every week compspy gathers these changes in a [weekly competitor report](https://compspy.com/en/weekly-competitor-report/) with specific suggestions.
 
+**While you read this, a competitor may already have changed a price.** See what yours are doing, free and with no card.
+
 ## Questions about website monitoring
 
 ### How quickly will I know about a new promotion?
@@ -511,7 +515,7 @@ We look for words and patterns that mean an offer, such as a percentage off, “
 
 No. We keep only the latest check, which the comparison needs, and a log of changes: what it was and what it became.
 
-## A free check of your competitors.
+## Your competitors won’t wait. See what they’re doing, free.
 
 Enter your website and up to 3 competitors. Usually within 2 hours of confirming your email you get a report on their prices, promotions and stock and how they compare with yours. The report is in Bulgarian. No card, no commitment.
 
@@ -525,7 +529,7 @@ Source: https://compspy.com/en/weekly-competitor-report/
 
 Source: https://compspy.com/en/weekly-competitor-report/ · Last updated: 2026-11-26
 
-Competitor analysis is usually a spreadsheet made once that goes stale. compspy does it every week: what your competitors changed, how their prices compare with yours and what you could do, with a source and date for every fact.
+Competitor analysis is usually a spreadsheet made once that goes stale within a week, while the market moves on without you. compspy does it every week: what your competitors changed, how their prices compare with yours and what you could do, with a source and date for every fact.
 
 The sample report uses made-up businesses and data. Reports are written in Bulgarian.
 
@@ -568,6 +572,8 @@ Every 7 days we gather the week into one report. The app keeps your last 8 repor
 
 With Spy Plus and Agency the report also comes as a PDF. On Agency it carries your logo and colours. See [reports for agencies](https://compspy.com/en/for-agencies/).
 
+**While you read this, a competitor may already have changed a price.** See what yours are doing, free and with no card.
+
 ## Questions about the report
 
 ### What language is the report in?
@@ -582,7 +588,7 @@ A one-off analysis shows how things stand on one day. The weekly report shows wh
 
 Yes. The free check emails you a report on up to 3 competitors, usually within 2 hours of confirming your email.
 
-## A free check of your competitors.
+## Your competitors won’t wait. See what they’re doing, free.
 
 Enter your website and up to 3 competitors. Usually within 2 hours of confirming your email you get a report on their prices, promotions and stock and how they compare with yours. The report is in Bulgarian. No card, no commitment.
 
@@ -596,7 +602,7 @@ Source: https://compspy.com/en/for-agencies/
 
 Source: https://compspy.com/en/for-agencies/ · Last updated: 2026-11-26
 
-compspy tracks your clients’ competitors and makes a separate weekly report for each of them, in your logo and colours. The client sees your agency’s work, and you have a reason to write to them every week with something useful.
+compspy tracks your clients’ competitors and makes a separate weekly report for each of them, in your logo and colours. The client sees your agency’s work every week, and a client who keeps seeing value rarely looks for another agency.
 
 Agency: €299 a month, VAT included, for up to 10 clients. No contract.
 
@@ -660,7 +666,7 @@ Competitors’ Facebook and Instagram ads (from the Meta Ad Library) are in the 
 
 Tell us what you need and we’ll send you a proposal within 2 working days.
 
-## A free check of your competitors.
+## Your competitors won’t wait. See what they’re doing, free.
 
 Enter your website and up to 3 competitors. Usually within 2 hours of confirming your email you get a report on their prices, promotions and stock and how they compare with yours. The report is in Bulgarian. No card, no commitment.
 
@@ -674,7 +680,7 @@ Source: https://compspy.com/en/competitor-ad-monitoring/
 
 Source: https://compspy.com/en/competitor-ad-monitoring/ · Last updated: 2026-11-26
 
-compspy checks Meta’s public Ad Library every day and tells you which ads your competitors started, which they stopped, how long each one has been running and what it promises. No more opening the Ad Library for each competitor one by one.
+compspy checks Meta’s public Ad Library every day and tells you which ads your competitors started, which they stopped, how long each one has been running and what it promises. No more opening the Ad Library for each competitor one by one. While you’re not looking, they are testing offers and messages on your customers.
 
 Ads are included in Spy, Spy Plus and Agency, from €39 a month, VAT included.
 
@@ -719,6 +725,8 @@ Anyone can open the Meta Ad Library and see one page’s active ads. But it does
 
 So you see the whole picture: the competitor cut the price on its site and launched a “-30%” ad the same day. See also [price tracking](https://compspy.com/en/competitor-price-tracking/) and [competitor promotions](https://compspy.com/en/competitor-website-monitoring/).
 
+**While you read this, a competitor may already have changed a price.** See what yours are doing, free and with no card.
+
 ## Questions about competitor ads
 
 ### Is it legal to look at competitors’ ads?
@@ -737,7 +745,7 @@ No, for now only Facebook and Instagram ads from the Meta Ad Library.
 
 We search by brand name and keep only ads whose page or link matches the competitor’s website. If we pick the wrong page, write to us and we’ll set the right one.
 
-## A free check of your competitors.
+## Your competitors won’t wait. See what they’re doing, free.
 
 Enter your website and up to 3 competitors. Usually within 2 hours of confirming your email you get a report on their prices, promotions and stock and how they compare with yours. The report is in Bulgarian. No card, no commitment.
 
@@ -803,6 +811,8 @@ Live today: you confirm the facts about your business once, and compspy builds t
 
 Every week we ask ChatGPT, Gemini, Claude and Perplexity your customers’ questions and show you whom they recommend: you or your competitors. It will be in Spy Plus, Agency and the [CompSpy AI](https://compspy.com/en/pricing/#compspy-ai) plans (from €19 a month).
 
+**While you read this, a competitor may already have changed a price.** See what yours are doing, free and with no card.
+
 ## Questions about AI visibility
 
 ### What is AI visibility?
@@ -829,7 +839,7 @@ No major AI assistant has officially said it reads it yet. It takes minutes to a
 
 The score works with any public website: WooCommerce, Shopify, CloudCart, OpenCart or a custom site. It also recognises your platform, so it can suggest the right fix.
 
-## A free check of your competitors.
+## Your competitors won’t wait. See what they’re doing, free.
 
 Enter your website and up to 3 competitors. Usually within 2 hours of confirming your email you get a report on their prices, promotions and stock and how they compare with yours. The report is in Bulgarian. No card, no commitment.
 
@@ -932,7 +942,7 @@ No. You pay monthly or yearly and stop whenever you like.
 
 Yes, in the app. If the new plan allows fewer competitors, you remove the extra ones first.
 
-## A free check of your competitors.
+## Your competitors won’t wait. See what they’re doing, free.
 
 Enter your website and up to 3 competitors. Usually within 2 hours of confirming your email you get a report on their prices, promotions and stock and how they compare with yours. The report is in Bulgarian. No card, no commitment.
 
@@ -1007,7 +1017,7 @@ We read each tool’s pricing page on 25 November 2026. The sources are listed b
 - Visualping: [visualping.io/pricing](https://visualping.io/pricing)
 - Brandpol: [price monitoring service](https://brandpolgroup.com/bg/services/price-monitoring/)
 
-## A free check of your competitors.
+## Your competitors won’t wait. See what they’re doing, free.
 
 Enter your website and up to 3 competitors. Usually within 2 hours of confirming your email you get a report on their prices, promotions and stock and how they compare with yours. The report is in Bulgarian. No card, no commitment.
 
@@ -1056,7 +1066,7 @@ Small online businesses in Bulgaria check their competitors by hand, when they h
 
 **Coming next:** weekly Google reviews and suggested new rivals near you from Google Maps.
 
-## A free check of your competitors.
+## Your competitors won’t wait. See what they’re doing, free.
 
 Enter your website and up to 3 competitors. Usually within 2 hours of confirming your email you get a report on their prices, promotions and stock and how they compare with yours. The report is in Bulgarian. No card, no commitment.
 
@@ -1181,7 +1191,7 @@ Source: https://compspy.com/bg/ · Последна промяна: 2026-11-26
 
 Свързваме вашите продукти с техните. Проверявате списъка и потвърждавате.
 
-### Получавате сигнали
+### Получавайте сигнали
 
 Табло, което се обновява всеки ден, и седмичен доклад с предложения. Със Spy Plus и имейл още същия ден при важна промяна.
 
@@ -1208,14 +1218,14 @@ Google дава 10 линка. ChatGPT, Gemini, Claude и Perplexity дават 
 ### Защо AI асистентите подминават един бизнес
 
 - Сайтът блокира ботовете им, понякога заради настройка, за която собственикът не знае.
-- Цените и описанията се показват само с JavaScript, а AI ботовете не го пускат. За тях страницата е празна.
+- Цените и описанията се показват само с JavaScript, а AI ботовете не го изпълняват. За тях страницата е празна.
 - Липсват факти, на които да се доверят: цени, наличност, доставка, връщане, контакти.
 
 **Колко ви виждат AI асистентите точки от 100**
 
-- SportZona Пуска AI ботовете, има llms.txt и данни за продуктите **68**
+- SportZona Допуска AI ботовете, има llms.txt и данни за продуктите **68**
 
-- Вие Текстът се вижда само с JavaScript AI ботовете не пускат JavaScript **41**
+- Вие Текстът се вижда само с JavaScript AI ботовете не изпълняват JavaScript **41**
 
 - VeloMarket Блокира GPTBot и ClaudeBot в robots.txt **35**
 
@@ -1255,7 +1265,7 @@ Google дава 10 линка. ChatGPT, Gemini, Claude и Perplexity дават 
 
 - SportZona 3 нови реклами „Безплатна доставка“ от 18.11, видео + карусел +3
 
-- VeloMarket Спряна кампания „Черен петък“ вървя 12 дни −1
+- VeloMarket Спряна кампания „Черен петък“ вървеше 12 дни −1
 
 **Предложение** VeloMarket спря рекламите си. Може да е добър момент за ваша реклама за велосипеди. Дали кликовете са по-евтини, ще видите в рекламния си акаунт.
 
@@ -1363,9 +1373,9 @@ AI оценката е безплатна. Подробната проверка
 
 ## Препоръчайте compspy и двамата печелите.
 
-### Препоръчайте фирма
+### Препоръчайте бизнес
 
-Кажете на позната фирма да поиска безплатна проверка и да впише вашия сайт в полето „Кой ви препоръча“.
+Кажете на познат бизнес да поиска безплатна проверка и да впише вашия сайт в полето „Кой ви препоръча“.
 
 ### Месец безплатно и за двамата
 
@@ -1375,7 +1385,7 @@ AI оценката е безплатна. Подробната проверка
 
 Наградата важи, когато и вие, и новият клиент сте на план Spy или Spy Plus.
 
-## Честите въпроси
+## Чести въпроси
 
 ### Законно ли е?
 
@@ -1419,13 +1429,13 @@ AI оценката е безплатна. Подробната проверка
 
 Source: https://compspy.com/bg/sledene-na-ceni-na-konkurenti/
 
-# Следене на цените на конкурентите, всеки ден, без ръчна работа.
+# Следене на цените на конкурентите всеки ден. Разберете пръв, не последен.
 
-> Автоматично следене на цените на конкурентите: намаления, поскъпвания, промоции и изчерпани продукти, сравнени с вашите цени. Без ръчно проверяване.
+> Разберете пръв, когато конкурент намали цена, пусне промоция или изчерпа продукт. Автоматично следене всеки ден, сравнено с вашите цени. Безплатна проверка.
 
 Source: https://compspy.com/bg/sledene-na-ceni-na-konkurenti/ · Последна промяна: 2026-11-26
 
-Добавяте сайтовете на конкурентите си, а compspy проверява продуктите и цените им всяка сутрин. Виждате кой е намалил, кой е поскъпнал, кой е пуснал разпродажба и какво се е изчерпало, и как това се сравнява с вашите цени.
+Конкурентът сваля цената в понеделник. Ако разберете в петък, клиентите вече са купили от него. compspy проверява продуктите и цените на конкурентите ви всяка сутрин и ви показва кой е намалил, кой е поскъпнал, кой е пуснал разпродажба и какво е изчерпано, до вашите цени.
 
 От €39 на месец с ДДС, за до 5 конкурента. Без договор.
 
@@ -1445,9 +1455,9 @@ compspy не пази копия на страниците, а само посл
 
 | Промяна | Какво виждате |
 | --- | --- |
-| Намаление или поскъпване | Старата и новата цена и с колко процента. Движения под 1% се пропускат, за да не ви засипваме със закръгляния. |
+| Намаление или поскъпване | Старата и новата цена и с колко процента. Промени под 1% пропускаме, за да не ви засипваме със закръгляния. |
 | Начало и край на разпродажба | Когато продукт получи намалена цена до редовната и когато намалението свърши. |
-| Изчерпан или отново наличен | Кога продукт на конкурента свърши и кога се върне. Ако и вие го продавате, предложението ви казва да го покажете. |
+| Изчерпан или отново наличен | Кога продукт на конкурента свърши и кога се върне. Ако и вие го продавате, предложението ви подсказва да го изкарате напред. |
 | Нов или премахнат продукт | Какво добавиха и какво махнаха от сайта си, с цената. |
 | Вашата цена срещу тяхната | Със Spy Plus: сравнение продукт по продукт. Продуктите се сдвояват автоматично по име, а вие проверявате и потвърждавате списъка. |
 
@@ -1455,7 +1465,7 @@ compspy не пази копия на страниците, а само посл
 
 ### Продуктов списък
 
-Много магазини на Shopify и WooCommerce публикуват списък с продуктите и цените си. Когато го има, го ползваме: бързо е и точно.
+Много сайтове на Shopify и WooCommerce публикуват списък с продуктите и цените си. Когато го има, го ползваме: бързо е и точно.
 
 ### Карта на сайта и продуктови страници
 
@@ -1472,15 +1482,17 @@ compspy не пази копия на страниците, а само посл
 | Spy · €39 | До 5 конкурента, до 200 продукта на сайт | Веднъж дневно, сутрин | Табло и седмичен доклад |
 | Spy Plus · €89 | До 15 конкурента, до 2000 продукта на сайт | Два пъти дневно | Имейл и известие в телефона в същия ден, плюс сравнение на цените |
 
-За агенции: [доклади за конкурентите на всеки клиент](https://compspy.com/bg/za-agencii/). Пълните планове са в [цените](https://compspy.com/bg/#pricing).
+За агенции: [доклади за конкурентите на всеки клиент](https://compspy.com/bg/za-agencii/). Всички планове вижте в [цените](https://compspy.com/bg/#pricing).
 
 ## Ръчното следене спира точно когато е най-нужно.
 
 Повечето бизнеси проверяват конкурентите, когато имат време: веднъж седмично, по няколко продукта. Промоциите обаче идват в най-натоварените седмици, като Черен петък и празниците, точно когато нямате време да отваряте чужди сайтове.
 
-compspy проверява всички продукти на всички конкуренти по един и същ начин всеки ден и ви показва само разликите. Вие решавате какво да направите. compspy не променя цените ви автоматично.
+А всяка седмица, в която не знаете цените им, решенията за пазара ви взимат те. compspy проверява всички продукти на всички конкуренти по един и същ начин всеки ден и ви показва само разликите. Вие решавате какво да направите. compspy не променя цените ви автоматично.
 
 Пресметнете колко време ви струва сега: [калкулатор за ръчното следене](https://compspy.com/bg/#savings). Освен цените следим и [промоциите и началните страници на конкурентите](https://compspy.com/bg/sledene-na-promocii-na-konkurenti/).
+
+**Докато четете това, някой конкурент може вече да е сменил цена.** Вижте какво правят вашите, безплатно и без карта.
 
 ## Въпроси за следенето на цени
 
@@ -1500,7 +1512,7 @@ compspy проверява всички продукти на всички ко�
 
 Не. compspy не се свързва с вашия сайт. Показва ви промените и предлага какво може да направите, а решението остава ваше.
 
-## Безплатна проверка на конкурентите ви.
+## Конкурентите ви не чакат. Вижте какво правят, безплатно.
 
 Въведете сайта си и до 3 конкурента. Обикновено до 2 часа след като потвърдите имейла си получавате доклад с техните цени, промоции и наличност и как се сравняват с вашите. Без карта и без ангажимент.
 
@@ -1508,13 +1520,13 @@ compspy проверява всички продукти на всички ко�
 
 Source: https://compspy.com/bg/sledene-na-promocii-na-konkurenti/
 
-# Разберете кога конкурентът пуска промоция.
+# Разберете за промоцията на конкурента в началото ѝ, не когато свърши.
 
 > Разберете кога конкурент пуска промоция, сменя началната си страница, добавя или спира продукти. Проверка всеки ден, със Spy Plus и сигнал в същия ден.
 
 Source: https://compspy.com/bg/sledene-na-promocii-na-konkurenti/ · Последна промяна: 2026-11-26
 
-compspy следи началните страници и продуктите на конкурентите ви. Когато се появи ново послание като „-20% на всички ботуши“ или „Безплатна доставка“, когато сменят заглавието на сайта си или добавят и махат продукти, го виждате в таблото, а със Spy Plus получавате сигнал още същия ден.
+Промоцията на конкурента работи най-силно в първите дни. Ако разберете за нея късно, клиентите вече са избрали. compspy следи началните страници и продуктите на конкурентите ви. Когато се появи ново послание като „-20% на всички ботуши“ или „Безплатна доставка“, когато сменят заглавието на сайта си или добавят и махат продукти, го виждате в таблото, а със Spy Plus получавате сигнал още същия ден.
 
 **Промени в сайтовете Днес, 14:10**
 
@@ -1557,6 +1569,8 @@ compspy следи началните страници и продуктите �
 
 Всяка седмица compspy събира тези промени в [седмичен доклад за конкурентите](https://compspy.com/bg/sedmichen-doklad-za-konkurentite/) с конкретни предложения.
 
+**Докато четете това, някой конкурент може вече да е сменил цена.** Вижте какво правят вашите, безплатно и без карта.
+
 ## Въпроси за следенето на сайтовете
 
 ### Колко бързо ще разбера за нова промоция?
@@ -1571,7 +1585,7 @@ compspy следи началните страници и продуктите �
 
 Не. Пазим само последната проверка, нужна за сравнението, и списък с промените: какво е било и какво е станало.
 
-## Безплатна проверка на конкурентите ви.
+## Конкурентите ви не чакат. Вижте какво правят, безплатно.
 
 Въведете сайта си и до 3 конкурента. Обикновено до 2 часа след като потвърдите имейла си получавате доклад с техните цени, промоции и наличност и как се сравняват с вашите. Без карта и без ангажимент.
 
@@ -1585,7 +1599,7 @@ Source: https://compspy.com/bg/sedmichen-doklad-za-konkurentite/
 
 Source: https://compspy.com/bg/sedmichen-doklad-za-konkurentite/ · Последна промяна: 2026-11-26
 
-Анализът на конкуренцията обикновено е таблица, която се прави веднъж и остарява. compspy го прави всяка седмица: какво промениха конкурентите ви, как се сравняват цените им с вашите и какво може да направите, с източник и дата за всеки факт.
+Анализът на конкуренцията обикновено е таблица, която се прави веднъж и остарява след седмица, а пазарът продължава без вас. compspy го прави всяка седмица: какво промениха конкурентите ви, как се сравняват цените им с вашите и какво може да направите, с източник и дата за всеки факт.
 
 Примерният доклад е с измислени фирми и данни.
 
@@ -1595,7 +1609,7 @@ Source: https://compspy.com/bg/sedmichen-doklad-za-konkurentite/ · Послед
 
 **2 · Намаление** VeloMarket намали цените на 4 продукта (средно с 8%). Проверете дали имате същите продукти и дали цената ви още е конкурентна.
 
-**3 · Ново послание** VeloMarket смени заглавието или описанието на сайта си. Вижте дали не се насочва към нови клиенти или ново послание.
+**3 · Ново послание** VeloMarket смени заглавието или описанието на сайта си. Проверете дали не търси нови клиенти или не сменя посланието си.
 
 ## Първо какво да направите, после доказателствата.
 
@@ -1628,6 +1642,8 @@ Source: https://compspy.com/bg/sedmichen-doklad-za-konkurentite/ · Послед
 
 Със Spy Plus и Agency докладът е и в PDF. При Agency е с вашето лого и цветове. Вижте [доклади за агенции](https://compspy.com/bg/za-agencii/).
 
+**Докато четете това, някой конкурент може вече да е сменил цена.** Вижте какво правят вашите, безплатно и без карта.
+
 ## Въпроси за доклада
 
 ### На какъв език е докладът?
@@ -1642,7 +1658,7 @@ Source: https://compspy.com/bg/sedmichen-doklad-za-konkurentite/ · Послед
 
 Да. Безплатната проверка ви изпраща доклад за до 3 конкурента, обикновено до 2 часа след като потвърдите имейла си.
 
-## Безплатна проверка на конкурентите ви.
+## Конкурентите ви не чакат. Вижте какво правят, безплатно.
 
 Въведете сайта си и до 3 конкурента. Обикновено до 2 часа след като потвърдите имейла си получавате доклад с техните цени, промоции и наличност и как се сравняват с вашите. Без карта и без ангажимент.
 
@@ -1656,7 +1672,7 @@ Source: https://compspy.com/bg/za-agencii/
 
 Source: https://compspy.com/bg/za-agencii/ · Последна промяна: 2026-11-26
 
-compspy следи конкурентите на клиентите ви и всяка седмица прави отделен доклад за всеки от тях, с вашето лого и цветове. Клиентът вижда работа на агенцията, а вие имате повод да му пишете всяка седмица с нещо полезно.
+compspy следи конкурентите на клиентите ви и всяка седмица прави отделен доклад за всеки от тях, с вашето лого и цветове. Клиентът вижда работа на агенцията всяка седмица, а клиент, който редовно вижда полза, рядко търси друга агенция.
 
 Agency: €299 на месец с ДДС, за до 10 клиента. Без договор.
 
@@ -1720,7 +1736,7 @@ Agency: €299 на месец с ДДС, за до 10 клиента. Без д
 
 Разкажете ни какво ви трябва и ще ви изпратим предложение до 2 работни дни.
 
-## Безплатна проверка на конкурентите ви.
+## Конкурентите ви не чакат. Вижте какво правят, безплатно.
 
 Въведете сайта си и до 3 конкурента. Обикновено до 2 часа след като потвърдите имейла си получавате доклад с техните цени, промоции и наличност и как се сравняват с вашите. Без карта и без ангажимент.
 
@@ -1734,7 +1750,7 @@ Source: https://compspy.com/bg/reklami-na-konkurenti/
 
 Source: https://compspy.com/bg/reklami-na-konkurenti/ · Последна промяна: 2026-11-26
 
-compspy проверява всеки ден публичната библиотека с реклами на Meta и ви казва кои реклами конкурентите ви са пуснали, кои са спрели, от колко дни върви всяка и какво обещава. Без да отваряте Ad Library за всеки конкурент поотделно.
+compspy проверява всеки ден публичната библиотека с реклами на Meta и ви казва кои реклами конкурентите ви са пуснали, кои са спрели, от колко дни върви всяка и какво обещава. Без да отваряте Ad Library за всеки конкурент поотделно. Докато не гледате, те тестват оферти и послания пред вашите клиенти.
 
 Рекламите са включени в Spy, Spy Plus и Agency, от €39 на месец с ДДС.
 
@@ -1742,7 +1758,7 @@ compspy проверява всеки ден публичната библиот
 
 - SportZona 3 нови реклами „Безплатна доставка“ от 18.11, Facebook и Instagram +3
 
-- VeloMarket Спряна реклама „Черен петък“ вървя 12 дни −1
+- VeloMarket Спряна реклама „Черен петък“ вървеше 12 дни −1
 
 **Предложение** Рекламата на SportZona „Безплатна доставка“ върви от 34 дни. Щом я държат толкова, вероятно им носи продажби. Разгледайте я в Meta Ad Library.
 
@@ -1779,6 +1795,8 @@ compspy проверява всеки ден публичната библиот
 
 Така виждате цялата картина: конкурентът намали цената на сайта и в същия ден пусна реклама „-30%“. Вижте и [следенето на цените](https://compspy.com/bg/sledene-na-ceni-na-konkurenti/) и [промоциите на конкурентите](https://compspy.com/bg/sledene-na-promocii-na-konkurenti/).
 
+**Докато четете това, някой конкурент може вече да е сменил цена.** Вижте какво правят вашите, безплатно и без карта.
+
 ## Въпроси за рекламите на конкурентите
 
 ### Законно ли е да гледам рекламите на конкурентите?
@@ -1797,7 +1815,7 @@ compspy проверява всеки ден публичната библиот
 
 Търсим по името на марката и пазим само реклами, чиято страница или линк съвпада със сайта на конкурента. Ако изберем грешна страница, пишете ни и ще зададем точната.
 
-## Безплатна проверка на конкурентите ви.
+## Конкурентите ви не чакат. Вижте какво правят, безплатно.
 
 Въведете сайта си и до 3 конкурента. Обикновено до 2 часа след като потвърдите имейла си получавате доклад с техните цени, промоции и наличност и как се сравняват с вашите. Без карта и без ангажимент.
 
@@ -1817,9 +1835,9 @@ AI оценката е безплатна, в проверката на конк
 
 **Колко ви виждат AI асистентите точки от 100**
 
-- SportZona Пуска AI ботовете, има llms.txt и данни за продуктите **68**
+- SportZona Допуска AI ботовете, има llms.txt и данни за продуктите **68**
 
-- Вие Текстът се вижда само с JavaScript AI ботовете не пускат JavaScript **41**
+- Вие Текстът се вижда само с JavaScript AI ботовете не изпълняват JavaScript **41**
 
 - VeloMarket Блокира GPTBot и ClaudeBot в robots.txt **35**
 
@@ -1831,11 +1849,11 @@ AI оценката е безплатна, в проверката на конк
 
 | Проверка | Защо е важна | Точки |
 | --- | --- | --- |
-| AI ботовете са пуснати в robots.txt | OAI-SearchBot, ChatGPT-User, GPTBot, PerplexityBot, Claude-SearchBot, ClaudeBot, Google-Extended. Блокиран бот не може да ви препоръча. | 20 |
-| Текст без JavaScript | Ботовете на AI асистентите не пускат JavaScript. Ако съдържанието се появява само след него, за тях страницата е празна. | 15 |
+| AI ботовете са допуснати в robots.txt | OAI-SearchBot, ChatGPT-User, GPTBot, PerplexityBot, Claude-SearchBot, ClaudeBot, Google-Extended. Блокиран бот не може да ви препоръча. | 20 |
+| Текст без JavaScript | Ботовете на AI асистентите не изпълняват JavaScript. Ако съдържанието се появява само след него, за тях страницата е празна. | 15 |
 | Структурирани данни за продуктите | Име, цена и наличност в Product schema, които AI може да цитира точно. | 15 |
 | Данни за фирмата | Organization schema с име, контакти и профили, за да знае AI кой стои зад сайта. | 10 |
-| llms.txt | Кратко описание на бизнеса за AI асистентите. Евтино за добавяне, затова го броим. | 10 |
+| llms.txt | Кратко описание на бизнеса за AI асистентите. Добавя се лесно, затова го броим. | 10 |
 | Оценки в структурираните данни | AI асистентите предпочитат бизнеси с видими отзиви. | 5 |
 | Профил в Google | Gemini и Google ползват профила за адреса, часовете и отзивите. | 5 |
 | Карта на сайта | Помага на ботовете да намерят всички страници. | 5 |
@@ -1845,7 +1863,7 @@ AI оценката е безплатна, в проверката на конк
 
 ## Google даваше 10 линка. AI асистентът дава 2-3 имена.
 
-Ако бизнесът ви не е сред тези имена, клиентът дори не стига до сайта ви. AI асистентите препоръчват бизнеси, чиито сайтове могат да прочетат бързо и чиито факти (цени, доставка, връщане, контакти) могат да проверят. Малко бизнеси в България са подготвили сайта си за това, така че който го направи пръв, печели.
+Ако бизнесът ви не е сред тези имена, за този клиент вие не съществувате: той дори не стига до сайта ви. AI асистентите препоръчват бизнеси, чиито сайтове могат да прочетат бързо и чиито факти (цени, доставка, връщане, контакти) могат да проверят. Малко бизнеси в България са подготвили сайта си за това, така че който го направи пръв, печели.
 
 Поправките помагат и в Google: бързо четим текст, структурирани данни и карта на сайта са основата и на класическото SEO. Вижте и [седмичния доклад](https://compspy.com/bg/sedmichen-doklad-za-konkurentite/), в който AI оценката стои до цените и рекламите на конкурентите.
 
@@ -1863,6 +1881,8 @@ AI оценката е безплатна, в проверката на конк
 
 Всяка седмица питаме ChatGPT, Gemini, Claude и Perplexity въпросите на вашите клиенти и ви показваме кого препоръчват: вас или конкурентите. Ще бъде в Spy Plus, Agency и плановете [CompSpy AI](https://compspy.com/bg/ceni/#compspy-ai) (от €19 на месец).
 
+**Докато четете това, някой конкурент може вече да е сменил цена.** Вижте какво правят вашите, безплатно и без карта.
+
 ## Въпроси за AI видимостта
 
 ### Какво е AI видимост?
@@ -1877,7 +1897,7 @@ AI оценката е безплатна, в проверката на конк
 
 Не. Оценката е 11 обикновени проверки на публичните страници на сайта, едни и същи за всички. Затова е бърза, безплатна и може да се повтори.
 
-### Трябва ли да пускам AI ботовете в сайта си?
+### Трябва ли да допускам AI ботовете до сайта си?
 
 Ако искате AI асистентите да ви препоръчват, да. Ботовете за търсене (OAI-SearchBot, PerplexityBot, Claude-SearchBot) четат страниците, когато някой пита. Ботовете за обучение (GPTBot, ClaudeBot, Google-Extended) са отделен избор, но без тях моделите знаят по-малко за вас.
 
@@ -1889,7 +1909,7 @@ AI оценката е безплатна, в проверката на конк
 
 Оценката работи с всеки публичен сайт: WooCommerce, Shopify, CloudCart, OpenCart или собствен. Тя разпознава и платформата ви, за да ви предложи правилната поправка.
 
-## Безплатна проверка на конкурентите ви.
+## Конкурентите ви не чакат. Вижте какво правят, безплатно.
 
 Въведете сайта си и до 3 конкурента. Обикновено до 2 часа след като потвърдите имейла си получавате доклад с техните цени, промоции и наличност и как се сравняват с вашите. Без карта и без ангажимент.
 
@@ -1990,9 +2010,9 @@ AI оценката (0 до 100, за вас и конкурентите) е б�
 
 ### Мога ли да сменя плана?
 
-Да, от приложението. Ако новият план има по-малко конкуренти, първо махате излишните.
+Да, от приложението. Ако новият план има по-малко конкуренти, първо премахнете излишните.
 
-## Безплатна проверка на конкурентите ви.
+## Конкурентите ви не чакат. Вижте какво правят, безплатно.
 
 Въведете сайта си и до 3 конкурента. Обикновено до 2 часа след като потвърдите имейла си получавате доклад с техните цени, промоции и наличност и как се сравняват с вашите. Без карта и без ангажимент.
 
@@ -2067,7 +2087,7 @@ compspy следи рекламите във Facebook и Instagram от Meta Ad 
 - Visualping: [visualping.io/pricing](https://visualping.io/pricing)
 - Brandpol: [мониторинг на цените](https://brandpolgroup.com/bg/services/price-monitoring/)
 
-## Безплатна проверка на конкурентите ви.
+## Конкурентите ви не чакат. Вижте какво правят, безплатно.
 
 Въведете сайта си и до 3 конкурента. Обикновено до 2 часа след като потвърдите имейла си получавате доклад с техните цени, промоции и наличност и как се сравняват с вашите. Без карта и без ангажимент.
 
@@ -2116,6 +2136,6 @@ compspy е българска онлайн услуга за следене на
 
 **Предстои:** отзиви в Google веднъж седмично и предложения за нови конкуренти около вас от Google Maps.
 
-## Безплатна проверка на конкурентите ви.
+## Конкурентите ви не чакат. Вижте какво правят, безплатно.
 
 Въведете сайта си и до 3 конкурента. Обикновено до 2 часа след като потвърдите имейла си получавате доклад с техните цени, промоции и наличност и как се сравняват с вашите. Без карта и без ангажимент.

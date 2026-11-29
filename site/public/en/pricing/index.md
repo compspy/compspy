@@ -93,6 +93,6 @@ No. You pay monthly or yearly and stop whenever you like.
 
 Yes, in the app. If the new plan allows fewer competitors, you remove the extra ones first.
 
-## A free check of your competitors.
+## Your competitors won’t wait. See what they’re doing, free.
 
 Enter your website and up to 3 competitors. Usually within 2 hours of confirming your email you get a report on their prices, promotions and stock and how they compare with yours. The report is in Bulgarian. No card, no commitment.

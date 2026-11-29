@@ -372,7 +372,7 @@ footer.site .foot-links{flex-basis:100%;order:3}
 /* headline font: Exo 2 for h1 (yellow + white lines) */
 :root{--f-hero:"Exo 2","Exo 2 Fallback","Segoe UI",system-ui,sans-serif}
 h1{font-family:var(--f-hero);font-weight:800;letter-spacing:-.01em;line-height:1.08;font-size:clamp(2.3rem,3.6vw + .9rem,3.5rem)}
-.hero h1 .hl{display:block}
+.hero h1.hero-h1 .hl{display:block}
 
 /* border light: a soft yellow highlight that runs around the edge (website box, featured plan, calculator) */
 @property --glow-a{syntax:"<angle>";inherits:false;initial-value:0deg}
@@ -458,3 +458,6 @@ h1{font-family:var(--f-hero);font-weight:800;letter-spacing:-.01em;line-height:1
 .hero .fine .nw{white-space:nowrap}
 /* very small phones (320 px): tighten the top bar so it fits */
 @media (max-width:350px){.nav .wrap{gap:6px}.nav .right{gap:6px}.nav .seg a{padding:0 9px}.logo{gap:6px}.logo .word{font-size:1.05rem}}
+.cta-inline .wrap{max-width:min(1120px,calc(100% - 32px));display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;padding:22px 24px;border:1.5px solid var(--line);border-radius:14px;background:var(--surface)}
+.cta-inline p{max-width:60ch;margin:0}
+@media (max-width:600px){.cta-inline .wrap{padding:18px}.cta-inline .btn{width:100%;justify-content:center}}

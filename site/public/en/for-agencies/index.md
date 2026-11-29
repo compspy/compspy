@@ -4,7 +4,7 @@
 
 Source: https://compspy.com/en/for-agencies/ · Last updated: 2026-11-26
 
-compspy tracks your clients’ competitors and makes a separate weekly report for each of them, in your logo and colours. The client sees your agency’s work, and you have a reason to write to them every week with something useful.
+compspy tracks your clients’ competitors and makes a separate weekly report for each of them, in your logo and colours. The client sees your agency’s work every week, and a client who keeps seeing value rarely looks for another agency.
 
 Agency: €299 a month, VAT included, for up to 10 clients. No contract.
 
@@ -68,6 +68,6 @@ Competitors’ Facebook and Instagram ads (from the Meta Ad Library) are in the 
 
 Tell us what you need and we’ll send you a proposal within 2 working days.
 
-## A free check of your competitors.
+## Your competitors won’t wait. See what they’re doing, free.
 
 Enter your website and up to 3 competitors. Usually within 2 hours of confirming your email you get a report on their prices, promotions and stock and how they compare with yours. The report is in Bulgarian. No card, no commitment.
