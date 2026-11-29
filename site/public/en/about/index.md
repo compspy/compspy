@@ -39,6 +39,6 @@ Small online businesses in Bulgaria check their competitors by hand, when they h
 
 **Coming next:** weekly Google reviews and suggested new rivals near you from Google Maps.
 
-## A free check of your competitors.
+## Your competitors won’t wait. See what they’re doing, free.
 
 Enter your website and up to 3 competitors. Usually within 2 hours of confirming your email you get a report on their prices, promotions and stock and how they compare with yours. The report is in Bulgarian. No card, no commitment.

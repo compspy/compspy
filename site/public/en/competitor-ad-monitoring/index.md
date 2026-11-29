@@ -4,7 +4,7 @@
 
 Source: https://compspy.com/en/competitor-ad-monitoring/ · Last updated: 2026-11-26
 
-compspy checks Meta’s public Ad Library every day and tells you which ads your competitors started, which they stopped, how long each one has been running and what it promises. No more opening the Ad Library for each competitor one by one.
+compspy checks Meta’s public Ad Library every day and tells you which ads your competitors started, which they stopped, how long each one has been running and what it promises. No more opening the Ad Library for each competitor one by one. While you’re not looking, they are testing offers and messages on your customers.
 
 Ads are included in Spy, Spy Plus and Agency, from €39 a month, VAT included.
 
@@ -49,6 +49,8 @@ Anyone can open the Meta Ad Library and see one page’s active ads. But it does
 
 So you see the whole picture: the competitor cut the price on its site and launched a “-30%” ad the same day. See also [price tracking](https://compspy.com/en/competitor-price-tracking/) and [competitor promotions](https://compspy.com/en/competitor-website-monitoring/).
 
+**While you read this, a competitor may already have changed a price.** See what yours are doing, free and with no card.
+
 ## Questions about competitor ads
 
 ### Is it legal to look at competitors’ ads?
@@ -67,6 +69,6 @@ No, for now only Facebook and Instagram ads from the Meta Ad Library.
 
 We search by brand name and keep only ads whose page or link matches the competitor’s website. If we pick the wrong page, write to us and we’ll set the right one.
 
-## A free check of your competitors.
+## Your competitors won’t wait. See what they’re doing, free.
 
 Enter your website and up to 3 competitors. Usually within 2 hours of confirming your email you get a report on their prices, promotions and stock and how they compare with yours. The report is in Bulgarian. No card, no commitment.

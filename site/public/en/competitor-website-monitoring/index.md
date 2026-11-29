@@ -1,10 +1,10 @@
-# Know when a competitor launches a promotion.
+# Hear about a competitor’s promotion when it starts, not when it’s over.
 
 > Know when a competitor launches a promotion, changes its homepage, or adds and drops products. Checked daily, with same-day alerts on Spy Plus.
 
 Source: https://compspy.com/en/competitor-website-monitoring/ · Last updated: 2026-11-26
 
-compspy watches your competitors’ homepages and products. When a new message like “-20% on all boots” or “Free delivery” appears, when they change their site’s title, or add and drop products, you see it on the dashboard, and with Spy Plus you get an alert the same day.
+A competitor’s promotion does most of its work in the first days. Find out late and customers have already chosen. compspy watches your competitors’ homepages and products. When a new message like “-20% on all boots” or “Free delivery” appears, when they change their site’s title, or add and drop products, you see it on the dashboard, and with Spy Plus you get an alert the same day.
 
 **Website changes Today, 14:10**
 
@@ -47,6 +47,8 @@ Then look at what exactly they discount. A promotion on products you don’t sel
 
 Every week compspy gathers these changes in a [weekly competitor report](https://compspy.com/en/weekly-competitor-report/) with specific suggestions.
 
+**While you read this, a competitor may already have changed a price.** See what yours are doing, free and with no card.
+
 ## Questions about website monitoring
 
 ### How quickly will I know about a new promotion?
@@ -61,6 +63,6 @@ We look for words and patterns that mean an offer, such as a percentage off, “
 
 No. We keep only the latest check, which the comparison needs, and a log of changes: what it was and what it became.
 
-## A free check of your competitors.
+## Your competitors won’t wait. See what they’re doing, free.
 
 Enter your website and up to 3 competitors. Usually within 2 hours of confirming your email you get a report on their prices, promotions and stock and how they compare with yours. The report is in Bulgarian. No card, no commitment.

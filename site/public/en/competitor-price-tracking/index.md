@@ -1,10 +1,10 @@
-# Competitor price tracking, every day, without the manual work.
+# Competitor price tracking every day. Find out first, not last.
 
 > Track competitor prices automatically: price cuts, rises, sales and sold-out products, compared with your own prices. Built for online businesses in Bulgaria.
 
 Source: https://compspy.com/en/competitor-price-tracking/ · Last updated: 2026-11-26
 
-Add your competitors’ websites and compspy checks their products and prices every morning. You see who cut prices, who raised them, who started a sale and what sold out, and how it compares with your own prices.
+A competitor cuts a price on Monday. If you find out on Friday, customers have already bought from them. compspy checks your competitors’ products and prices every morning and shows you who cut prices, who raised them, who started a sale and what sold out, next to your own prices.
 
 From €39 a month, VAT included, for up to 5 competitors. No contract.
 
@@ -34,7 +34,7 @@ compspy keeps no copies of the pages, only the latest check and a log of changes
 
 ### Product feed
 
-Many Shopify and WooCommerce shops publish a list of their products and prices. When it’s there we use it: it’s fast and accurate.
+Many Shopify and WooCommerce sites publish a list of their products and prices. When it’s there we use it: it’s fast and accurate.
 
 ### Sitemap and product pages
 
@@ -57,9 +57,11 @@ For agencies: [competitor reports for every client](https://compspy.com/en/for-a
 
 Most businesses check competitors when they have time: once a week, a few products at a time. Yet promotions come in the busiest weeks, like Black Friday and the holidays, exactly when there’s no time to open other people’s sites.
 
-compspy checks every product of every competitor the same way each day and shows you only the differences. You decide what to do. compspy never changes your prices automatically.
+And every week you don’t know their prices, they are the ones making the decisions in your market. compspy checks every product of every competitor the same way each day and shows you only the differences. You decide what to do. compspy never changes your prices automatically.
 
 Work out what it costs you now: [the manual checking calculator](https://compspy.com/en/#savings). Besides prices we also watch [competitors’ promotions and homepages](https://compspy.com/en/competitor-website-monitoring/).
+
+**While you read this, a competitor may already have changed a price.** See what yours are doing, free and with no card.
 
 ## Questions about price tracking
 
@@ -79,6 +81,6 @@ Prices are exactly what the competitor’s site showed at the time of the check.
 
 No. compspy doesn’t connect to your website. It shows you the changes and suggests what you could do, and the decision stays yours.
 
-## A free check of your competitors.
+## Your competitors won’t wait. See what they’re doing, free.
 
 Enter your website and up to 3 competitors. Usually within 2 hours of confirming your email you get a report on their prices, promotions and stock and how they compare with yours. The report is in Bulgarian. No card, no commitment.
