@@ -83,8 +83,8 @@ export const FEATURES = {
     ],
   },
   planned: {
-    bg: ['Отзиви в Google веднъж седмично (готово в системата, включва се скоро)', 'Предложения за нови конкуренти около вас от Google Maps (Spy Plus, с отзивите)', 'Плащане с карта в приложението', 'Приложение за Shopify за AI поправките', 'Всяка седмица: какво отговарят ChatGPT, Gemini, Claude и Perplexity на въпросите на клиентите ви и кого препоръчват (Spy Plus, Agency и плановете CompSpy AI)'],
-    en: ['Google reviews, weekly (built, switching on soon)', 'Suggested new rivals near you from Google Maps (Spy Plus, with reviews)', 'Card payments in the app', 'Shopify app for the AI fixes', 'Weekly: what ChatGPT, Gemini, Claude and Perplexity answer to your customers’ questions and whom they recommend (Spy Plus, Agency and the CompSpy AI plans)'],
+    bg: ['Отзиви в Google веднъж седмично (готово в системата, включва се скоро)', 'Предложения за нови конкуренти около вас от Google Maps (Spy Plus, с отзивите)', 'Плащане с карта в приложението', 'Приложение за Shopify за AI поправките', 'Всяка седмица: какво отговарят ChatGPT, Gemini, Claude и Perplexity на въпросите на клиентите ви и кого препоръчват (Spy Plus, Agency и плановете Comp AI)'],
+    en: ['Google reviews, weekly (built, switching on soon)', 'Suggested new rivals near you from Google Maps (Spy Plus, with reviews)', 'Card payments in the app', 'Shopify app for the AI fixes', 'Weekly: what ChatGPT, Gemini, Claude and Perplexity answer to your customers’ questions and whom they recommend (Spy Plus, Agency and the Comp AI plans)'],
   },
   not: {
     bg: ['Не променя цените ви автоматично и не се свързва с вашия сайт', 'Не оценява трафика или продажбите на конкурентите', 'Не използва изкуствен интелект за предложенията', 'Не влиза в акаунти и не заобикаля блокировки'],
@@ -130,7 +130,7 @@ export const PLANS = [
     },
   },
   {
-    id: 'ai-basic', name: 'CompSpy AI Basic', monthly: 19, yearly: 190, product: 'ai',
+    id: 'ai-basic', name: 'Comp AI Basic', monthly: 19, yearly: 190, product: 'ai',
     competitors: 3, aiQuestionsPerWeek: 10,
     for: { bg: 'Само AI видимост, за един бизнес', en: 'AI visibility only, for one business' },
     includes: {
@@ -139,16 +139,16 @@ export const PLANS = [
     },
   },
   {
-    id: 'ai-plus', name: 'CompSpy AI Plus', monthly: 29, yearly: 290, product: 'ai',
+    id: 'ai-plus', name: 'Comp AI Plus', monthly: 29, yearly: 290, product: 'ai',
     competitors: 5, aiQuestionsPerWeek: 25,
     for: { bg: 'Само AI видимост, с повече конкуренти и въпроси', en: 'AI visibility only, with more competitors and questions' },
     includes: {
-      bg: ['1 ваш сайт и до 5 конкурента', 'Всичко от CompSpy AI Basic', 'Седмично AI следене: около 25 въпроса в ChatGPT, Gemini, Claude и Perplexity (скоро)'],
-      en: ['1 site of yours and up to 5 competitors', 'Everything in CompSpy AI Basic', 'Weekly AI tracking: about 25 questions in ChatGPT, Gemini, Claude and Perplexity (coming soon)'],
+      bg: ['1 ваш сайт и до 5 конкурента', 'Всичко от Comp AI Basic', 'Седмично AI следене: около 25 въпроса в ChatGPT, Gemini, Claude и Perplexity (скоро)'],
+      en: ['1 site of yours and up to 5 competitors', 'Everything in Comp AI Basic', 'Weekly AI tracking: about 25 questions in ChatGPT, Gemini, Claude and Perplexity (coming soon)'],
     },
   },
   {
-    id: 'ai-agency', name: 'CompSpy AI Agency', monthly: 99, yearly: 990, product: 'ai',
+    id: 'ai-agency', name: 'Comp AI Agency', monthly: 99, yearly: 990, product: 'ai',
     clients: 10, competitors: 3, aiQuestionsPerWeek: 10,
     for: { bg: 'Само AI видимост, за агенции', en: 'AI visibility only, for agencies' },
     includes: {

@@ -115,7 +115,7 @@ const TEXT = {
     pushAlert: (n: number) => `${n} ${n === 1 ? "промяна" : "промени"} при конкурентите`,
     setupSubject: (site: string) => `Нещо в AI настройката на ${site} спря да работи`,
     setupIntro: (site: string) => `Седмичната AI проверка на ${site} откри, че нещо, което работеше, вече не работи:`,
-    setupOutro: "Отворете CompSpy AI в приложението: там е какво да направите и готовите файлове.",
+    setupOutro: "Отворете „AI видимост“ в приложението: там е какво да направите и готовите файлове.",
     setup: { crawlers: "AI роботите вече са спрени (robots.txt или защитна стена)", llms_txt: "файлът llms.txt вече не се отваря", org_schema: "данните за фирмата (Organization schema) липсват", product_schema: "данните за продуктите (Product schema) липсват" } as Record<string, string>,
   },
   en: {
@@ -128,7 +128,7 @@ const TEXT = {
     pushAlert: (n: number) => `${n} rival change${n === 1 ? "" : "s"}`,
     setupSubject: (site: string) => `Something in ${site}'s AI setup stopped working`,
     setupIntro: (site: string) => `The weekly AI check of ${site} found that something that worked no longer does:`,
-    setupOutro: "Open CompSpy AI in the app for what to do and the ready-made files.",
+    setupOutro: "Open “AI visibility” in the app for what to do and the ready-made files.",
     setup: { crawlers: "AI crawlers are now blocked (robots.txt or a firewall)", llms_txt: "llms.txt no longer opens", org_schema: "the company facts (Organization schema) are gone", product_schema: "the product facts (Product schema) are gone" } as Record<string, string>,
   },
 };

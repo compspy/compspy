@@ -77,7 +77,7 @@ The WordPress and WooCommerce plugin and the OpenCart extension put the fixes in
 
 **Why now:** AI assistants are only now becoming the place where people decide where to buy. The business that prepares its website now is ready before its competitors.
 
-The score is free. The full check and the fixes come with Spy (€39), Spy Plus (€89) or on their own with CompSpy AI from €19 a month, with 14 days free. [How the AI score works](https://compspy.com/en/ai-visibility/)
+The score is free. The full check and the fixes come with Spy (€39), Spy Plus (€89) or on their own with Comp AI from €19 a month, with 14 days free. [How the AI score works](https://compspy.com/en/ai-visibility/)
 
 ## What compspy finds.
 
@@ -173,11 +173,11 @@ For agencies with more than 10 clients or special needs.
 - Everything in Agency
 - Priced on volume
 
-### CompSpy AI: visibility in ChatGPT, Gemini, Claude and Perplexity only
+### Comp AI: visibility in ChatGPT, Gemini, Claude and Perplexity only
 
-The AI score is free. The full check, the fixes and the plugins come with every paid plan, or on their own with CompSpy AI.
+The AI score is free. The full check, the fixes and the plugins come with every paid plan, or on their own with Comp AI.
 
-### CompSpy AI Basic
+### Comp AI Basic
 
 **€19 / month**
 
@@ -185,7 +185,7 @@ The AI score is free. The full check, the fixes and the plugins come with every 
 - Full AI check and every fix and plugin
 - An alert if the AI setup stops working
 
-### CompSpy AI Plus
+### Comp AI Plus
 
 **€29 / month**
 
@@ -193,7 +193,7 @@ The AI score is free. The full check, the fixes and the plugins come with every 
 - Everything in Basic
 - More questions in the weekly AI tracking (soon)
 
-### CompSpy AI Agency
+### Comp AI Agency
 
 **€99 / month**
 

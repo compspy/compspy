@@ -7,32 +7,25 @@
 <!--include:page-top-->
 
 <main id="main">
-  <header class="hero"><div class="wrap">
+  <header class="hero solo"><div class="wrap">
     <div>
       <nav class="crumbs" aria-label="Breadcrumb"><a href="{{link:home}}">compspy</a> <span aria-hidden="true">/</span> <span aria-current="page"><span class="bg">AI видимост</span><span class="en">AI visibility</span></span></nav>
       <h1 style="margin-top:16px">
-        <span class="bg">Да ви препоръчват <span class="hl">ChatGPT, Gemini, Claude и Perplexity</span>.</span>
-        <span class="en">Get recommended by <span class="hl">ChatGPT, Gemini, Claude and Perplexity</span>.</span>
+        <span class="bg">AI промени начина, по който хората търсят продукти и услуги. <span class="hl">Препоръчва ли ви AI?</span></span>
+        <span class="en">The AI era has changed how people search for products and services. <span class="hl">Does AI recommend you?</span></span>
       </h1>
-      <p class="lead">
-        <span class="bg">Все повече хора питат AI асистент къде да купят, вместо да търсят в Google. Асистентът дава кратък отговор с две-три имена. compspy проверява колко лесно AI асистентите могат да прочетат сайта ви и да се доверят на фактите в него, сравнява ви с конкурентите и ви казва кои 3 неща да поправите първо.</span>
-        <span class="en">More and more people ask an AI assistant where to buy instead of searching Google. The assistant gives a short answer with two or three names in it. compspy checks how easily AI assistants can read your website and trust its facts, compares you with your competitors and tells you the 3 things to fix first.</span>
-      </p>
-      <div class="ctas">
-        <a class="btn" href="{{link:home}}#start"><span class="bg">Безплатна AI оценка на сайта ви</span><span class="en">Free AI score for your website</span></a>
-        <a class="btn ghost" href="{{link:pricing}}"><span class="bg">Вижте плановете</span><span class="en">See the plans</span></a>
-      </div>
-      <p class="fine"><span class="bg">AI оценката е безплатна, в проверката на конкурентите, без карта. Поправките и добавките са във всеки платен план, от €19 на месец с CompSpy AI Basic.</span><span class="en">The AI score is free, in the competitor check, no card needed. The fixes and plugins come with every paid plan, from €19 a month with CompSpy AI Basic.</span></p>
+      <ul class="pitch">
+        <li><span class="bg">Повече хора от всякога търсят продукти и услуги чрез AI асистенти като ChatGPT, Gemini, Claude и Perplexity.</span><span class="en">More people than ever use AI assistants such as ChatGPT, Gemini, Claude and Perplexity to look for products and services.</span></li>
+        <li><strong><span class="bg">Проблемът:</span><span class="en">The problem:</span></strong> <span class="bg">AI не може да види и разбере бизнеса ви.</span><span class="en">AI can’t see or understand your business.</span></li>
+        <li><strong><span class="bg">Решението:</span><span class="en">The solution:</span></strong> <span class="bg">Comp AI ви слага на картата.</span><span class="en">Comp AI puts you on the map.</span></li>
+      </ul>
+      <form class="quick" action="{{link:home}}#start" method="get">
+        <label for="q-site" class="sr"><span class="bg">Вашият сайт</span><span class="en">Your website</span></label>
+        <span class="field glow"><input id="q-site" name="site" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" maxlength="200" required placeholder="Вашият сайт, напр. moiat-biznes.bg" data-ph-en="Your website, e.g. mybusiness.bg"></span>
+        <button class="btn" type="submit"><span class="bg">Безплатна AI проверка</span><span class="en">Free AI check</span></button>
+      </form>
+      <p class="fine"><span class="bg">Безплатна AI оценка от 0 до 100 за вас и до 3 конкурента, без карта. Поправките и добавките са във всеки платен план, от €19 на месец с Comp AI Basic. <a href="{{link:pricing}}">Вижте плановете</a></span><span class="en">A free AI score from 0 to 100 for you and up to 3 competitors, no card needed. The fixes and plugins come with every paid plan, from €19 a month with Comp AI Basic. <a href="{{link:pricing}}">See the plans</a></span></p>
     </div>
-
-    <article class="report" aria-label="Example AI readiness scores">
-      <div class="sample-flag"><span class="bg">Пример · измислени бизнеси и данни</span><span class="en">Example · made-up businesses and data</span></div>
-      <header><div class="agency-badge"><i></i><span class="bg">Колко ви виждат AI асистентите</span><span class="en">How AI assistants see you</span></div><span class="week"><span class="bg">точки от 100</span><span class="en">points of 100</span></span></header>
-      <div class="diff"><span class="tag">SportZona</span><span class="what"><span class="bg">Допуска AI ботовете, има llms.txt и данни за продуктите</span><span class="en">Lets AI bots in, has llms.txt and product data</span></span><span class="val"><b>68</b></span></div>
-      <div class="diff"><span class="tag"><span class="bg">Вие</span><span class="en">You</span></span><span class="what"><span class="bg">Текстът се вижда само с JavaScript</span><span class="en">Text only shows with JavaScript</span><span class="who"><span class="bg">AI ботовете не изпълняват JavaScript</span><span class="en">AI bots don’t run JavaScript</span></span></span><span class="val"><b class="bad">41</b></span></div>
-      <div class="diff"><span class="tag">VeloMarket</span><span class="what"><span class="bg">Блокира GPTBot и ClaudeBot в robots.txt</span><span class="en">Blocks GPTBot and ClaudeBot in robots.txt</span></span><span class="val"><b>35</b></span></div>
-      <p class="action"><strong><span class="bg">Поправете първо това</span><span class="en">Fix this first</span></strong><span class="bg">Покажете цената и описанието на продуктите в HTML на страницата, без да чакат JavaScript. Така ChatGPT и Perplexity виждат какво предлагате.</span><span class="en">Show product prices and descriptions in the page HTML, without waiting for JavaScript. Then ChatGPT and Perplexity can see what you offer.</span></p>
-    </article>
   </div></header>
 
   <section class="block"><div class="wrap">
@@ -64,11 +57,11 @@
   <section class="block"><div class="wrap two-col">
     <div class="sec-head" style="margin-bottom:0">
       <p class="eyebrow"><span class="bg">Защо сега</span><span class="en">Why now</span></p>
-      <h2><span class="bg">Google даваше 10 линка. AI асистентът дава 2-3 имена.</span><span class="en">Google gave 10 links. An AI assistant gives 2 or 3 names.</span></h2>
+      <h2><span class="bg">Хората търсят с AI повече от всякога.</span><span class="en">People are searching with AI more than ever.</span></h2>
     </div>
     <div class="prose">
-      <p><span class="bg">Ако бизнесът ви не е сред тези имена, за този клиент вие не съществувате: той дори не стига до сайта ви. AI асистентите препоръчват бизнеси, чиито сайтове могат да прочетат бързо и чиито факти (цени, доставка, връщане, контакти) могат да проверят. Малко бизнеси в България са подготвили сайта си за това, така че който го направи пръв, печели.</span><span class="en">If your business isn’t one of those names, the customer never reaches your site. AI assistants recommend businesses whose sites they can read quickly and whose facts (prices, delivery, returns, contacts) they can check. Few businesses in Bulgaria have prepared their site for this, so whoever does it first gains.</span></p>
-      <p><span class="bg">Поправките помагат и в Google: бързо четим текст, структурирани данни и карта на сайта са основата и на класическото SEO. Вижте и <a href="{{link:report}}">седмичния доклад</a>, в който AI оценката стои до цените и рекламите на конкурентите.</span><span class="en">The fixes help in Google too: readable text, structured data and a sitemap are the basics of classic SEO as well. See also the <a href="{{link:report}}">weekly report</a>, where the AI score sits next to your competitors’ prices and ads.</span></p>
+      <p><span class="bg">Ако бизнесът ви не е сред резултатите от търсенето, за тези хора вие не съществувате: те дори не стигат до сайта ви. AI асистентите препоръчват бизнеси, чиито сайтове могат да прочетат бързо и чиито факти (цени, доставка, връщане, контакти) могат да проверят. Малко бизнеси в България са подготвили сайта си за това, а бизнесите, които се адаптират първи, ще печелят повече.</span><span class="en">If your business isn’t among the results, for these people you don’t exist: they never even reach your site. AI assistants recommend businesses whose sites they can read quickly and whose facts (prices, delivery, returns, contacts) they can check. Few businesses in Bulgaria have prepared their site for this, and the businesses that adapt first will earn more.</span></p>
+      <p><span class="bg">Поправките помагат и в Google: оптимизиран текст, структурирани данни и карта на сайта са основата и на класическото SEO. Вижте и <a href="{{link:report}}">седмичния доклад</a>, в който AI оценката стои до цените и рекламите на конкурентите.</span><span class="en">The fixes help in Google too: optimised text, structured data and a sitemap are the basics of classic SEO as well. See also the <a href="{{link:report}}">weekly report</a>, where the AI score sits next to your competitors’ prices and ads.</span></p>
     </div>
   </div></section>
 
@@ -88,7 +81,7 @@
       </div>
       <div class="step">
         <h3><span class="bg">Какво казват асистентите</span><span class="en">What assistants say</span> <span class="soon"><span class="bg">скоро</span><span class="en">soon</span></span></h3>
-        <p><span class="bg">Всяка седмица питаме ChatGPT, Gemini, Claude и Perplexity въпросите на вашите клиенти и ви показваме кого препоръчват: вас или конкурентите. Ще бъде в Spy Plus, Agency и плановете <a href="{{link:pricing}}#compspy-ai">CompSpy AI</a> (от €19 на месец).</span><span class="en">Every week we ask ChatGPT, Gemini, Claude and Perplexity your customers’ questions and show you whom they recommend: you or your competitors. It will be in Spy Plus, Agency and the <a href="{{link:pricing}}#compspy-ai">CompSpy AI</a> plans (from €19 a month).</span></p>
+        <p><span class="bg">Всяка седмица питаме ChatGPT, Gemini, Claude и Perplexity въпросите на вашите клиенти и ви показваме кого препоръчват: вас или конкурентите. Ще бъде в Spy Plus, Agency и плановете <a href="{{link:pricing}}#compspy-ai">Comp AI</a> (от €19 на месец).</span><span class="en">Every week we ask ChatGPT, Gemini, Claude and Perplexity your customers’ questions and show you whom they recommend: you or your competitors. It will be in Spy Plus, Agency and the <a href="{{link:pricing}}#compspy-ai">Comp AI</a> plans (from €19 a month).</span></p>
       </div>
     </div>
   </div></section>
@@ -102,7 +95,7 @@
     </div>
     <div class="faq">
       <details><summary><span class="bg">Какво е AI видимост?</span><span class="en">What is AI visibility?</span></summary><p><span class="bg">Колко често и колко точно AI асистенти като ChatGPT, Gemini, Claude и Perplexity споменават и препоръчват бизнеса ви, когато някой ги пита за това, което предлагате. Работата по нея понякога се нарича GEO (оптимизация за генеративни търсачки) или AEO.</span><span class="en">How often and how accurately AI assistants such as ChatGPT, Gemini, Claude and Perplexity mention and recommend your business when someone asks about what you offer. Work on it is sometimes called GEO (generative engine optimisation) or AEO.</span></p></details>
-      <details><summary><span class="bg">Колко струва AI оценката?</span><span class="en">How much does the AI score cost?</span></summary><p><span class="bg">Нищо. Оценката е в безплатната проверка на конкурентите. Подробната проверка, поправките и добавките са платени: във всеки план на compspy или само с CompSpy AI, от €19 на месец, с 14 дни безплатно.</span><span class="en">Nothing. The score is in the free competitor check. The full check, the fixes and the plugins are paid: on every compspy plan, or on their own with CompSpy AI from €19 a month, with 14 days free.</span></p></details>
+      <details><summary><span class="bg">Колко струва AI оценката?</span><span class="en">How much does the AI score cost?</span></summary><p><span class="bg">Нищо. Оценката е в безплатната проверка на конкурентите. Подробната проверка, поправките и добавките са платени: във всеки план на compspy или само с Comp AI, от €19 на месец, с 14 дни безплатно.</span><span class="en">Nothing. The score is in the free competitor check. The full check, the fixes and the plugins are paid: on every compspy plan, or on their own with Comp AI from €19 a month, with 14 days free.</span></p></details>
       <details><summary><span class="bg">Използвате ли AI, за да изчислите оценката?</span><span class="en">Do you use AI to work out the score?</span></summary><p><span class="bg">Не. Оценката е 11 обикновени проверки на публичните страници на сайта, едни и същи за всички. Затова е бърза, безплатна и може да се повтори.</span><span class="en">No. The score is 11 plain checks of the site’s public pages, the same for everyone. That makes it fast, free and repeatable.</span></p></details>
       <details><summary><span class="bg">Трябва ли да допускам AI ботовете до сайта си?</span><span class="en">Should I let AI bots into my site?</span></summary><p><span class="bg">Ако искате AI асистентите да ви препоръчват, да. Ботовете за търсене (OAI-SearchBot, PerplexityBot, Claude-SearchBot) четат страниците, когато някой пита. Ботовете за обучение (GPTBot, ClaudeBot, Google-Extended) са отделен избор, но без тях моделите знаят по-малко за вас.</span><span class="en">If you want AI assistants to recommend you, yes. Search bots (OAI-SearchBot, PerplexityBot, Claude-SearchBot) read pages when someone asks. Training bots (GPTBot, ClaudeBot, Google-Extended) are a separate choice, but without them the models know less about you.</span></p></details>
       <details><summary><span class="bg">Работи ли llms.txt?</span><span class="en">Does llms.txt work?</span></summary><p><span class="bg">Още никой голям AI асистент не е казал официално, че го чете. Добавя се за минути и не вреди, затова носи само 10 от 100-те точки.</span><span class="en">No major AI assistant has officially said it reads it yet. It takes minutes to add and does no harm, so it carries only 10 of the 100 points.</span></p></details>
