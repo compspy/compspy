@@ -14,6 +14,13 @@ export const LANGS = ['bg', 'en'];
  */
 export const CLOUDFLARE_ANALYTICS_TOKEN = '57c1261aa36847fab52993a1c38c60ca';
 
+/**
+ * IndexNow key (Bing, Yandex, Seznam, Naver, Yep). Public by design: the build serves it at /<key>.txt so search
+ * engines can check that pings for compspy.com come from us. Not a secret. To change it, put any 32 hex characters
+ * here, rebuild, and delete the old .txt file from site/public. Empty = no key file, and scripts/indexnow.mjs stops.
+ */
+export const INDEXNOW_KEY = '3ab580157c6b9c6b3b8e1518e658c959';
+
 /** Public business identity, for the structured data. The facts themselves live in site/src/facts.mjs. */
 export const ORG = {
   name: BRAND.name,

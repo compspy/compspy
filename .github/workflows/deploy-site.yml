@@ -3,12 +3,14 @@ name: Deploy site
 # directly (it lives under a different GitHub account than the Vercel login), so Actions deploys it.
 # Needs repository secrets VERCEL_TOKEN, VERCEL_ORG_ID and VERCEL_PROJECT_ID (see docs/domain-setup.md).
 # Free: a deploy takes well under a minute of Actions time, and Vercel counts it like any other deploy.
+# After a production deploy it tells Bing and the other IndexNow search engines which pages changed
+# (scripts/indexnow.mjs). Free, no account and no secret: the IndexNow key is public by design.
 on:
   push:
     branches: [main]
-    paths: ["site/**", ".github/workflows/deploy-site.yml"]
+    paths: ["site/**", "scripts/indexnow.mjs", ".github/workflows/deploy-site.yml"]
   pull_request:
-    paths: ["site/**", ".github/workflows/deploy-site.yml"]
+    paths: ["site/**", "scripts/indexnow.mjs", ".github/workflows/deploy-site.yml"]
   workflow_dispatch:
 
 concurrency:
@@ -42,6 +44,10 @@ jobs:
         if: env.SKIP != '1'
         with:
           node-version: 22
+      # The live sitemap's <lastmod> dates, read before this deploy replaces them, show which pages change.
+      - name: Save the live sitemap
+        if: env.SKIP != '1' && env.TARGET == 'production'
+        run: curl -fsS --max-time 20 https://compspy.com/sitemap.xml -o "$RUNNER_TEMP/live-sitemap.xml" || echo "::warning::Could not read the live sitemap, so every page will be sent to IndexNow."
       - name: Deploy
         if: env.SKIP != '1'
         id: deploy
@@ -57,6 +63,11 @@ jobs:
           fi
           echo "url=$url" >> "$GITHUB_OUTPUT"
           echo "Deployed ($TARGET): $url" >> "$GITHUB_STEP_SUMMARY"
+      # A failed ping must never fail the deploy: the pages are live either way, and Bing still reads the sitemap.
+      - name: Tell IndexNow which pages changed
+        if: env.SKIP != '1' && env.TARGET == 'production'
+        continue-on-error: true
+        run: node scripts/indexnow.mjs --old "$RUNNER_TEMP/live-sitemap.xml" --new site/public/sitemap.xml
       - name: Comment the preview link
         if: env.SKIP != '1' && github.event_name == 'pull_request'
         uses: actions/github-script@v7

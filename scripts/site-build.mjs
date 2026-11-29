@@ -5,13 +5,17 @@
 //   site/src/pages/home.html -> site/public/bg/index.html and site/public/en/index.html, and so on.
 // It also fills in the <head> (title, description, canonical, hreflang, Open Graph, JSON-LD) from
 // site/src/pages.mjs, and writes site/public/sitemap.xml.
+// Each sitemap <lastmod> is the time that page's built HTML last changed, kept in site/src/page-dates.json
+// (a hash per page, so a rebuild that changes nothing keeps the old date). Google uses <lastmod> only when it
+// stays accurate, and scripts/indexnow.mjs compares it to tell Bing which pages changed after a deploy.
 //
 // Run `npm run site:build` after editing anything in site/src/, and commit the output.
 // A test fails when the committed pages are out of step with the templates.
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { ORIGIN, PAGES, LANGS, ORG, CLOUDFLARE_ANALYTICS_TOKEN } from '../site/src/pages.mjs';
+import { ORIGIN, PAGES, LANGS, ORG, CLOUDFLARE_ANALYTICS_TOKEN, INDEXNOW_KEY } from '../site/src/pages.mjs';
 import { BRAND, MARKETS, UPDATED } from '../site/src/facts.mjs';
 import { htmlToMarkdown } from './site-markdown.mjs';
 import { buildLlmsTxt, buildLlmsFull } from './site-llms.mjs';
@@ -19,6 +23,7 @@ import { buildLlmsTxt, buildLlmsFull } from './site-llms.mjs';
 const here = dirname(fileURLToPath(import.meta.url));
 const SRC = join(here, '..', 'site', 'src');
 const PUB = join(here, '..', 'site', 'public');
+const DATES = join(SRC, 'page-dates.json');
 
 const byId = Object.fromEntries(PAGES.map((p) => [p.id, p]));
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -226,11 +231,28 @@ export function buildPage(page, lang, read = (p) => readFileSync(join(SRC, p), '
   return html.replace('<!doctype html>', `<!doctype html>\n<!-- Built from site/src/pages/${page.src} by scripts/site-build.mjs. Edit the template, then run npm run site:build. -->`);
 }
 
-export function buildSitemap() {
+const hash = (html) => createHash('sha256').update(html).digest('hex').slice(0, 16);
+
+/**
+ * When each indexable page last changed: { "/bg/": { "hash": "...", "lastmod": "2026-11-29T12:00:00Z" } }.
+ * A page whose built HTML still has the stored hash keeps its stored date; a new or changed page gets `now`.
+ */
+export function pageDates(htmlByPath, stored = existsSync(DATES) ? JSON.parse(readFileSync(DATES, 'utf8')) : {}, now = new Date()) {
+  const stamp = now.toISOString().replace(/\.\d{3}Z$/, 'Z');
+  const out = {};
+  for (const [path, html] of Object.entries(htmlByPath)) {
+    const h = hash(html);
+    out[path] = stored[path]?.hash === h ? stored[path] : { hash: h, lastmod: stamp };
+  }
+  return out;
+}
+
+export function buildSitemap(dates = {}) {
   const urls = PAGES.filter((p) => !p.noindex).flatMap((p) =>
     LANGS.map(
       (lang) =>
         `  <url>\n    <loc>${abs(p[lang].path)}</loc>\n` +
+        (dates[p[lang].path] ? `    <lastmod>${dates[p[lang].path].lastmod}</lastmod>\n` : '') +
         LANGS.map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${abs(p[l].path)}"/>\n`).join('') +
         `    <xhtml:link rel="alternate" hreflang="x-default" href="${abs(p.en.path)}"/>\n  </url>`,
     ),
@@ -239,26 +261,40 @@ export function buildSitemap() {
 }
 
 /** Every output file, as { path under site/public: content }. */
-export function buildAll() {
+export function buildAll(dates = null) {
   const files = {};
+  const htmlByPath = {};
   const byLang = { bg: [], en: [] };
   for (const page of PAGES) for (const lang of LANGS) {
     const html = buildPage(page, lang);
     files[`${page[lang].path.slice(1)}index.html`] = html;
     if (page.noindex) continue;
+    htmlByPath[page[lang].path] = html;
     const m = page[lang];
     const md = `> ${m.description}\n\nSource: ${abs(m.path)} · ${lang === 'bg' ? 'Последна промяна' : 'Last updated'}: ${page.article?.modified ?? UPDATED}\n\n${htmlToMarkdown(html, ORIGIN)}`.replace(/^(> [^\n]*\n\n[^\n]*\n\n)(# [^\n]*\n\n)/, '$2$1');
     files[`${m.path.slice(1)}index.md`] = md;
     byLang[lang].push({ id: page.id, title: m.title, description: m.description, url: abs(m.path), md });
   }
-  files['sitemap.xml'] = buildSitemap();
+  files['sitemap.xml'] = buildSitemap(dates ?? pageDates(htmlByPath));
+  // IndexNow ownership file: search engines fetch https://compspy.com/<key>.txt to check pings come from us.
+  if (INDEXNOW_KEY) files[`${INDEXNOW_KEY}.txt`] = INDEXNOW_KEY;
   files['llms.txt'] = buildLlmsTxt(byLang, ORIGIN);
   files['llms-full.txt'] = buildLlmsFull(byLang, ORIGIN);
   return files;
 }
 
+/** The HTML of every indexable page, by URL path (what pageDates() hashes). */
+export function indexableHtml() {
+  const out = {};
+  for (const page of PAGES) if (!page.noindex) for (const lang of LANGS) out[page[lang].path] = buildPage(page, lang);
+  return out;
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  for (const [path, content] of Object.entries(buildAll())) {
+  const dates = pageDates(indexableHtml());
+  writeFileSync(DATES, JSON.stringify(dates, null, 2) + '\n');
+  console.log('Wrote site/src/page-dates.json');
+  for (const [path, content] of Object.entries(buildAll(dates))) {
     const out = join(PUB, path);
     mkdirSync(dirname(out), { recursive: true });
     writeFileSync(out, content);
