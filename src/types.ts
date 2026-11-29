@@ -29,8 +29,34 @@ export interface WebsiteSnapshot {
   promos: string[];
   /** Hash of the visible homepage text, to detect any change at all. */
   textHash?: string;
+  /** Headings, menu, banners and short texts of the homepage, to say what changed (src/collect/page-outline.ts). */
+  outline?: PageOutline;
   productSource: ProductSource;
   products: Product[];
+}
+
+export type PartKind = "heading" | "menu" | "banner" | "text" | "button";
+
+/** One visible piece of the homepage. `s` is the section it sits in. */
+export interface PagePart {
+  k: PartKind;
+  t: string;
+  s: string;
+}
+
+export interface PageOutline {
+  parts: PagePart[];
+  /** Sections seen changing between two reads seconds apart (random products, rotating sliders): ignored. */
+  volatile?: string[];
+  /** Single texts seen changing between two reads, where their section is too big to ignore whole. */
+  unstable?: string[];
+}
+
+/** One homepage part that was added (after only), removed (before only) or reworded (both). */
+export interface PagePartChange {
+  k: PartKind;
+  before?: string;
+  after?: string;
 }
 
 /** Everything collected about one business in one run. */
@@ -190,6 +216,10 @@ export interface Change {
   after?: string | number;
   /** Relative price change, e.g. -0.15 for 15% cheaper. */
   pct?: number;
+  /** homepage_changed: what exactly changed on the page. Older records have none. */
+  parts?: PagePartChange[];
+  /** homepage_changed: further changed parts not listed. */
+  more?: number;
 }
 
 export interface Action {

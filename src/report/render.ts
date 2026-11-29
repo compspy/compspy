@@ -1,7 +1,7 @@
 import { AD_LABELS, AD_SOURCES } from "../ads.js";
 import { AI_FIXES, topFixes } from "../collect/ai-readiness.js";
 import type { CompanyFacts, PriceMatch } from "../compare.js";
-import type { Action, AdSource, Branding, Change } from "../types.js";
+import type { Action, AdSource, Branding, Change, PagePartChange, PartKind } from "../types.js";
 
 export const DEFAULT_BRANDING: Branding = {
   name: "CompSpy",
@@ -45,6 +45,23 @@ const date = (d: Date) => new Intl.DateTimeFormat("bg-BG", { day: "numeric", mon
 
 const signedPct = (x: number) => `${x > 0 ? "+" : "−"}${Math.round(Math.abs(x) * 100)}%`;
 
+const MAX_PARTS_IN_REPORT = 4;
+
+const PART_TEXT: Record<PartKind, [string, string, string]> = {
+  banner: ["Нов банер", "Махнат банер", "Сменен банер"],
+  heading: ["Ново заглавие", "Махнато заглавие", "Променено заглавие"],
+  menu: ["Нов раздел в менюто", "Махнат раздел от менюто", "Преименуван раздел в менюто"],
+  text: ["Нов текст", "Махнат текст", "Променен текст"],
+  button: ["Нов бутон", "Махнат бутон", "Променен бутон"],
+};
+
+/** One changed homepage part, the same words as the app (site/public/app/js/changes.js). */
+export function describePart(p: PagePartChange): string {
+  const [added, removed, changed] = PART_TEXT[p.k] ?? PART_TEXT.text;
+  if (p.before && p.after) return `${changed}: „${esc(short(p.before, 60))}“ → <b>„${esc(short(p.after, 60))}“</b>`;
+  return p.after ? `${added}: <b>„${esc(short(p.after, 120))}“</b>` : `${removed}: „${esc(short(p.before ?? "", 120))}“`;
+}
+
 export function describeChange(c: Change): string {
   const p = c.productName ? `„${esc(c.productName)}“` : "";
   switch (c.kind) {
@@ -71,8 +88,15 @@ export function describeChange(c: Change): string {
       return `Ново заглавие на сайта: „${esc(c.after)}“ (беше „${esc(c.before)}“)`;
     case "description_changed":
       return `Ново описание на сайта: „${esc(c.after)}“`;
-    case "homepage_changed":
-      return "Началната страница е променена";
+    case "homepage_changed": {
+      const parts = c.parts ?? [];
+      if (!parts.length) return "Началната страница е променена";
+      const shown = parts.slice(0, MAX_PARTS_IN_REPORT);
+      const rest = parts.length - shown.length + (c.more ?? 0);
+      return `Промени на началната страница:<ul class="parts">${shown.map((p) => `<li>${describePart(p)}</li>`).join("")}${
+        rest > 0 ? `<li class="muted">и още ${rest} ${rest === 1 ? "промяна" : "промени"}</li>` : ""
+      }</ul>`;
+    }
     case "ad_started":
       return `Нова реклама${c.source === "chatgpt" ? ` ${AD_LABELS[c.source].placement}` : ""}${c.after ? `: „${esc(short(String(c.after)))}“` : ""}${c.url ? ` (<a href="${esc(c.url)}">виж</a>)` : ""}`;
     case "rating_changed":
@@ -163,6 +187,7 @@ ol.actions li { counter-increment: a; background: #fff; border-left: 5px solid v
 ol.actions li::before { content: counter(a); position: absolute; left: 14px; top: 10px; font: 800 15px "Manrope", sans-serif; }
 .rival-changes { margin-bottom: 14px; }
 .rival-changes ul { margin: 0; padding-left: 20px; }
+.rival-changes ul.parts { margin: 4px 0 2px; padding-left: 18px; list-style: circle; font-size: .95em; }
 table { width: 100%; border-collapse: collapse; background: #fff; font-size: 14px; }
 th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid #e1e7e5; vertical-align: top; }
 th { font-weight: 600; background: var(--ink); color: #fff; }

@@ -171,7 +171,28 @@ fieldset.choice legend{font-weight:600;margin-bottom:10px}
 .change .tag{font:500 .82rem var(--f-mono);color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .change.hot .what{font-weight:600}
 .change.hot .tag{color:var(--hl-text)}
-@media (max-width:560px){.change{grid-template-columns:1fr auto}.change .tag{grid-column:1 / -1}}
+/* Homepage changes open to show what exactly changed. */
+.change-toggle{all:unset;cursor:pointer;display:block;min-width:0;border-radius:6px}
+.change-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.change-toggle:hover{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.change-toggle .chev{display:inline-block;width:.5em;height:.5em;margin-left:.5em;border-right:2px solid var(--ink-2);border-bottom:2px solid var(--ink-2);transform:translateY(-.15em) rotate(45deg);transition:transform .15s}
+.change-toggle[aria-expanded="true"] .chev{transform:translateY(.05em) rotate(-135deg)}
+.change-detail{grid-column:2 / -1;display:grid;gap:8px;background:color-mix(in srgb,var(--chip) 60%,var(--surface));border-radius:10px;padding:12px 14px}
+.change-detail[hidden]{display:none}
+.change-detail p{margin:0}
+.parts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.part{display:grid;grid-template-columns:86px 1fr;gap:10px;align-items:baseline;min-width:0}
+.part-kind{font:600 .72rem var(--f-body);text-transform:uppercase;letter-spacing:.04em;color:var(--ink-2)}
+.part ins,.part del{text-decoration:none;overflow-wrap:anywhere}
+.part.add ins{color:var(--up)}
+.part.del del,.part-swap del{color:var(--ink-2);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--down) 70%,transparent)}
+.part-swap{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;min-width:0}
+.part-swap ins{color:var(--ink);font-weight:600}
+.part-swap .arrow{color:var(--ink-2)}
+.part .sign{display:inline-block;width:1.1em;font-weight:700}
+.part.del .sign{color:var(--down)}
+@media (max-width:560px){.change{grid-template-columns:1fr auto}.change .tag{grid-column:1 / -1}
+  .change-detail{grid-column:1 / -1}.part{grid-template-columns:1fr;gap:2px}}
 h2.day{font-size:.95rem}
 h2.day::first-letter{text-transform:uppercase}
 .table-wrap{overflow-x:auto;margin-inline:-4px}
