@@ -1,4 +1,5 @@
 import { AD_SOURCES, adsFor, shortAdText } from "./ads.js";
+import { diffOutline, mergeUnstable, mergeVolatile } from "./collect/page-outline.js";
 import type { Ad, Change, CompanySnapshot, Product } from "./types.js";
 
 /** Ignore price moves smaller than this (rounding, currency noise). */
@@ -29,8 +30,16 @@ export function diffCompany(prev: CompanySnapshot | undefined, curr: CompanySnap
 
   changes.push(...diffAds(prev, curr), ...diffReviews(prev, curr));
 
-  const pageChanged = a.textHash && b.textHash && a.textHash !== b.textHash;
-  if (pageChanged && changes.length === 0) changes.push({ kind: "homepage_changed", host });
+  // What changed on the homepage itself, in words. A changed page with nothing specific to show (a date,
+  // a counter, a rotating product) is not reported. Older snapshots without an outline only set the baseline.
+  if (a.outline && b.outline) {
+    // Rotating sections stay known as rotating.
+    b.outline.volatile = mergeVolatile(b.outline.volatile, a.outline.volatile);
+    b.outline.unstable = mergeUnstable(b.outline.unstable, a.outline.unstable);
+    const skipTexts = [a.title, b.title, a.description, b.description, ...a.promos, ...b.promos].filter((t): t is string => !!t);
+    const { parts, more } = diffOutline(a.outline, b.outline, { volatile: b.outline.volatile, unstable: b.outline.unstable, skipTexts });
+    if (parts.length) changes.push({ kind: "homepage_changed", host, url: b.url, parts, ...(more ? { more } : {}) });
+  }
   return changes;
 }
 

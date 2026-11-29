@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import * as cheerio from "cheerio";
 import { get, getJson, mapLimit } from "../http.js";
 import type { Product, ProductSource, WebsiteSnapshot } from "../types.js";
+import { pageOutline, volatileParts } from "./page-outline.js";
 
 export interface WebsiteOptions {
   /** Most product pages to open when the shop has no product feed. */
@@ -9,6 +10,8 @@ export interface WebsiteOptions {
   concurrency?: number;
   /** Most pages per product feed (100 products per WooCommerce page, 250 per Shopify page). */
   maxFeedPages?: number;
+  /** Pause before the second homepage read that spots rotating blocks. 0 skips that read (tests). */
+  recheckMs?: number;
 }
 
 const PROMO_RE =
@@ -78,6 +81,23 @@ export async function collectWebsite(site: URL, opts: WebsiteOptions = {}): Prom
   }
   snap.ok = true;
   Object.assign(snap, parseHomepage(html));
+  snap.outline = pageOutline(html);
+  // Read the homepage once more a moment later: whatever differs already (random "featured" products,
+  // a rotating slider) is not a real change and is ignored from now on.
+  const recheck = opts.recheckMs ?? 2000;
+  if (recheck > 0) {
+    await new Promise((r) => setTimeout(r, recheck));
+    try {
+      const again = await get(snap.url);
+      if (again.status < 400) {
+        const { volatile, unstable } = volatileParts(snap.outline, pageOutline(again.body));
+        if (volatile?.length) snap.outline.volatile = volatile;
+        if (unstable?.length) snap.outline.unstable = unstable;
+      }
+    } catch {
+      /* the first read stands */
+    }
+  }
 
   const origin = new URL(snap.url).origin;
   const pages = opts.maxFeedPages ?? 20;

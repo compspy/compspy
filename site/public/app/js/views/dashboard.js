@@ -1,6 +1,6 @@
 // The overview: getting-started steps, what to do this week, how you compare, and the latest changes.
 import { changes as loadChanges } from '../api.js';
-import { describeChange, isHot, money } from '../changes.js';
+import { describeChange, isHot, money, PART_LABEL } from '../changes.js';
 import { h } from '../dom.js';
 import { checklist, helpButton, tip } from '../guide.js';
 import { AD_PLATFORM, getLang, t } from '../i18n.js';
@@ -43,10 +43,48 @@ function readStatus(p, rivals) {
 
 export function changeRow(c, lang = getLang()) {
   const d = { ...c.data, kind: c.kind };
+  if (c.kind === 'homepage_changed') return homepageRow(c, d, lang);
   return h('li', { class: `change ${isHot(c.kind) ? 'hot' : ''}` },
     h('span', { class: 'tag' }, c.host),
     h('span', { class: 'what' }, describeChange(d, lang)),
     h('time', { datetime: c.at, class: 'muted small' }, fmtDate(c.at)));
+}
+
+/** A homepage change: one line in the list, and on click what exactly is new, gone or reworded. */
+function homepageRow(c, d, lang) {
+  const en = lang === 'en';
+  const labels = PART_LABEL[en ? 'en' : 'bg'];
+  const parts = d.parts ?? [];
+  const site = /^https?:\/\//.test(d.url ?? '') ? d.url : `https://${c.host}/`;
+  const text = (s) => h('span', { class: 'part-text' }, s);
+  const detail = h('div', { class: 'change-detail', hidden: true },
+    parts.length
+      ? h('ul', { class: 'parts' }, parts.map((p) => h('li', { class: `part ${p.before && p.after ? 'edit' : p.after ? 'add' : 'del'}` },
+          h('span', { class: 'part-kind' }, labels[p.k] ?? labels.text),
+          p.before && p.after
+            ? h('span', { class: 'part-swap' },
+                h('del', {}, p.before), h('span', { class: 'arrow', 'aria-hidden': 'true' }, '→'), h('ins', {}, p.after))
+            : p.after
+              ? h('ins', {}, h('span', { class: 'sign', 'aria-label': en ? 'added' : 'добавено' }, '+'), text(p.after))
+              : h('del', {}, h('span', { class: 'sign', 'aria-label': en ? 'removed' : 'махнато' }, '−'), text(p.before)))))
+      : h('p', { class: 'small muted' }, en
+          ? 'This change was saved before CompSpy showed details. New homepage changes show exactly what is different.'
+          : 'Тази промяна е записана преди CompSpy да показва подробности. Новите промени показват какво точно е различно.'),
+    d.more ? h('p', { class: 'small muted' }, en ? `And ${d.more} more smaller changes.` : `И още ${d.more} по-малки промени.`) : null,
+    h('p', { class: 'small' }, h('a', { href: site, target: '_blank', rel: 'noopener noreferrer' }, en ? 'Open the website ↗' : 'Отвори сайта ↗')));
+  const toggle = h('button', {
+    type: 'button', class: 'what change-toggle', 'aria-expanded': 'false',
+    onclick: () => {
+      const open = toggle.getAttribute('aria-expanded') !== 'true';
+      toggle.setAttribute('aria-expanded', String(open));
+      detail.hidden = !open;
+    },
+  }, describeChange(d, lang), h('span', { class: 'chev', 'aria-hidden': 'true' }));
+  return h('li', { class: 'change page' },
+    h('span', { class: 'tag' }, c.host),
+    toggle,
+    h('time', { datetime: c.at, class: 'muted small' }, fmtDate(c.at)),
+    detail);
 }
 
 /** The plan at the top right: its name, plus where the account stands (trial days left, active, ended). */
