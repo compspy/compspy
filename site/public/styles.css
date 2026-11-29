@@ -429,7 +429,8 @@ h1{font-family:var(--f-hero);font-weight:800;letter-spacing:-.01em;line-height:1
 .hero-h1 .l{display:block;white-space:nowrap}
 .hero-h1 .l3{display:block;background:linear-gradient(180deg,var(--ink) 35%,color-mix(in srgb,var(--ink) 55%,var(--ink-2)) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 /* faint grid and a soft glow behind the hero */
-.hero{position:relative;isolation:isolate}
+.hero{position:relative;isolation:isolate;overflow:hidden;overflow:clip}
+/* the glow below is wider than a phone screen: overflow clip keeps it from making the page scroll sideways */
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
   background:radial-gradient(ellipse 80% 60% at 50% 25%,transparent 10%,var(--paper) 75%),linear-gradient(color-mix(in srgb,var(--ink) 7%,transparent) 1px,transparent 1px) center top/44px 44px,linear-gradient(90deg,color-mix(in srgb,var(--ink) 7%,transparent) 1px,transparent 1px) center top/44px 44px}
 .hero::after{content:"";position:absolute;left:50%;top:-120px;width:min(720px,140vw);height:420px;transform:translateX(-50%);z-index:-1;pointer-events:none;background:radial-gradient(closest-side,color-mix(in srgb,var(--marker) 13%,transparent),transparent)}
@@ -455,3 +456,5 @@ h1{font-family:var(--f-hero);font-weight:800;letter-spacing:-.01em;line-height:1
 }
 @media (max-width:520px){.hero-alt{width:100%}}
 .hero .fine .nw{white-space:nowrap}
+/* very small phones (320 px): tighten the top bar so it fits */
+@media (max-width:350px){.nav .wrap{gap:6px}.nav .right{gap:6px}.nav .seg a{padding:0 9px}.logo{gap:6px}.logo .word{font-size:1.05rem}}
