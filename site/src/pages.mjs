@@ -159,13 +159,13 @@ export const PAGES = [
       path: '/bg/ceni/',
       crumb: 'Цени',
       title: 'Цени: от €19 на месец с ДДС | compspy',
-      description: 'Цени с ДДС: Spy €39, Spy Plus €89, Agency €299 на месец; само AI видимост: CompSpy AI от €19. Годишно 12 месеца на цената на 10. Без договор, 14 дни безплатно.',
+      description: 'Цени с ДДС: Spy €39, Spy Plus €89, Agency €299 на месец; само AI видимост: Comp AI от €19. Годишно 12 месеца на цената на 10. Без договор, 14 дни безплатно.',
     },
     en: {
       path: '/en/pricing/',
       crumb: 'Pricing',
       title: 'Pricing: from €19 a month, VAT included | compspy',
-      description: 'Prices with VAT: Spy €39, Spy Plus €89, Agency €299 a month; AI visibility only: CompSpy AI from €19. Yearly, 12 months for 10. No contract, 14 days free.',
+      description: 'Prices with VAT: Spy €39, Spy Plus €89, Agency €299 a month; AI visibility only: Comp AI from €19. Yearly, 12 months for 10. No contract, 14 days free.',
     },
   },
   {

@@ -128,7 +128,7 @@ function fillChips() {
     cards.forEach((card, i) => {
       const amount = card.querySelector('.amount');
       const price = amount?.dataset.month ? amount.firstChild.textContent.trim() : '';
-      const name = card.querySelector('h3').textContent.replace(/^CompSpy AI /, 'AI ');
+      const name = card.querySelector('h3').textContent.replace(/^Comp AI /, 'AI ');
       nav.children[i].innerHTML = `<b>${name}</b>${price ? price + per(yearly) : (amount?.textContent.trim() ?? '')}`;
     }),
   );

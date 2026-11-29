@@ -292,8 +292,8 @@ function formatTool(name, data, args) {
 }
 
 const planMessage = {
-  en: 'The connector is included with Spy Plus, Agency and CompSpy AI Agency. Choose an active plan at https://compspy.com/app/#plans.',
-  bg: 'Връзката е включена в Spy Plus, Agency и CompSpy AI Agency. Изберете активен план на https://compspy.com/app/#plans.',
+  en: 'The connector is included with Spy Plus, Agency and Comp AI Agency. Choose an active plan at https://compspy.com/app/#plans.',
+  bg: 'Връзката е включена в Spy Plus, Agency и Comp AI Agency. Изберете активен план на https://compspy.com/app/#plans.',
 };
 function toolResult(data, isError = false) {
   return { content: [{ type: 'text', text: JSON.stringify(data) }], isError };

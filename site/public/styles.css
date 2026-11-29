@@ -461,3 +461,12 @@ h1{font-family:var(--f-hero);font-weight:800;letter-spacing:-.01em;line-height:1
 .cta-inline .wrap{max-width:min(1120px,calc(100% - 32px));display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;padding:22px 24px;border:1.5px solid var(--line);border-radius:14px;background:var(--surface)}
 .cta-inline p{max-width:60ch;margin:0}
 @media (max-width:600px){.cta-inline .wrap{padding:18px}.cta-inline .btn{width:100%;justify-content:center}}
+/* single-column centred hero (AI page) */
+.hero.solo .wrap{grid-template-columns:1fr;justify-items:center;text-align:center}
+.hero.solo .wrap>div{max-width:820px}
+.hero.solo .crumbs{justify-content:center}
+.hero.solo .quick,.hero.solo .fine{margin-inline:auto}
+.hero.solo .quick input{text-align:center}
+.pitch{list-style:none;padding:0;margin:22px auto 0;display:grid;gap:10px;font-size:1.12rem;color:var(--ink-2);max-width:40em}
+.pitch strong{color:var(--ink)}
+.hero.solo .fine{max-width:38em;text-wrap:balance}

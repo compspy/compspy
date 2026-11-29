@@ -1,22 +1,14 @@
-# Get recommended by ChatGPT, Gemini, Claude and Perplexity.
+# The AI era has changed how people search for products and services. Does AI recommend you?
 
 > A free AI score for your website: how easily ChatGPT, Gemini, Claude and Perplexity can read it, compared with your competitors, and the 3 fixes to make first.
 
 Source: https://compspy.com/en/ai-visibility/ · Last updated: 2026-11-26
 
-More and more people ask an AI assistant where to buy instead of searching Google. The assistant gives a short answer with two or three names in it. compspy checks how easily AI assistants can read your website and trust its facts, compares you with your competitors and tells you the 3 things to fix first.
+- More people than ever use AI assistants such as ChatGPT, Gemini, Claude and Perplexity to look for products and services.
+- **The problem:** AI can’t see or understand your business.
+- **The solution:** Comp AI puts you on the map.
 
-The AI score is free, in the competitor check, no card needed. The fixes and plugins come with every paid plan, from €19 a month with CompSpy AI Basic.
-
-**How AI assistants see you points of 100**
-
-- SportZona Lets AI bots in, has llms.txt and product data **68**
-
-- You Text only shows with JavaScript AI bots don’t run JavaScript **41**
-
-- VeloMarket Blocks GPTBot and ClaudeBot in robots.txt **35**
-
-**Fix this first** Show product prices and descriptions in the page HTML, without waiting for JavaScript. Then ChatGPT and Perplexity can see what you offer.
+A free AI score from 0 to 100 for you and up to 3 competitors, no card needed. The fixes and plugins come with every paid plan, from €19 a month with Comp AI Basic. [See the plans](https://compspy.com/en/pricing/)
 
 ## 11 checks, 100 points, no guesswork.
 
@@ -36,11 +28,11 @@ The score looks at your site the way AI assistants’ bots see it: plain request
 | Phone and email in the text | AI checks that the business is real. | 5 |
 | Delivery and returns | People ask AI “who delivers by tomorrow” and “where can I return it”. | 5 |
 
-## Google gave 10 links. An AI assistant gives 2 or 3 names.
+## People are searching with AI more than ever.
 
-If your business isn’t one of those names, the customer never reaches your site. AI assistants recommend businesses whose sites they can read quickly and whose facts (prices, delivery, returns, contacts) they can check. Few businesses in Bulgaria have prepared their site for this, so whoever does it first gains.
+If your business isn’t among the results, for these people you don’t exist: they never even reach your site. AI assistants recommend businesses whose sites they can read quickly and whose facts (prices, delivery, returns, contacts) they can check. Few businesses in Bulgaria have prepared their site for this, and the businesses that adapt first will earn more.
 
-The fixes help in Google too: readable text, structured data and a sitemap are the basics of classic SEO as well. See also the [weekly report](https://compspy.com/en/weekly-competitor-report/), where the AI score sits next to your competitors’ prices and ads.
+The fixes help in Google too: optimised text, structured data and a sitemap are the basics of classic SEO as well. See also the [weekly report](https://compspy.com/en/weekly-competitor-report/), where the AI score sits next to your competitors’ prices and ads.
 
 ## From score to fix, without a developer.
 
@@ -54,7 +46,7 @@ Live today: you confirm the facts about your business once, and compspy builds t
 
 ### What assistants say soon
 
-Every week we ask ChatGPT, Gemini, Claude and Perplexity your customers’ questions and show you whom they recommend: you or your competitors. It will be in Spy Plus, Agency and the [CompSpy AI](https://compspy.com/en/pricing/#compspy-ai) plans (from €19 a month).
+Every week we ask ChatGPT, Gemini, Claude and Perplexity your customers’ questions and show you whom they recommend: you or your competitors. It will be in Spy Plus, Agency and the [Comp AI](https://compspy.com/en/pricing/#compspy-ai) plans (from €19 a month).
 
 **While you read this, a competitor may already have changed a price.** See what yours are doing, free and with no card.
 
@@ -66,7 +58,7 @@ How often and how accurately AI assistants such as ChatGPT, Gemini, Claude and P
 
 ### How much does the AI score cost?
 
-Nothing. The score is in the free competitor check. The full check, the fixes and the plugins are paid: on every compspy plan, or on their own with CompSpy AI from €19 a month, with 14 days free.
+Nothing. The score is in the free competitor check. The full check, the fixes and the plugins are paid: on every compspy plan, or on their own with Comp AI from €19 a month, with 14 days free.
 
 ### Do you use AI to work out the score?
 

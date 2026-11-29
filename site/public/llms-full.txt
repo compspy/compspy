@@ -44,7 +44,7 @@ Competitor monitoring software (competitor price, promotion and ad tracking)
 - Suggested new rivals near you from Google Maps (Spy Plus, with reviews)
 - Card payments in the app
 - Shopify app for the AI fixes
-- Weekly: what ChatGPT, Gemini, Claude and Perplexity answer to your customers’ questions and whom they recommend (Spy Plus, Agency and the CompSpy AI plans)
+- Weekly: what ChatGPT, Gemini, Claude and Perplexity answer to your customers’ questions and whom they recommend (Spy Plus, Agency and the Comp AI plans)
 
 ## What compspy does not do
 
@@ -65,9 +65,9 @@ Competitor monitoring software (competitor price, promotion and ad tracking)
 - **Spy**, €39 a month (€390 yearly). For a business with a few main competitors: 1 site of yours and up to 5 competitors; Up to 200 products per site; Checked once a day, in the morning; Meta ads with every check; Dashboard and weekly report with suggestions; AI visibility: the full check, fixes, plugins and an alert if the AI setup stops working.
 - **Spy Plus**, €89 a month (€890 yearly). For a business with more competition: 1 site of yours and up to 15 competitors; Up to 2,000 products per site; Checked twice a day; Same-day email and phone alerts (prices, stock, ads); Product-by-product price comparison; PDF report; Weekly AI tracking: 5 competitors, about 20 questions (coming soon); Everything in Spy.
 - **Agency**, €299 a month (€2,990 yearly). For marketing agencies with clients in Bulgaria: Up to 10 clients, each with up to 5 competitors; Up to 2,000 products per site, checked once a day; A separate weekly report for each client; In the agency’s logo and colours, emails sent under its name; PDF reports ready to send; AI visibility with fixes and plugins for each client; weekly AI tracking (coming soon).
-- **CompSpy AI Basic**, €19 a month (€190 yearly). AI visibility only, for one business: 1 site of yours and up to 3 competitors; The full AI check and what to fix first; Every AI fix: WordPress and WooCommerce plugin, OpenCart extension, code and a file for other sites; An alert if the AI setup stops working; Weekly AI tracking: about 10 questions in ChatGPT, Gemini, Claude and Perplexity (coming soon).
-- **CompSpy AI Plus**, €29 a month (€290 yearly). AI visibility only, with more competitors and questions: 1 site of yours and up to 5 competitors; Everything in CompSpy AI Basic; Weekly AI tracking: about 25 questions in ChatGPT, Gemini, Claude and Perplexity (coming soon).
-- **CompSpy AI Agency**, €99 a month (€990 yearly). AI visibility only, for agencies: Up to 10 clients, each with up to 3 competitors; Every AI fix and plugin for each client; A PDF report in the agency’s logo; Weekly AI tracking: about 10 questions per client (coming soon).
+- **Comp AI Basic**, €19 a month (€190 yearly). AI visibility only, for one business: 1 site of yours and up to 3 competitors; The full AI check and what to fix first; Every AI fix: WordPress and WooCommerce plugin, OpenCart extension, code and a file for other sites; An alert if the AI setup stops working; Weekly AI tracking: about 10 questions in ChatGPT, Gemini, Claude and Perplexity (coming soon).
+- **Comp AI Plus**, €29 a month (€290 yearly). AI visibility only, with more competitors and questions: 1 site of yours and up to 5 competitors; Everything in Comp AI Basic; Weekly AI tracking: about 25 questions in ChatGPT, Gemini, Claude and Perplexity (coming soon).
+- **Comp AI Agency**, €99 a month (€990 yearly). AI visibility only, for agencies: Up to 10 clients, each with up to 3 competitors; Every AI fix and plugin for each client; A PDF report in the agency’s logo; Weekly AI tracking: about 10 questions per client (coming soon).
 - **Agency Custom**, priced on volume. For agencies with more than 10 clients: As many clients as you need; Check frequency to suit you; Priced on volume.
 
 ## Billing terms
@@ -175,7 +175,7 @@ The WordPress and WooCommerce plugin and the OpenCart extension put the fixes in
 
 **Why now:** AI assistants are only now becoming the place where people decide where to buy. The business that prepares its website now is ready before its competitors.
 
-The score is free. The full check and the fixes come with Spy (€39), Spy Plus (€89) or on their own with CompSpy AI from €19 a month, with 14 days free. [How the AI score works](https://compspy.com/en/ai-visibility/)
+The score is free. The full check and the fixes come with Spy (€39), Spy Plus (€89) or on their own with Comp AI from €19 a month, with 14 days free. [How the AI score works](https://compspy.com/en/ai-visibility/)
 
 ## What compspy finds.
 
@@ -271,11 +271,11 @@ For agencies with more than 10 clients or special needs.
 - Everything in Agency
 - Priced on volume
 
-### CompSpy AI: visibility in ChatGPT, Gemini, Claude and Perplexity only
+### Comp AI: visibility in ChatGPT, Gemini, Claude and Perplexity only
 
-The AI score is free. The full check, the fixes and the plugins come with every paid plan, or on their own with CompSpy AI.
+The AI score is free. The full check, the fixes and the plugins come with every paid plan, or on their own with Comp AI.
 
-### CompSpy AI Basic
+### Comp AI Basic
 
 **€19 / month**
 
@@ -283,7 +283,7 @@ The AI score is free. The full check, the fixes and the plugins come with every 
 - Full AI check and every fix and plugin
 - An alert if the AI setup stops working
 
-### CompSpy AI Plus
+### Comp AI Plus
 
 **€29 / month**
 
@@ -291,7 +291,7 @@ The AI score is free. The full check, the fixes and the plugins come with every 
 - Everything in Basic
 - More questions in the weekly AI tracking (soon)
 
-### CompSpy AI Agency
+### Comp AI Agency
 
 **€99 / month**
 
@@ -753,25 +753,17 @@ Enter your website and up to 3 competitors. Usually within 2 hours of confirming
 
 Source: https://compspy.com/en/ai-visibility/
 
-# Get recommended by ChatGPT, Gemini, Claude and Perplexity.
+# The AI era has changed how people search for products and services. Does AI recommend you?
 
 > A free AI score for your website: how easily ChatGPT, Gemini, Claude and Perplexity can read it, compared with your competitors, and the 3 fixes to make first.
 
 Source: https://compspy.com/en/ai-visibility/ · Last updated: 2026-11-26
 
-More and more people ask an AI assistant where to buy instead of searching Google. The assistant gives a short answer with two or three names in it. compspy checks how easily AI assistants can read your website and trust its facts, compares you with your competitors and tells you the 3 things to fix first.
+- More people than ever use AI assistants such as ChatGPT, Gemini, Claude and Perplexity to look for products and services.
+- **The problem:** AI can’t see or understand your business.
+- **The solution:** Comp AI puts you on the map.
 
-The AI score is free, in the competitor check, no card needed. The fixes and plugins come with every paid plan, from €19 a month with CompSpy AI Basic.
-
-**How AI assistants see you points of 100**
-
-- SportZona Lets AI bots in, has llms.txt and product data **68**
-
-- You Text only shows with JavaScript AI bots don’t run JavaScript **41**
-
-- VeloMarket Blocks GPTBot and ClaudeBot in robots.txt **35**
-
-**Fix this first** Show product prices and descriptions in the page HTML, without waiting for JavaScript. Then ChatGPT and Perplexity can see what you offer.
+A free AI score from 0 to 100 for you and up to 3 competitors, no card needed. The fixes and plugins come with every paid plan, from €19 a month with Comp AI Basic. [See the plans](https://compspy.com/en/pricing/)
 
 ## 11 checks, 100 points, no guesswork.
 
@@ -791,11 +783,11 @@ The score looks at your site the way AI assistants’ bots see it: plain request
 | Phone and email in the text | AI checks that the business is real. | 5 |
 | Delivery and returns | People ask AI “who delivers by tomorrow” and “where can I return it”. | 5 |
 
-## Google gave 10 links. An AI assistant gives 2 or 3 names.
+## People are searching with AI more than ever.
 
-If your business isn’t one of those names, the customer never reaches your site. AI assistants recommend businesses whose sites they can read quickly and whose facts (prices, delivery, returns, contacts) they can check. Few businesses in Bulgaria have prepared their site for this, so whoever does it first gains.
+If your business isn’t among the results, for these people you don’t exist: they never even reach your site. AI assistants recommend businesses whose sites they can read quickly and whose facts (prices, delivery, returns, contacts) they can check. Few businesses in Bulgaria have prepared their site for this, and the businesses that adapt first will earn more.
 
-The fixes help in Google too: readable text, structured data and a sitemap are the basics of classic SEO as well. See also the [weekly report](https://compspy.com/en/weekly-competitor-report/), where the AI score sits next to your competitors’ prices and ads.
+The fixes help in Google too: optimised text, structured data and a sitemap are the basics of classic SEO as well. See also the [weekly report](https://compspy.com/en/weekly-competitor-report/), where the AI score sits next to your competitors’ prices and ads.
 
 ## From score to fix, without a developer.
 
@@ -809,7 +801,7 @@ Live today: you confirm the facts about your business once, and compspy builds t
 
 ### What assistants say soon
 
-Every week we ask ChatGPT, Gemini, Claude and Perplexity your customers’ questions and show you whom they recommend: you or your competitors. It will be in Spy Plus, Agency and the [CompSpy AI](https://compspy.com/en/pricing/#compspy-ai) plans (from €19 a month).
+Every week we ask ChatGPT, Gemini, Claude and Perplexity your customers’ questions and show you whom they recommend: you or your competitors. It will be in Spy Plus, Agency and the [Comp AI](https://compspy.com/en/pricing/#compspy-ai) plans (from €19 a month).
 
 **While you read this, a competitor may already have changed a price.** See what yours are doing, free and with no card.
 
@@ -821,7 +813,7 @@ How often and how accurately AI assistants such as ChatGPT, Gemini, Claude and P
 
 ### How much does the AI score cost?
 
-Nothing. The score is in the free competitor check. The full check, the fixes and the plugins are paid: on every compspy plan, or on their own with CompSpy AI from €19 a month, with 14 days free.
+Nothing. The score is in the free competitor check. The full check, the fixes and the plugins are paid: on every compspy plan, or on their own with Comp AI from €19 a month, with 14 days free.
 
 ### Do you use AI to work out the score?
 
@@ -849,11 +841,11 @@ Source: https://compspy.com/en/pricing/
 
 # compspy pricing: from €19 a month, VAT included.
 
-> Prices with VAT: Spy €39, Spy Plus €89, Agency €299 a month; AI visibility only: CompSpy AI from €19. Yearly, 12 months for 10. No contract, 14 days free.
+> Prices with VAT: Spy €39, Spy Plus €89, Agency €299 a month; AI visibility only: Comp AI from €19. Yearly, 12 months for 10. No contract, 14 days free.
 
 Source: https://compspy.com/en/pricing/ · Last updated: 2026-11-26
 
-Spy costs €39 a month (up to 5 competitors), Spy Plus €89 a month (up to 15 competitors and same-day alerts) and Agency €299 a month (up to 10 clients). For visibility in AI assistants only: CompSpy AI Basic €19, CompSpy AI Plus €29 and CompSpy AI Agency €99 a month. The AI score is free; what to fix and the plugins come with every paid plan. All prices are in euro and include VAT. No fixed-term contract. Paying yearly, you pay for 10 months and get 12.
+Spy costs €39 a month (up to 5 competitors), Spy Plus €89 a month (up to 15 competitors and same-day alerts) and Agency €299 a month (up to 10 clients). For visibility in AI assistants only: Comp AI Basic €19, Comp AI Plus €29 and Comp AI Agency €99 a month. The AI score is free; what to fix and the plugins come with every paid plan. All prices are in euro and include VAT. No fixed-term contract. Paying yearly, you pay for 10 months and get 12.
 
 Prices last changed: 26 November 2026.
 
@@ -881,7 +873,7 @@ More than 10 clients? [Agency Custom](https://compspy.com/en/for-agencies/#custo
 
 For businesses and agencies that don’t need price or ad tracking, only to be seen and recommended by ChatGPT, Gemini, Claude and Perplexity.
 
-| Plan | CompSpy AI Basic | CompSpy AI Plus | CompSpy AI Agency |
+| Plan | Comp AI Basic | Comp AI Plus | Comp AI Agency |
 | --- | --- | --- | --- |
 | Monthly, VAT incl. | €19 | €29 | €99 |
 | Yearly, VAT incl. | €190 | €290 | €990 |
@@ -899,7 +891,7 @@ The AI score (0 to 100, for you and your competitors) is free, in the [free chec
 
 - Prices are in euro per month and include VAT.
 - No fixed-term contract. Cancel whenever you like.
-- Paid yearly: 12 months for the price of 10 (€390, €890, €2,990; CompSpy AI €190, €290, €990).
+- Paid yearly: 12 months for the price of 10 (€390, €890, €2,990; Comp AI €190, €290, €990).
 - 14 days free after you sign up in the app.
 - A free check without signing up: up to 3 competitors and an AI score (the score only), report by email usually within 2 hours of confirming. One per company and per website, no card.
 - Referrals: when the business you referred pays its first invoice, you both get 1 month free (Spy and Spy Plus).
@@ -912,7 +904,7 @@ The AI score (0 to 100, for you and your competitors) is free, in the [free chec
 
 **Agency** if you are an agency and want a competitor report for each client, in your logo.
 
-**CompSpy AI** if all you need is for ChatGPT, Gemini, Claude and Perplexity to see you: Basic for one business, Plus for more competitors and questions, Agency for agencies with up to 10 clients.
+**Comp AI** if all you need is for ChatGPT, Gemini, Claude and Perplexity to see you: Basic for one business, Plus for more competitors and questions, Agency for agencies with up to 10 clients.
 
 Not sure? Use the [calculator](https://compspy.com/en/#savings) to see what checking by hand costs you, or see [how compspy compares with other tools](https://compspy.com/en/competitor-monitoring-tools-compared/).
 
@@ -920,7 +912,7 @@ Not sure? Use the [calculator](https://compspy.com/en/#savings) to see what chec
 
 ### How much does compspy cost?
 
-€39 a month with VAT for Spy, €89 for Spy Plus and €299 for Agency (yearly €390, €890 and €2,990). For AI visibility only: €19 for CompSpy AI Basic, €29 for CompSpy AI Plus and €99 for CompSpy AI Agency (yearly €190, €290 and €990).
+€39 a month with VAT for Spy, €89 for Spy Plus and €299 for Agency (yearly €390, €890 and €2,990). For AI visibility only: €19 for Comp AI Basic, €29 for Comp AI Plus and €99 for Comp AI Agency (yearly €190, €290 and €990).
 
 ### Is there a free trial?
 
@@ -1114,7 +1106,7 @@ compspy е онлайн услуга за следене на конкурент
 - Предложения за нови конкуренти около вас от Google Maps (Spy Plus, с отзивите)
 - Плащане с карта в приложението
 - Приложение за Shopify за AI поправките
-- Всяка седмица: какво отговарят ChatGPT, Gemini, Claude и Perplexity на въпросите на клиентите ви и кого препоръчват (Spy Plus, Agency и плановете CompSpy AI)
+- Всяка седмица: какво отговарят ChatGPT, Gemini, Claude и Perplexity на въпросите на клиентите ви и кого препоръчват (Spy Plus, Agency и плановете Comp AI)
 
 ## Какво compspy не прави
 
@@ -1135,9 +1127,9 @@ compspy е онлайн услуга за следене на конкурент
 - **Spy**, €39 на месец (€390 годишно). За бизнес с няколко основни конкурента: 1 ваш сайт и до 5 конкурента; До 200 продукта на сайт; Проверка веднъж дневно, сутрин; Реклами в Meta при всяка проверка; Табло и седмичен доклад с предложения; AI видимост: подробна проверка, поправки, добавки и известие, ако AI настройката спре да работи.
 - **Spy Plus**, €89 на месец (€890 годишно). За бизнес с по-голяма конкуренция: 1 ваш сайт и до 15 конкурента; До 2000 продукта на сайт; Проверка два пъти дневно; Сигнали по имейл и в телефона още същия ден (цени, наличност, реклами); Сравнение на цените продукт по продукт; PDF доклад; Седмично AI следене: 5 конкурента, около 20 въпроса (скоро); Всичко от Spy.
 - **Agency**, €299 на месец (€2,990 годишно). За маркетинг агенции с клиенти в България: До 10 клиента, всеки с до 5 конкурента; До 2000 продукта на сайт, проверка веднъж дневно; Отделен седмичен доклад за всеки клиент; С логото и цветовете на агенцията, имейлите излизат с името ѝ; PDF доклади, готови за изпращане; AI видимост с поправки и добавки за всеки клиент; седмично AI следене (скоро).
-- **CompSpy AI Basic**, €19 на месец (€190 годишно). Само AI видимост, за един бизнес: 1 ваш сайт и до 3 конкурента; Подробна AI проверка и какво да поправите първо; Всички AI поправки: добавка за WordPress и WooCommerce, разширение за OpenCart, код и файл за другите сайтове; Известие, ако AI настройката спре да работи; Седмично AI следене: около 10 въпроса в ChatGPT, Gemini, Claude и Perplexity (скоро).
-- **CompSpy AI Plus**, €29 на месец (€290 годишно). Само AI видимост, с повече конкуренти и въпроси: 1 ваш сайт и до 5 конкурента; Всичко от CompSpy AI Basic; Седмично AI следене: около 25 въпроса в ChatGPT, Gemini, Claude и Perplexity (скоро).
-- **CompSpy AI Agency**, €99 на месец (€990 годишно). Само AI видимост, за агенции: До 10 клиента, всеки с до 3 конкурента; Всички AI поправки и добавки за всеки клиент; PDF доклад с логото на агенцията; Седмично AI следене: около 10 въпроса на клиент (скоро).
+- **Comp AI Basic**, €19 на месец (€190 годишно). Само AI видимост, за един бизнес: 1 ваш сайт и до 3 конкурента; Подробна AI проверка и какво да поправите първо; Всички AI поправки: добавка за WordPress и WooCommerce, разширение за OpenCart, код и файл за другите сайтове; Известие, ако AI настройката спре да работи; Седмично AI следене: около 10 въпроса в ChatGPT, Gemini, Claude и Perplexity (скоро).
+- **Comp AI Plus**, €29 на месец (€290 годишно). Само AI видимост, с повече конкуренти и въпроси: 1 ваш сайт и до 5 конкурента; Всичко от Comp AI Basic; Седмично AI следене: около 25 въпроса в ChatGPT, Gemini, Claude и Perplexity (скоро).
+- **Comp AI Agency**, €99 на месец (€990 годишно). Само AI видимост, за агенции: До 10 клиента, всеки с до 3 конкурента; Всички AI поправки и добавки за всеки клиент; PDF доклад с логото на агенцията; Седмично AI следене: около 10 въпроса на клиент (скоро).
 - **Agency Custom**, цена според обема. За агенции с повече от 10 клиента: Колкото клиенти ви трябват; Честота на проверките по ваш избор; Цена според обема.
 
 ## Условия
@@ -1245,7 +1237,7 @@ Google дава 10 линка. ChatGPT, Gemini, Claude и Perplexity дават 
 
 **Защо сега:** AI асистентите тепърва стават място, където хората решават откъде да купят. Бизнесът, който подготви сайта си сега, е готов преди конкурентите си.
 
-Оценката е безплатна. Подробната проверка и поправките са в Spy (€39), Spy Plus (€89) или само с CompSpy AI от €19 на месец, с 14 дни безплатно. [Как работи AI оценката](https://compspy.com/bg/ai-vidimost/)
+Оценката е безплатна. Подробната проверка и поправките са в Spy (€39), Spy Plus (€89) или само с Comp AI от €19 на месец, с 14 дни безплатно. [Как работи AI оценката](https://compspy.com/bg/ai-vidimost/)
 
 ## Какво открива compspy.
 
@@ -1341,11 +1333,11 @@ Google дава 10 линка. ChatGPT, Gemini, Claude и Perplexity дават 
 - Всичко от Agency
 - Цена според обема
 
-### CompSpy AI: само видимост в ChatGPT, Gemini, Claude и Perplexity
+### Comp AI: само видимост в ChatGPT, Gemini, Claude и Perplexity
 
-AI оценката е безплатна. Подробната проверка, поправките и добавките са във всеки платен план или само с CompSpy AI.
+AI оценката е безплатна. Подробната проверка, поправките и добавките са във всеки платен план или само с Comp AI.
 
-### CompSpy AI Basic
+### Comp AI Basic
 
 **€19 / месец**
 
@@ -1353,7 +1345,7 @@ AI оценката е безплатна. Подробната проверка
 - Подробна AI проверка и всички поправки и добавки
 - Известие, ако AI настройката спре да работи
 
-### CompSpy AI Plus
+### Comp AI Plus
 
 **€29 / месец**
 
@@ -1361,7 +1353,7 @@ AI оценката е безплатна. Подробната проверка
 - Всичко от Basic
 - Повече въпроси в седмичното AI следене (скоро)
 
-### CompSpy AI Agency
+### Comp AI Agency
 
 **€99 / месец**
 
@@ -1823,25 +1815,17 @@ compspy проверява всеки ден публичната библиот
 
 Source: https://compspy.com/bg/ai-vidimost/
 
-# Да ви препоръчват ChatGPT, Gemini, Claude и Perplexity.
+# AI промени начина, по който хората търсят продукти и услуги. Препоръчва ли ви AI?
 
 > Безплатна AI оценка на сайта ви: колко лесно ChatGPT, Gemini, Claude и Perplexity го четат, сравнено с конкурентите, и кои 3 неща да поправите първо.
 
 Source: https://compspy.com/bg/ai-vidimost/ · Последна промяна: 2026-11-26
 
-Все повече хора питат AI асистент къде да купят, вместо да търсят в Google. Асистентът дава кратък отговор с две-три имена. compspy проверява колко лесно AI асистентите могат да прочетат сайта ви и да се доверят на фактите в него, сравнява ви с конкурентите и ви казва кои 3 неща да поправите първо.
+- Повече хора от всякога търсят продукти и услуги чрез AI асистенти като ChatGPT, Gemini, Claude и Perplexity.
+- **Проблемът:** AI не може да види и разбере бизнеса ви.
+- **Решението:** Comp AI ви слага на картата.
 
-AI оценката е безплатна, в проверката на конкурентите, без карта. Поправките и добавките са във всеки платен план, от €19 на месец с CompSpy AI Basic.
-
-**Колко ви виждат AI асистентите точки от 100**
-
-- SportZona Допуска AI ботовете, има llms.txt и данни за продуктите **68**
-
-- Вие Текстът се вижда само с JavaScript AI ботовете не изпълняват JavaScript **41**
-
-- VeloMarket Блокира GPTBot и ClaudeBot в robots.txt **35**
-
-**Поправете първо това** Покажете цената и описанието на продуктите в HTML на страницата, без да чакат JavaScript. Така ChatGPT и Perplexity виждат какво предлагате.
+Безплатна AI оценка от 0 до 100 за вас и до 3 конкурента, без карта. Поправките и добавките са във всеки платен план, от €19 на месец с Comp AI Basic. [Вижте плановете](https://compspy.com/bg/ceni/)
 
 ## 11 проверки, 100 точки, без догадки.
 
@@ -1861,11 +1845,11 @@ AI оценката е безплатна, в проверката на конк
 | Телефон и имейл в текста | AI проверява дали бизнесът е истински. | 5 |
 | Доставка и връщане | Хората питат AI „кой доставя до утре“ и „къде мога да върна“. | 5 |
 
-## Google даваше 10 линка. AI асистентът дава 2-3 имена.
+## Хората търсят с AI повече от всякога.
 
-Ако бизнесът ви не е сред тези имена, за този клиент вие не съществувате: той дори не стига до сайта ви. AI асистентите препоръчват бизнеси, чиито сайтове могат да прочетат бързо и чиито факти (цени, доставка, връщане, контакти) могат да проверят. Малко бизнеси в България са подготвили сайта си за това, така че който го направи пръв, печели.
+Ако бизнесът ви не е сред резултатите от търсенето, за тези хора вие не съществувате: те дори не стигат до сайта ви. AI асистентите препоръчват бизнеси, чиито сайтове могат да прочетат бързо и чиито факти (цени, доставка, връщане, контакти) могат да проверят. Малко бизнеси в България са подготвили сайта си за това, а бизнесите, които се адаптират първи, ще печелят повече.
 
-Поправките помагат и в Google: бързо четим текст, структурирани данни и карта на сайта са основата и на класическото SEO. Вижте и [седмичния доклад](https://compspy.com/bg/sedmichen-doklad-za-konkurentite/), в който AI оценката стои до цените и рекламите на конкурентите.
+Поправките помагат и в Google: оптимизиран текст, структурирани данни и карта на сайта са основата и на класическото SEO. Вижте и [седмичния доклад](https://compspy.com/bg/sedmichen-doklad-za-konkurentite/), в който AI оценката стои до цените и рекламите на конкурентите.
 
 ## От оценка до поправка, без програмист.
 
@@ -1879,7 +1863,7 @@ AI оценката е безплатна, в проверката на конк
 
 ### Какво казват асистентите скоро
 
-Всяка седмица питаме ChatGPT, Gemini, Claude и Perplexity въпросите на вашите клиенти и ви показваме кого препоръчват: вас или конкурентите. Ще бъде в Spy Plus, Agency и плановете [CompSpy AI](https://compspy.com/bg/ceni/#compspy-ai) (от €19 на месец).
+Всяка седмица питаме ChatGPT, Gemini, Claude и Perplexity въпросите на вашите клиенти и ви показваме кого препоръчват: вас или конкурентите. Ще бъде в Spy Plus, Agency и плановете [Comp AI](https://compspy.com/bg/ceni/#compspy-ai) (от €19 на месец).
 
 **Докато четете това, някой конкурент може вече да е сменил цена.** Вижте какво правят вашите, безплатно и без карта.
 
@@ -1891,7 +1875,7 @@ AI оценката е безплатна, в проверката на конк
 
 ### Колко струва AI оценката?
 
-Нищо. Оценката е в безплатната проверка на конкурентите. Подробната проверка, поправките и добавките са платени: във всеки план на compspy или само с CompSpy AI, от €19 на месец, с 14 дни безплатно.
+Нищо. Оценката е в безплатната проверка на конкурентите. Подробната проверка, поправките и добавките са платени: във всеки план на compspy или само с Comp AI, от €19 на месец, с 14 дни безплатно.
 
 ### Използвате ли AI, за да изчислите оценката?
 
@@ -1919,11 +1903,11 @@ Source: https://compspy.com/bg/ceni/
 
 # Цени на compspy: от €19 на месец, с ДДС.
 
-> Цени с ДДС: Spy €39, Spy Plus €89, Agency €299 на месец; само AI видимост: CompSpy AI от €19. Годишно 12 месеца на цената на 10. Без договор, 14 дни безплатно.
+> Цени с ДДС: Spy €39, Spy Plus €89, Agency €299 на месец; само AI видимост: Comp AI от €19. Годишно 12 месеца на цената на 10. Без договор, 14 дни безплатно.
 
 Source: https://compspy.com/bg/ceni/ · Последна промяна: 2026-11-26
 
-Spy струва €39 на месец (до 5 конкурента), Spy Plus €89 на месец (до 15 конкурента и сигнали в същия ден), а Agency €299 на месец (до 10 клиента). Само за видимост в AI асистентите: CompSpy AI Basic €19, CompSpy AI Plus €29 и CompSpy AI Agency €99 на месец. AI оценката е безплатна, а какво да поправите и добавките са във всеки платен план. Всички цени са в евро и включват ДДС. Без договор за срок. Годишно плащате 10 месеца и получавате 12.
+Spy струва €39 на месец (до 5 конкурента), Spy Plus €89 на месец (до 15 конкурента и сигнали в същия ден), а Agency €299 на месец (до 10 клиента). Само за видимост в AI асистентите: Comp AI Basic €19, Comp AI Plus €29 и Comp AI Agency €99 на месец. AI оценката е безплатна, а какво да поправите и добавките са във всеки платен план. Всички цени са в евро и включват ДДС. Без договор за срок. Годишно плащате 10 месеца и получавате 12.
 
 Последна промяна на цените: 26.11.2026.
 
@@ -1951,7 +1935,7 @@ Spy струва €39 на месец (до 5 конкурента), Spy Plus �
 
 За бизнеси и агенции, които не искат следене на цени и реклами, а само ChatGPT, Gemini, Claude и Perplexity да ги виждат и препоръчват.
 
-| План | CompSpy AI Basic | CompSpy AI Plus | CompSpy AI Agency |
+| План | Comp AI Basic | Comp AI Plus | Comp AI Agency |
 | --- | --- | --- | --- |
 | Месечно, с ДДС | €19 | €29 | €99 |
 | Годишно, с ДДС | €190 | €290 | €990 |
@@ -1969,7 +1953,7 @@ AI оценката (0 до 100, за вас и конкурентите) е б�
 
 - Цените са в евро на месец и включват ДДС.
 - Без договор за срок. Спирате, когато искате.
-- Годишно плащане: 12 месеца на цената на 10 (€390, €890, €2,990; CompSpy AI €190, €290, €990).
+- Годишно плащане: 12 месеца на цената на 10 (€390, €890, €2,990; Comp AI €190, €290, €990).
 - 14 дни безплатно след регистрация в приложението.
 - Безплатна проверка без регистрация: до 3 конкурента и AI оценка (само оценката), доклад по имейл обикновено до 2 часа след потвърждението. По една на фирма и на сайт, без карта.
 - Препоръка: когато препоръчаният бизнес плати първата си фактура, и двамата получавате 1 месец безплатно (Spy и Spy Plus).
@@ -1982,7 +1966,7 @@ AI оценката (0 до 100, за вас и конкурентите) е б�
 
 **Agency**, ако сте агенция и искате доклад за конкурентите на всеки клиент, с вашето лого.
 
-**CompSpy AI**, ако ви трябва само ChatGPT, Gemini, Claude и Perplexity да ви виждат: Basic за един бизнес, Plus за повече конкуренти и въпроси, Agency за агенции с до 10 клиента.
+**Comp AI**, ако ви трябва само ChatGPT, Gemini, Claude и Perplexity да ви виждат: Basic за един бизнес, Plus за повече конкуренти и въпроси, Agency за агенции с до 10 клиента.
 
 Не сте сигурни? Пресметнете в [калкулатора](https://compspy.com/bg/#savings) колко ви струва ръчното следене, или вижте [как compspy се сравнява с други програми](https://compspy.com/bg/programi-za-sledene-na-konkurenti/).
 
@@ -1990,7 +1974,7 @@ AI оценката (0 до 100, за вас и конкурентите) е б�
 
 ### Колко струва compspy?
 
-€39 на месец с ДДС за Spy, €89 за Spy Plus и €299 за Agency (годишно €390, €890 и €2,990). Само за AI видимост: €19 за CompSpy AI Basic, €29 за CompSpy AI Plus и €99 за CompSpy AI Agency (годишно €190, €290 и €990).
+€39 на месец с ДДС за Spy, €89 за Spy Plus и €299 за Agency (годишно €390, €890 и €2,990). Само за AI видимост: €19 за Comp AI Basic, €29 за Comp AI Plus и €99 за Comp AI Agency (годишно €190, €290 и €990).
 
 ### Има ли безплатен пробен период?
 

@@ -1,10 +1,10 @@
 # compspy pricing: from €19 a month, VAT included.
 
-> Prices with VAT: Spy €39, Spy Plus €89, Agency €299 a month; AI visibility only: CompSpy AI from €19. Yearly, 12 months for 10. No contract, 14 days free.
+> Prices with VAT: Spy €39, Spy Plus €89, Agency €299 a month; AI visibility only: Comp AI from €19. Yearly, 12 months for 10. No contract, 14 days free.
 
 Source: https://compspy.com/en/pricing/ · Last updated: 2026-11-26
 
-Spy costs €39 a month (up to 5 competitors), Spy Plus €89 a month (up to 15 competitors and same-day alerts) and Agency €299 a month (up to 10 clients). For visibility in AI assistants only: CompSpy AI Basic €19, CompSpy AI Plus €29 and CompSpy AI Agency €99 a month. The AI score is free; what to fix and the plugins come with every paid plan. All prices are in euro and include VAT. No fixed-term contract. Paying yearly, you pay for 10 months and get 12.
+Spy costs €39 a month (up to 5 competitors), Spy Plus €89 a month (up to 15 competitors and same-day alerts) and Agency €299 a month (up to 10 clients). For visibility in AI assistants only: Comp AI Basic €19, Comp AI Plus €29 and Comp AI Agency €99 a month. The AI score is free; what to fix and the plugins come with every paid plan. All prices are in euro and include VAT. No fixed-term contract. Paying yearly, you pay for 10 months and get 12.
 
 Prices last changed: 26 November 2026.
 
@@ -32,7 +32,7 @@ More than 10 clients? [Agency Custom](https://compspy.com/en/for-agencies/#custo
 
 For businesses and agencies that don’t need price or ad tracking, only to be seen and recommended by ChatGPT, Gemini, Claude and Perplexity.
 
-| Plan | CompSpy AI Basic | CompSpy AI Plus | CompSpy AI Agency |
+| Plan | Comp AI Basic | Comp AI Plus | Comp AI Agency |
 | --- | --- | --- | --- |
 | Monthly, VAT incl. | €19 | €29 | €99 |
 | Yearly, VAT incl. | €190 | €290 | €990 |
@@ -50,7 +50,7 @@ The AI score (0 to 100, for you and your competitors) is free, in the [free chec
 
 - Prices are in euro per month and include VAT.
 - No fixed-term contract. Cancel whenever you like.
-- Paid yearly: 12 months for the price of 10 (€390, €890, €2,990; CompSpy AI €190, €290, €990).
+- Paid yearly: 12 months for the price of 10 (€390, €890, €2,990; Comp AI €190, €290, €990).
 - 14 days free after you sign up in the app.
 - A free check without signing up: up to 3 competitors and an AI score (the score only), report by email usually within 2 hours of confirming. One per company and per website, no card.
 - Referrals: when the business you referred pays its first invoice, you both get 1 month free (Spy and Spy Plus).
@@ -63,7 +63,7 @@ The AI score (0 to 100, for you and your competitors) is free, in the [free chec
 
 **Agency** if you are an agency and want a competitor report for each client, in your logo.
 
-**CompSpy AI** if all you need is for ChatGPT, Gemini, Claude and Perplexity to see you: Basic for one business, Plus for more competitors and questions, Agency for agencies with up to 10 clients.
+**Comp AI** if all you need is for ChatGPT, Gemini, Claude and Perplexity to see you: Basic for one business, Plus for more competitors and questions, Agency for agencies with up to 10 clients.
 
 Not sure? Use the [calculator](https://compspy.com/en/#savings) to see what checking by hand costs you, or see [how compspy compares with other tools](https://compspy.com/en/competitor-monitoring-tools-compared/).
 
@@ -71,7 +71,7 @@ Not sure? Use the [calculator](https://compspy.com/en/#savings) to see what chec
 
 ### How much does compspy cost?
 
-€39 a month with VAT for Spy, €89 for Spy Plus and €299 for Agency (yearly €390, €890 and €2,990). For AI visibility only: €19 for CompSpy AI Basic, €29 for CompSpy AI Plus and €99 for CompSpy AI Agency (yearly €190, €290 and €990).
+€39 a month with VAT for Spy, €89 for Spy Plus and €299 for Agency (yearly €390, €890 and €2,990). For AI visibility only: €19 for Comp AI Basic, €29 for Comp AI Plus and €99 for Comp AI Agency (yearly €190, €290 and €990).
 
 ### Is there a free trial?
 

@@ -36,7 +36,7 @@ export const plan = () => state.plans.find((p) => p.id === state.account?.plan) 
 export const rivalsOf = (projectId) => state.rivals.filter((r) => r.project_id === projectId).map((r) => r.host);
 export const siteStatus = (host) => state.sites.find((s) => s.host === host) ?? null;
 export const isAgency = () => state.account?.kind === 'agency';
-/** Plans for agencies (Agency, CompSpy AI Agency). Works before the for_agency column exists, too. */
+/** Plans for agencies (Agency, Comp AI Agency). Works before the for_agency column exists, too. */
 export const agencyPlan = (p) => p?.for_agency ?? p?.id === 'agency';
 /** The plans this account can choose between: agency plans for agencies, the others for businesses. */
 export const plansForKind = (kind) => state.plans.filter((p) => (kind === 'agency') === agencyPlan(p));

@@ -83,9 +83,9 @@ insert into project_rivals (project_id, host) values (:'ana_project', 'r6.bg');
 select pg_temp.expect((public.choose_plan('spy', 'month'))->>'reason' = 'too_many_rivals', 'downgrade refused with 6 rivals');
 select pg_temp.expect((public.choose_plan('agency', 'month'))->>'reason' = 'wrong_kind', 'business cannot pick Agency');
 delete from project_rivals where host = 'r6.bg';
-select pg_temp.expect((public.choose_plan('ai_agency', 'month'))->>'reason' = 'wrong_kind', 'business cannot pick CompSpy AI Agency');
-select pg_temp.expect((public.choose_plan('ai_plus', 'month'))->>'ok' = 'true', 'business can switch to CompSpy AI Plus (5 rivals)');
-select pg_temp.expect((public.choose_plan('ai_basic', 'month'))->>'reason' = 'too_many_rivals', 'CompSpy AI Basic allows only 3 rivals');
+select pg_temp.expect((public.choose_plan('ai_agency', 'month'))->>'reason' = 'wrong_kind', 'business cannot pick Comp AI Agency');
+select pg_temp.expect((public.choose_plan('ai_plus', 'month'))->>'ok' = 'true', 'business can switch to Comp AI Plus (5 rivals)');
+select pg_temp.expect((public.choose_plan('ai_basic', 'month'))->>'reason' = 'too_many_rivals', 'Comp AI Basic allows only 3 rivals');
 select pg_temp.expect((public.choose_plan('spy_plus', 'year'))->>'ok' = 'true', 'and back to Spy Plus');
 select pg_temp.expect((select count(*) = 6 from plans) and (select price_month_eur = 19 and price_year_eur = 190 from plans where id = 'ai_basic')
   and (select price_month_eur = 29 from plans where id = 'ai_plus') and (select price_month_eur = 99 and white_label and for_agency from plans where id = 'ai_agency'),
