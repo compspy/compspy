@@ -1,4 +1,4 @@
-# The AI era has changed how people search for products and services. Does AI recommend you?
+# AI is changing how people search for businesses and services. Does AI recommend your business?
 
 > A free AI score for your website: how easily ChatGPT, Gemini, Claude and Perplexity can read it, compared with your competitors, and the 3 fixes to make first.
 
