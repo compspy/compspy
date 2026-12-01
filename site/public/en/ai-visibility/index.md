@@ -12,7 +12,7 @@ A free AI score from 0 to 100 for you and up to 3 competitors, no card needed. T
 
 ## 11 checks, 100 points, no guesswork.
 
-The score looks at your site the way AI assistants’ bots see it: plain requests, no JavaScript. A check that can’t be run doesn’t count against you.
+The score looks at your site the way AI assistants’ bots see it: plain requests, no JavaScript. If a check fails, you don’t lose your attempt.
 
 | Check | Why it matters | Points |
 | --- | --- | --- |
