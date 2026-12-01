@@ -47,7 +47,7 @@ Every 7 days we gather the week into one report. The app keeps your last 8 repor
 
 With Spy Plus and Agency the report also comes as a PDF. On Agency it carries your logo and colours. See [reports for agencies](https://compspy.com/en/for-agencies/).
 
-**While you read this, a competitor may already have changed a price.** See what yours are doing, free and with no card.
+**While you read this, a competitor may already have changed a price.** Check your competitors, free and with no card.
 
 ## Questions about the report
 

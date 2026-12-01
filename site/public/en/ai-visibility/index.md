@@ -1,4 +1,4 @@
-# AI is changing how people search for businesses and services. Does AI recommend your business?
+# Does AI recommend your business? AI is changing how people search for businesses and services.
 
 > A free AI score for your website: how easily ChatGPT, Gemini, Claude and Perplexity can read it, compared with your competitors, and the 3 fixes to make first.
 
@@ -12,7 +12,7 @@ A free AI score from 0 to 100 for you and up to 3 competitors, no card needed. T
 
 ## 11 checks, 100 points, no guesswork.
 
-The score looks at your site the way AI assistants’ bots see it: plain requests, no JavaScript. A check that can’t be run doesn’t count against you.
+The score looks at your site the way AI assistants’ bots see it: plain requests, no JavaScript. If a check fails, you don’t lose your attempt.
 
 | Check | Why it matters | Points |
 | --- | --- | --- |
@@ -38,17 +38,17 @@ The fixes help in Google too: optimised text, structured data and a sitemap are 
 
 ### AI score
 
-Live today, free: a score from 0 to 100 for you and your competitors, in the free check. The full check and what to fix first are in the paid plans and the 14 free days.
+A score from 0 to 100 for you and your competitors, in the free check. The full check and what to fix first are in the paid plans and the 14 free days.
 
 ### One-step fixes
 
-Live today: you confirm the facts about your business once, and compspy builds the structured data, llms.txt and robots.txt lines. On WordPress, WooCommerce and OpenCart the compspy plugin puts them in place and updates them daily. It shows you what it will add first, never changes robots.txt and never overwrites an llms.txt of yours. On other sites you paste one block of code and upload one file. A Shopify app is coming soon. On every paid plan, with an alert if something stops working.
+You confirm the facts about your business once, and compspy builds the structured data, llms.txt and robots.txt lines. On WordPress, WooCommerce and OpenCart the compspy plugin puts them in place and updates them daily. It shows you what it will add first, never changes robots.txt and never overwrites an llms.txt of yours. On other sites you paste one block of code and upload one file. A Shopify app is coming soon. On every paid plan you get an alert if something stops working.
 
 ### What assistants say soon
 
 Every week we ask ChatGPT, Gemini, Claude and Perplexity your customers’ questions and show you whom they recommend: you or your competitors. It will be in Spy Plus, Agency and the [Comp AI](https://compspy.com/en/pricing/#compspy-ai) plans (from €19 a month).
 
-**While you read this, a competitor may already have changed a price.** See what yours are doing, free and with no card.
+**While you read this, a competitor may already have changed a price.** Check your competitors, free and with no card.
 
 ## Questions about AI visibility
 

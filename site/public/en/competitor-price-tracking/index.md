@@ -61,7 +61,7 @@ And every week you don’t know their prices, they are the ones making the decis
 
 Work out what it costs you now: [the manual checking calculator](https://compspy.com/en/#savings). Besides prices we also watch [competitors’ promotions and homepages](https://compspy.com/en/competitor-website-monitoring/).
 
-**While you read this, a competitor may already have changed a price.** See what yours are doing, free and with no card.
+**While you read this, a competitor may already have changed a price.** Check your competitors, free and with no card.
 
 ## Questions about price tracking
 
