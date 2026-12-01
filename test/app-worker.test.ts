@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { AppStore, appDb, type AppProject, type TrackedSite } from "../src/app-store.js";
-import { brokenSetup, buildAlertEmail, feedPagesFor, loadChangeText, runApp } from "../src/app-worker.js";
+import { brokenSetup, buildAlertEmail, changeLink, feedPagesFor, loadChangeText, runApp } from "../src/app-worker.js";
 
 const project = (over: Partial<AppProject> = {}): AppProject => ({
   id: "11111111-2222-3333-4444-555555555555",
@@ -240,6 +240,18 @@ describe("alert wording", () => {
     expect(m.subject).toBe("1 промяна при конкурентите днес · moyat.bg");
     expect(m.text).toContain("r.bg: „Тротинетка“ е изчерпан");
     expect(m.html).toContain("https://compspy.com/app/#/changes");
+  });
+
+  it("links each alert line to its change in the app when the id is known", async () => {
+    const text = await loadChangeText();
+    const m = buildAlertEmail(
+      [{ id: 42, kind: "ad_started", host: "r.bg", after: "Нова кухня", at: "x" } as any],
+      project(),
+      text,
+      "https://compspy.com/app/",
+    );
+    expect(m.html).toContain('href="https://compspy.com/app/#/changes?open=42"');
+    expect(changeLink("https://compspy.com/app/", {})).toBe("https://compspy.com/app/#/changes");
   });
 
   it("feed pages follow the product limit", () => {

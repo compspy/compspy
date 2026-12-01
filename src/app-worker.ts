@@ -135,6 +135,10 @@ const TEXT = {
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
+/** The app's changes screen, opened at one change when its id is known. */
+export const changeLink = (appUrl: string, c: { id?: number | string }) =>
+  c.id !== undefined && c.id !== null ? `${appUrl}#/changes?open=${encodeURIComponent(String(c.id))}` : `${appUrl}#/changes`;
+
 export function buildAlertEmail(changes: LoggedChange[], p: AppProject, text: ChangeText, appUrl: string) {
   const t = TEXT[p.lang];
   const shown = changes.slice(0, 12);
@@ -146,7 +150,7 @@ export function buildAlertEmail(changes: LoggedChange[], p: AppProject, text: Ch
   const html = `<!doctype html><html lang="${p.lang}"><body style="font-family:Segoe UI,Arial,sans-serif;color:#0F2530;background:#F3F6F5;margin:0">
 <div style="max-width:560px;margin:0 auto;padding:28px 20px"><div style="background:#fff;border:1px solid #D3DDDB;border-radius:12px;padding:22px">
 <p style="margin:0 0 12px">${esc(t.alertIntro(p.site))}</p><ul style="margin:0 0 12px;padding-left:18px">
-${lines.map((l) => `<li style="margin:0 0 6px">${esc(l)}</li>`).join("\n")}</ul>${more ? `<p style="margin:0 0 12px;color:#4B5E66">${esc(more)}</p>` : ""}
+${lines.map((l, i) => `<li style="margin:0 0 6px"><a href="${esc(changeLink(appUrl, shown[i]))}" style="color:#0F2530">${esc(l)}</a></li>`).join("\n")}</ul>${more ? `<p style="margin:0 0 12px;color:#4B5E66">${esc(more)}</p>` : ""}
 <p style="margin:16px 0 0"><a href="${esc(link)}" style="background:#0F2530;color:#F3F6F5;padding:10px 16px;border-radius:8px;text-decoration:none;display:inline-block">${esc(t.open)}</a></p>
 <p style="margin:16px 0 0;color:#4B5E66">CompSpy</p></div></div></body></html>`;
   return { subject, text: plain, html };
@@ -306,7 +310,8 @@ export async function runApp(deps: AppDeps): Promise<{ crawled: number; updated:
           await notify(p, {
             title: TEXT[p.lang].pushAlert(fresh.length),
             body: `${first.host}: ${text.describeChange(first, p.lang)}`,
-            url: `${appUrl}#/changes`,
+            // Opens the changes list at the change the notice names.
+            url: changeLink(appUrl, first),
             tag: `alert-${p.id}`,
           });
           alerts++;

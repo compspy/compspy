@@ -119,12 +119,22 @@ describe("shared ad tracking", () => {
     const before = company(options.host, [metaAd]);
     const ad = { ...metaAd, source: "chatgpt" as const, text: "Обява в ChatGPT" };
     const after = { ...company(options.host), chatgptAds: snapshot([ad]) };
-    const metaChange = { kind: "ad_stopped", host: after.host, source: "meta", before: metaAd.text, url: metaAd.libraryUrl };
+    const metaChange = {
+      kind: "ad_stopped", host: after.host, source: "meta", before: metaAd.text, url: metaAd.libraryUrl,
+      ad: { platforms: metaAd.platforms, startedAt: metaAd.startedAt },
+    };
     expect(diffAds(before, after)).toEqual([metaChange]);
     expect(diffAds({ ...before, chatgptAds: snapshot([]) }, after))
-      .toEqual([metaChange, { kind: "ad_started", host: after.host, source: "chatgpt", after: ad.text, url: ad.libraryUrl }]);
+      .toEqual([metaChange, { kind: "ad_started", host: after.host, source: "chatgpt", after: ad.text, url: ad.libraryUrl, ad: { platforms: ad.platforms, startedAt: ad.startedAt } }]);
     expect(diffAds(after, { ...after, chatgptAds: snapshot([]) })).toMatchObject([{ kind: "ad_stopped", source: "chatgpt" }]);
     expect(diffAds(after, { ...after, chatgptAds: { ...snapshot([]), status: "error" } })).toEqual([]);
+  });
+
+  it("keeps the ad's headline, link caption, platforms and start day with the change, but no image", () => {
+    const full = { ...metaAd, id: "bg-2", text: "Цялият текст на рекламата ".repeat(10).trim(), title: "Кухни по поръчка", caption: "kuhni.bg" };
+    const [c] = diffAds(company(options.host, []), company(options.host, [full]));
+    expect(c).toMatchObject({ kind: "ad_started", after: full.text, ad: { title: "Кухни по поръчка", caption: "kuhni.bg", platforms: full.platforms, startedAt: full.startedAt } });
+    expect(JSON.stringify(c)).not.toMatch(/fbcdn|scontent|access_token/);
   });
 
   it("collects once through refresh, trims latest storage and shares the result with later reads", async () => {

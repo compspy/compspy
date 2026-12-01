@@ -220,6 +220,16 @@ export interface Change {
   parts?: PagePartChange[];
   /** homepage_changed: further changed parts not listed. */
   more?: number;
+  /** ad_started/ad_stopped: the small facts shown when the change is opened in the app (no images are stored). */
+  ad?: AdDetail;
+}
+
+/** What the app shows for one ad change besides its text. The picture or video stays in the public ad library. */
+export interface AdDetail {
+  title?: string;
+  caption?: string;
+  platforms?: string[];
+  startedAt?: string;
 }
 
 export interface Action {

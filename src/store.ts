@@ -5,6 +5,8 @@ import { chatgptAdsCutoff } from "./ads.js";
 import type { Change, CompanySnapshot } from "./types.js";
 
 export interface LoggedChange extends Change {
+  /** Row id in the app's database, used to link an alert straight to the change. */
+  id?: number | string;
   /** When the crawl that found this change ran. */
   at: string;
 }

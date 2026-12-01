@@ -35,7 +35,7 @@ export const STR = {
     'common.save': 'Запази',
     'common.saved': 'Запазено.',
     'common.optional': '(по желание)',
-    'common.remove': 'Махни {what}',
+    'common.remove': 'Премахни {what}',
 
     'nav.label': 'Основно меню',
     'nav.dashboard': 'Начало',
@@ -326,7 +326,7 @@ export const STR = {
     'rivals.added': 'Добавено. Ще го анализираме до около 15 минути.',
     'rivals.count': '{n} от {max}',
     'rivals.none': 'Още нямате конкуренти.',
-    'rivals.remove': 'Махни',
+    'rivals.remove': 'Премахни',
     'rivals.saveCity': 'Запази града',
     'rivals.waiting': 'Чака първа проверка',
     'rivals.read': 'Проверен {when}',
@@ -357,7 +357,7 @@ export const STR = {
     'clients.emailHint': 'Без имейл докладът идва при вас, за да го препратите.',
     'clients.rivals': '{n} конкурента',
     'clients.open': 'Отвори',
-    'clients.remove': 'Махни',
+    'clients.remove': 'Премахни',
     'clients.confirmRemove': 'Натиснете пак, за да махнете',
     'clients.full': 'Стигнахте лимита на плана. За повече клиенти пишете ни на hello@compspy.com.',
 

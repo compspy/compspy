@@ -191,6 +191,15 @@ fieldset.choice legend{font-weight:600;margin-bottom:10px}
 .part-swap .arrow{color:var(--ink-2)}
 .part .sign{display:inline-block;width:1.1em;font-weight:700}
 .part.del .sign{color:var(--down)}
+/* Ad changes open to show the whole ad. */
+.ad-text{white-space:pre-line;overflow-wrap:anywhere;line-height:1.5}
+.ad-link-box{display:grid;gap:2px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--surface);overflow-wrap:anywhere}
+.ad-caption{font:500 .74rem var(--f-mono);text-transform:uppercase;letter-spacing:.04em;color:var(--ink-2)}
+.ad-open{justify-self:start;white-space:normal;text-align:left}
+/* The change an alert linked to. */
+.change.opened{animation:flash 2.4s ease-out}
+@keyframes flash{0%,30%{background:color-mix(in srgb,var(--accent) 18%,transparent)}100%{background:transparent}}
+@media (prefers-reduced-motion:reduce){.change.opened{animation:none}}
 @media (max-width:560px){.change{grid-template-columns:1fr auto}.change .tag{grid-column:1 / -1}
   .change-detail{grid-column:1 / -1}.part{grid-template-columns:1fr;gap:2px}}
 h2.day{font-size:.95rem}

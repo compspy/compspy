@@ -41,17 +41,25 @@ function readStatus(p, rivals) {
     failed ? h('span', { class: 'bad' }, ` · ${t(failed === 1 ? 'dash.failedOne' : 'dash.failed', { n: failed })}`) : '');
 }
 
-export function changeRow(c, lang = getLang()) {
+/**
+ * One change in a list. Homepage and ad changes open on tap to show the details.
+ * `openId` (from #/changes?open=<id>, the link in alerts) starts that row open and scrolls to it.
+ */
+export function changeRow(c, lang = getLang(), openId = null) {
   const d = { ...c.data, kind: c.kind };
-  if (c.kind === 'homepage_changed') return homepageRow(c, d, lang);
-  return h('li', { class: `change ${isHot(c.kind) ? 'hot' : ''}` },
+  const open = openId !== null && String(c.id) === String(openId);
+  if (c.kind === 'homepage_changed') return homepageRow(c, d, lang, open);
+  if (c.kind === 'ad_started' || c.kind === 'ad_stopped') return adRow(c, d, lang, open);
+  const row = h('li', { class: `change ${isHot(c.kind) ? 'hot' : ''}${open ? ' opened' : ''}` },
     h('span', { class: 'tag' }, c.host),
     h('span', { class: 'what' }, describeChange(d, lang)),
     h('time', { datetime: c.at, class: 'muted small' }, fmtDate(c.at)));
+  if (open) scrollWhenShown(row);
+  return row;
 }
 
 /** A homepage change: one line in the list, and on click what exactly is new, gone or reworded. */
-function homepageRow(c, d, lang) {
+function homepageRow(c, d, lang, open) {
   const en = lang === 'en';
   const labels = PART_LABEL[en ? 'en' : 'bg'];
   const parts = d.parts ?? [];
@@ -72,19 +80,70 @@ function homepageRow(c, d, lang) {
           : 'Тази промяна е записана преди CompSpy да показва подробности. Новите промени показват какво точно е различно.'),
     d.more ? h('p', { class: 'small muted' }, en ? `And ${d.more} more smaller changes.` : `И още ${d.more} по-малки промени.`) : null,
     h('p', { class: 'small' }, h('a', { href: site, target: '_blank', rel: 'noopener noreferrer' }, en ? 'Open the website ↗' : 'Отвори сайта ↗')));
+  return openableRow(c, d, lang, detail, 'change page', open);
+}
+
+/** Scrolls to a row once the screen holding it is on the page. */
+function scrollWhenShown(row, tries = 40) {
+  if (row.isConnected) setTimeout(() => row.scrollIntoView({ block: 'center', behavior: 'smooth' }), 30);
+  else if (tries > 0) setTimeout(() => scrollWhenShown(row, tries - 1), 50);
+}
+
+/** A list row whose line opens a detail box underneath. */
+function openableRow(c, d, lang, detail, cls, open) {
+  detail.hidden = !open;
   const toggle = h('button', {
-    type: 'button', class: 'what change-toggle', 'aria-expanded': 'false',
+    type: 'button', class: 'what change-toggle', 'aria-expanded': String(open),
     onclick: () => {
-      const open = toggle.getAttribute('aria-expanded') !== 'true';
-      toggle.setAttribute('aria-expanded', String(open));
-      detail.hidden = !open;
+      const now = toggle.getAttribute('aria-expanded') !== 'true';
+      toggle.setAttribute('aria-expanded', String(now));
+      detail.hidden = !now;
     },
   }, describeChange(d, lang), h('span', { class: 'chev', 'aria-hidden': 'true' }));
-  return h('li', { class: 'change page' },
+  const row = h('li', { class: `${cls}${open ? ' opened' : ''}`, 'data-change': c.id ?? '' },
     h('span', { class: 'tag' }, c.host),
     toggle,
     h('time', { datetime: c.at, class: 'muted small' }, fmtDate(c.at)),
     detail);
+  if (open) scrollWhenShown(row);
+  return row;
+}
+
+const PLATFORM_NAME = { facebook: 'Facebook', instagram: 'Instagram', messenger: 'Messenger', audience_network: 'Audience Network', threads: 'Threads', whatsapp: 'WhatsApp' };
+
+/**
+ * A new or stopped ad: the full ad text, its headline and link, where and since when it runs,
+ * and a link to the ad in the public ad library, where its picture or video is shown.
+ * We keep no copies of ad images (the build rules store only changes).
+ */
+function adRow(c, d, lang, open) {
+  const en = lang === 'en';
+  const chatgpt = d.source === 'chatgpt';
+  const body = String((c.kind === 'ad_started' ? d.after : d.before) ?? '').trim();
+  const ad = d.ad ?? {};
+  const title = ad.title && ad.title !== body ? ad.title : '';
+  const platforms = (ad.platforms ?? []).map((p) => PLATFORM_NAME[String(p).toLowerCase()] ?? p).join(', ');
+  const since = ad.startedAt ? fmtDate(ad.startedAt, { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+  const facts = [
+    since ? (en ? `Running since ${since}` : `Пусната на ${since}`) : '',
+    c.kind === 'ad_stopped' ? (en ? `stopped by ${fmtDate(c.at, { day: 'numeric', month: 'long' })}` : `спряна до ${fmtDate(c.at, { day: 'numeric', month: 'long' })}`) : '',
+    platforms ? (en ? `on ${platforms}` : `в ${platforms}`) : '',
+  ].filter(Boolean).join(' · ');
+  const link = /^https:\/\//.test(d.url ?? '') ? d.url : '';
+  const detail = h('div', { class: 'change-detail ad-detail' },
+    body ? h('p', { class: 'ad-text' }, body) : h('p', { class: 'small muted' }, en ? 'This ad has no text, only a picture or video.' : 'Тази реклама няма текст, само картинка или видео.'),
+    title || ad.caption ? h('div', { class: 'ad-link-box' },
+      ad.caption ? h('span', { class: 'ad-caption' }, ad.caption) : null,
+      title ? h('b', {}, title) : null) : null,
+    facts ? h('p', { class: 'small muted' }, facts) : null,
+    link ? h('a', { class: 'btn ghost small ad-open', href: link, target: '_blank', rel: 'noopener noreferrer' },
+      chatgpt
+        ? (en ? 'Open the ad in the ChatGPT ad repository ↗' : 'Отвори рекламата в регистъра на ChatGPT ↗')
+        : (en ? 'See the ad with its picture or video ↗' : 'Виж рекламата с картинката или видеото ↗')) : null,
+    link && !chatgpt ? h('p', { class: 'small muted' }, en
+      ? 'Opens in Meta\'s public Ad Library.'
+      : 'Отваря се в публичната библиотека с реклами на Meta.') : null);
+  return openableRow(c, d, lang, detail, `change ad ${isHot(c.kind) ? 'hot' : ''}`, open);
 }
 
 /** The plan at the top right: its name, plus where the account stands (trial days left, active, ended). */
