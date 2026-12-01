@@ -1,5 +1,5 @@
 // Savings calculator on the landing page. Illustrative only: every figure comes from the visitor's own sliders.
-// Assumptions (also shown under the calculator): about 5 minutes a day reading compspy, 22 working days a month.
+// Assumptions: about 5 minutes a day reading compspy, 22 working days a month.
 const box = document.getElementById('calc');
 if (box) {
   const MINUTES_WITH_COMPSPY = 5;
@@ -18,7 +18,7 @@ if (box) {
       min: (v) => `${v} мин`,
       hours: (v) => `${num(v, 1)} ч`,
       chart: (v, p, plan) => `Стойност за вас ${v} на месец срещу ${p} за плана ${plan}`,
-      win: (x, net, plan) => `По вашите стойности ${plan.name} за ${eur(plan.price)} носи около <b>${x}×</b> цената си, или <b>${net}</b> на месец над нея. Това е оценка, не обещан резултат.`,
+      win: (net, plan) => `По вашите стойности ${plan.name} за ${eur(plan.price)} ви спестява <b>${net}</b> на месец. Това е оценка, не обещан резултат.`,
       lose: (plan) => `При тези стойности ${plan.name} не се изплаща само от спестено време. Безплатната проверка ще ви покаже дали си струва.`,
     },
     en: {
@@ -26,7 +26,7 @@ if (box) {
       min: (v) => `${v} min`,
       hours: (v) => `${num(v, 1)} h`,
       chart: (v, p, plan) => `Value to you ${v} a month against ${p} for the ${plan} plan`,
-      win: (x, net, plan) => `On your figures ${plan.name} at ${eur(plan.price)} returns about <b>${x}×</b> its price, or <b>${net}</b> a month above it. This is an estimate, not a promised result.`,
+      win: (net, plan) => `On your figures ${plan.name} at ${eur(plan.price)} saves you <b>${net}</b> a month. This is an estimate, not a promised result.`,
       lose: (plan) => `At these values ${plan.name} doesn’t pay for itself from saved time alone. The free check will show you whether it’s worth it.`,
     },
   };
@@ -63,9 +63,10 @@ if (box) {
     res('chart').setAttribute('aria-label', t.chart(eur(total), eur(plan.price), plan.name));
 
     const verdict = res('verdict');
-    verdict.classList.toggle('lose', total < plan.price);
-    verdict.innerHTML =
-      total >= plan.price ? t.win(num(total / plan.price, 1), eur(total - plan.price), plan) : t.lose(plan);
+    // Rounded saving; below 1 € it isn't a saving, so show the "doesn't pay for itself" text.
+    const win = Math.round(total - plan.price) >= 1;
+    verdict.classList.toggle('lose', !win);
+    verdict.innerHTML = win ? t.win(eur(total - plan.price), plan) : t.lose(plan);
   }
 
   Object.values(ins).forEach((el) => el.addEventListener('input', calc));
