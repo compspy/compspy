@@ -25,6 +25,13 @@ const SRC = join(here, '..', 'site', 'src');
 const PUB = join(here, '..', 'site', 'public');
 const DATES = join(SRC, 'page-dates.json');
 
+// fonts.css is linked as /fonts/fonts.css?v=<hash of its content>. Browsers that cached an older copy
+// (the font files are cached for a year) then fetch the new one as soon as fonts.css changes.
+export const FONTS_CSS = `/fonts/fonts.css?v=${createHash('sha256').update(readFileSync(join(PUB, 'fonts', 'fonts.css'))).digest('hex').slice(0, 10)}`;
+const versionFonts = (html) => html.replace(/(href=")\/?fonts\/fonts\.css(?:\?v=[0-9a-f]+)?"/g, `$1${FONTS_CSS}"`);
+// Hand-written pages outside site/src that also link fonts.css; the build keeps their link versioned too.
+const STATIC_FONT_PAGES = ['app/index.html', 'confirm.html', 'sample-report.html'];
+
 const byId = Object.fromEntries(PAGES.map((p) => [p.id, p]));
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const abs = (path) => ORIGIN + path;
@@ -228,10 +235,12 @@ export function buildPage(page, lang, read = (p) => readFileSync(join(SRC, p), '
   if (!page.noindex) html = html.replace('</body>', `<script type="application/ld+json">${jsonLd(page, lang, body)}</script>\n</body>`);
   const left = html.match(/\{\{[^}]*\}\}|<!--(seo|include:[^>]*)-->/);
   if (left) throw new Error(`Unfilled template marker ${left[0]} in ${page.src}`);
+  html = versionFonts(html);
   return html.replace('<!doctype html>', `<!doctype html>\n<!-- Built from site/src/pages/${page.src} by scripts/site-build.mjs. Edit the template, then run npm run site:build. -->`);
 }
 
-const hash = (html) => createHash('sha256').update(html).digest('hex').slice(0, 16);
+// The fonts.css version is left out, so a font change doesn't move every page's sitemap date.
+const hash = (html) => createHash('sha256').update(html.replace(/fonts\.css\?v=[0-9a-f]+/g, 'fonts.css')).digest('hex').slice(0, 16);
 
 /**
  * When each indexable page last changed: { "/bg/": { "hash": "...", "lastmod": "2026-11-29T12:00:00Z" } }.
@@ -278,6 +287,7 @@ export function buildAll(dates = null) {
   files['sitemap.xml'] = buildSitemap(dates ?? pageDates(htmlByPath));
   // IndexNow ownership file: search engines fetch https://compspy.com/<key>.txt to check pings come from us.
   if (INDEXNOW_KEY) files[`${INDEXNOW_KEY}.txt`] = INDEXNOW_KEY;
+  for (const p of STATIC_FONT_PAGES) files[p] = versionFonts(readFileSync(join(PUB, p), 'utf8'));
   files['llms.txt'] = buildLlmsTxt(byLang, ORIGIN);
   files['llms-full.txt'] = buildLlmsFull(byLang, ORIGIN);
   return files;

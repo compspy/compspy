@@ -16,6 +16,15 @@ describe("search engine setup", () => {
     for (const [path, content] of Object.entries(buildAll() as Record<string, string>)) expect(read(path), path).toBe(content);
   });
 
+  it("links fonts.css by its content version and never caches it for a year", () => {
+    // Phones that cached an old fonts.css showed a system font instead of Exo 2 in the headline.
+    for (const { html, path } of built) expect(html, path).toMatch(/href="\/fonts\/fonts\.css\?v=[0-9a-f]{10}"/);
+    const rules = JSON.parse(read("../vercel.json")).headers as { source: string; headers: { key: string; value: string }[] }[];
+    const cache = (src: string) => rules.find((r) => r.source === src)?.headers.find((h) => h.key === "Cache-Control")?.value;
+    expect(cache("/fonts/(.*)\\.woff2")).toContain("immutable");
+    expect(cache("/fonts/fonts.css")).not.toContain("immutable");
+  });
+
   it("puts only one language on each page", () => {
     for (const { lang, html, path } of built) {
       expect(html, path).toContain(`<html lang="${lang}" data-lang="${lang}">`);
