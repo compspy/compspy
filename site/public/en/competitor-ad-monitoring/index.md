@@ -49,7 +49,7 @@ Anyone can open the Meta Ad Library and see one page’s active ads. But it does
 
 So you see the whole picture: the competitor cut the price on its site and launched a “-30%” ad the same day. See also [price tracking](https://compspy.com/en/competitor-price-tracking/) and [competitor promotions](https://compspy.com/en/competitor-website-monitoring/).
 
-**While you read this, a competitor may already have changed a price.** See what yours are doing, free and with no card.
+**While you read this, a competitor may already have changed a price.** Check your competitors, free and with no card.
 
 ## Questions about competitor ads
 

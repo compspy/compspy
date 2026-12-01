@@ -47,7 +47,7 @@ Then look at what exactly they discount. A promotion on products you don’t sel
 
 Every week compspy gathers these changes in a [weekly competitor report](https://compspy.com/en/weekly-competitor-report/) with specific suggestions.
 
-**While you read this, a competitor may already have changed a price.** See what yours are doing, free and with no card.
+**While you read this, a competitor may already have changed a price.** Check your competitors, free and with no card.
 
 ## Questions about website monitoring
 
