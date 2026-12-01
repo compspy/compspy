@@ -8,12 +8,21 @@ import { rivalsOf } from '../state.js';
 import { changeRow, emptyProject, fmtDate, pageHead } from './dashboard.js';
 
 const filters = { group: 'all', host: 'all', days: 30 };
+/** The change an alert linked to (#/changes?open=<id>), if any. */
+const openParam = () => new URLSearchParams(location.hash.split('?')[1] ?? '').get('open');
 
 export async function changesView({ project: p, rerender }) {
   const head = pageHead(t('nav.changes'), 'changes', rerender);
   const help = tip('changes', t('tip.changes.title'), t('tip.changes.text'));
   if (!p) return h('div', { class: 'stack-lg' }, head, emptyProject());
   const rivals = rivalsOf(p.id);
+  const openId = openParam();
+  // Coming from an alert: show everything so the linked change is in the list.
+  // The link is used once, so changing a filter afterwards doesn't jump back to it.
+  if (openId) {
+    Object.assign(filters, { group: 'all', host: 'all', days: Math.max(filters.days, 30) });
+    history.replaceState(null, '', '#/changes');
+  }
   if (!filters.host || (filters.host !== 'all' && !rivals.includes(filters.host))) filters.host = 'all';
   const since = new Date(Date.now() - filters.days * 86_400_000).toISOString();
   const chatgptTracked = p.summary?.rivals?.some((r) => r.chatgptAds);
@@ -52,6 +61,6 @@ export async function changesView({ project: p, rerender }) {
     shown.length
       ? [...days].map(([d, list]) => h('section', { class: 'card' },
           h('h2', { class: 'day' }, fmtDate(d, { weekday: 'long', day: 'numeric', month: 'long' })),
-          h('ul', { class: 'changes' }, list.map((c) => changeRow(c, lang)))))
+          h('ul', { class: 'changes' }, list.map((c) => changeRow(c, lang, openId)))))
       : h('section', { class: 'card empty' }, h('p', {}, rivals.length ? t('changes.none') : t('dash.noRivalsText'))));
 }

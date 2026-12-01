@@ -101,10 +101,10 @@ export function appDb(url: string, key: string, fetchImpl: typeof fetch = fetch)
     changesSince: async (host: string, since: string) => {
       const legacy = "data->>source.is.null,data->>source.neq.chatgpt";
       const filter = chatgptAdsEnabled() ? `${legacy},at.gte.${enc(chatgptAdsCutoff())}` : legacy;
-      const rows = await call<{ at: string; data: Change }[]>(
-        `/site_changes?host=eq.${enc(host)}&at=gt.${enc(since)}&or=(${filter})&select=at,data&order=at.asc&limit=${MAX_CHANGES}`,
+      const rows = await call<{ id?: number; at: string; data: Change }[]>(
+        `/site_changes?host=eq.${enc(host)}&at=gt.${enc(since)}&or=(${filter})&select=id,at,data&order=at.asc&limit=${MAX_CHANGES}`,
       );
-      return rows.map((r) => ({ ...r.data, at: r.at }) as LoggedChange);
+      return rows.map((r) => ({ ...r.data, at: r.at, ...(r.id !== undefined ? { id: r.id } : {}) }) as LoggedChange);
     },
     finishProject: (id: string, r: ProjectResult) =>
       rpc<null>("app_finish_project", {

@@ -1,6 +1,6 @@
 import { AD_SOURCES, adsFor, shortAdText } from "./ads.js";
 import { diffOutline, mergeUnstable, mergeVolatile } from "./collect/page-outline.js";
-import type { Ad, Change, CompanySnapshot, Product } from "./types.js";
+import type { Ad, AdDetail, Change, CompanySnapshot, Product } from "./types.js";
 
 /** Ignore price moves smaller than this (rounding, currency noise). */
 const MIN_PRICE_PCT = 0.01;
@@ -80,11 +80,15 @@ export function diffAds(prev: CompanySnapshot, curr: CompanySnapshot): Change[] 
     const previous = adsFor(prev, source);
     const current = adsFor(curr, source);
     if (previous?.status !== "ok" || current?.status !== "ok") return [];
+    const ad = (a: Ad): { ad?: AdDetail } => {
+      const d: AdDetail = { title: a.title, caption: a.caption, platforms: a.platforms?.length ? a.platforms : undefined, startedAt: a.startedAt };
+      return Object.values(d).some((v) => v !== undefined) ? { ad: JSON.parse(JSON.stringify(d)) } : {};
+    };
     const before = new Set(previous.active.map((a) => a.id));
     const after = new Set(current.active.map((a) => a.id));
     return [
-      ...current.active.filter((a) => !before.has(a.id)).map((a) => ({ kind: "ad_started" as const, source, host: curr.host, after: text(a), url: a.libraryUrl })),
-      ...previous.active.filter((a) => !after.has(a.id)).map((a) => ({ kind: "ad_stopped" as const, source, host: curr.host, before: text(a), url: a.libraryUrl })),
+      ...current.active.filter((a) => !before.has(a.id)).map((a) => ({ kind: "ad_started" as const, source, host: curr.host, after: text(a), url: a.libraryUrl, ...ad(a) })),
+      ...previous.active.filter((a) => !after.has(a.id)).map((a) => ({ kind: "ad_stopped" as const, source, host: curr.host, before: text(a), url: a.libraryUrl, ...ad(a) })),
     ];
   });
 }
