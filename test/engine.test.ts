@@ -61,7 +61,7 @@ describe("matching and actions", () => {
       self, rivals: [rival], matches: matchPrices(self, [rival]), firstRun: false,
       changes: [{ kind: "price_down", host: "rival.bg", productName: "Тениска", before: 12, after: 10, pct: -1 / 6 }],
     });
-    expect(actions[0].text).toMatch(/намали цените на 1 продукт/);
+    expect(actions[0].text).toMatch(/намали цената на „Тениска“ с 17%/);
     expect(actions[1].text).toMatch(/по-скъпи/);
   });
 

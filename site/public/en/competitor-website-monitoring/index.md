@@ -37,7 +37,7 @@ If something else changes on the homepage that isn’t a promotion, title or pro
 - We watch the homepage and the products, not every subpage. A change on an “About” page or blog won’t show.
 - We don’t compare design. A new colour or photo without new text is not a change for us.
 - We can’t see their email newsletters, in-store offers or prices behind a login.
-- When they start and stop Facebook and Instagram ads. More on [competitor ad monitoring](https://compspy.com/en/competitor-ad-monitoring/).
+- Their Facebook and Instagram ads aren’t part of the website check; we track them separately. More on [competitor ad monitoring](https://compspy.com/en/competitor-ad-monitoring/).
 
 ## You don’t have to cut your price straight away.
 

@@ -79,7 +79,7 @@ export const FEATURES = {
       'Dashboard in a web app that installs on your phone',
       'Spy Plus: checks twice a day and same-day email and phone alerts',
       'Spy Plus: your prices against theirs, product by product (paired by name, which you confirm)',
-      'Agency: a separate report for each client, in the agency’s logo and colours, as PDF',
+      'Agency: a separate report for each client, with the agency’s logo and colours, as PDF',
     ],
   },
   planned: {
@@ -153,7 +153,7 @@ export const PLANS = [
     for: { bg: 'Само AI видимост, за агенции', en: 'AI visibility only, for agencies' },
     includes: {
       bg: ['До 10 клиента, всеки с до 3 конкурента', 'Всички AI поправки и добавки за всеки клиент', 'PDF доклад с логото на агенцията', 'Седмично AI следене: около 10 въпроса на клиент (скоро)'],
-      en: ['Up to 10 clients, each with up to 3 competitors', 'Every AI fix and plugin for each client', 'A PDF report in the agency’s logo', 'Weekly AI tracking: about 10 questions per client (coming soon)'],
+      en: ['Up to 10 clients, each with up to 3 competitors', 'Every AI fix and plugin for each client', 'A PDF report with the agency’s logo', 'Weekly AI tracking: about 10 questions per client (coming soon)'],
     },
   },
   {

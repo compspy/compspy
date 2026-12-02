@@ -41,7 +41,7 @@ Which Facebook and Instagram ads started or stopped and what they promise. More 
 
 Rating, new reviews and what their customers complain about.
 
-Ads come from Meta’s public Ad Library. Google reviews are built and switching on soon. Until then reports say clearly that reviews weren’t checked.
+Ads come from Meta’s public Ad Library. Google reviews are built and will switch on soon. Until then reports say clearly that reviews weren’t checked.
 
 ## Your customers already ask ChatGPT what to buy. Who does it recommend?
 
@@ -122,7 +122,7 @@ For a business with a few main rivals.
 - 1 site of yours and up to 5 competitors
 - Up to 200 products per site
 - Sites checked once a day, in the morning
-- Meta ads with every check, Google reviews weekly
+- Meta ads with every check, Google reviews weekly (soon)
 - App dashboard and a weekly report with suggestions
 - AI visibility: full check, fixes and WordPress and OpenCart plugins
 - No same-day alerts (those are in Spy Plus)
@@ -153,7 +153,7 @@ For marketing agencies with clients in Bulgaria.
 - Up to 10 clients, each with up to 5 competitors
 - Up to 2,000 products per site, checked once a day
 - A separate weekly report for each client
-- Reports in your logo and colors
+- Reports with your logo and colours
 - Emails go out under your agency’s name
 - Clients never see compspy
 - Prices and ads for every client (reviews coming soon)
@@ -199,7 +199,7 @@ The AI score is free. The full check, the fixes and the plugins come with every 
 
 - Up to 10 clients, each with up to 3 competitors
 - Every AI fix and plugin for each client
-- A PDF report in your agency’s logo
+- A PDF report with your agency’s logo
 
 All prices include VAT. All plans: no fixed-term contract, cancel any time. The full report is in Bulgarian. Prices are per month. Paid yearly: 12 months for the price of 10. [Full plan comparison](https://compspy.com/en/pricing/) · [compspy vs other tools](https://compspy.com/en/competitor-monitoring-tools-compared/)
 

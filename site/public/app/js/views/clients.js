@@ -62,7 +62,7 @@ export async function clientsView({ rerender }) {
     h('div', { class: 'row-end' }, h('button', { class: 'btn', type: 'submit', disabled: full }, t('clients.add'))));
 
   const list = h('ul', { class: 'site-list' }, state.projects.map((p) => h('li', { class: 'site-row' },
-    h('div', {}, h('b', {}, p.prepared_for || p.site), h('small', { class: 'muted' }, `${p.site} · ${t('clients.rivals', { n: rivalsOf(p.id).length })}`)),
+    h('div', {}, h('b', {}, p.prepared_for || p.site), h('small', { class: 'muted' }, `${p.site} · ${t(rivalsOf(p.id).length === 1 ? 'clients.rivalsOne' : 'clients.rivals', { n: rivalsOf(p.id).length })}`)),
     h('div', { class: 'row gap' },
       h('button', { type: 'button', class: 'btn ghost small', onclick: () => { selectProject(p.id); go(aiOnly() ? 'ai' : 'dashboard'); } }, t('clients.open')),
       h('button', {

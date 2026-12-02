@@ -62,7 +62,9 @@ export function suggestActions(input: {
       const avg = cuts.reduce((s, c) => s + (c.pct ?? 0), 0) / cuts.length;
       actions.push({
         priority: 90 + Math.min(cuts.length, 9),
-        text: `${name} намали цените на ${plural(cuts.length, "продукт", "продукта")} (средно с ${pct(avg)}). Проверете дали имате същите продукти и дали цената ви още е конкурентна.`,
+        text: cuts.length === 1 && cuts[0].productName
+          ? `${name} намали цената на ${quote(cuts[0].productName)} с ${pct(avg)}. Проверете дали имате същия продукт и дали цената ви още е конкурентна.`
+          : `${name} намали цените на ${plural(cuts.length, "продукт", "продукта")} (средно с ${pct(avg)}). Проверете дали имате същите продукти и дали цената ви още е конкурентна.`,
         source: SRC.site(r),
       });
     }
@@ -83,7 +85,7 @@ export function suggestActions(input: {
     if (oosYouHave.length) {
       actions.push({
         priority: 80,
-        text: `${name} изчерпа ${quote(oosYouHave[0].productName!)}${oosYouHave.length > 1 ? ` и още ${oosYouHave.length - 1}` : ""}, а във вашия сайт има продукт със същото име. Добър момент да го покажете в реклама или на началната страница.`,
+        text: `${name} изчерпа ${quote(oosYouHave[0].productName!)}${oosYouHave.length > 1 ? ` и още ${oosYouHave.length - 1}` : ""}, а на вашия сайт има продукт със същото име. Добър момент да го покажете в реклама или на началната страница.`,
         source: SRC.site(r),
         assumption: "Сравняваме по име на продукта. Уверете се, че вашият е наличен.",
       });
@@ -146,7 +148,7 @@ export function suggestActions(input: {
     if (ups.length) {
       actions.push({
         priority: 55,
-        text: `${name} вдигна цените на ${plural(ups.length, "продукт", "продукта")}. Ако продавате същите продукти, може да задържите цените си или да ги повишите леко.`,
+        text: `${name} вдигна цените на ${plural(ups.length, "продукт", "продукта")}. Ако продавате същите продукти, можете да задържите цените си или да ги повишите леко.`,
         source: SRC.site(r),
       });
     }

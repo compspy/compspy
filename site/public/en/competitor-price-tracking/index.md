@@ -16,7 +16,7 @@ From €39 a month, VAT included, for up to 5 competitors. No contract.
 
 - SportZona E-scooter sold out out
 
-**Suggestion** VeloMarket cut the price of 1 product (by 9% on average). Check whether you sell the same products and whether your price is still competitive.
+**Suggestion** VeloMarket cut the prices of 3 products (by 9% on average). Check whether you sell the same products and whether your price is still competitive.
 
 ## Every change in your competitors’ prices and stock.
 

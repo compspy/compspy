@@ -32,11 +32,11 @@ export const AI_WEIGHTS: Record<AiCheckId, number> = {
 /** What to do when a check fails, in plain words for a business owner. Ordered by points when picking the top fixes. */
 export const AI_FIXES: Record<AiCheckId, { bg: string; en: string }> = {
   crawlers: {
-    bg: "Пуснете AI роботите в сайта: robots.txt или защитната стена спира ботовете на ChatGPT, Perplexity или Claude, затова те не могат да ви препоръчат.",
+    bg: "Допуснете AI ботовете до сайта: robots.txt или защитната стена спира ботовете на ChatGPT, Perplexity или Claude, затова те не могат да ви препоръчат.",
     en: "Let AI crawlers in: robots.txt or a firewall blocks the ChatGPT, Perplexity or Claude bots, so they cannot recommend you.",
   },
   no_js: {
-    bg: "Сайтът показва текста си само с JavaScript, а повечето AI роботи не го изпълняват и виждат празна страница. Нужно е сървърно показване (server-side rendering) или поне основният текст в HTML.",
+    bg: "Сайтът показва текста си само с JavaScript, а повечето AI ботове не го изпълняват и виждат празна страница. Нужно е сървърно показване (server-side rendering) или поне основният текст в HTML.",
     en: "Your text appears only through JavaScript, which most AI crawlers don't run, so they see an empty page. Render the main text on the server.",
   },
   product_schema: {
@@ -48,7 +48,7 @@ export const AI_FIXES: Record<AiCheckId, { bg: string; en: string }> = {
     en: "Add company structured data (Organization schema): name, logo, phone, address and social profiles, so AI knows who you are.",
   },
   llms_txt: {
-    bg: "Сложете файл llms.txt: кратко описание на бизнеса ви, какво предлагате, доставка и връщане, с връзки към главните страници. AI асистентите го четат първо.",
+    bg: "Сложете файл llms.txt: кратко описание на бизнеса ви, какво предлагате, доставка и връщане, с връзки към главните страници. Добавя се за минути и не вреди.",
     en: "Publish an llms.txt file: a short summary of your business, what you offer, delivery and returns, with links to key pages.",
   },
   ratings_schema: {
@@ -60,7 +60,7 @@ export const AI_FIXES: Record<AiCheckId, { bg: string; en: string }> = {
     en: "Create or complete your Google Business Profile and collect reviews. Gemini and Google AI Overviews use it as a source.",
   },
   sitemap: {
-    bg: "Добавете sitemap.xml и го посочете в robots.txt, за да намират AI роботите всичките ви продукти.",
+    bg: "Добавете sitemap.xml и го посочете в robots.txt, за да намират AI ботовете всичките ви продукти.",
     en: "Add a sitemap.xml and list it in robots.txt, so AI crawlers find all your products.",
   },
   title_description: {

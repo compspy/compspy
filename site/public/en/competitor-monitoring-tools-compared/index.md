@@ -36,7 +36,7 @@ Dollar prices are as shown on each tool’s website and usually exclude VAT. com
 - You want everything in Bulgarian, with prices in euro including VAT and no contract.
 - Your competitors run WooCommerce, Shopify, CloudCart, OpenCart or a custom site.
 - You want suggestions on what to do, with a source for every fact, not just a table of prices.
-- You are an agency and want a report for each client in your logo: [compspy for agencies](https://compspy.com/en/for-agencies/).
+- You are an agency and want a report for each client with your logo: [compspy for agencies](https://compspy.com/en/for-agencies/).
 
 ## Questions when choosing a tool
 
