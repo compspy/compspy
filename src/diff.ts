@@ -1,6 +1,6 @@
 import { AD_SOURCES, adsFor, shortAdText } from "./ads.js";
 import { diffOutline, mergeUnstable, mergeVolatile } from "./collect/page-outline.js";
-import type { Ad, AdDetail, Change, CompanySnapshot, Product } from "./types.js";
+import type { Ad, AdDetail, Change, CompanySnapshot, Product, ProductDetail } from "./types.js";
 
 /** Ignore price moves smaller than this (rounding, currency noise). */
 const MIN_PRICE_PCT = 0.01;
@@ -52,7 +52,9 @@ export function diffProducts(host: string, prev: Product[], curr: Product[]): Ch
     const o = old.get(p.id);
     const base = { host, productName: p.name, url: p.url };
     if (!o) {
-      changes.push({ kind: "product_added", ...base, after: p.price });
+      const d: ProductDetail = { image: p.image, regularPrice: p.regularPrice, inStock: p.inStock };
+      const product = Object.values(d).some((v) => v !== undefined) ? { product: JSON.parse(JSON.stringify(d)) as ProductDetail } : {};
+      changes.push({ kind: "product_added", ...base, after: p.price, ...product });
       continue;
     }
     if (o.price !== undefined && p.price !== undefined && o.price > 0) {

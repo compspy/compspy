@@ -74,3 +74,18 @@ describe("robots and sitemaps", () => {
     expect(parseSitemap(`<urlset><url><loc> https://x.bg/p/1 </loc></url></urlset>`).urls).toEqual(["https://x.bg/p/1"]);
   });
 });
+
+describe("product pictures (for new product changes)", () => {
+  it("takes the first picture from each feed as an https link", () => {
+    expect(fromShopify("https://s.bg", { handle: "hat", title: "Шапка", variants: [{ price: "20", compare_at_price: null }], images: [{ src: "//cdn.shopify.com/hat.jpg" }] }).image)
+      .toBe("https://cdn.shopify.com/hat.jpg");
+    expect(fromWoo({ name: "Чаша", permalink: "https://w.bg/p/1", images: [{ src: "https://w.bg/big.jpg", thumbnail: "https://w.bg/small.jpg" }],
+      prices: { price: "1500", regular_price: "1500", sale_price: "", currency_code: "EUR", currency_minor_unit: 2 } }).image).toBe("https://w.bg/small.jpg");
+    const ld = { "@type": "Product", name: "Яке", image: [{ "@type": "ImageObject", url: "/img/yake.png" }], offers: { price: 10 } };
+    expect(extractJsonLdProducts(`<script type="application/ld+json">${JSON.stringify(ld)}</script>`, "http://x.bg/yake")[0].image).toBe("https://x.bg/img/yake.png");
+  });
+  it("drops links that are not web pictures", () => {
+    const ld = { "@type": "Product", name: "Яке", image: "javascript:alert(1)", offers: { price: 10 } };
+    expect(extractJsonLdProducts(`<script type="application/ld+json">${JSON.stringify(ld)}</script>`, "https://x.bg/yake")[0].image).toBeUndefined();
+  });
+});

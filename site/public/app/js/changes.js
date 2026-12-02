@@ -64,8 +64,11 @@ function homepageLine(c, lang) {
   return describePart(c.parts[0], lang, true) + more;
 }
 
-/** Which changes count for same-day alerts (Spy Plus): prices, stock and ads. */
-export const ALERT_KINDS = new Set(['price_down', 'price_up', 'sale_started', 'sale_ended', 'out_of_stock', 'back_in_stock', 'ad_started', 'ad_stopped']);
+/** Which changes count for same-day alerts (Spy Plus): prices, stock (including new products) and ads. */
+export const ALERT_KINDS = new Set(['price_down', 'price_up', 'sale_started', 'sale_ended', 'out_of_stock', 'back_in_stock', 'product_added', 'ad_started', 'ad_stopped']);
+
+/** Changes about one product: they open in the app to show the product and a link to it. */
+export const PRODUCT_KINDS = new Set(['price_down', 'price_up', 'sale_started', 'sale_ended', 'out_of_stock', 'back_in_stock', 'product_added', 'product_removed']);
 
 /** Groups shown as filters in the app. */
 export const GROUPS = {
