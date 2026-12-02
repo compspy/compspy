@@ -196,6 +196,15 @@ fieldset.choice legend{font-weight:600;margin-bottom:10px}
 .ad-link-box{display:grid;gap:2px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--surface);overflow-wrap:anywhere}
 .ad-caption{font:500 .74rem var(--f-mono);text-transform:uppercase;letter-spacing:.04em;color:var(--ink-2)}
 .ad-open{justify-self:start;white-space:normal;text-align:left}
+/* Product changes open to show the product, with its picture from the rival's site. */
+.product-card{display:flex;gap:12px;align-items:flex-start;min-width:0}
+.product-img{width:96px;height:96px;flex:none;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:8px}
+.product-facts{display:grid;gap:4px;min-width:0}
+.product-name{overflow-wrap:anywhere;line-height:1.35}
+.product-price{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;font-size:1.05rem;font-weight:600}
+.product-price del{font-weight:400}
+.in-stock{color:var(--up)}
+.no-stock{color:var(--down)}
 /* The change an alert linked to. */
 .change.opened{animation:flash 2.4s ease-out}
 @keyframes flash{0%,30%{background:color-mix(in srgb,var(--accent) 18%,transparent)}100%{background:transparent}}

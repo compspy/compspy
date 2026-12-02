@@ -1,6 +1,6 @@
 // The overview: getting-started steps, what to do this week, how you compare, and the latest changes.
 import { changes as loadChanges } from '../api.js';
-import { describeChange, isHot, money, PART_LABEL } from '../changes.js';
+import { describeChange, isHot, money, PART_LABEL, PRODUCT_KINDS } from '../changes.js';
 import { h } from '../dom.js';
 import { checklist, helpButton, tip } from '../guide.js';
 import { AD_PLATFORM, getLang, t } from '../i18n.js';
@@ -50,6 +50,7 @@ export function changeRow(c, lang = getLang(), openId = null) {
   const open = openId !== null && String(c.id) === String(openId);
   if (c.kind === 'homepage_changed') return homepageRow(c, d, lang, open);
   if (c.kind === 'ad_started' || c.kind === 'ad_stopped') return adRow(c, d, lang, open);
+  if (PRODUCT_KINDS.has(c.kind) && (d.productName || d.url)) return productRow(c, d, lang, open);
   const row = h('li', { class: `change ${isHot(c.kind) ? 'hot' : ''}${open ? ' opened' : ''}` },
     h('span', { class: 'tag' }, c.host),
     h('span', { class: 'what' }, describeChange(d, lang)),
@@ -107,6 +108,48 @@ function openableRow(c, d, lang, detail, cls, open) {
     detail);
   if (open) scrollWhenShown(row);
   return row;
+}
+
+/** Only links to web pages and pictures, never javascript: or data: URLs from a crawled site. */
+const httpsUrl = (u) => (typeof u === 'string' && /^https?:\/\//i.test(u) ? u : '');
+
+/**
+ * A product change, above all a new product: its picture, name, price, stock and a button to the
+ * product on the rival's site. The picture is shown from the rival's own site (we keep only its link).
+ */
+function productRow(c, d, lang, open) {
+  const en = lang === 'en';
+  const m = (x) => money(x, lang);
+  const info = d.product ?? {};
+  const added = c.kind === 'product_added';
+  const price = added ? d.after : c.kind === 'product_removed' ? d.before : d.after;
+  const regular = info.regularPrice ?? (c.kind === 'sale_started' ? d.before : undefined);
+  const stock = c.kind === 'out_of_stock' ? false : c.kind === 'back_in_stock' ? true : info.inStock;
+  const link = httpsUrl(d.url);
+  const img = httpsUrl(info.image);
+  const name = d.productName || (en ? 'Product' : 'Продукт');
+  const facts = h('div', { class: 'product-facts' },
+    h('b', { class: 'product-name' }, name),
+    price !== undefined && price !== null && price !== ''
+      ? h('p', { class: 'product-price' },
+          h('span', { class: 'mono' }, m(price)),
+          regular && Number(regular) > Number(price) ? h('del', { class: 'muted small mono' }, m(regular)) : null,
+          c.kind === 'product_removed' ? h('span', { class: 'small muted' }, en ? ' (last price)' : ' (последна цена)') : null)
+      : null,
+    stock === true || stock === false
+      ? h('p', { class: `small ${stock ? 'in-stock' : 'no-stock'}` }, stock ? (en ? 'In stock' : 'В наличност') : (en ? 'Sold out' : 'Изчерпан'))
+      : null,
+    added ? h('p', { class: 'small muted' }, (en ? 'Added by ' : 'Добавен от ') + c.host + ' · ' + fmtDate(c.at, { day: 'numeric', month: 'long' })) : null);
+  const detail = h('div', { class: 'change-detail product-detail' },
+    h('div', { class: 'product-card' },
+      img ? h('img', { class: 'product-img', src: img, alt: name, loading: 'lazy', decoding: 'async', referrerpolicy: 'no-referrer',
+        onerror: (e) => e.target.remove() }) : null,
+      facts),
+    link ? h('a', { class: 'btn ghost small ad-open', href: link, target: '_blank', rel: 'noopener noreferrer' },
+      c.kind === 'product_removed'
+        ? (en ? 'Open the old product page ↗' : 'Отвори старата страница на продукта ↗')
+        : (en ? 'See it on the competitor’s site ↗' : 'Виж продукта при конкурента ↗')) : null);
+  return openableRow(c, d, lang, detail, `change product ${isHot(c.kind) ? 'hot' : ''}`, open);
 }
 
 const PLATFORM_NAME = { facebook: 'Facebook', instagram: 'Instagram', messenger: 'Messenger', audience_network: 'Audience Network', threads: 'Threads', whatsapp: 'WhatsApp' };

@@ -184,6 +184,7 @@ interface ShopifyProduct {
   handle: string;
   title: string;
   variants: { price: string; compare_at_price: string | null; available?: boolean; sku?: string }[];
+  images?: { src?: string }[];
 }
 
 export async function shopifyProducts(origin: string, maxPages = 5): Promise<{ source: ProductSource; products: Product[] } | undefined> {
@@ -210,6 +211,7 @@ export function fromShopify(origin: string, p: ShopifyProduct): Product {
     price,
     regularPrice: compare && price && compare > price ? compare : undefined,
     inStock: p.variants?.some((x) => x.available !== false),
+    image: imageUrl(p.images?.[0]?.src, origin),
   };
 }
 
@@ -220,6 +222,7 @@ interface WooProduct {
   permalink: string;
   sku?: string;
   is_in_stock?: boolean;
+  images?: { src?: string; thumbnail?: string }[];
   prices: { price: string; regular_price: string; sale_price: string; currency_code: string; currency_minor_unit: number };
 }
 
@@ -247,6 +250,7 @@ export function fromWoo(p: WooProduct): Product {
     regularPrice: regular && price && regular > price ? regular : undefined,
     currency: p.prices?.currency_code,
     inStock: p.is_in_stock,
+    image: imageUrl(p.images?.[0]?.thumbnail || p.images?.[0]?.src, p.permalink),
   };
 }
 
@@ -305,7 +309,7 @@ export function extractJsonLdProducts(html: string, pageUrl: string): Product[] 
     const amount = num($('meta[property="product:price:amount"]').attr("content"));
     const name = clean($('meta[property="og:title"]').attr("content") ?? "");
     if (amount !== undefined && name) {
-      out.push({ id: pageUrl, name, url: pageUrl, price: amount, currency: $('meta[property="product:price:currency"]').attr("content") });
+      out.push({ id: pageUrl, name, url: pageUrl, price: amount, currency: $('meta[property="product:price:currency"]').attr("content"), image: imageUrl($('meta[property="og:image"]').attr("content"), pageUrl) });
     }
   }
   if (!out.length) {
@@ -321,7 +325,7 @@ export function extractJsonLdProducts(html: string, pageUrl: string): Product[] 
       const currency = /лв|bgn/i.test(raw) ? "BGN" : /€|eur/i.test(raw) ? "EUR" : undefined;
       // Old price, e.g. bookpoint's "Корична цена".
       const old = num(clean($(".coverPrice span, .old-price .price, .regular-price-old").first().text()));
-      out.push({ id: pageUrl, name, url: pageUrl, price: amount, regularPrice: old && old > amount ? old : undefined, currency });
+      out.push({ id: pageUrl, name, url: pageUrl, price: amount, regularPrice: old && old > amount ? old : undefined, currency, image: imageUrl($('meta[property="og:image"]').attr("content"), pageUrl) });
     }
   }
   return out;
@@ -352,7 +356,31 @@ function productFromLd(node: Record<string, unknown>, pageUrl: string): Product 
     regularPrice: regular,
     currency: typeof offer?.priceCurrency === "string" ? offer.priceCurrency : undefined,
     inStock: availability ? /InStock|LimitedAvailability|PreOrder/i.test(availability) : undefined,
+    image: imageUrl(ldImage(node.image), pageUrl),
   };
+}
+
+/** The first picture of a JSON-LD `image`: a URL, a list, or an ImageObject. */
+function ldImage(v: unknown): string | undefined {
+  const first = Array.isArray(v) ? v[0] : v;
+  if (typeof first === "string") return first;
+  if (first && typeof first === "object") {
+    const o = first as Record<string, unknown>;
+    return typeof o.url === "string" ? o.url : typeof o.contentUrl === "string" ? o.contentUrl : undefined;
+  }
+  return undefined;
+}
+
+/** A product picture as an absolute https URL (shown in the app), or nothing. */
+export function imageUrl(src: string | undefined, base: string | undefined): string | undefined {
+  if (!src || src.length > 1000) return undefined;
+  try {
+    const u = new URL(src.trim(), base);
+    if (u.protocol === "http:") u.protocol = "https:";
+    return u.protocol === "https:" ? u.href : undefined;
+  } catch {
+    return undefined;
+  }
 }
 
 function* walk(data: unknown): Generator<Record<string, unknown>> {

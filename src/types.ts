@@ -10,6 +10,8 @@ export interface Product {
   regularPrice?: number;
   currency?: string;
   inStock?: boolean;
+  /** Product picture URL from the shop's own feed. Used for the "new product" change only, never stored with the snapshot. */
+  image?: string;
 }
 
 /** How products were found, so reports can say how complete the data is. */
@@ -222,6 +224,15 @@ export interface Change {
   more?: number;
   /** ad_started/ad_stopped: the small facts shown when the change is opened in the app (no images are stored). */
   ad?: AdDetail;
+  /** product_added: small facts shown when the change is opened in the app. The picture stays on the rival's site (we keep its link only). */
+  product?: ProductDetail;
+}
+
+/** What the app shows for a new product besides its name, price and link. */
+export interface ProductDetail {
+  image?: string;
+  regularPrice?: number;
+  inStock?: boolean;
 }
 
 /** What the app shows for one ad change besides its text. The picture or video stays in the public ad library. */

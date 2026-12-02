@@ -36,6 +36,13 @@ describe("diffCompany", () => {
     const shop = { ...after, website: { ...after.website, productSource: "shopify" as const } };
     expect(diffCompany(before, shop).some((c) => c.kind === "product_removed")).toBe(false);
   });
+  it("keeps a new product's picture, sale price and stock for the app", () => {
+    const withPic = company("rival.bg", [...after.website.products, { id: "e", name: "Яке", url: "https://rival.bg/p/e", price: 50, regularPrice: 70, inStock: true, image: "https://rival.bg/e.jpg" }]);
+    const added = diffCompany(before, withPic).find((c) => c.productName === "Яке");
+    expect(added).toMatchObject({ kind: "product_added", url: "https://rival.bg/p/e", after: 50, product: { image: "https://rival.bg/e.jpg", regularPrice: 70, inStock: true } });
+    // Nothing extra is stored when there is nothing to show.
+    expect(diffCompany(before, after).find((c) => c.productName === "Шапка")).not.toHaveProperty("product");
+  });
 });
 
 describe("matching and actions", () => {

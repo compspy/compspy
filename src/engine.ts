@@ -107,7 +107,9 @@ export async function refreshCompany(input: string, role: CompanySnapshot["role"
   }
 
   const changes = diffCompany(prev, company);
-  const stored = { ...company, reviews: forStorage(company.reviews) };
+  // Picture links are only needed for "new product" changes (already in `changes`): keep the stored snapshot small.
+  const products = company.website.products.map(({ image: _image, ...p }) => p);
+  const stored = { ...company, website: { ...company.website, products }, reviews: forStorage(company.reviews) };
   if (company.chatgptAds) {
     const { active, fetchedAt, status } = company.chatgptAds;
     stored.chatgptAds = { status, fetchedAt, pages: [], active: active.map(storedChatgptAd) };
