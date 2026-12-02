@@ -123,7 +123,7 @@ For a business with a few main rivals.
 - Up to 200 products per site
 - Sites checked once a day, in the morning
 - Meta ads with every check, Google reviews weekly (soon)
-- App dashboard and a weekly report with suggestions
+- App dashboard and a weekly report with suggestions, also as PDF
 - AI visibility: full check, fixes and WordPress and OpenCart plugins
 - No same-day alerts (those are in Spy Plus)
 
@@ -140,7 +140,6 @@ For a business with more competition.
 - Rivals’ new products, promotions and sold-out items
 - Your prices against theirs, product by product
 - Suggested new rivals near you from Google Maps (soon, with reviews)
-- PDF report ready to share with your team
 - Weekly AI tracking: what ChatGPT, Gemini, Claude and Perplexity recommend (soon)
 - Everything in Spy
 
@@ -225,7 +224,7 @@ Yes. We only look at public information about businesses: websites, the Meta Ad 
 
 ### Does it work with my platform?
 
-Yes. We don’t connect to your website; we analyse competitors’ public pages. WooCommerce, Shopify, CloudCart or a custom site, it doesn’t matter.
+Yes. For competitor tracking we don’t connect to your website; we analyse competitors’ public pages. WooCommerce, Shopify, CloudCart or a custom site, it doesn’t matter.
 
 ### What if a competitor blocks the checks?
 

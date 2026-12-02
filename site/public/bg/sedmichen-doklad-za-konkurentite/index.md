@@ -45,7 +45,7 @@ Source: https://compspy.com/bg/sedmichen-doklad-za-konkurentite/ · Послед
 
 ### PDF за екипа или клиента
 
-Със Spy Plus и Agency докладът е и в PDF. При Agency е с вашето лого и цветове. Вижте [доклади за агенции](https://compspy.com/bg/za-agencii/).
+С всеки план докладът идва и в PDF. При Agency е с вашето лого и цветове. Вижте [доклади за агенции](https://compspy.com/bg/za-agencii/).
 
 **Докато четете това, някой конкурент може вече да е сменил цена.** Проверете конкурентите си, безплатно и без карта.
 

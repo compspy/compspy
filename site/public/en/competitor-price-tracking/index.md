@@ -79,7 +79,7 @@ Prices are exactly what the competitor’s site showed at the time of the check.
 
 ### Will compspy change my prices automatically?
 
-No. compspy doesn’t connect to your website. It shows you the changes and suggests what you could do, and the decision stays yours.
+No. compspy has no access to the prices on your website. It shows you the changes and suggests what you could do, and the decision stays yours.
 
 ## Your competitors won’t wait. See what they’re doing, free.
 

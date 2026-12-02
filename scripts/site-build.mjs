@@ -235,6 +235,8 @@ export function buildPage(page, lang, read = (p) => readFileSync(join(SRC, p), '
   if (!page.noindex) html = html.replace('</body>', `<script type="application/ld+json">${jsonLd(page, lang, body)}</script>\n</body>`);
   const left = html.match(/\{\{[^}]*\}\}|<!--(seo|include:[^>]*)-->/);
   if (left) throw new Error(`Unfilled template marker ${left[0]} in ${page.src}`);
+  // Bulgarian uses the comma as the decimal mark, so €2,990 would read as €2.99: print €2990 there.
+  if (lang === 'bg') html = html.replace(/€(\d{1,3}),(\d{3})(?!\d)/g, '€$1$2');
   html = versionFonts(html);
   return html.replace('<!doctype html>', `<!doctype html>\n<!-- Built from site/src/pages/${page.src} by scripts/site-build.mjs. Edit the template, then run npm run site:build. -->`);
 }

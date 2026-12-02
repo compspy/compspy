@@ -177,7 +177,7 @@ export const STR = {
     'auth.signupLink': 'Регистрирайте се безплатно',
     'auth.signupTitle': 'Създайте профил',
     'auth.signupLead': '14 дни безплатно. Без карта.',
-    'auth.terms': 'Съгласен съм данните ми да се обработват, за да ползвам compspy.',
+    'auth.terms': 'Съгласен/на съм данните ми да се обработват, за да ползвам compspy.',
     'auth.privacy': 'Политика за поверителност',
     'auth.signupButton': 'Създай профил',
     'auth.haveAccount': 'Вече имате профил?',

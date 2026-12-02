@@ -62,8 +62,8 @@ Competitor monitoring software (competitor price, promotion and ad tracking)
 
 ## Plans and prices (euro, VAT included)
 
-- **Spy**, €39 a month (€390 yearly). For a business with a few main competitors: 1 site of yours and up to 5 competitors; Up to 200 products per site; Checked once a day, in the morning; Meta ads with every check; Dashboard and weekly report with suggestions; AI visibility: the full check, fixes, plugins and an alert if the AI setup stops working.
-- **Spy Plus**, €89 a month (€890 yearly). For a business with more competition: 1 site of yours and up to 15 competitors; Up to 2,000 products per site; Checked twice a day; Same-day email and phone alerts (prices, stock, ads); Product-by-product price comparison; PDF report; Weekly AI tracking: 5 competitors, about 20 questions (coming soon); Everything in Spy.
+- **Spy**, €39 a month (€390 yearly). For a business with a few main competitors: 1 site of yours and up to 5 competitors; Up to 200 products per site; Checked once a day, in the morning; Meta ads with every check; Dashboard and weekly report with suggestions, also as PDF; AI visibility: the full check, fixes, plugins and an alert if the AI setup stops working.
+- **Spy Plus**, €89 a month (€890 yearly). For a business with more competition: 1 site of yours and up to 15 competitors; Up to 2,000 products per site; Checked twice a day; Same-day email and phone alerts (prices, stock, ads); Product-by-product price comparison; Weekly AI tracking: 5 competitors, about 20 questions (coming soon); Everything in Spy.
 - **Agency**, €299 a month (€2,990 yearly). For marketing agencies with clients in Bulgaria: Up to 10 clients, each with up to 5 competitors; Up to 2,000 products per site, checked once a day; A separate weekly report for each client; In the agency’s logo and colours, emails sent under its name; PDF reports ready to send; AI visibility with fixes and plugins for each client; weekly AI tracking (coming soon).
 - **Comp AI Basic**, €19 a month (€190 yearly). AI visibility only, for one business: 1 site of yours and up to 3 competitors; The full AI check and what to fix first; Every AI fix: WordPress and WooCommerce plugin, OpenCart extension, code and a file for other sites; An alert if the AI setup stops working; Weekly AI tracking: about 10 questions in ChatGPT, Gemini, Claude and Perplexity (coming soon).
 - **Comp AI Plus**, €29 a month (€290 yearly). AI visibility only, with more competitors and questions: 1 site of yours and up to 5 competitors; Everything in Comp AI Basic; Weekly AI tracking: about 25 questions in ChatGPT, Gemini, Claude and Perplexity (coming soon).
@@ -221,7 +221,7 @@ For a business with a few main rivals.
 - Up to 200 products per site
 - Sites checked once a day, in the morning
 - Meta ads with every check, Google reviews weekly (soon)
-- App dashboard and a weekly report with suggestions
+- App dashboard and a weekly report with suggestions, also as PDF
 - AI visibility: full check, fixes and WordPress and OpenCart plugins
 - No same-day alerts (those are in Spy Plus)
 
@@ -238,7 +238,6 @@ For a business with more competition.
 - Rivals’ new products, promotions and sold-out items
 - Your prices against theirs, product by product
 - Suggested new rivals near you from Google Maps (soon, with reviews)
-- PDF report ready to share with your team
 - Weekly AI tracking: what ChatGPT, Gemini, Claude and Perplexity recommend (soon)
 - Everything in Spy
 
@@ -323,7 +322,7 @@ Yes. We only look at public information about businesses: websites, the Meta Ad 
 
 ### Does it work with my platform?
 
-Yes. We don’t connect to your website; we analyse competitors’ public pages. WooCommerce, Shopify, CloudCart or a custom site, it doesn’t matter.
+Yes. For competitor tracking we don’t connect to your website; we analyse competitors’ public pages. WooCommerce, Shopify, CloudCart or a custom site, it doesn’t matter.
 
 ### What if a competitor blocks the checks?
 
@@ -440,7 +439,7 @@ Prices are exactly what the competitor’s site showed at the time of the check.
 
 ### Will compspy change my prices automatically?
 
-No. compspy doesn’t connect to your website. It shows you the changes and suggests what you could do, and the decision stays yours.
+No. compspy has no access to the prices on your website. It shows you the changes and suggests what you could do, and the decision stays yours.
 
 ## Your competitors won’t wait. See what they’re doing, free.
 
@@ -570,7 +569,7 @@ Every 7 days we gather the week into one report. The app keeps your last 8 repor
 
 ### A PDF for your team or client
 
-With Spy Plus and Agency the report also comes as a PDF. On Agency it carries your logo and colours. See [reports for agencies](https://compspy.com/en/for-agencies/).
+On every plan the report also comes as a PDF. On Agency it carries your logo and colours. See [reports for agencies](https://compspy.com/en/for-agencies/).
 
 **While you read this, a competitor may already have changed a price.** Check your competitors, free and with no card.
 
@@ -787,7 +786,7 @@ The score looks at your site the way AI assistants’ bots see it: plain request
 
 If your business isn’t among the results, for these people you don’t exist: they never even reach your site. AI assistants recommend businesses whose sites they can read quickly and whose facts (prices, delivery, returns, contacts) they can check. Few businesses in Bulgaria have prepared their site for this, and the businesses that adapt first will earn more.
 
-The fixes help in Google too: optimised text, structured data and a sitemap are the basics of classic SEO as well. See also the [weekly report](https://compspy.com/en/weekly-competitor-report/), where the AI score sits next to your competitors’ prices and ads.
+The fixes help in Google too: structured data and a sitemap are the basics of classic SEO as well. See also the [weekly report](https://compspy.com/en/weekly-competitor-report/), where the AI score sits next to your competitors’ prices and ads.
 
 ## From score to fix, without a developer.
 
@@ -863,7 +862,7 @@ Prices last changed: 26 November 2026.
 | Google reviews | Weekly on every plan, once switched on (soon) |  |  |
 | Same-day alerts | No | Yes, email and phone | No |
 | Your prices against theirs | No | Yes, product by product | No |
-| Weekly report | Yes | Yes, also as PDF | Per client, with the agency’s logo, PDF |
+| Weekly report | Yes, also as PDF | Yes, also as PDF | Per client, with the agency’s logo, PDF |
 | AI visibility: check, fixes, plugins | Yes, on every plan, with an alert if the AI setup stops working |  |  |
 | Weekly AI tracking (coming soon) | No | 5 competitors, about 20 questions | Per client: 5 competitors, about 20 questions |
 
@@ -1124,8 +1123,8 @@ compspy е онлайн услуга за следене на конкурент
 
 ## Планове и цени (евро, с ДДС)
 
-- **Spy**, €39 на месец (€390 годишно). За бизнес с няколко основни конкурента: 1 ваш сайт и до 5 конкурента; До 200 продукта на сайт; Проверка веднъж дневно, сутрин; Реклами в Meta при всяка проверка; Табло и седмичен доклад с предложения; AI видимост: подробна проверка, поправки, добавки и известие, ако AI настройката спре да работи.
-- **Spy Plus**, €89 на месец (€890 годишно). За бизнес с по-голяма конкуренция: 1 ваш сайт и до 15 конкурента; До 2000 продукта на сайт; Проверка два пъти дневно; Сигнали по имейл и в телефона още същия ден (цени, наличност, реклами); Сравнение на цените продукт по продукт; PDF доклад; Седмично AI следене: 5 конкурента, около 20 въпроса (скоро); Всичко от Spy.
+- **Spy**, €39 на месец (€390 годишно). За бизнес с няколко основни конкурента: 1 ваш сайт и до 5 конкурента; До 200 продукта на сайт; Проверка веднъж дневно, сутрин; Реклами в Meta при всяка проверка; Табло и седмичен доклад с предложения, и в PDF; AI видимост: подробна проверка, поправки, добавки и известие, ако AI настройката спре да работи.
+- **Spy Plus**, €89 на месец (€890 годишно). За бизнес с по-голяма конкуренция: 1 ваш сайт и до 15 конкурента; До 2000 продукта на сайт; Проверка два пъти дневно; Сигнали по имейл и в телефона още същия ден (цени, наличност, реклами); Сравнение на цените продукт по продукт; Седмично AI следене: 5 конкурента, около 20 въпроса (скоро); Всичко от Spy.
 - **Agency**, €299 на месец (€2,990 годишно). За маркетинг агенции с клиенти в България: До 10 клиента, всеки с до 5 конкурента; До 2000 продукта на сайт, проверка веднъж дневно; Отделен седмичен доклад за всеки клиент; С логото и цветовете на агенцията, имейлите излизат с името ѝ; PDF доклади, готови за изпращане; AI видимост с поправки и добавки за всеки клиент; седмично AI следене (скоро).
 - **Comp AI Basic**, €19 на месец (€190 годишно). Само AI видимост, за един бизнес: 1 ваш сайт и до 3 конкурента; Подробна AI проверка и какво да поправите първо; Всички AI поправки: добавка за WordPress и WooCommerce, разширение за OpenCart, код и файл за другите сайтове; Известие, ако AI настройката спре да работи; Седмично AI следене: около 10 въпроса в ChatGPT, Gemini, Claude и Perplexity (скоро).
 - **Comp AI Plus**, €29 на месец (€290 годишно). Само AI видимост, с повече конкуренти и въпроси: 1 ваш сайт и до 5 конкурента; Всичко от Comp AI Basic; Седмично AI следене: около 25 въпроса в ChatGPT, Gemini, Claude и Perplexity (скоро).
@@ -1283,7 +1282,7 @@ Google дава 10 линка. ChatGPT, Gemini, Claude и Perplexity дават 
 - До 200 продукта на сайт
 - Сайтовете се проверяват веднъж дневно, сутрин
 - Meta реклами при всяка проверка, Google отзиви веднъж седмично (скоро)
-- Табло в приложението и седмичен доклад с предложения
+- Табло в приложението и седмичен доклад с предложения, и в PDF
 - AI видимост: подробна проверка, поправки и добавки за WordPress и OpenCart
 - Без сигнали в същия ден (те са в Spy Plus)
 
@@ -1300,7 +1299,6 @@ Google дава 10 линка. ChatGPT, Gemini, Claude и Perplexity дават 
 - Нови продукти, промоции и изчерпани стоки при конкурентите
 - Сравнение на вашите цени с техните, продукт по продукт
 - Предложения за нови конкуренти около вас от Google Maps (скоро, заедно с отзивите)
-- PDF доклад, готов за споделяне с екипа
 - Седмично AI следене: какво препоръчват ChatGPT, Gemini, Claude и Perplexity (скоро)
 - Всичко от Spy
 
@@ -1385,7 +1383,7 @@ AI оценката е безплатна. Подробната проверка
 
 ### Работи ли с моята платформа?
 
-Да. Не се свързваме с вашия сайт, а анализираме публичните страници на конкурентите. WooCommerce, Shopify, CloudCart или собствен сайт, няма значение.
+Да. За следенето на конкурентите не се свързваме с вашия сайт, а анализираме публичните им страници. WooCommerce, Shopify, CloudCart или собствен сайт, няма значение.
 
 ### Какво ако конкурентът блокира проверките?
 
@@ -1502,7 +1500,7 @@ compspy не пази копия на страниците, а само посл
 
 ### Ще променя ли compspy цените ми автоматично?
 
-Не. compspy не се свързва с вашия сайт. Показва ви промените и предлага какво можете да направите, а решението остава ваше.
+Не. compspy няма достъп до цените на вашия сайт. Показва ви промените и предлага какво можете да направите, а решението остава ваше.
 
 ## Конкурентите ви не чакат. Вижте какво правят, безплатно.
 
@@ -1632,7 +1630,7 @@ Source: https://compspy.com/bg/sedmichen-doklad-za-konkurentite/ · Послед
 
 ### PDF за екипа или клиента
 
-Със Spy Plus и Agency докладът е и в PDF. При Agency е с вашето лого и цветове. Вижте [доклади за агенции](https://compspy.com/bg/za-agencii/).
+С всеки план докладът идва и в PDF. При Agency е с вашето лого и цветове. Вижте [доклади за агенции](https://compspy.com/bg/za-agencii/).
 
 **Докато четете това, някой конкурент може вече да е сменил цена.** Проверете конкурентите си, безплатно и без карта.
 
@@ -1829,7 +1827,7 @@ Source: https://compspy.com/bg/ai-vidimost/ · Последна промяна: 
 
 ## 11 проверки, 100 точки, без догадки.
 
-Оценката преглежда сайта така, както го виждат ботовете на AI асистентите: обикновени заявки, без JavaScript. При неуспешна проверка, не губите опита си.
+Оценката преглежда сайта така, както го виждат ботовете на AI асистентите: обикновени заявки, без JavaScript. При неуспешна проверка не губите опита си.
 
 | Проверка | Защо е важна | Точки |
 | --- | --- | --- |
@@ -1849,7 +1847,7 @@ Source: https://compspy.com/bg/ai-vidimost/ · Последна промяна: 
 
 Ако бизнесът ви не е сред резултатите от търсенето, за тези хора вие не съществувате: те дори не стигат до сайта ви. AI асистентите препоръчват бизнеси, чиито сайтове могат да прочетат бързо и чиито факти (цени, доставка, връщане, контакти) могат да проверят. Малко бизнеси в България са подготвили сайта си за това, а бизнесите, които се адаптират първи, ще печелят повече.
 
-Поправките помагат и в Google: оптимизиран текст, структурирани данни и карта на сайта са основата и на класическото SEO. Вижте и [седмичния доклад](https://compspy.com/bg/sedmichen-doklad-za-konkurentite/), в който AI оценката стои до цените и рекламите на конкурентите.
+Поправките помагат и в Google: структурираните данни и картата на сайта са основата и на класическото SEO. Вижте и [седмичния доклад](https://compspy.com/bg/sedmichen-doklad-za-konkurentite/), в който AI оценката стои до цените и рекламите на конкурентите.
 
 ## От оценка до поправка, без програмист.
 
@@ -1916,7 +1914,7 @@ Spy струва €39 на месец (до 5 конкурента), Spy Plus �
 | План | Spy | Spy Plus | Agency |
 | --- | --- | --- | --- |
 | Месечно, с ДДС | €39 | €89 | €299 |
-| Годишно, с ДДС | €390 | €890 | €2,990 |
+| Годишно, с ДДС | €390 | €890 | €2990 |
 | Конкуренти | До 5 | До 15 | До 10 клиента × 5 конкурента |
 | Продукти на сайт | До 200 | До 2000 | До 2000 |
 | Проверки на сайтовете | Веднъж дневно | Два пъти дневно | Веднъж дневно |
@@ -1925,7 +1923,7 @@ Spy струва €39 на месец (до 5 конкурента), Spy Plus �
 | Отзиви в Google | Веднъж седмично във всички планове, щом се включат (скоро) |  |  |
 | Сигнал в същия ден | Не | Да, по имейл и в телефона | Не |
 | Вашите цени срещу техните | Не | Да, продукт по продукт | Не |
-| Седмичен доклад | Да | Да, и като PDF | За всеки клиент, с логото на агенцията, PDF |
+| Седмичен доклад | Да, и като PDF | Да, и като PDF | За всеки клиент, с логото на агенцията, PDF |
 | AI видимост: проверка, поправки, добавки | Да, във всички планове, с известие, ако AI настройката спре да работи |  |  |
 | Седмично AI следене (скоро) | Не | 5 конкурента, около 20 въпроса | За всеки клиент: 5 конкурента, около 20 въпроса |
 
@@ -1953,7 +1951,7 @@ AI оценката (0 до 100, за вас и конкурентите) е б�
 
 - Цените са в евро на месец и включват ДДС.
 - Без договор за срок. Спирате, когато искате.
-- Годишно плащане: 12 месеца на цената на 10 (€390, €890, €2,990; Comp AI €190, €290, €990).
+- Годишно плащане: 12 месеца на цената на 10 (€390, €890, €2990; Comp AI €190, €290, €990).
 - 14 дни безплатно след регистрация в приложението.
 - Безплатна проверка без регистрация: до 3 конкурента и AI оценка (само оценката), доклад по имейл обикновено до 2 часа след потвърждението. По една на фирма и на сайт, без карта.
 - Препоръка: когато препоръчаният бизнес плати първата си фактура, и двамата получавате 1 месец безплатно (Spy и Spy Plus).
@@ -1974,7 +1972,7 @@ AI оценката (0 до 100, за вас и конкурентите) е б�
 
 ### Колко струва compspy?
 
-€39 на месец с ДДС за Spy, €89 за Spy Plus и €299 за Agency (годишно €390, €890 и €2,990). Само за AI видимост: €19 за Comp AI Basic, €29 за Comp AI Plus и €99 за Comp AI Agency (годишно €190, €290 и €990).
+€39 на месец с ДДС за Spy, €89 за Spy Plus и €299 за Agency (годишно €390, €890 и €2990). Само за AI видимост: €19 за Comp AI Basic, €29 за Comp AI Plus и €99 за Comp AI Agency (годишно €190, €290 и €990).
 
 ### Има ли безплатен пробен период?
 

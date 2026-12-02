@@ -22,7 +22,7 @@ Prices last changed: 26 November 2026.
 | Google reviews | Weekly on every plan, once switched on (soon) |  |  |
 | Same-day alerts | No | Yes, email and phone | No |
 | Your prices against theirs | No | Yes, product by product | No |
-| Weekly report | Yes | Yes, also as PDF | Per client, with the agency’s logo, PDF |
+| Weekly report | Yes, also as PDF | Yes, also as PDF | Per client, with the agency’s logo, PDF |
 | AI visibility: check, fixes, plugins | Yes, on every plan, with an alert if the AI setup stops working |  |  |
 | Weekly AI tracking (coming soon) | No | 5 competitors, about 20 questions | Per client: 5 competitors, about 20 questions |
 

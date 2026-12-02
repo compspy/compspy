@@ -38,7 +38,8 @@ export const agencyMargin = (clients, price) => ({ revenue: clients * price, mar
 const resell = document.getElementById('resell');
 const clientsIn = document.getElementById('clients');
 if (resell && clientsIn) {
-  const fmt = (n) => (n < 0 ? '−€' : '€') + Math.abs(n).toLocaleString('en-US');
+  // No thousands comma on Bulgarian pages, where the comma is the decimal mark (€2990, not €2,990).
+  const fmt = (n) => (n < 0 ? '−€' : '€') + (document.documentElement.lang === 'bg' ? String(Math.abs(n)) : Math.abs(n).toLocaleString('en-US'));
   const calc = () => {
     const v = +resell.value;
     const c = +clientsIn.value;
