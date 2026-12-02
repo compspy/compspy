@@ -94,7 +94,7 @@ export const PAGES = [
       path: '/bg/sedmichen-doklad-za-konkurentite/',
       crumb: 'Седмичен доклад',
       title: 'Седмичен доклад за конкурентите с предложения | compspy',
-      description: 'Анализ на конкуренцията всяка седмица: какво промениха конкурентите, откъде е всеки факт и какво може да направите. Вижте примерен доклад.',
+      description: 'Анализ на конкуренцията всяка седмица: какво промениха конкурентите, откъде е всеки факт и какво можете да направите. Вижте примерен доклад.',
     },
     en: {
       path: '/en/weekly-competitor-report/',
@@ -116,7 +116,7 @@ export const PAGES = [
       path: '/en/for-agencies/',
       crumb: 'For agencies',
       title: 'White-label competitor reports for agencies | compspy',
-      description: 'A weekly competitor report for every client, in your agency’s logo and colours. Up to 10 clients for €299 a month. Try a free report for one client.',
+      description: 'A weekly competitor report for every client, with your agency’s logo and colours. Up to 10 clients for €299 a month. Try a free report for one client.',
     },
   },
   {

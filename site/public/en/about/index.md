@@ -35,9 +35,9 @@ Small online businesses in Bulgaria check their competitors by hand, when they h
 
 ## Live and coming next
 
-**Live today:** prices, promotions, stock, new and removed products, homepage changes, Facebook and Instagram ads, the weekly report, the app dashboard, same-day alerts (Spy Plus) and reports in the agency’s logo (Agency).
+**Live today:** prices, promotions, stock, new and removed products, homepage changes, Facebook and Instagram ads, the weekly report, the app dashboard, same-day alerts (Spy Plus) and reports with the agency’s logo (Agency).
 
-**Coming next:** weekly Google reviews and suggested new rivals near you from Google Maps.
+**Coming next:** weekly Google reviews, suggested new rivals near you from Google Maps, weekly AI tracking of ChatGPT, Gemini, Claude and Perplexity, and a Shopify app.
 
 ## Your competitors won’t wait. See what they’re doing, free.
 

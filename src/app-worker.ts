@@ -116,7 +116,7 @@ const TEXT = {
     setupSubject: (site: string) => `Нещо в AI настройката на ${site} спря да работи`,
     setupIntro: (site: string) => `Седмичната AI проверка на ${site} откри, че нещо, което работеше, вече не работи:`,
     setupOutro: "Отворете „AI видимост“ в приложението: там е какво да направите и готовите файлове.",
-    setup: { crawlers: "AI роботите вече са спрени (robots.txt или защитна стена)", llms_txt: "файлът llms.txt вече не се отваря", org_schema: "данните за фирмата (Organization schema) липсват", product_schema: "данните за продуктите (Product schema) липсват" } as Record<string, string>,
+    setup: { crawlers: "AI ботовете вече са блокирани (robots.txt или защитна стена)", llms_txt: "файлът llms.txt вече не се отваря", org_schema: "данните за фирмата (Organization schema) липсват", product_schema: "данните за продуктите (Product schema) липсват" } as Record<string, string>,
   },
   en: {
     alertSubject: (n: number, site: string) => `${n} rival change${n === 1 ? "" : "s"} today · ${site}`,

@@ -8,7 +8,7 @@ import { accountActive, isOwner, plansForKind, state, trialDaysLeft } from '../s
 import { fmtDate, pageHead } from './dashboard.js';
 
 const FEATURES = {
-  spy: ['rivals', 'products', 'daily', 'adsReviews', 'weekly', 'aiFixes', 'aiAlerts'],
+  spy: ['rivals', 'products', 'daily', 'adsReviews', 'weekly', 'pdf', 'aiFixes', 'aiAlerts'],
   spy_plus: ['rivals', 'products', 'twice', 'alerts', 'byProduct', 'suggest', 'pdf', 'aiFixes', 'aiAlerts', 'aiTrack', 'connect'],
   agency: ['clients', 'rivals', 'whiteLabel', 'weeklyEach', 'shared', 'pdf', 'aiFixes', 'aiTrackEach', 'connect'],
   ai_basic: ['aiOnly', 'aiFixes', 'aiAlerts', 'aiTrack'],

@@ -79,7 +79,7 @@ export const FEATURES = {
       'Dashboard in a web app that installs on your phone',
       'Spy Plus: checks twice a day and same-day email and phone alerts',
       'Spy Plus: your prices against theirs, product by product (paired by name, which you confirm)',
-      'Agency: a separate report for each client, in the agency’s logo and colours, as PDF',
+      'Agency: a separate report for each client, with the agency’s logo and colours, as PDF',
     ],
   },
   planned: {
@@ -107,8 +107,8 @@ export const PLANS = [
     competitors: 5, products: 200, checksPerDay: 1, sameDayAlerts: false,
     for: { bg: 'За бизнес с няколко основни конкурента', en: 'For a business with a few main competitors' },
     includes: {
-      bg: ['1 ваш сайт и до 5 конкурента', 'До 200 продукта на сайт', 'Проверка веднъж дневно, сутрин', 'Реклами в Meta при всяка проверка', 'Табло и седмичен доклад с предложения', 'AI видимост: подробна проверка, поправки, добавки и известие, ако AI настройката спре да работи'],
-      en: ['1 site of yours and up to 5 competitors', 'Up to 200 products per site', 'Checked once a day, in the morning', 'Meta ads with every check', 'Dashboard and weekly report with suggestions', 'AI visibility: the full check, fixes, plugins and an alert if the AI setup stops working'],
+      bg: ['1 ваш сайт и до 5 конкурента', 'До 200 продукта на сайт', 'Проверка веднъж дневно, сутрин', 'Реклами в Meta при всяка проверка', 'Табло и седмичен доклад с предложения, и в PDF', 'AI видимост: подробна проверка, поправки, добавки и известие, ако AI настройката спре да работи'],
+      en: ['1 site of yours and up to 5 competitors', 'Up to 200 products per site', 'Checked once a day, in the morning', 'Meta ads with every check', 'Dashboard and weekly report with suggestions, also as PDF', 'AI visibility: the full check, fixes, plugins and an alert if the AI setup stops working'],
     },
   },
   {
@@ -116,8 +116,8 @@ export const PLANS = [
     competitors: 15, products: 2000, checksPerDay: 2, sameDayAlerts: true,
     for: { bg: 'За бизнес с по-голяма конкуренция', en: 'For a business with more competition' },
     includes: {
-      bg: ['1 ваш сайт и до 15 конкурента', 'До 2000 продукта на сайт', 'Проверка два пъти дневно', 'Сигнали по имейл и в телефона още същия ден (цени, наличност, реклами)', 'Сравнение на цените продукт по продукт', 'PDF доклад', 'Седмично AI следене: 5 конкурента, около 20 въпроса (скоро)', 'Всичко от Spy'],
-      en: ['1 site of yours and up to 15 competitors', 'Up to 2,000 products per site', 'Checked twice a day', 'Same-day email and phone alerts (prices, stock, ads)', 'Product-by-product price comparison', 'PDF report', 'Weekly AI tracking: 5 competitors, about 20 questions (coming soon)', 'Everything in Spy'],
+      bg: ['1 ваш сайт и до 15 конкурента', 'До 2000 продукта на сайт', 'Проверка два пъти дневно', 'Сигнали по имейл и в телефона още същия ден (цени, наличност, реклами)', 'Сравнение на цените продукт по продукт', 'Седмично AI следене: 5 конкурента, около 20 въпроса (скоро)', 'Всичко от Spy'],
+      en: ['1 site of yours and up to 15 competitors', 'Up to 2,000 products per site', 'Checked twice a day', 'Same-day email and phone alerts (prices, stock, ads)', 'Product-by-product price comparison', 'Weekly AI tracking: 5 competitors, about 20 questions (coming soon)', 'Everything in Spy'],
     },
   },
   {
@@ -153,7 +153,7 @@ export const PLANS = [
     for: { bg: 'Само AI видимост, за агенции', en: 'AI visibility only, for agencies' },
     includes: {
       bg: ['До 10 клиента, всеки с до 3 конкурента', 'Всички AI поправки и добавки за всеки клиент', 'PDF доклад с логото на агенцията', 'Седмично AI следене: около 10 въпроса на клиент (скоро)'],
-      en: ['Up to 10 clients, each with up to 3 competitors', 'Every AI fix and plugin for each client', 'A PDF report in the agency’s logo', 'Weekly AI tracking: about 10 questions per client (coming soon)'],
+      en: ['Up to 10 clients, each with up to 3 competitors', 'Every AI fix and plugin for each client', 'A PDF report with the agency’s logo', 'Weekly AI tracking: about 10 questions per client (coming soon)'],
     },
   },
   {

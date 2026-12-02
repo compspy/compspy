@@ -53,7 +53,7 @@ export async function reportsView({ project: p, rerender }) {
       list.length
         ? h('ul', { class: 'site-list' }, list.map((r) => h('li', { class: 'site-row' },
             h('div', {}, h('b', {}, t('reports.week', { date: fmtDate(r.created_at, { day: 'numeric', month: 'long', year: 'numeric' }) })),
-              h('small', { class: 'muted' }, t('reports.changes', { n: r.changes }))),
+              h('small', { class: 'muted' }, t(r.changes === 1 ? 'reports.changesOne' : 'reports.changes', { n: r.changes }))),
             h('button', { type: 'button', class: 'btn ghost small', onclick: (e) => open(r, e.target) }, t('reports.open')))))
         : h('p', { class: 'muted' }, t('reports.none')),
       h('p', { class: 'small muted' }, t('reports.note'))),

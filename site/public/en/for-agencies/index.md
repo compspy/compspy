@@ -1,10 +1,10 @@
-# A competitor report for every client, in your agency’s branding.
+# A competitor report for every client, with your agency’s branding.
 
-> A weekly competitor report for every client, in your agency’s logo and colours. Up to 10 clients for €299 a month. Try a free report for one client.
+> A weekly competitor report for every client, with your agency’s logo and colours. Up to 10 clients for €299 a month. Try a free report for one client.
 
 Source: https://compspy.com/en/for-agencies/ · Last updated: 2026-11-26
 
-compspy tracks your clients’ competitors and makes a separate weekly report for each of them, in your logo and colours. The client sees your agency’s work every week, and a client who keeps seeing value rarely looks for another agency.
+compspy tracks your clients’ competitors and makes a separate weekly report for each of them, with your logo and colours. The client sees your agency’s work every week, and a client who keeps seeing value rarely looks for another agency.
 
 Agency: €299 a month, VAT included, for up to 10 clients. No contract.
 
@@ -52,7 +52,7 @@ On the Agency plan you add up to 10 clients in the app. For more clients or a di
 
 ## Questions from agencies
 
-### Does the client see the report comes from compspy?
+### Can the client tell the report comes from compspy?
 
 No. The report carries your logo and colours, and emails go out under your agency’s name.
 
@@ -62,7 +62,7 @@ A shared competitor is checked once and counts once, and its changes go into the
 
 ### Do the reports include ads and reviews?
 
-Competitors’ Facebook and Instagram ads (from the Meta Ad Library) are in the reports now. Google reviews are built and switching on soon. Until then reports say clearly that reviews weren’t checked.
+Competitors’ Facebook and Instagram ads (from the Meta Ad Library) are in the reports now. Google reviews are built and will switch on soon. Until then reports say clearly that reviews weren’t checked.
 
 ## More clients or special needs?
 

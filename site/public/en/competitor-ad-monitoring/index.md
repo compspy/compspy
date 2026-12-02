@@ -18,7 +18,7 @@ Ads are included in Spy, Spy Plus and Agency, from €39 a month, VAT included.
 
 ## Every new and stopped ad, with its text and date.
 
-Since 2023 the EU Digital Services Act has made every ad shown in the European Union public. compspy reads this public data for ads shown in Bulgaria.
+Since 2023 the EU Digital Services Act has required large platforms such as Meta to publish every ad they show in the European Union. compspy reads this public data for ads shown in Bulgaria.
 
 | Data | In compspy |
 | --- | --- |
@@ -41,7 +41,7 @@ Up to 15 competitors, twice a day, with a same-day email and phone alert when a 
 
 ### Agency · €299
 
-Competitors’ ads for every client, in a separate report in the agency’s logo. Campaign ideas from what rivals actually do.
+Competitors’ ads for every client, in a separate report with the agency’s logo. Campaign ideas from what rivals actually do.
 
 ## The Ad Library is free, but it doesn’t tell you what changed.
 

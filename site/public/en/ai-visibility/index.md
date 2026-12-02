@@ -32,7 +32,7 @@ The score looks at your site the way AI assistants’ bots see it: plain request
 
 If your business isn’t among the results, for these people you don’t exist: they never even reach your site. AI assistants recommend businesses whose sites they can read quickly and whose facts (prices, delivery, returns, contacts) they can check. Few businesses in Bulgaria have prepared their site for this, and the businesses that adapt first will earn more.
 
-The fixes help in Google too: optimised text, structured data and a sitemap are the basics of classic SEO as well. See also the [weekly report](https://compspy.com/en/weekly-competitor-report/), where the AI score sits next to your competitors’ prices and ads.
+The fixes help in Google too: structured data and a sitemap are the basics of classic SEO as well. See also the [weekly report](https://compspy.com/en/weekly-competitor-report/), where the AI score sits next to your competitors’ prices and ads.
 
 ## From score to fix, without a developer.
 

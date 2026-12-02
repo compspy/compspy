@@ -4,7 +4,7 @@
 
 Source: https://compspy.com/en/pricing/ · Last updated: 2026-11-26
 
-Spy costs €39 a month (up to 5 competitors), Spy Plus €89 a month (up to 15 competitors and same-day alerts) and Agency €299 a month (up to 10 clients). For visibility in AI assistants only: Comp AI Basic €19, Comp AI Plus €29 and Comp AI Agency €99 a month. The AI score is free; what to fix and the plugins come with every paid plan. All prices are in euro and include VAT. No fixed-term contract. Paying yearly, you pay for 10 months and get 12.
+Spy costs €39 a month (up to 5 competitors), Spy Plus €89 a month (up to 15 competitors and same-day alerts) and Agency €299 a month (up to 10 clients). For visibility in AI assistants only: Comp AI Basic €19, Comp AI Plus €29 and Comp AI Agency €99 a month. The AI score is free; the full check, the fixes and the plugins come with every paid plan. All prices are in euro and include VAT. No fixed-term contract. Paying yearly, you pay for 10 months and get 12.
 
 Prices last changed: 26 November 2026.
 
@@ -21,8 +21,8 @@ Prices last changed: 26 November 2026.
 | Facebook and Instagram ads | Yes | Yes | Yes |
 | Google reviews | Weekly on every plan, once switched on (soon) |  |  |
 | Same-day alerts | No | Yes, email and phone | No |
-| Your prices against theirs | No | Yes, product by product | Not included |
-| Weekly report | Yes | Yes, also as PDF | Per client, in the agency’s logo, PDF |
+| Your prices against theirs | No | Yes, product by product | No |
+| Weekly report | Yes, also as PDF | Yes, also as PDF | Per client, with the agency’s logo, PDF |
 | AI visibility: check, fixes, plugins | Yes, on every plan, with an alert if the AI setup stops working |  |  |
 | Weekly AI tracking (coming soon) | No | 5 competitors, about 20 questions | Per client: 5 competitors, about 20 questions |
 
@@ -41,7 +41,7 @@ For businesses and agencies that don’t need price or ad tracking, only to be s
 | WordPress and OpenCart plugins, code for other sites | Yes, all of them |  |  |
 | Alert if the AI setup stops working | Yes |  |  |
 | Weekly AI tracking (coming soon) | About 10 questions | About 25 questions | About 10 questions per client |
-| PDF report in your logo | No | No | Yes |
+| PDF report with your logo | No | No | Yes |
 | Competitor prices, promotions and ads | No, those are in Spy, Spy Plus and Agency |  |  |
 
 The AI score (0 to 100, for you and your competitors) is free, in the [free check](https://compspy.com/en/#start). How the fixes work: [AI visibility](https://compspy.com/en/ai-visibility/).
@@ -61,7 +61,7 @@ The AI score (0 to 100, for you and your competitors) is free, in the [free chec
 
 **Spy Plus** if your competitors change prices often, you sell the same products, or you want to know about a price cut or a sold-out product the same day.
 
-**Agency** if you are an agency and want a competitor report for each client, in your logo.
+**Agency** if you are an agency and want a competitor report for each client, with your logo.
 
 **Comp AI** if all you need is for ChatGPT, Gemini, Claude and Perplexity to see you: Basic for one business, Plus for more competitors and questions, Agency for agencies with up to 10 clients.
 

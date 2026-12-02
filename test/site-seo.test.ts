@@ -159,12 +159,13 @@ describe("AI assistants and machine-readable copies", async () => {
     for (const p of plans.filter((x) => x.monthly)) {
       for (const n of [p.monthly!, p.yearly!]) {
         expect(llms, p.name).toContain(euro(n));
-        for (const html of pricing) expect(text(html), p.name).toContain(euro(n));
+        // Bulgarian pages print €2990 (the comma is the decimal mark there), English pages €2,990.
+        pricing.forEach((html, i) => expect(text(html), p.name).toContain(i === 0 ? `€${n}` : euro(n)));
       }
       for (const html of home) expect(text(html), p.name).toContain(euro(p.monthly!));
     }
     // No other euro amount on the pricing pages.
-    const allowed = new Set(plans.flatMap((p) => (p.monthly ? [euro(p.monthly), euro(p.yearly!)] : [])));
+    const allowed = new Set(plans.flatMap((p) => (p.monthly ? [euro(p.monthly), euro(p.yearly!), `€${p.yearly}`] : [])));
     for (const html of pricing) for (const m of text(html).matchAll(/€\d+(?:,\d{3})*/g)) expect(allowed.has(m[0]), m[0]).toBe(true);
     // Structured data offers match.
     for (const html of pricing) {
