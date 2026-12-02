@@ -6,7 +6,7 @@ import { t } from '../i18n.js';
 import { reload } from '../main.js';
 import { normalizeSite } from '/shared/free-check.js';
 import { isAgency, plan, rivalsOf, siteStatus, state } from '../state.js';
-import { fmtTime, pageHead } from './dashboard.js';
+import { fmtTime, googleAdsLink, pageHead } from './dashboard.js';
 
 function statusLine(host) {
   const s = siteStatus(host);
@@ -113,7 +113,7 @@ export async function rivalsView({ project: p, rerender }) {
   }, input, h('button', { class: 'btn', type: 'submit', disabled: full }, t('common.add')));
 
   const list = h('ul', { class: 'site-list' }, rivals.map((r) => h('li', { class: 'site-row' },
-    h('div', {}, h('a', { href: `https://${r}`, target: '_blank', rel: 'noopener noreferrer' }, r), statusLine(r)),
+    h('div', {}, h('a', { href: `https://${r}`, target: '_blank', rel: 'noopener noreferrer' }, r), statusLine(r), h('small', {}, googleAdsLink(r, t('rivals.googleAds')))),
     h('button', {
       type: 'button', class: 'btn ghost small',
       onclick: async (e) => {

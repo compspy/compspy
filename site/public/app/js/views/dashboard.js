@@ -9,6 +9,14 @@ import { accountActive, isAgency, plan, rivalsOf, siteStatus, state, trialDaysLe
 export const fmtDate = (iso, opts = { day: 'numeric', month: 'short' }) =>
   iso ? new Intl.DateTimeFormat(getLang() === 'en' ? 'en-GB' : 'bg-BG', opts).format(new Date(iso)) : '–';
 
+/** Google's public Ads Transparency Center for one website, shown for Bulgaria. Free, no API key. */
+export const googleAdsUrl = (host) =>
+  `https://adstransparency.google.com/?region=BG&domain=${encodeURIComponent(String(host ?? '').replace(/^www\./, ''))}`;
+
+export function googleAdsLink(host, text) {
+  return h('a', { href: googleAdsUrl(host), target: '_blank', rel: 'noopener noreferrer', title: t('dash.googleAdsTitle', { site: host }) }, text);
+}
+
 export const fmtTime = (iso) => fmtDate(iso, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 
 export function pageHead(title, tipId, rerender, extra) {
@@ -262,7 +270,7 @@ export async function dashboardView({ project: p, rerender }) {
     parts.push(h('section', { class: 'card' },
       h('h2', {}, t('dash.compare')),
       h('div', { class: 'table-wrap' }, h('table', { class: 'grid' },
-        h('thead', {}, h('tr', {}, [t('dash.col.site'), t('dash.col.products'), t('dash.col.median'), t('dash.col.sale'), t('dash.col.ads'), ...(chatgptTracked ? [AD_PLATFORM.chatgpt] : []), t('dash.col.rating')].map((c) => h('th', { scope: 'col' }, c)))),
+        h('thead', {}, h('tr', {}, [t('dash.col.site'), t('dash.col.products'), t('dash.col.median'), t('dash.col.sale'), t('dash.col.ads'), ...(chatgptTracked ? [AD_PLATFORM.chatgpt] : []), t('dash.col.googleAds'), t('dash.col.rating')].map((c) => h('th', { scope: 'col' }, c)))),
         h('tbody', {}, [sum.self, ...sum.rivals].map((r, i) => h('tr', { class: i === 0 ? 'self' : undefined },
           h('th', { scope: 'row' }, i === 0 ? t('dash.you') : r.name, h('small', {}, r.host), r.ok === false ? h('small', { class: 'bad' }, t('dash.notRead')) : null),
           h('td', { class: 'mono' }, r.productCount || '–'),
@@ -270,8 +278,10 @@ export async function dashboardView({ project: p, rerender }) {
           h('td', { class: 'mono' }, r.onSaleCount || '–'),
           h('td', { class: 'mono' }, r.ads?.status === 'ok' ? r.ads.count : '–'),
           chatgptTracked ? h('td', { class: 'mono' }, r.chatgptAds?.status === 'ok' ? r.chatgptAds.count : '–') : null,
+          h('td', {}, r.host ? googleAdsLink(r.host, t('dash.googleAdsLink')) : '–'),
           h('td', { class: 'mono' }, r.reviews?.rating ? `${Number(r.reviews.rating).toFixed(1)} (${r.reviews.count ?? 0})` : '–')))))),
-      h('p', { class: 'small muted' }, t('dash.compareNote'))));
+      h('p', { class: 'small muted' }, t('dash.compareNote')),
+      h('p', { class: 'small muted' }, t('dash.googleAdsNote'))));
   }
 
   if (sum?.matches?.length) {
