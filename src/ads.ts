@@ -68,19 +68,26 @@ const BG_LATIN: Record<string, string> = {
 const LEGAL_FORMS = /\b(eood|ood|ead|ad|et|sd|kd|ltd|llc|gmbh|srl|sa|inc|bv|ou)\b/g;
 
 /**
- * Advertiser names to compare with a site's brand: lower case, Bulgarian Cyrillic in Latin letters,
- * without the company form and punctuation. "Кафешоп ЕООД" and "cafeshop.bg" both give "kafeshop" / "cafeshop",
- * so `sameBrand` also treats c/k as one letter.
+ * Advertiser names to compare with a site's brand: lower case, Bulgarian Cyrillic in Latin letters, without the
+ * company form and punctuation. "Кафешоп ЕООД" and "cafeshop.bg" both give "kafeshop"; "ТЕХНОПОЛИС" and
+ * "technopolis" both give "tehnopolis" (ch and х read as h, c as k).
  */
-export function brandKey(name: string): string {
+export function brandWords(name: string): string[] {
   const latin = name.toLowerCase().replace(/[а-я]/g, (ch) => BG_LATIN[ch] ?? ch);
   return latin
     .replace(/\.(bg|com|eu|net|shop|store|org)\b/g, " ")
     .replace(/[^\p{L}\p{N}]+/gu, " ")
     .replace(LEGAL_FORMS, " ")
-    .replace(/\s+/g, "")
-    .replace(/c/g, "k");
+    .replace(/ch/g, "h")
+    .replace(/c/g, "k")
+    .split(/\s+/)
+    .filter(Boolean);
 }
+
+export const brandKey = (name: string) => brandWords(name).join("");
+
+/** The first word of the advertiser's name, e.g. "emag" for "EMAG INTERNATIONAL OOD". */
+export const firstWordKey = (name: string) => brandWords(name)[0] ?? "";
 
 /** The advertiser name is the business's brand, site name or domain. */
 export function sameBrand(advertiser: string, ...brands: string[]): boolean {

@@ -1,5 +1,5 @@
 import { createSign } from "node:crypto";
-import { brandKey, daysAgo, googleAdsEnabled } from "../ads.js";
+import { brandKey, daysAgo, firstWordKey, googleAdsEnabled } from "../ads.js";
 import { redact } from "../http.js";
 import type { Ad, AdsSnapshot } from "../types.js";
 
@@ -9,8 +9,9 @@ import type { Ad, AdsSnapshot } from "../types.js";
  * route (EEA and Turkey) and is free to query in the BigQuery sandbox (1 TB a month, no card).
  *
  * The data has no ad text and no website, only the advertiser's names, the ad's format, topic, where it ran and
- * from when to when. So a site is matched to its advertiser by name (brandKey, the same rule here and in SQL),
- * or by advertiser IDs given in GOOGLE_ADS_ADVERTISERS (from an Ads Transparency Center link, AR...).
+ * from when to when. So a site is matched to its advertiser by name, the same rule here and in SQL: the whole name
+ * (brandKey) or, for advertisers registered in Bulgaria, its first word ("EMAG INTERNATIONAL OOD" -> emag.bg).
+ * Advertisers registered abroad, or under another name, are pinned with GOOGLE_ADS_ADVERTISERS (host=AR...).
  *
  * Every query reads the whole table's columns, whatever the WHERE says, so all tracked sites are read in ONE query
  * per week (crawl once, share the result), and BigQuery refuses the query if it would read more than the cap.
@@ -54,6 +55,7 @@ export interface GoogleRow {
   advertiser_id: string;
   name: string | null;
   legal: string | null;
+  location?: string | null;
   creative_id: string;
   url: string | null;
   format: string | null;
@@ -105,11 +107,18 @@ export function assign(targets: GoogleAdsTarget[], rows: GoogleRow[], fetchedAt:
   return Object.fromEntries(targets.map((t) => {
     const ids = new Set(t.advertiserIds ?? []);
     const keys = new Set(targetKeys(t));
-    const mine = rows.filter((r) => ids.size ? ids.has(r.advertiser_id) : keys.has(brandKey(r.name ?? "")) || keys.has(brandKey(r.legal ?? "")));
+    const mine = rows.filter((r) => ids.size ? ids.has(r.advertiser_id) : nameMatches(r, keys));
     const byId = new Map(mine.map((r) => [r.creative_id, toAd(r)]));
     const active = [...byId.values()].sort((a, b) => (b.startedAt ?? "").localeCompare(a.startedAt ?? ""));
     return [t.host, { status: "ok", fetchedAt, pages: [...new Set(active.map((a) => a.pageName))], active } satisfies AdsSnapshot];
   }));
+}
+
+/** Whole name, or the first word for an advertiser registered in Bulgaria (see the SQL in googleAdsSql). */
+export function nameMatches(r: Pick<GoogleRow, "name" | "legal" | "location">, keys: Set<string>): boolean {
+  const names = [r.name ?? "", r.legal ?? ""];
+  if (names.some((n) => keys.has(brandKey(n)))) return true;
+  return r.location === "BG" && names.some((n) => keys.has(firstWordKey(n)));
 }
 
 const FORMATS: Record<string, Ad["format"]> = { TEXT: "text", IMAGE: "image", VIDEO: "video" };
@@ -130,8 +139,8 @@ export function toAd(r: GoogleRow): Ad {
   };
 }
 
-/** brandKey() in BigQuery SQL: the same steps in the same order. Kept next to the JS version's tests. */
-export function brandKeySql(col: string): string {
+/** brandWords() in BigQuery SQL, words separated by single spaces: the same steps in the same order. */
+function brandWordsSql(col: string): string {
   const multi: [string, string][] = [["щ", "sht"], ["ж", "zh"], ["ц", "ts"], ["ч", "ch"], ["ш", "sh"], ["ю", "yu"], ["я", "ya"]];
   let expr = `LOWER(IFNULL(${col}, ''))`;
   for (const [from, to] of multi) expr = `REPLACE(${expr}, '${from}', '${to}')`;
@@ -139,15 +148,22 @@ export function brandKeySql(col: string): string {
   expr = `REGEXP_REPLACE(${expr}, r'\\.(bg|com|eu|net|shop|store|org)\\b', ' ')`;
   expr = `REGEXP_REPLACE(${expr}, r'[^\\p{L}\\p{N}]+', ' ')`;
   expr = `REGEXP_REPLACE(${expr}, r'\\b(eood|ood|ead|ad|et|sd|kd|ltd|llc|gmbh|srl|sa|inc|bv|ou)\\b', ' ')`;
-  expr = `REPLACE(REGEXP_REPLACE(${expr}, r'\\s+', ''), 'c', 'k')`;
-  return expr;
+  expr = `REPLACE(REPLACE(${expr}, 'ch', 'h'), 'c', 'k')`;
+  return `TRIM(REGEXP_REPLACE(${expr}, r'\\s+', ' '))`;
 }
+
+/** brandKey() in BigQuery SQL. */
+export const brandKeySql = (col: string) => `REPLACE(${brandWordsSql(col)}, ' ', '')`;
+
+/** firstWordKey() in BigQuery SQL. */
+export const firstWordSql = (col: string) => `IFNULL(REGEXP_EXTRACT(${brandWordsSql(col)}, r'^(\\S+)'), '')`;
 
 export function googleAdsSql(): string {
   return `SELECT
   advertiser_id,
   advertiser_disclosed_name AS name,
   advertiser_legal_name AS legal,
+  advertiser_location AS location,
   creative_id,
   creative_page_url AS url,
   ad_format_type AS format,
@@ -160,7 +176,9 @@ WHERE r.region_code = @region
   AND r.last_shown >= @since
   AND (advertiser_id IN UNNEST(@ids)
     OR ${brandKeySql("advertiser_disclosed_name")} IN UNNEST(@keys)
-    OR ${brandKeySql("advertiser_legal_name")} IN UNNEST(@keys))
+    OR ${brandKeySql("advertiser_legal_name")} IN UNNEST(@keys)
+    OR (advertiser_location = 'BG' AND (${firstWordSql("advertiser_disclosed_name")} IN UNNEST(@keys)
+      OR ${firstWordSql("advertiser_legal_name")} IN UNNEST(@keys))))
 LIMIT 20000`;
 }
 
