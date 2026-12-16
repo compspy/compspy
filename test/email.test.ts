@@ -26,6 +26,16 @@ describe("report email", () => {
     expect(none.text).not.toContain("AI");
   });
 
+  it("shows the CompSpy logo, but not in white-label agency emails", () => {
+    const own = buildReportEmail({ to: "a@b.bg", host: "shop.bg", date: "2026-11-23", html: "" });
+    expect(own.html).toContain('<img src="https://compspy.com/email/logo.png"');
+    expect(own.html).toContain('alt="CompSpy"');
+    const agency = buildReportEmail({ to: "a@b.bg", host: "shop.bg", date: "2026-11-23", html: "", brandName: "Acme Digital" });
+    expect(agency.html).not.toContain("logo.png");
+    expect(agency.html).not.toContain("CompSpy");
+    expect(agency.html).toContain("Acme Digital");
+  });
+
   it("white-label: the agency name replaces CompSpy in the sender and the text", async () => {
     const fetchImpl = vi.fn(async (_url: string, _init: RequestInit) => new Response(JSON.stringify({ id: "m1" })));
     const id = await sendReportEmail(
