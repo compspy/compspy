@@ -211,7 +211,7 @@ interface QueryResponse {
   error?: { message?: string };
 }
 
-async function runQuery(token: string, project: string, query: string, queryParameters: object[], maxBytes: number, opts: GoogleAdsOptions): Promise<GoogleRow[]> {
+export async function runQuery(token: string, project: string, query: string, queryParameters: object[], maxBytes: number, opts: GoogleAdsOptions): Promise<GoogleRow[]> {
   const doFetch = opts.fetchImpl ?? fetch;
   const headers = { authorization: `Bearer ${token}`, "content-type": "application/json" };
   const call = async (url: string, init: RequestInit = {}): Promise<QueryResponse> => {
@@ -246,4 +246,31 @@ async function runQuery(token: string, project: string, query: string, queryPara
     page = await call(`${BQ}/projects/${encodeURIComponent(project)}/queries/${encodeURIComponent(job.jobId)}?${params}`);
   }
   throw new Error("BigQuery took too long to answer.");
+}
+
+/**
+ * Setup help: which Google advertisers have names like these words, how many ads each showed in Bulgaria, and the
+ * latest date Google's data has for Bulgaria at all (how far behind the dataset is). One read, same cap as a normal read.
+ */
+export async function findGoogleAdvertisers(words: string[], opts: GoogleAdsOptions = {}) {
+  const raw = opts.serviceAccount ?? process.env.GOOGLE_ADS_SERVICE_ACCOUNT;
+  if (!raw) throw new Error("Set GOOGLE_ADS_SERVICE_ACCOUNT first.");
+  const key = parseKey(raw);
+  const token = await accessToken(key, opts);
+  const project = opts.project ?? process.env.GOOGLE_ADS_PROJECT ?? key.project_id;
+  if (!project) throw new Error("No Google Cloud project: set GOOGLE_ADS_PROJECT.");
+  const pattern = words.map((w) => w.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "")).filter((w) => w.length >= 3).join("|");
+  const sql = `WITH bg AS (
+  SELECT advertiser_id, advertiser_disclosed_name AS name, advertiser_legal_name AS legal, creative_id, r.last_shown
+  FROM \`${TABLE}\`, UNNEST(region_stats) AS r WHERE r.region_code = @region)
+SELECT 'latest' AS advertiser_id, NULL AS name, NULL AS legal, NULL AS ads, MAX(last_shown) AS last_shown, NULL AS recent FROM bg
+UNION ALL
+SELECT advertiser_id, ANY_VALUE(name), ANY_VALUE(legal), CAST(COUNT(DISTINCT creative_id) AS STRING), MAX(last_shown),
+  CAST(COUNTIF(last_shown >= @since) AS STRING)
+FROM bg WHERE REGEXP_CONTAINS(LOWER(CONCAT(IFNULL(name, ''), ' ', IFNULL(legal, ''))), @pattern)
+GROUP BY advertiser_id
+ORDER BY last_shown DESC LIMIT 40`;
+  const maxBytes = ((opts.maxGb ?? Number(process.env.GOOGLE_ADS_MAX_GB)) || DEFAULT_MAX_GB) * 1e9;
+  const rows = await runQuery(token, project, sql, [param("region", opts.country ?? "BG"), param("pattern", pattern || "^$"), param("since", daysAgo(GOOGLE_WINDOW_DAYS, opts.now))], maxBytes, opts);
+  return rows as unknown as { advertiser_id: string; name: string | null; legal: string | null; ads: string | null; last_shown: string | null; recent: string | null }[];
 }

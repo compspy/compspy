@@ -2,6 +2,7 @@ name: Google ads check
 # A one-off test of the Google ads read (docs/search-ads.md): how many ads a few public sites run in Bulgaria,
 # and how many GB of BigQuery's free monthly 1,000 GB one read uses. Run it by hand from the Actions tab.
 # Logs are public: use well-known public sites, never a customer's.
+# Start the sites box with --find to list Google advertisers whose names contain those words instead.
 on:
   workflow_dispatch:
     inputs:

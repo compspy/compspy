@@ -6,7 +6,7 @@ import { appDb } from "./app-store.js";
 import { runApp } from "./app-worker.js";
 import { spawnSync } from "node:child_process";
 import { googleAdsEnabled } from "./ads.js";
-import { collectGoogleAds } from "./collect/google-ads.js";
+import { collectGoogleAds, findGoogleAdvertisers } from "./collect/google-ads.js";
 import { checkToken, exchangeToken } from "./collect/meta-ads.js";
 import { hostOf, normaliseSite } from "./http.js";
 import { mailConfigFromEnv, sendNotice, sendReportEmail } from "./email.js";
@@ -357,6 +357,16 @@ async function googleAdsFor(sites: string[], onBytes?: (bytes: number) => void) 
 
 /** One test read, printing how many Google ads each site has and the first few. */
 async function googleAdsCheck(sites: string[]) {
+  if (sites[0] === "--find") {
+    const words = sites.slice(1);
+    const rows = await findGoogleAdvertisers(words);
+    const latest = rows.find((r) => r.advertiser_id === "latest");
+    console.log(`Newest date in Google's data for Bulgaria: ${latest?.last_shown ?? "none"}`);
+    console.log(`Advertisers whose names contain ${words.join(", ")}:`);
+    for (const r of rows.filter((r) => r.advertiser_id !== "latest"))
+      console.log(`  ${r.advertiser_id}  ${r.name ?? ""} / ${r.legal ?? ""}: ${r.ads} ad(s), last shown ${r.last_shown}, ${r.recent} in the last ${10} days`);
+    return;
+  }
   if (!process.env.GOOGLE_ADS_SERVICE_ACCOUNT) {
     console.error("Set GOOGLE_ADS_SERVICE_ACCOUNT (the service account key JSON) in .env first. See docs/search-ads.md.");
     process.exit(1);
