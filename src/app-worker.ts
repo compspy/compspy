@@ -15,6 +15,7 @@
 import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { emailShell } from "./email-layout.js";
 import { chatgptAdsEnabled, googleAdsEnabled, storedChatgptAd } from "./ads.js";
 import { collectGoogleAds } from "./collect/google-ads.js";
 import type { RunOptions, RunResult } from "./engine.js";
@@ -150,12 +151,14 @@ export function buildAlertEmail(changes: LoggedChange[], p: AppProject, text: Ch
   const link = `${appUrl}#/changes`;
   const subject = t.alertSubject(changes.length, p.site);
   const plain = [t.alertIntro(p.site), "", ...lines.map((l) => `• ${l}`), more, "", `${t.open}: ${link}`].join("\n");
-  const html = `<!doctype html><html lang="${p.lang}"><body style="font-family:Segoe UI,Arial,sans-serif;color:#0F2530;background:#F3F6F5;margin:0">
-<div style="max-width:560px;margin:0 auto;padding:28px 20px"><div style="background:#fff;border:1px solid #D3DDDB;border-radius:12px;padding:22px">
-<p style="margin:0 0 12px">${esc(t.alertIntro(p.site))}</p><ul style="margin:0 0 12px;padding-left:18px">
+  const html = emailShell({
+    lang: p.lang,
+    width: 560,
+    body: `<p style="margin:0 0 12px">${esc(t.alertIntro(p.site))}</p><ul style="margin:0 0 12px;padding-left:18px">
 ${lines.map((l, i) => `<li style="margin:0 0 6px"><a href="${esc(changeLink(appUrl, shown[i]))}" style="color:#0F2530">${esc(l)}</a></li>`).join("\n")}</ul>${more ? `<p style="margin:0 0 12px;color:#4B5E66">${esc(more)}</p>` : ""}
 <p style="margin:16px 0 0"><a href="${esc(link)}" style="background:#0F2530;color:#F3F6F5;padding:10px 16px;border-radius:8px;text-decoration:none;display:inline-block">${esc(t.open)}</a></p>
-<p style="margin:16px 0 0;color:#4B5E66">CompSpy</p></div></div></body></html>`;
+<p style="margin:16px 0 0;color:#4B5E66">CompSpy</p>`,
+  });
   return { subject, text: plain, html };
 }
 
@@ -317,7 +320,13 @@ export async function runApp(deps: AppDeps): Promise<{ crawled: number; updated:
           const m = {
             subject: t.setupSubject(p.site),
             text: [t.setupIntro(p.site), "", ...lines.map((l) => `• ${l}`), "", t.setupOutro, link].join("\n"),
-            html: `<p>${esc(t.setupIntro(p.site))}</p><ul>${lines.map((l) => `<li>${esc(l)}</li>`).join("")}</ul><p>${esc(t.setupOutro)} <a href="${esc(link)}">${esc(link)}</a></p>`,
+            html: emailShell({
+              lang: p.lang,
+              width: 560,
+              body: `<p style="margin:0 0 12px">${esc(t.setupIntro(p.site))}</p><ul style="margin:0 0 12px;padding-left:18px">${lines.map((l) => `<li style="margin:0 0 6px">${esc(l)}</li>`).join("")}</ul><p style="margin:0 0 12px">${esc(t.setupOutro)}</p>
+<p style="margin:16px 0 0"><a href="${esc(link)}" style="background:#0F2530;color:#F3F6F5;padding:10px 16px;border-radius:8px;text-decoration:none;display:inline-block">${esc(t.open)}</a></p>
+<p style="margin:16px 0 0;color:#4B5E66">CompSpy</p>`,
+            }),
           };
           for (const to of p.emails) await sendMail(deps.mail, to, m, fetchImpl);
         }

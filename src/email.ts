@@ -3,6 +3,8 @@
  * Needs RESEND_API_KEY and MAIL_FROM (an address on a domain verified in Resend). See README.
  */
 
+import { emailShell } from "./email-layout.js";
+
 export interface MailConfig {
   apiKey: string;
   from: string;
@@ -53,10 +55,9 @@ export function buildReportEmail(m: ReportMail) {
     lines = ["Здравейте,", `Новият доклад за конкурентите на ${m.host} е прикачен като ${attach}.`];
   }
   const text = `${lines.join("\n\n")}\n\n${who}`;
-  const html = `<!doctype html><html lang="${en ? "en" : "bg"}"><body style="font-family:Segoe UI,Arial,sans-serif;color:#0F2530;background:#F3F6F5;margin:0">
-<div style="max-width:520px;margin:0 auto;padding:28px 20px"><div style="background:#fff;border:1px solid #D3DDDB;border-radius:12px;padding:22px">
-${lines.map((l) => `<p style="margin:0 0 12px">${esc(l).replace(esc(m.host), `<b>${esc(m.host)}</b>`)}</p>`).join("\n")}
-<p style="margin:0;color:#4B5E66">${esc(who)}</p></div></div></body></html>`;
+  const body = `${lines.map((l) => `<p style="margin:0 0 12px">${esc(l).replace(esc(m.host), `<b>${esc(m.host)}</b>`)}</p>`).join("\n")}
+<p style="margin:0;color:#4B5E66">${esc(who)}</p>`;
+  const html = emailShell({ lang: en ? "en" : "bg", body, brandName: m.brandName });
   const base = `${m.host.replace(/[^a-z0-9.-]/gi, "_")}-${m.date}`;
   const attachments = m.pdf
     ? [{ filename: `${base}.pdf`, content: m.pdf.toString("base64") }]

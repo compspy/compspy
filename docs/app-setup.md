@@ -32,10 +32,11 @@ Do these once, in order. Steps 1 to 4 switch the app on; step 5 switches on paym
 
 **Check that email confirmation is on**: Authentication, **Sign In / Providers**, **Email**: "Confirm email" switched on. Save.
 
-**Email texts** (Authentication, Emails, tab **Templates**). The app asks for the 6-digit code, because on phones a link opens the browser instead of the app. Replace each template's subject and body:
+**Email texts** (Authentication, Emails, tab **Templates**). The app asks for the 6-digit code, because on phones a link opens the browser instead of the app. Replace each template's subject and body (the first line of each body puts the CompSpy logo on top):
 
 *Confirm signup*. Subject: `Код за compspy: {{ .Token }}`
 ```html
+<p style="margin:0 0 20px"><a href="https://compspy.com/"><img src="https://compspy.com/email/logo.png" width="150" height="31" alt="CompSpy" style="display:block;border:0;height:31px;width:150px"></a></p>
 <p>Здравейте,</p>
 <p>Вашият код за потвърждение е <b style="font-size:20px;letter-spacing:2px">{{ .Token }}</b></p>
 <p>Въведете го в compspy или просто натиснете тук: <a href="{{ .ConfirmationURL }}">потвърждавам имейла си</a>.</p>
@@ -45,6 +46,7 @@ Do these once, in order. Steps 1 to 4 switch the app on; step 5 switches on paym
 
 *Magic Link*. Subject: `Код за вход в compspy: {{ .Token }}`
 ```html
+<p style="margin:0 0 20px"><a href="https://compspy.com/"><img src="https://compspy.com/email/logo.png" width="150" height="31" alt="CompSpy" style="display:block;border:0;height:31px;width:150px"></a></p>
 <p>Здравейте,</p>
 <p>Вашият код за вход е <b style="font-size:20px;letter-spacing:2px">{{ .Token }}</b></p>
 <p>Или натиснете тук: <a href="{{ .ConfirmationURL }}">влизам в compspy</a>.</p>
@@ -54,6 +56,7 @@ Do these once, in order. Steps 1 to 4 switch the app on; step 5 switches on paym
 
 *Reset Password*. Subject: `Код за нова парола в compspy: {{ .Token }}`
 ```html
+<p style="margin:0 0 20px"><a href="https://compspy.com/"><img src="https://compspy.com/email/logo.png" width="150" height="31" alt="CompSpy" style="display:block;border:0;height:31px;width:150px"></a></p>
 <p>Здравейте,</p>
 <p>Кодът за нова парола е <b style="font-size:20px;letter-spacing:2px">{{ .Token }}</b></p>
 <p>Или натиснете тук: <a href="{{ .ConfirmationURL }}">избирам нова парола</a>.</p>

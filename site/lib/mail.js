@@ -21,6 +21,11 @@ export async function sendEmail(env, { to, subject, html, text, replyTo }, fetch
   return (await res.json()).id;
 }
 
+// The CompSpy logo on top of customer emails. A PNG, because Gmail and Outlook don't show SVG.
+// The alt text keeps the name readable when a mail app blocks pictures. Same as src/email-layout.ts.
+export const LOGO_URL = 'https://compspy.com/email/logo.png';
+const LOGO = `<p style="margin:0 0 24px"><a href="https://compspy.com/" style="text-decoration:none"><img src="${LOGO_URL}" width="150" height="31" alt="CompSpy" style="display:block;border:0;outline:none;height:31px;width:150px;font-weight:800;font-size:20px;color:#0F2530"></a></p>`;
+
 const COPY = {
   bg: {
     subject: 'Потвърдете заявката си за безплатна проверка',
@@ -44,7 +49,7 @@ export function confirmationEmail(lead, link) {
   const c = COPY[lead.lang === 'en' ? 'en' : 'bg'];
   const html = `<!doctype html><html lang="${lead.lang}"><body style="margin:0;background:#F3F6F5;font-family:Segoe UI,Arial,sans-serif;color:#0F2530">
 <div style="max-width:520px;margin:0 auto;padding:32px 20px">
-<p style="font-weight:800;font-size:20px;margin:0 0 24px">comp<span style="font-weight:400">spy</span></p>
+${LOGO}
 <div style="background:#fff;border:1px solid #D3DDDB;border-radius:12px;padding:24px">
 <p style="margin:0 0 12px">${esc(c.hello(lead.name))}</p>
 <p style="margin:0 0 20px">${esc(c.body)} <b>${esc(lead.site)}</b>.</p>
