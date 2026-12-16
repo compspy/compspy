@@ -3,10 +3,10 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { brandKey, pointsTo, sameBrand } from "../src/ads.js";
+import { brandKey, firstWordKey, pointsTo, sameBrand } from "../src/ads.js";
 import { loadChangeText, weeklyGoogleAds } from "../src/app-worker.js";
 import { collectBingAds } from "../src/collect/bing-ads.js";
-import { assign, collectGoogleAds, googleAdsSql, toAd, type GoogleRow } from "../src/collect/google-ads.js";
+import { assign, collectGoogleAds, googleAdsSql, nameMatches, targetKeys, toAd, type GoogleRow } from "../src/collect/google-ads.js";
 import { facts } from "../src/compare.js";
 import { diffAds } from "../src/diff.js";
 import { refreshCompany } from "../src/engine.js";
@@ -37,6 +37,9 @@ describe("matching an advertiser to a business", () => {
     expect(brandKey("Shoes Ltd.")).toBe("shoes");
     expect(sameBrand("КАФЕШОП ООД", "Cafeshop.bg")).toBe(true);
     expect(sameBrand("Кафе Свят ЕООД", "Cafeshop.bg")).toBe(false);
+    expect(brandKey("ТЕХНОПОЛИС БЪЛГАРИЯ")).toBe("tehnopolisbalgariya");
+    expect(firstWordKey("ТЕХНОПОЛИС БЪЛГАРИЯ")).toBe(brandKey("technopolis.bg"));
+    expect(firstWordKey("EMAG INTERNATIONAL OOD")).toBe("emag");
     // Too short to trust.
     expect(sameBrand("AB", "ab.bg")).toBe(false);
   });
@@ -145,6 +148,19 @@ describe("Google ads from the Ads Transparency Center data in BigQuery", () => {
     expect(refused["cafeshop.example"]).toMatchObject({ status: "error" });
     expect(refused["cafeshop.example"].error).toContain("500 GB");
     expect(JSON.stringify(refused)).not.toContain("PRIVATE KEY");
+  });
+
+  it("matches big Bulgarian advertisers by the first word of their company name", () => {
+    // Real names from Google's data, 16 Dec 2026.
+    const keys = (host: string) => new Set(targetKeys({ host, name: host }));
+    expect(nameMatches({ name: "EMAG INTERNATIONAL OOD", legal: "EMAG INTERNATIONAL OOD", location: "BG" }, keys("emag.bg"))).toBe(true);
+    expect(nameMatches({ name: "ТЕХНОПОЛИС БЪЛГАРИЯ", legal: "ТЕХНОПОЛИС БЪЛГАРИЯ", location: "BG" }, keys("technopolis.bg"))).toBe(true);
+    expect(nameMatches({ name: "Ozone Entertainment JSC", legal: "Ozone Entertainment JSC", location: "BG" }, keys("ozone.bg"))).toBe(true);
+    // Namesakes registered abroad are not counted.
+    expect(nameMatches({ name: "Ozone for Life LLC", legal: "Ozone for Life LLC", location: "US" }, keys("ozone.bg"))).toBe(false);
+    expect(nameMatches({ name: "EMAG RETAIL SRL", legal: "EMAG RETAIL SRL", location: "RO" }, keys("emag.bg"))).toBe(false);
+    expect(nameMatches({ name: "ОЗОН 3 ЕООД", legal: "ОЗОН 3 ЕООД", location: "BG" }, keys("ozone.bg"))).toBe(false);
+    expect(googleAdsSql()).toContain("advertiser_location = 'BG'");
   });
 
   it("is skipped without a key", async () => {
