@@ -40,6 +40,8 @@ export interface GoogleAdsOptions {
   country?: string;
   fetchImpl?: typeof fetch;
   now?: number;
+  /** Told how many bytes the query reads (from the dry run), to size the free allowance. */
+  onBytes?: (bytes: number) => void;
 }
 
 interface ServiceAccount {
@@ -223,6 +225,7 @@ async function runQuery(token: string, project: string, query: string, queryPara
   // A dry run first, so a bigger table never quietly eats the free allowance.
   const dry = await call(`${BQ}/projects/${encodeURIComponent(project)}/queries`, { method: "POST", body: JSON.stringify({ ...request, dryRun: true }) });
   const bytes = Number(dry.totalBytesProcessed ?? 0);
+  opts.onBytes?.(bytes);
   if (bytes > maxBytes) throw new Error(`The Google ads query would read ${(bytes / 1e9).toFixed(0)} GB, over the ${(maxBytes / 1e9).toFixed(0)} GB cap (GOOGLE_ADS_MAX_GB).`);
 
   let page = await call(`${BQ}/projects/${encodeURIComponent(project)}/queries`, {

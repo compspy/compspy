@@ -348,11 +348,11 @@ function adIdsFromEnv() {
 }
 
 /** Google ads for a one-off report: one BigQuery read for all its sites, when a key is set up. */
-async function googleAdsFor(sites: string[]) {
+async function googleAdsFor(sites: string[], onBytes?: (bytes: number) => void) {
   if (!googleAdsEnabled()) return undefined;
   const ids = adIdsFromEnv().googleAdvertisers;
   const hosts = [...new Set(sites.map((s) => hostOf(normaliseSite(s))))];
-  return collectGoogleAds(hosts.map((host) => ({ host, name: host, advertiserIds: ids?.[host] })));
+  return collectGoogleAds(hosts.map((host) => ({ host, name: host, advertiserIds: ids?.[host] })), { onBytes });
 }
 
 /** One test read, printing how many Google ads each site has and the first few. */
@@ -366,7 +366,8 @@ async function googleAdsCheck(sites: string[]) {
     process.exit(1);
   }
   const started = Date.now();
-  const result = (await googleAdsFor(sites)) ?? {};
+  let read = 0;
+  const result = (await googleAdsFor(sites, (b) => (read = b))) ?? {};
   for (const [host, snap] of Object.entries(result)) {
     if (snap.status !== "ok") {
       console.log(`${host}: ${snap.status}${snap.error ? `: ${snap.error}` : ""}`);
@@ -374,6 +375,10 @@ async function googleAdsCheck(sites: string[]) {
     }
     console.log(`${host}: ${snap.active.length} active ad(s) in Bulgaria${snap.pages.length ? ` from ${snap.pages.join(", ")}` : ""}`);
     for (const ad of snap.active.slice(0, 3)) console.log(`  ${ad.format ?? "ad"} since ${ad.startedAt ?? "?"} on ${ad.platforms.join(", ") || "?"}: ${ad.libraryUrl}`);
+  }
+  if (read) {
+    const gb = read / 1e9;
+    console.log(`One read uses ${gb.toFixed(1)} GB of BigQuery's free 1,000 GB a month: weekly ≈ ${(gb * 4.35).toFixed(0)} GB, daily ≈ ${(gb * 30.5).toFixed(0)} GB a month.`);
   }
   console.log(`Done in ${Math.round((Date.now() - started) / 1000)} s.`);
 }
