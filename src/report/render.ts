@@ -1,4 +1,4 @@
-import { AD_LABELS, AD_SOURCES } from "../ads.js";
+import { AD_FIELD, AD_LABELS, AD_SOURCES } from "../ads.js";
 import { AI_FIXES, topFixes } from "../collect/ai-readiness.js";
 import type { CompanyFacts, PriceMatch } from "../compare.js";
 import type { Action, AdSource, Branding, Change, PagePartChange, PartKind } from "../types.js";
@@ -98,7 +98,7 @@ export function describeChange(c: Change): string {
       }</ul>`;
     }
     case "ad_started":
-      return `Нова реклама${c.source === "chatgpt" ? ` ${AD_LABELS[c.source].placement}` : ""}${c.after ? `: „${esc(short(String(c.after)))}“` : ""}${c.url ? ` (<a href="${esc(c.url)}">виж</a>)` : ""}`;
+      return `Нова реклама${c.source && c.source !== "meta" ? ` ${AD_LABELS[c.source].placement}` : ""}${c.after ? `: „${esc(short(String(c.after)))}“` : ""}${c.url ? ` (<a href="${esc(c.url)}">виж</a>)` : ""}`;
     case "rating_changed":
       return `Рейтинг в Google: ${Number(c.before).toFixed(1)} → <b>${Number(c.after).toFixed(1)}</b>`;
     case "reviews_added":
@@ -106,7 +106,7 @@ export function describeChange(c: Change): string {
     case "bad_review":
       return `Нов отзив с ${c.before} ${Number(c.before) === 1 ? "звезда" : "звезди"}${c.after ? `: „${esc(short(String(c.after)))}“` : ""}`;
     case "ad_stopped":
-      return `Спряна реклама${c.source === "chatgpt" ? ` ${AD_LABELS[c.source].placement}` : ""}${c.before ? `: „${esc(short(String(c.before)))}“` : ""}`;
+      return `Спряна реклама${c.source && c.source !== "meta" ? ` ${AD_LABELS[c.source].placement}` : ""}${c.before ? `: „${esc(short(String(c.before)))}“` : ""}`;
   }
 }
 
@@ -348,7 +348,7 @@ ${r.aiScoreOnly ? `<p><b>Какво точно да поправите</b> (по
 <p class="muted" style="font-size:13px">Проверка на публичния сайт, без изкуствен интелект: достъп за AI роботите, текст без JavaScript, структурирани данни, llms.txt, sitemap, контакти, доставка и връщане, профил в Google. Повечето AI роботи не изпълняват JavaScript, затова гледаме страницата така, както я изпраща сървърът. Проверката не показва дали AI асистентите вече ви препоръчват.</p>`;
 }
 
-const adsFactsFor = (f: CompanyFacts, source: AdSource) => source === "chatgpt" ? f.chatgptAds : f.ads;
+const adsFactsFor = (f: CompanyFacts, source: AdSource) => f[AD_FIELD[source]];
 
 function adsSection(r: ReportInput, source: AdSource): string {
   const checked = r.rivals.flatMap((f) => {
@@ -356,7 +356,7 @@ function adsSection(r: ReportInput, source: AdSource): string {
     return ads?.status === "ok" ? [{ name: f.name, ...ads }] : [];
   });
   if (!checked.length) return "";
-  const linkText = source === "meta" ? "виж в Ad Library" : "виж в публичния регистър";
+  const linkText = source === "meta" ? "виж в Ad Library" : source === "google" ? "виж в Google" : source === "bing" ? "виж в Microsoft" : "виж в публичния регистър";
   const blocks = checked
     .filter((f) => f.count)
     .map(

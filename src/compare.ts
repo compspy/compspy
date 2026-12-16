@@ -130,11 +130,13 @@ export interface CompanyFacts {
   firstSeen?: boolean;
   ads: AdsFacts;
   chatgptAds?: AdsFacts;
+  googleAds?: AdsFacts;
+  bingAds?: AdsFacts;
   reviews?: ReviewsSnapshot;
   ai?: AiReadiness;
 }
 
-interface AdsFacts {
+export interface AdsFacts {
   status: AdsSnapshot["status"] | "none";
   count: number;
   latest: Ad[];
@@ -162,6 +164,8 @@ export function facts(c: CompanySnapshot): CompanyFacts {
     promos: c.website.promos,
     ads: adsFacts(c.ads),
     ...(c.chatgptAds && { chatgptAds: adsFacts(c.chatgptAds) }),
+    ...(c.googleAds && { googleAds: adsFacts(c.googleAds) }),
+    ...(c.bingAds && { bingAds: adsFacts(c.bingAds) }),
     reviews: c.reviews,
     ai: c.ai,
   };

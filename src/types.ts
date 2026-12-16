@@ -70,6 +70,10 @@ export interface CompanySnapshot {
   website: WebsiteSnapshot;
   ads?: AdsSnapshot;
   chatgptAds?: AdsSnapshot;
+  /** Google Search, YouTube, Shopping and Maps ads (Ads Transparency Center data in BigQuery). Refreshed weekly. */
+  googleAds?: AdsSnapshot;
+  /** Microsoft Advertising ads on Bing, Copilot and partner sites (Microsoft Ad Library API). */
+  bingAds?: AdsSnapshot;
   reviews?: ReviewsSnapshot;
   /** How ready the site is to be read and recommended by AI assistants. Rechecked weekly. */
   ai?: AiReadiness;
@@ -145,7 +149,7 @@ export interface ReviewsSnapshot {
   recent: Review[];
 }
 
-export type AdSource = "meta" | "chatgpt";
+export type AdSource = "meta" | "chatgpt" | "google" | "bing";
 
 /** One ad from a public ad repository. */
 export interface Ad {
@@ -163,8 +167,10 @@ export interface Ad {
   reachByCountry?: Record<string, number>;
   text?: string;
   title?: string;
-  /** Domain or caption shown under the ad, e.g. "shoes.bg". */
+  /** Domain or caption shown under the ad, e.g. "shoes.bg". Google ads: the ad's topic. */
   caption?: string;
+  /** Google ads: text, image or video (Google publishes no ad text in its data). */
+  format?: "text" | "image" | "video";
   platforms: string[];
   /** Public Ad Library link (never the API's snapshot link, which carries our token). */
   libraryUrl: string;
@@ -239,6 +245,7 @@ export interface ProductDetail {
 export interface AdDetail {
   title?: string;
   caption?: string;
+  format?: Ad["format"];
   platforms?: string[];
   startedAt?: string;
 }

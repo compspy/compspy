@@ -15,7 +15,8 @@
 import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { chatgptAdsEnabled, storedChatgptAd } from "./ads.js";
+import { chatgptAdsEnabled, googleAdsEnabled, storedChatgptAd } from "./ads.js";
+import { collectGoogleAds } from "./collect/google-ads.js";
 import type { RunOptions, RunResult } from "./engine.js";
 import { refreshCompany } from "./engine.js";
 import type { AppDb, AppProject, ProjectResult, PushTarget } from "./app-store.js";
@@ -74,6 +75,8 @@ export function summaryFacts(f: CompanyFacts): CompanyFacts {
     promos: f.promos.slice(0, 8),
     ads: { ...f.ads, latest: f.ads.latest.slice(0, 3) },
     ...(f.chatgptAds && { chatgptAds: { ...f.chatgptAds, latest: f.chatgptAds.latest.slice(0, 3).map(storedChatgptAd) } }),
+    ...(f.googleAds && { googleAds: { ...f.googleAds, latest: f.googleAds.latest.slice(0, 3) } }),
+    ...(f.bingAds && { bingAds: { ...f.bingAds, latest: f.bingAds.latest.slice(0, 3) } }),
   };
 }
 
@@ -165,6 +168,31 @@ async function sendMail(cfg: MailConfig, to: string, m: { subject: string; text:
   if (!res.ok) throw new Error(`Resend ${res.status}: ${(await res.text()).slice(0, 200)}`);
 }
 
+/**
+ * Google ads: one BigQuery read for all due sites, on one weekday only (GOOGLE_ADS_WEEKDAY, default Monday, Sofia
+ * time), for sites not read in the last 3 days. A query reads the whole table whatever it asks for, so this keeps it
+ * to about 4 to 5 reads a month inside BigQuery's free allowance. Sites added mid-week get their Google ads next Monday.
+ */
+export async function weeklyGoogleAds(hosts: string[], store: AppStore, deps: AppDeps, log: (line: string) => void) {
+  if (!googleAdsEnabled() || !hosts.length) return undefined;
+  const now = (deps.now ?? Date.now)();
+  const weekday = Number(process.env.GOOGLE_ADS_WEEKDAY ?? 1);
+  const today = new Date(new Date(now).toLocaleString("en-US", { timeZone: "Europe/Sofia" })).getDay();
+  if (today !== weekday) return undefined;
+  const prev = await Promise.all(hosts.map((h) => store.latest(h).catch(() => undefined)));
+  const stale = hosts.filter((_, i) => {
+    const g = prev[i]?.googleAds;
+    return !g || now - Date.parse(g.fetchedAt) > 3 * 86_400_000;
+  });
+  if (!stale.length) return undefined;
+  const ids = deps.crawlOptions?.googleAdvertisers;
+  const result = await collectGoogleAds(stale.map((host) => ({ host, name: prev[hosts.indexOf(host)]?.name ?? host, advertiserIds: ids?.[host] })), { now, fetchImpl: deps.fetchImpl });
+  const snaps = Object.values(result);
+  const errors = snaps.filter((g) => g.status === "error");
+  log(`Google ads: ${stale.length} site(s) read, ${snaps.reduce((n, g) => n + g.active.length, 0)} active ad(s)${errors.length ? `, failed: ${errors[0].error}` : ""}.`);
+  return result;
+}
+
 export async function runApp(deps: AppDeps): Promise<{ crawled: number; updated: number; reports: number; alerts: number; failed: number }> {
   const log = deps.log ?? console.log;
   const fetchImpl = deps.fetchImpl ?? fetch;
@@ -186,12 +214,14 @@ export async function runApp(deps: AppDeps): Promise<{ crawled: number; updated:
   for (const s of sites) maskForActions(s.host, log);
   const due = sites.filter((s) => s.due);
   log(`${sites.length} tracked site(s), ${due.length} due.`);
+  const googleAds = await weeklyGoogleAds(due.map((s) => s.host), store, deps, log);
   let crawled = 0;
   await mapLimit(due, 2, async (s) => {
     try {
       await refresh(s.host, "rival", {
         ...deps.crawlOptions,
         store,
+        googleAds,
         maxAgeHours: 0,
         maxProducts: s.max_products,
         maxFeedPages: feedPagesFor(s.max_products),

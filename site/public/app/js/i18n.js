@@ -1,7 +1,7 @@
 // Every text in the app, in Bulgarian and English. t('key', { var }) fills in {var}.
 // test/app-i18n.test.ts checks that both languages have every key the screens use.
 
-export const AD_PLATFORM = { meta: 'Meta', chatgpt: 'ChatGPT' };
+export const AD_PLATFORM = { meta: 'Meta', google: 'Google', bing: 'Bing', chatgpt: 'ChatGPT' };
 
 export const STR = {
   bg: {
@@ -275,6 +275,7 @@ export const STR = {
     'dash.dearerNote': 'продукта спрямо конкурент',
     'dash.ads': 'Активни реклами',
     'dash.adsNote': `при конкурентите в ${AD_PLATFORM.meta}`,
+    'dash.adsNoteAll': 'при конкурентите в {platforms}',
     'dash.adsChatgptNote': `при конкурентите в ${AD_PLATFORM.chatgpt}`,
     'dash.adsChatgpt': 'Активни реклами в {platform}',
     'dash.actions': 'Какво да направите тази седмица',
@@ -288,8 +289,16 @@ export const STR = {
     'dash.col.products': 'Продукти',
     'dash.col.median': 'Средна цена',
     'dash.col.sale': 'В промоция',
-    'dash.col.ads': 'Реклами',
-    'dash.col.rating': 'Google',
+    'dash.col.ads': 'Реклами в Meta',
+    'dash.col.rating': 'Рейтинг в Google',
+    'dash.col.googleAds': 'Реклами в Google',
+    'dash.googleAdsLink': 'Виж ↗',
+    'dash.googleAdsTitle': 'Рекламите на {site} в Google Търсене, YouTube и Shopping',
+    'dash.googleAdsNote': 'Връзките „Виж“ отварят публичния Център за прозрачност на рекламите на Google за всеки сайт. Броя на тези реклами още не следим.',
+    'dash.googleAdsNoteCounted': 'Рекламите в Google се обновяват веднъж седмично (понеделник). Google не публикува текста им, затова показваме формата, темата и връзка към рекламата. Числото е за рекламите, показани в България през последните 10 дни.',
+    'dash.col.bingAds': 'Реклами в Bing',
+    'dash.bingAdsNote': 'Рекламите в Bing се четат всеки ден от публичната библиотека с реклами на Microsoft (Bing, Copilot и партньорски търсачки). Числото е за рекламите, показани в България през последните 7 дни.',
+    'rivals.googleAds': 'Реклами в Google ↗',
     'dash.you': 'Вие',
     'dash.notRead': 'не се прочете',
     'dash.compareNote': 'Средната цена е медианата на всички продукти. Рейтингът е от Google и се обновява веднъж седмично.',
@@ -776,6 +785,7 @@ export const STR = {
     'dash.dearerNote': 'products vs a rival',
     'dash.ads': 'Active ads',
     'dash.adsNote': `by rivals on ${AD_PLATFORM.meta}`,
+    'dash.adsNoteAll': 'by rivals on {platforms}',
     'dash.adsChatgptNote': `by rivals on ${AD_PLATFORM.chatgpt}`,
     'dash.adsChatgpt': 'Active ads on {platform}',
     'dash.actions': 'What to do this week',
@@ -789,8 +799,16 @@ export const STR = {
     'dash.col.products': 'Products',
     'dash.col.median': 'Typical price',
     'dash.col.sale': 'On sale',
-    'dash.col.ads': 'Ads',
-    'dash.col.rating': 'Google',
+    'dash.col.ads': 'Meta ads',
+    'dash.col.rating': 'Google rating',
+    'dash.col.googleAds': 'Google ads',
+    'dash.googleAdsLink': 'See ↗',
+    'dash.googleAdsTitle': '{site} ads on Google Search, YouTube and Shopping',
+    'dash.googleAdsNote': 'The “See” links open Google’s public Ads Transparency Center for each site. We don’t count these ads yet.',
+    'dash.googleAdsNoteCounted': 'Google ads refresh once a week (Monday). Google doesn’t publish their text, so we show the format, the topic and a link to the ad. The number counts ads shown in Bulgaria in the last 10 days.',
+    'dash.col.bingAds': 'Bing ads',
+    'dash.bingAdsNote': 'Bing ads are read daily from Microsoft’s public Ad Library (Bing, Copilot and partner search engines). The number counts ads shown in Bulgaria in the last 7 days.',
+    'rivals.googleAds': 'Google ads ↗',
     'dash.you': 'You',
     'dash.notRead': 'couldn’t be read',
     'dash.compareNote': 'Typical price is the median of all products. The rating is from Google and refreshes weekly.',

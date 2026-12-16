@@ -78,12 +78,13 @@ export function diffProducts(host: string, prev: Product[], curr: Product[]): Ch
 /** New and stopped ads, only when both runs actually checked ads. */
 export function diffAds(prev: CompanySnapshot, curr: CompanySnapshot): Change[] {
   return AD_SOURCES.flatMap((source) => {
-    const text = (a: Ad) => source === "chatgpt" ? shortAdText(a.text ?? a.title) : a.text ?? a.title;
+    // Google's public data has no ad text: the change links to the ad instead of quoting its format.
+    const text = (a: Ad) => source === "google" ? a.text : source === "chatgpt" ? shortAdText(a.text ?? a.title) : a.text ?? a.title;
     const previous = adsFor(prev, source);
     const current = adsFor(curr, source);
     if (previous?.status !== "ok" || current?.status !== "ok") return [];
     const ad = (a: Ad): { ad?: AdDetail } => {
-      const d: AdDetail = { title: a.title, caption: a.caption, platforms: a.platforms?.length ? a.platforms : undefined, startedAt: a.startedAt };
+      const d: AdDetail = { title: a.title, caption: a.caption, format: a.format, platforms: a.platforms?.length ? a.platforms : undefined, startedAt: a.startedAt };
       return Object.values(d).some((v) => v !== undefined) ? { ad: JSON.parse(JSON.stringify(d)) } : {};
     };
     const before = new Set(previous.active.map((a) => a.id));

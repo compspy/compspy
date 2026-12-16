@@ -9,6 +9,7 @@
     "test": "vitest run",
     "meta-token": "tsx src/cli.ts meta-token",
     "meta-check": "tsx src/cli.ts meta-check",
+    "google-ads": "tsx src/cli.ts google-ads",
     "run-all": "tsx src/cli.ts run-all",
     "site:build": "node scripts/site-build.mjs",
     "app": "tsx src/cli.ts app",

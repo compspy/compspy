@@ -29,6 +29,8 @@ const company = (host: string, active: Ad[] = [], role: CompanySnapshot["role"] 
 const stubEnv = (enabled = "1", token: string | undefined = "mock-token") => {
   vi.stubEnv("CHATGPT_ADS_ENABLED", enabled);
   vi.stubEnv("CHATGPT_ADS_TOKEN", token);
+  // These tests count ChatGPT repository calls only.
+  vi.stubEnv("BING_ADS_ENABLED", "0");
 };
 
 const tempDirs: string[] = [];
@@ -183,9 +185,9 @@ describe("shared ad tracking", () => {
     expect(disabled.changes).toEqual(baseline.changes);
     expect(disabled.rivals[0]).not.toHaveProperty("chatgptAds");
     expect([STR.bg["dash.ads"], STR.bg["dash.adsNote"], STR.bg["dash.col.ads"], STR.bg["changes.ads"]])
-      .toEqual(["Активни реклами", "при конкурентите в Meta", "Реклами", "Реклами и оферти"]);
+      .toEqual(["Активни реклами", "при конкурентите в Meta", "Реклами в Meta", "Реклами и оферти"]);
     expect([STR.en["dash.ads"], STR.en["dash.adsNote"], STR.en["dash.col.ads"], STR.en["changes.ads"]])
-      .toEqual(["Active ads", "by rivals on Meta", "Ads", "Ads and offers"]);
+      .toEqual(["Active ads", "by rivals on Meta", "Meta ads", "Ads and offers"]);
   });
 
   it("adds coverage, report actions and bilingual same-day alerts when enabled", async () => {
