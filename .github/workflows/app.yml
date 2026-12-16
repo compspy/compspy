@@ -11,6 +11,9 @@ name: Customer app
 # secret (push), META_ACCESS_TOKEN, GOOGLE_PLACES_API_KEY. See docs/app-setup.md.
 # ChatGPT ads are provisional. Leave CHATGPT_ADS_ENABLED unset until the public repository API is supported.
 # CHATGPT_ADS_ADVERTISERS can supply known advertiser IDs as business.example=123,business.example=456.
+# Bing ads (Microsoft's public Ad Library, free, no key) are on; set variable BING_ADS_ENABLED=0 to stop them.
+# Google ads need secret GOOGLE_ADS_SERVICE_ACCOUNT (a BigQuery sandbox key, see docs/search-ads.md) and are read
+# once a week, on Monday. GOOGLE_ADS_ADVERTISERS / BING_ADS_ADVERTISERS fix a wrong match: business.example=AR123.
 # GitHub's free schedule below often runs only about hourly, so Supabase also starts this job every 15 minutes
 # and when rivals are added (supabase/migrations/20261124000000_app_kick.sql, docs/app-setup.md step 7).
 on:
@@ -80,3 +83,9 @@ jobs:
           CHATGPT_ADS_TOKEN: ${{ secrets.CHATGPT_ADS_TOKEN }}
           CHATGPT_ADS_ADVERTISERS: ${{ secrets.CHATGPT_ADS_ADVERTISERS }}
           GOOGLE_PLACES_API_KEY: ${{ secrets.GOOGLE_PLACES_API_KEY }}
+          BING_ADS_ENABLED: ${{ vars.BING_ADS_ENABLED }}
+          BING_ADS_ADVERTISERS: ${{ secrets.BING_ADS_ADVERTISERS }}
+          GOOGLE_ADS_SERVICE_ACCOUNT: ${{ secrets.GOOGLE_ADS_SERVICE_ACCOUNT }}
+          GOOGLE_ADS_PROJECT: ${{ vars.GOOGLE_ADS_PROJECT }}
+          GOOGLE_ADS_ADVERTISERS: ${{ secrets.GOOGLE_ADS_ADVERTISERS }}
+          GOOGLE_ADS_MAX_GB: ${{ vars.GOOGLE_ADS_MAX_GB }}

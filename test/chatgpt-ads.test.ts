@@ -29,6 +29,8 @@ const company = (host: string, active: Ad[] = [], role: CompanySnapshot["role"] 
 const stubEnv = (enabled = "1", token: string | undefined = "mock-token") => {
   vi.stubEnv("CHATGPT_ADS_ENABLED", enabled);
   vi.stubEnv("CHATGPT_ADS_TOKEN", token);
+  // These tests count ChatGPT repository calls only.
+  vi.stubEnv("BING_ADS_ENABLED", "0");
 };
 
 const tempDirs: string[] = [];

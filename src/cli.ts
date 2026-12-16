@@ -5,7 +5,10 @@ import { parseArgs } from "node:util";
 import { appDb } from "./app-store.js";
 import { runApp } from "./app-worker.js";
 import { spawnSync } from "node:child_process";
+import { googleAdsEnabled } from "./ads.js";
+import { collectGoogleAds } from "./collect/google-ads.js";
 import { checkToken, exchangeToken } from "./collect/meta-ads.js";
+import { hostOf, normaliseSite } from "./http.js";
 import { mailConfigFromEnv, sendNotice, sendReportEmail } from "./email.js";
 import { runFreeChecks, supabaseRpc } from "./free-checks.js";
 import { runSnapshot } from "./engine.js";
@@ -22,6 +25,7 @@ const HELP = `Usage: compspy snapshot <your-site> --rivals <site>,<site> [option
        compspy free-checks                      (sends waiting free checks from the website form; see src/free-checks.ts)
        compspy app                              (the customer app's crawls, reports and alerts; see src/app-worker.ts)
        compspy vapid                            (makes the key pair for push alerts; see docs/app-setup.md)
+       compspy google-ads <site> [<site>...]    (one test read of Google ads from BigQuery; see docs/search-ads.md)
 
 Options:
   --rivals, -r     Comma-separated rival sites (optional with a Google key: nearby rivals are suggested)
@@ -162,6 +166,7 @@ async function main() {
   if (positionals[0] === "free-checks") return freeChecks(Number(values["max-pages"]));
   if (positionals[0] === "app") return app(Number(values["max-pages"]));
   if (positionals[0] === "vapid") return vapid();
+  if (positionals[0] === "google-ads") return googleAdsCheck(positionals.slice(1));
   if (positionals[0] === "run-all") return runAll(positionals[1] ?? "watch.json", values.out!, values.data!, Number(values["max-pages"]), !!values.pdf);
   // Accept both "compspy snapshot site" and "compspy site".
   const args = positionals[0] === "snapshot" ? positionals.slice(1) : positionals;
@@ -184,6 +189,8 @@ async function main() {
     metaToken: process.env.META_ACCESS_TOKEN,
     facebookPages: parseIdsByHost(values.fb),
     chatgptAdvertisers: parseIdsByHost(process.env.CHATGPT_ADS_ADVERTISERS),
+    ...adIdsFromEnv(),
+    googleAds: await googleAdsFor([site, ...rivals]),
     googleKey,
     city: values.city,
   });
@@ -243,6 +250,7 @@ async function runAll(file: string, out: string, data: string, maxPages: number,
         googleKey: process.env.GOOGLE_PLACES_API_KEY || undefined,
         facebookPages: parseIdsByHost(job.fb),
         chatgptAdvertisers: parseIdsByHost(process.env.CHATGPT_ADS_ADVERTISERS),
+        ...adIdsFromEnv(),
       });
       const path = join(out, `${r.snapshot.self.host.replace(/[^a-z0-9.-]/gi, "_")}-${r.snapshot.createdAt.slice(0, 10)}.html`);
       await writeFile(path, r.html);
@@ -317,6 +325,7 @@ async function app(maxPages: number) {
       maxProductPages: maxPages,
       metaToken: process.env.META_ACCESS_TOKEN,
       chatgptAdvertisers: parseIdsByHost(process.env.CHATGPT_ADS_ADVERTISERS),
+      ...adIdsFromEnv(),
       googleKey: process.env.GOOGLE_PLACES_API_KEY || undefined,
     },
   });
@@ -328,6 +337,45 @@ function vapid() {
   const k = newVapidKeys();
   console.log(`Public key (Vercel setting VAPID_PUBLIC_KEY and GitHub variable VAPID_PUBLIC_KEY):\n${k.publicKey}\n`);
   console.log(`Private key (GitHub secret VAPID_PRIVATE_KEY only; don't share it):\n${k.privateKey}`);
+}
+
+/** Advertiser IDs for sites whose ads the name search misses: BING_ADS_ADVERTISERS / GOOGLE_ADS_ADVERTISERS = shoes.bg=123,other.bg=456 */
+function adIdsFromEnv() {
+  return {
+    bingAdvertisers: parseIdsByHost(process.env.BING_ADS_ADVERTISERS),
+    googleAdvertisers: parseIdsByHost(process.env.GOOGLE_ADS_ADVERTISERS),
+  };
+}
+
+/** Google ads for a one-off report: one BigQuery read for all its sites, when a key is set up. */
+async function googleAdsFor(sites: string[]) {
+  if (!googleAdsEnabled()) return undefined;
+  const ids = adIdsFromEnv().googleAdvertisers;
+  const hosts = [...new Set(sites.map((s) => hostOf(normaliseSite(s))))];
+  return collectGoogleAds(hosts.map((host) => ({ host, name: host, advertiserIds: ids?.[host] })));
+}
+
+/** One test read, printing how many Google ads each site has and the first few. */
+async function googleAdsCheck(sites: string[]) {
+  if (!process.env.GOOGLE_ADS_SERVICE_ACCOUNT) {
+    console.error("Set GOOGLE_ADS_SERVICE_ACCOUNT (the service account key JSON) in .env first. See docs/search-ads.md.");
+    process.exit(1);
+  }
+  if (!sites.length) {
+    console.error("Usage: npm run google-ads -- shoes.bg other.bg");
+    process.exit(1);
+  }
+  const started = Date.now();
+  const result = (await googleAdsFor(sites)) ?? {};
+  for (const [host, snap] of Object.entries(result)) {
+    if (snap.status !== "ok") {
+      console.log(`${host}: ${snap.status}${snap.error ? `: ${snap.error}` : ""}`);
+      continue;
+    }
+    console.log(`${host}: ${snap.active.length} active ad(s) in Bulgaria${snap.pages.length ? ` from ${snap.pages.join(", ")}` : ""}`);
+    for (const ad of snap.active.slice(0, 3)) console.log(`  ${ad.format ?? "ad"} since ${ad.startedAt ?? "?"} on ${ad.platforms.join(", ") || "?"}: ${ad.libraryUrl}`);
+  }
+  console.log(`Done in ${Math.round((Date.now() - started) / 1000)} s.`);
 }
 
 function parseIdsByHost(v?: string): Record<string, string[]> | undefined {

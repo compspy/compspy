@@ -38,6 +38,7 @@ jobs:
         run: npx tsx src/cli.ts run-all watch.json --pdf
         env:
           META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          BING_ADS_ENABLED: ${{ vars.BING_ADS_ENABLED }}
           GOOGLE_PLACES_API_KEY: ${{ secrets.GOOGLE_PLACES_API_KEY }}
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           MAIL_FROM: ${{ vars.MAIL_FROM }}

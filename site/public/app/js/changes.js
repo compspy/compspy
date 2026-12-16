@@ -89,7 +89,7 @@ export function isHot(kind) {
   return kind === 'price_down' || kind === 'sale_started' || kind === 'ad_started' || kind === 'promo_added';
 }
 
-const adPlacement = (source, lang) => source === 'chatgpt' ? ` ${lang === 'en' ? 'on' : 'в'} ${AD_PLATFORM[source]}` : '';
+const adPlacement = (source, lang) => source && source !== 'meta' && AD_PLATFORM[source] ? ` ${lang === 'en' ? 'on' : 'в'} ${AD_PLATFORM[source]}` : '';
 
 export function describeChange(c, lang = 'bg') {
   const en = lang === 'en';

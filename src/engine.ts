@@ -1,4 +1,5 @@
-import { chatgptAdsEnabled, storedChatgptAd } from "./ads.js";
+import { bingAdsEnabled, chatgptAdsEnabled, storedChatgptAd } from "./ads.js";
+import { collectBingAds } from "./collect/bing-ads.js";
 import { suggestActions } from "./actions.js";
 import { collectReviews, forStorage, suggestRivals, type FoundPlace } from "./collect/google-places.js";
 import { collectAiReadiness } from "./collect/ai-readiness.js";
@@ -10,7 +11,7 @@ import { diffCompany } from "./diff.js";
 import { hostOf, mapLimit, normaliseSite } from "./http.js";
 import { DEFAULT_BRANDING, renderReport } from "./report/render.js";
 import { FileStore, type Store } from "./store.js";
-import type { Action, Branding, Change, CompanySnapshot, Snapshot } from "./types.js";
+import type { Action, AdsSnapshot, Branding, Change, CompanySnapshot, Snapshot } from "./types.js";
 
 const HOUR = 3_600_000;
 
@@ -24,6 +25,15 @@ export interface CrawlOptions extends WebsiteOptions {
   facebookPages?: Record<string, string[]>;
   /** Known ChatGPT advertiser IDs keyed by site host. */
   chatgptAdvertisers?: Record<string, string[]>;
+  /** Known Microsoft Advertising advertiser IDs keyed by site host. Otherwise we search by brand name. */
+  bingAdvertisers?: Record<string, string[]>;
+  /** Known Google advertiser IDs (AR...) keyed by site host. Otherwise we match the advertiser's name. */
+  googleAdvertisers?: Record<string, string[]>;
+  /**
+   * Google ads already read for these hosts in one shared weekly BigQuery query (collectGoogleAds). A host not in it
+   * keeps its last Google ads, so they never "stop" just because this run did not read Google.
+   */
+  googleAds?: Record<string, AdsSnapshot>;
   /** Google Places key. Without it, reviews and rival suggestions are skipped. */
   googleKey?: string;
   /** City to help find the shop on Google Maps, e.g. "Бургас". */
@@ -88,6 +98,12 @@ export async function refreshCompany(input: string, role: CompanySnapshot["role"
   if (opts.maxProducts !== undefined && website.products.length > opts.maxProducts) website.products = website.products.slice(0, opts.maxProducts);
   const company: CompanySnapshot = { host, name: companyName(website.siteName, website.title, hostOf(website.url)), role, website };
   company.ads = await collectMetaAds({ token: opts.metaToken, host, pageIds: opts.facebookPages?.[host], searchTerms: brandTerms(company.name, host) });
+
+  const google = opts.googleAds?.[host];
+  // A failed weekly read keeps last week's ads (with their old date, so the next run tries again).
+  const googleAds = google?.status === "ok" || !prev?.googleAds ? google ?? prev?.googleAds : prev.googleAds;
+  if (googleAds) company.googleAds = googleAds;
+  if (bingAdsEnabled()) company.bingAds = await collectBingAds({ host, name: company.name, advertiserIds: opts.bingAdvertisers?.[host] });
 
   if (chatgptEnabled) {
     // Use the full business name for an exact advertiser-name match.

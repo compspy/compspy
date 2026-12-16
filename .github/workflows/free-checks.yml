@@ -60,4 +60,5 @@ jobs:
           MAIL_REPLY_TO: ${{ vars.MAIL_REPLY_TO }}
           NOTIFY_EMAIL: ${{ secrets.NOTIFY_EMAIL }}
           META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          BING_ADS_ENABLED: ${{ vars.BING_ADS_ENABLED }}
           GOOGLE_PLACES_API_KEY: ${{ secrets.GOOGLE_PLACES_API_KEY }}

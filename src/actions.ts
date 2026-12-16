@@ -18,7 +18,10 @@ const SRC = {
   site: (c: CompanySnapshot) => `сайтът на ${c.name === c.host ? c.host : `${c.name} (${c.host})`}${on(c.website.fetchedAt)}`,
   ads: (c: CompanySnapshot, source: AdSource) => {
     const label = AD_LABELS[source];
-    const library = source === "meta" ? `${label.library} (публичният регистър на рекламите ${label.placement})` : `Публичният регистър на рекламите ${label.placement}`;
+    const library = source === "meta" ? `${label.library} (публичният регистър на рекламите ${label.placement})`
+      : source === "google" ? "Центърът за прозрачност на рекламите на Google"
+      : source === "bing" ? "Библиотеката с реклами на Microsoft"
+      : `Публичният регистър на рекламите ${label.placement}`;
     return library + on(adsFor(c, source)?.fetchedAt);
   },
   reviews: (c: CompanySnapshot) => `Google Maps${on(c.reviews?.fetchedAt)}`,

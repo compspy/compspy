@@ -160,7 +160,19 @@ function productRow(c, d, lang, open) {
   return openableRow(c, d, lang, detail, `change product ${isHot(c.kind) ? 'hot' : ''}`, open);
 }
 
-const PLATFORM_NAME = { facebook: 'Facebook', instagram: 'Instagram', messenger: 'Messenger', audience_network: 'Audience Network', threads: 'Threads', whatsapp: 'WhatsApp' };
+const PLATFORM_NAME = {
+  facebook: 'Facebook', instagram: 'Instagram', messenger: 'Messenger', audience_network: 'Audience Network', threads: 'Threads', whatsapp: 'WhatsApp',
+  search: 'Google Search', youtube: 'YouTube', shopping: 'Google Shopping', maps: 'Google Maps', play: 'Google Play', bing: 'Bing',
+};
+const AD_FORMAT = { text: ['Text ad', 'Текстова реклама'], image: ['Image ad', 'Реклама с картинка'], video: ['Video ad', 'Видео реклама'] };
+
+/** Per source: what the "open" button says and where it opens. */
+const AD_OPEN = {
+  meta: [['See the ad with its picture or video ↗', 'Opens in Meta\'s public Ad Library.'], ['Виж рекламата с картинката или видеото ↗', 'Отваря се в публичната библиотека с реклами на Meta.']],
+  google: [['See the ad on Google ↗', 'Opens in Google\'s public Ads Transparency Center, with the ad as people saw it.'], ['Виж рекламата в Google ↗', 'Отваря се в публичния Център за прозрачност на рекламите на Google, с рекламата както я виждат хората.']],
+  bing: [['See the ad on Microsoft\'s Ad Library ↗', 'Opens in Microsoft\'s public Ad Library.'], ['Виж рекламата в Microsoft ↗', 'Отваря се в публичната библиотека с реклами на Microsoft.']],
+  chatgpt: [['Open the ad in the ChatGPT ad repository ↗', ''], ['Отвори рекламата в регистъра на ChatGPT ↗', '']],
+};
 
 /**
  * A new or stopped ad: the full ad text, its headline and link, where and since when it runs,
@@ -169,31 +181,30 @@ const PLATFORM_NAME = { facebook: 'Facebook', instagram: 'Instagram', messenger:
  */
 function adRow(c, d, lang, open) {
   const en = lang === 'en';
-  const chatgpt = d.source === 'chatgpt';
+  const source = AD_OPEN[d.source] ? d.source : 'meta';
   const body = String((c.kind === 'ad_started' ? d.after : d.before) ?? '').trim();
   const ad = d.ad ?? {};
   const title = ad.title && ad.title !== body ? ad.title : '';
   const platforms = (ad.platforms ?? []).map((p) => PLATFORM_NAME[String(p).toLowerCase()] ?? p).join(', ');
   const since = ad.startedAt ? fmtDate(ad.startedAt, { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+  const format = AD_FORMAT[ad.format]?.[en ? 0 : 1] ?? '';
   const facts = [
+    format,
     since ? (en ? `Running since ${since}` : `Пусната на ${since}`) : '',
     c.kind === 'ad_stopped' ? (en ? `stopped by ${fmtDate(c.at, { day: 'numeric', month: 'long' })}` : `спряна до ${fmtDate(c.at, { day: 'numeric', month: 'long' })}`) : '',
     platforms ? (en ? `on ${platforms}` : `в ${platforms}`) : '',
   ].filter(Boolean).join(' · ');
   const link = /^https:\/\//.test(d.url ?? '') ? d.url : '';
   const detail = h('div', { class: 'change-detail ad-detail' },
-    body ? h('p', { class: 'ad-text' }, body) : h('p', { class: 'small muted' }, en ? 'This ad has no text, only a picture or video.' : 'Тази реклама няма текст, само картинка или видео.'),
+    body ? h('p', { class: 'ad-text' }, body)
+      : source === 'google' ? h('p', { class: 'small muted' }, en ? 'Google doesn’t publish the text of its ads. Open the ad to see it.' : 'Google не публикува текста на рекламите си. Отворете рекламата, за да я видите.')
+      : h('p', { class: 'small muted' }, en ? 'This ad has no text, only a picture or video.' : 'Тази реклама няма текст, само картинка или видео.'),
     title || ad.caption ? h('div', { class: 'ad-link-box' },
       ad.caption ? h('span', { class: 'ad-caption' }, ad.caption) : null,
       title ? h('b', {}, title) : null) : null,
     facts ? h('p', { class: 'small muted' }, facts) : null,
-    link ? h('a', { class: 'btn ghost small ad-open', href: link, target: '_blank', rel: 'noopener noreferrer' },
-      chatgpt
-        ? (en ? 'Open the ad in the ChatGPT ad repository ↗' : 'Отвори рекламата в регистъра на ChatGPT ↗')
-        : (en ? 'See the ad with its picture or video ↗' : 'Виж рекламата с картинката или видеото ↗')) : null,
-    link && !chatgpt ? h('p', { class: 'small muted' }, en
-      ? 'Opens in Meta\'s public Ad Library.'
-      : 'Отваря се в публичната библиотека с реклами на Meta.') : null);
+    link ? h('a', { class: 'btn ghost small ad-open', href: link, target: '_blank', rel: 'noopener noreferrer' }, AD_OPEN[source][en ? 0 : 1][0]) : null,
+    link && AD_OPEN[source][en ? 0 : 1][1] ? h('p', { class: 'small muted' }, AD_OPEN[source][en ? 0 : 1][1]) : null);
   return openableRow(c, d, lang, detail, `change ad ${isHot(c.kind) ? 'hot' : ''}`, open);
 }
 
@@ -237,12 +248,18 @@ export async function dashboardView({ project: p, rerender }) {
   }
 
   const dearer = (sum?.matches ?? []).filter((m) => m.pct > 0.02).length;
-  const ads = (sum?.rivals ?? []).reduce((n, r) => n + (r.ads?.count ?? 0), 0);
+  const googleCounted = (sum?.rivals ?? []).some((r) => r.googleAds?.status === 'ok');
+  const bingTracked = (sum?.rivals ?? []).some((r) => r.bingAds);
+  const adSources = ['ads', ...(googleCounted ? ['googleAds'] : []), ...(bingTracked ? ['bingAds'] : [])];
+  const ads = (sum?.rivals ?? []).reduce((n, r) => n + adSources.reduce((m, k) => m + (r[k]?.status === 'ok' ? r[k].count : 0), 0), 0);
+  const adsNote = adSources.length > 1
+    ? t('dash.adsNoteAll', { platforms: [AD_PLATFORM.meta, ...(googleCounted ? [AD_PLATFORM.google] : []), ...(bingTracked ? [AD_PLATFORM.bing] : [])].join(', ') })
+    : t('dash.adsNote');
   parts.push(h('section', { class: chatgptTracked ? 'stats stats-with-chatgpt' : 'stats', 'aria-label': t('dash.numbers') },
     stat(t('dash.rivals'), String(rivals.length), t('dash.ofMax', { max: plan()?.max_rivals ?? '–' })),
     stat(t('dash.changes'), String(recent.length), p.last_report_at ? t('dash.sinceReport') : t('dash.lastWeek')),
     stat(t('dash.dearer'), sum ? String(dearer) : '–', t('dash.dearerNote')),
-    stat(t('dash.ads'), sum ? String(ads) : '–', t('dash.adsNote')),
+    stat(t('dash.ads'), sum ? String(ads) : '–', adsNote),
     chatgptTracked ? stat(
       t('dash.adsChatgpt', { platform: AD_PLATFORM.chatgpt }),
       chatgptRivals.some((r) => r.chatgptAds.status === 'ok')
@@ -270,18 +287,22 @@ export async function dashboardView({ project: p, rerender }) {
     parts.push(h('section', { class: 'card' },
       h('h2', {}, t('dash.compare')),
       h('div', { class: 'table-wrap' }, h('table', { class: 'grid' },
-        h('thead', {}, h('tr', {}, [t('dash.col.site'), t('dash.col.products'), t('dash.col.median'), t('dash.col.sale'), t('dash.col.ads'), ...(chatgptTracked ? [AD_PLATFORM.chatgpt] : []), t('dash.col.googleAds'), t('dash.col.rating')].map((c) => h('th', { scope: 'col' }, c)))),
+        h('thead', {}, h('tr', {}, [t('dash.col.site'), t('dash.col.products'), t('dash.col.median'), t('dash.col.sale'), t('dash.col.ads'), t('dash.col.googleAds'), ...(bingTracked ? [t('dash.col.bingAds')] : []), ...(chatgptTracked ? [AD_PLATFORM.chatgpt] : []), t('dash.col.rating')].map((c) => h('th', { scope: 'col' }, c)))),
         h('tbody', {}, [sum.self, ...sum.rivals].map((r, i) => h('tr', { class: i === 0 ? 'self' : undefined },
           h('th', { scope: 'row' }, i === 0 ? t('dash.you') : r.name, h('small', {}, r.host), r.ok === false ? h('small', { class: 'bad' }, t('dash.notRead')) : null),
           h('td', { class: 'mono' }, r.productCount || '–'),
           h('td', { class: 'mono' }, money(r.medianPrice, lang)),
           h('td', { class: 'mono' }, r.onSaleCount || '–'),
           h('td', { class: 'mono' }, r.ads?.status === 'ok' ? r.ads.count : '–'),
+          h('td', { class: r.googleAds?.status === 'ok' ? 'mono' : undefined }, r.googleAds?.status === 'ok'
+            ? [String(r.googleAds.count), ' ', h('small', {}, googleAdsLink(r.host, t('dash.googleAdsLink')))]
+            : r.host ? googleAdsLink(r.host, t('dash.googleAdsLink')) : '–'),
+          bingTracked ? h('td', { class: 'mono' }, r.bingAds?.status === 'ok' ? r.bingAds.count : '–') : null,
           chatgptTracked ? h('td', { class: 'mono' }, r.chatgptAds?.status === 'ok' ? r.chatgptAds.count : '–') : null,
-          h('td', {}, r.host ? googleAdsLink(r.host, t('dash.googleAdsLink')) : '–'),
           h('td', { class: 'mono' }, r.reviews?.rating ? `${Number(r.reviews.rating).toFixed(1)} (${r.reviews.count ?? 0})` : '–')))))),
       h('p', { class: 'small muted' }, t('dash.compareNote')),
-      h('p', { class: 'small muted' }, t('dash.googleAdsNote'))));
+      h('p', { class: 'small muted' }, t(googleCounted ? 'dash.googleAdsNoteCounted' : 'dash.googleAdsNote')),
+      bingTracked ? h('p', { class: 'small muted' }, t('dash.bingAdsNote')) : null));
   }
 
   if (sum?.matches?.length) {
